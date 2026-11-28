@@ -1,3 +1,4 @@
+import { habitatGuide, playerGuideDate } from "../../data/content/player-guides.js";
 import { currentGuideLinks, novemberReviewDate } from "../../data/content/november-refresh.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { fieldNotesForPath, updateOutlook } from "../../data/content/october-field-notes.js";
@@ -6,6 +7,29 @@ import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificatio
 import { aniimoPath, beginnerTopicPath, choiceTopicPath, codeRewardTopicPath, conversionTopicPath, downloadTopicPath, elementPath, freshnessPagePath, glossaryTopicPath, isIndexableAniimo, localizedTopicPath, locationTopicPath, mechanicDeepDiveTopicPath, mediaDetailTopicPath, newsTopicPath, officialPitchTopicPath, refreshPlanningTopicPath, regionPath, rolePath, searchSuggestionTopicPath, socialIntentTopicPath, stagePath, staticRoutes, statusPath, troubleshootingTopicPath } from "../lib/routes.js";
 import { AnswerStatus, CreatureImage, EditorialBlock, EvidenceCard, FaqBlock, FreshnessNotice, GuideItem, InfoPanel, LaunchStatusPanel, QuickCard, RegionImage, RelatedAniimo, RelatedRegions, SectionTitle, Select, SeoGuideBlock, SourcePanel, StatusBadge, TaxonomyLinks } from "../components/ui.jsx";
 
+
+
+function HabitatGuide({ navigate }) {
+  return <section className="field-note" id="crescent-bay" aria-label={habitatGuide.title}>
+    <p className="eyebrow">Official habitat and event review · {playerGuideDate}</p>
+    <h2>{habitatGuide.title}</h2>
+    <dl>{habitatGuide.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+    <div className="hero-actions">{habitatGuide.links.map(([label, href]) => <a className="secondary-action" key={href} href={href} onClick={href.startsWith("/") ? (event) => navigate(event, href) : undefined}>{label}</a>)}</div>
+  </section>;
+}
+
+function DetailPlayerGuide({ item }) {
+  const guide = item.playerGuide;
+  if (!guide) return null;
+  return <section className="field-note" aria-label={guide.title}>
+    <p className="eyebrow">Focused official-source review · {playerGuideDate}</p>
+    <h2>{guide.title}</h2>
+    <dl>{guide.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+    <p>Skill advice interprets published descriptions; performance and capture routes have not been tested.</p>
+    <div className="hero-actions">{guide.sources.map(([label, href]) => <a className="secondary-action" href={href} key={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
+    {item.habitats.includes("Crescent Bay") && <a className="text-link" href="/map/#crescent-bay">Crescent Bay habitat and event checklist</a>}
+  </section>;
+}
 
 function FieldNotes({ path, outlook = false }) {
   return (outlook ? [updateOutlook] : fieldNotesForPath(path)).map((note) => <section className="field-note" key={note.title} aria-label={note.title}>
@@ -374,6 +398,7 @@ export function MapPage({ compact, navigate }) {
               ["Next verification", "Add travel-time, border and route screenshots after launch before publishing exact size claims."],
             ]} />
           )}
+          {!compact && <HabitatGuide navigate={navigate} />}
           {!compact && <AnswerStatus status="Watchlist" checked={sourceLastChecked} sourceType="Official region material and source review" next="Search a region or creature, then use its guide before relying on a precise route, weather or time condition." />}
           {!compact && <FreshnessNotice subject="Map routes" checked={sourceLastChecked} sourceType="official region material and live-client verification policy" message="External map markers are route-planning aids; weather, time and exact spawn details remain unconfirmed until reproduced in the current client." />}
           {!compact && <div className="map-toolbar"><label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search regions, Aniimo or mechanics" /></label><Select label="Region" value={regionFilter} onChange={setRegionFilter} options={["All", ...regions.map((item) => item.name)]} /><button type="button" className="secondary-action" onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/map/?q=${encodeURIComponent(query)}&region=${encodeURIComponent(regionFilter)}`)}><Copy size={16} /> Copy map link</button></div>}
@@ -1799,6 +1824,7 @@ export function SourceArchivePage() {
 
 export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
   const isSupport = ["aniimo-server-status", "aniimo-known-issues"].includes(topic.slug);
+  const playerWorkflow = Boolean(topic.playerWorkflow);
   const relatedLinks = topicRelatedLinks(topic);
   const evidenceQueue = topicEvidenceQueue(topic);
   const intentStatus = searchIntentStatus[topic.slug];
@@ -1819,16 +1845,16 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         ]} />
         <LiveIssueTable />
       </>}
-      {!isSupport && <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />}
-      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>Facts and community leads are kept separate.</span></div>
-      {!isSupport && statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
-      {!isSupport && intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
+      {!isSupport && !playerWorkflow && <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />}
+      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>{playerWorkflow ? "Dated rules and practical advice are labeled in the guide." : "Facts and community leads are kept separate."}</span></div>
+      {!isSupport && !playerWorkflow && statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
+      {!isSupport && !playerWorkflow && intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "is-aniimo-on-switch" && <InfoPanel title="Nintendo Switch Status" rows={[["Current answer", "Aniimo.games does not treat Nintendo Switch or Switch 2 as confirmed without an official store listing or platform announcement."], ["Confirmed paths", "Current tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."], ["Next check", `Review official Aniimo news and the source archive. Last site review: ${sourceLastChecked}.`], ["Avoid confusion", "A search result, community post or compatibility question is not evidence of a confirmed Switch release."]]}/>}
       {topic.slug === "aniimo-ps4" && <InfoPanel title="PlayStation Availability Status" rows={[["Current answer", "Aniimo.games tracks PlayStation 5 through the official listing; PS4 is not treated as confirmed."], ["What to verify", "Check the official PlayStation listing and Aniimo news for any separate PS4 announcement."], ["Next step", "If you already have access problems, use Server Status and Known Issues instead of assuming the console is unsupported."], ["Last site review", sourceLastChecked]]}/>}
-      <FieldNotes path={`/${topic.slug}/`} />
+      {!playerWorkflow && <FieldNotes path={`/${topic.slug}/`} />}
 
-      <FieldNotes path={`/mechanics/${topic.slug}/`} />
-      <FieldNotes path={`/guides/${topic.slug}/`} />
+      {!playerWorkflow && <FieldNotes path={`/mechanics/${topic.slug}/`} />}
+      {!playerWorkflow && <FieldNotes path={`/guides/${topic.slug}/`} />}
 
       {topic.slug === "aniimo-discord" && <InfoPanel title="Official Community Path" rows={[
         ["Verification", "Use a Discord destination only when it is linked by Aniimo, Pawprint Studio, or another verified official Aniimo channel."],
@@ -1836,7 +1862,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         ["For maintenance", "Use the server-status page and official Aniimo news as the confirmed incident record; Discord posts can provide an additional official announcement path."],
         ["For codes", "Only official announcements or in-game notices can move a code into the confirmed list."],
       ]} />}
-      {topic.slug === "aniimo-egg-heist-guide" && <InfoPanel title="Egg Heist: Current Answer" rows={[
+      {!playerWorkflow && topic.slug === "aniimo-egg-heist-guide" && <InfoPanel title="Egg Heist: Current Answer" rows={[
         ["Mode", "Official public material describes Egg Heist as a PVEVP mode in the Lost Isles."],
         ["Team guidance", "Official wording describes three-player teams; the September update lists Chaos Mode, requires Tier IV Elite Egg Seeker plus a Chaos Ticket, and recommends team play."],
         ["Current event status", eggHeistEventStatus()],
@@ -1855,13 +1881,13 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {(["aniimo-download-not-available", "aniimo-region-availability"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
       <EditorialBlock title="Key Points" items={topic.points} />
       {topic.links?.length > 0 && <LinkGroup title="Sources and related guides" items={topic.links} navigate={navigate} />}
-      {!isSupport && evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
+      {!isSupport && !playerWorkflow && evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
       {topic.slug === "aniimo-known-issues" && <InfoPanel title="Historical October iOS storage notice" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Historical requirement", "The October notice described more than 40 GB temporary space and approximately 20 GB installed size. November 12 improves storage checks; use the current client requirement."], ["Historical compensation announcement", "The October notice announced Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 by mail. Current eligibility and claim availability have not been verified."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
       {children}
-      <EditorialBlock title="Next Checks" items={relatedLinks.map(([label, href, text]) => [
+      {!playerWorkflow && <EditorialBlock title="Next Checks" items={relatedLinks.map(([label, href, text]) => [
         label,
         <a className="text-link" href={href}>{text} <ChevronRight size={16} /></a>,
-      ])} />
+      ])} />}
       <FaqBlock items={topic.faq} />
       <FeedbackPanel topic={topic.title} />
       <div className="hero-actions section-actions topic-next-actions">
@@ -2681,6 +2707,7 @@ export function AniimoDetail({ item, navigate, localized = false }) {
       </div>
       {!pt && <section className="location-answer" aria-label={`${item.name} location answer`}><div><span className="eyebrow">Location answer</span><h2>Where is {item.name}?</h2><p>{item.locationNote}</p></div><div className="location-answer-status"><StatusBadge status={item.habitats.length ? "Confirmed" : "Unconfirmed"} /><span>Exact route, time and conditions need official or reproducible in-game verification.</span></div></section>}
       {!pt && itemRegion?.map && <section className="creature-map-plan" aria-label={`Find ${item.name}`}><div><span className="eyebrow">Find this Aniimo</span><h2>Plan a {item.name} route in {item.region}</h2><p>{itemRegion.map.mapSummary}</p><a className="primary-action" href={`${itemRegion.map.mapUrl}${itemRegion.map.mapUrl.includes("?") ? "&" : "?"}aniimo=${encodeURIComponent(item.id)}`} target="_blank" rel="noreferrer"><Map size={18} /> Open {item.name} on map</a></div><ol><li>Open the region map and use the Aniimo search or region filter.</li><li>Check the weather and time conditions listed in the live client before traveling.</li><li>Confirm the encounter in-game; community markers can change with game updates.</li></ol></section>}
+      {!pt && <DetailPlayerGuide item={item} />}
       {!pt && <div className="quick-facts" aria-label={`${item.name} quick facts`}><div><strong>{item.no}</strong><span>Wiki number</span></div><div><strong>{item.element}</strong><span>Element</span></div><div><strong>{item.role}</strong><span>Role</span></div><div><strong>{habitatLabel}</strong><span>Region</span></div></div>}
       {!pt && <section className="player-answer" aria-label={`${item.name} player quick answer`}>
         <div><span className="eyebrow">Player quick answer</span><h2>What can I confirm about {item.name}?</h2></div>
@@ -2691,10 +2718,10 @@ export function AniimoDetail({ item, navigate, localized = false }) {
           <div><dt>Last checked</dt><dd>{item.review?.checked || sourceLastChecked}</dd><small>Official Wiki and source review.</small></div>
         </dl>
       </section>}
-      {item.id === "somniwing" && <InfoPanel title="Somniwing reviewed form" rows={[["Source form", "Only the Prismana-form record was matched in the current official index. Its Wind / Grass and REGEN classification must not be applied to an unverified Basic form."], ["Habitat", item.locationNote], ["Acquisition", "An Elite Training requirement, evolution path or wild spawn was not established by this review."]]} />}
+      {!item.playerGuide && item.id === "somniwing" && <InfoPanel title="Somniwing reviewed form" rows={[["Source form", "Only the Prismana-form record was matched in the current official index. Its Wind / Grass and REGEN classification must not be applied to an unverified Basic form."], ["Habitat", item.locationNote], ["Acquisition", "An Elite Training requirement, evolution path or wild spawn was not established by this review."]]} />}
       {pt && <InfoPanel title="Resumo em português" rows={[["Identidade", `${item.name} é o Aniimo nº ${item.no}.`], ["Classificação", `${item.element}, função ${item.role}, estágio ${item.stage}.`], ["Região", `${item.region}. Esta é uma associação de fonte, não uma coordenada exata.`], ["Verificação", `Localização, evolução e requisitos exatos devem ser conferidos com fonte oficial ou evidência reproduzível. Revisado em ${item.review?.checked || sourceLastChecked}.`]]} />}
       <div className="detail-panels">
-        {item.review && <><InfoPanel title="Official Wiki review" rows={[["Checked", item.review.checked], ["Scope", item.review.scope], ["Still unverified", item.review.unverified], ["Numbering", "Wiki-local record number; promotional and regional numbers can differ."]]} /><InfoPanel title="Skills and mobility" rows={[["Mobility", item.mobility], ...item.skills]} /></>}
+        {item.review && <><InfoPanel title="Official Wiki review" rows={[["Checked", item.review.checked], ["Scope", item.review.scope], ["Still unverified", item.review.unverified], ["Numbering", "Wiki-local record number; promotional and regional numbers can differ."]]} /><InfoPanel title="Skills and mobility" rows={[...(item.pathfinding ? [["Pathfinding · checked November 28", item.pathfinding]] : []), ["Mobility", item.mobility], ...item.skills]} /></>}
         {!pt && <EvidenceCard conclusion={item.habitats.length ? `${item.name}: Wiki-listed habitats` : `${item.name}: habitat not verified`} status={item.habitats.length ? "Confirmed" : "Watchlist"} source={item.source} checked={item.review?.checked || sourceLastChecked} next={itemRegion ? `Open the ${item.region} region guide or compare ${item.name}.` : item.habitats.length ? "Check the listed habitats in your client and compare this Aniimo." : "Read the official source; no current capture location is established."} />}
         {!pt && eventAvailability && <InfoPanel title={eventAvailability.title} rows={[["Official event detail", eventAvailability.detail], ["Event status", linkedEvent ? eventStatus(linkedEvent) : "Watchlist"], ["Schedule", linkedEvent ? eventSchedule(linkedEvent) : "Check official update"], ["Source rule", "This is event availability, not a permanent spawn route or exact coordinate."]]} />}
         <InfoPanel title="Location" rows={[["Region", item.region], ["Habitat", item.habitat], ["Spawn condition", item.condition], ["Acquisition", item.acquisition]]} />

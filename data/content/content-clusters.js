@@ -1,3 +1,4 @@
+import { applyPlayerTopicReview } from "./player-guides.js";
 import { novemberGuideTopics, applyNovemberReview } from "./november-refresh.js";
 import { gameInfo, officialLinks, releaseInfo } from "./sources.js";
 import { sourceLastChecked } from "./site-meta.js";
@@ -1813,3 +1814,6 @@ sourceArchiveItems.unshift(...[
   ["Co-Dev Contest rules", "https://www.aniimo.com/newslist/detail/100323", "Entry steps, original-art requirements, eligibility, prizes and license."],
   ["Co-Dev Contest FAQ", "https://www.aniimo.com/newslist/detail/100322", "Process records, traditional art, resubmission and no-AI rule."],
 ].map(([title, url, scope]) => ({ title, url, scope, lastChecked: "2026-11-28" })));
+
+// Fully reviewed player workflows replace earlier editorial placeholders.
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics]) topics.forEach(applyPlayerTopicReview);

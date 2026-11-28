@@ -1,3 +1,4 @@
+import { enrichPlayerDetail } from "./player-guides.js";
 import { applyReviewedAniimo } from "./reviewed-aniimo.js";
 
 // Stable site identities and existing assets. Gameplay facts come from the review layer.
@@ -96,5 +97,5 @@ const identities = [
 ];
 
 export const aniimo = identities.map(([id, name, image, no]) =>
-  applyReviewedAniimo({ id, name, image, no }),
+  enrichPlayerDetail(applyReviewedAniimo({ id, name, image, no })),
 );
