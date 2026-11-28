@@ -7,7 +7,7 @@ const inferlupaNotes = {
   points: [
     ["Official event window", "The October 13 post lists October 12–19 without an exact closing hour or time zone. Confirm availability in your server's client before traveling."],
     ["How the event works", "Enter Nimbus Fields, nurture the bloom and trigger a Prismana Flow phenomenon to attract the special Prismana Inferlupa. Exact coordinates, entry level and probabilities are not confirmed here."],
-    ["Event location, not a permanent spawn", "Nimbus Fields is the location in this limited-time announcement. It does not replace the separately tracked Mistwoods region association or confirm a permanent spawn."],
+    ["Event location, not a permanent spawn", "Nimbus Fields is the location in this limited-time announcement. The November 27 Basic-form Wiki review lists no habitat. This dated event location does not establish a permanent spawn or a Basic-form habitat."],
   ],
 };
 const eggHeistNotes = {

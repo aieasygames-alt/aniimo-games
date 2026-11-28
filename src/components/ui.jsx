@@ -1,7 +1,7 @@
 import React from "react";
 import { ChevronRight } from "lucide-react";
 import { aniimo, regions, siteLastUpdated, statuses } from "../../data/content.js";
-import { aniimoPath, localizedAniimoPath, elementPath, regionPath, rolePath, stagePath, statusPath } from "../lib/routes.js";
+import { aniimoPath, localizedAniimoPath, elementPath, regionPath, rolePath, stagePath, statusPath, isIndexableAniimo } from "../lib/routes.js";
 import { messagesForPath } from "../../data/locales/index.js";
 
 function uiMessages() {
@@ -53,10 +53,11 @@ export function LaunchStatusPanel({ entries, title = "Launch Status" }) {
 }
 
 export function TaxonomyLinks({ navigate }) {
-  const elementNames = [...new Set(aniimo.map((item) => item.element))];
-  const roleNames = [...new Set(aniimo.map((item) => item.role))];
-  const stageNames = [...new Set(aniimo.map((item) => item.stage))];
-  const statusNames = [...new Set(aniimo.map((item) => item.status))];
+  const sourced = aniimo.filter(isIndexableAniimo);
+  const elementNames = [...new Set(sourced.flatMap((item) => item.elements))];
+  const roleNames = [...new Set(sourced.map((item) => item.role))];
+  const stageNames = [...new Set(sourced.map((item) => item.stage))];
+  const statusNames = [...new Set(sourced.map((item) => item.status))];
 
   return (
     <div className="taxonomy-links">
@@ -88,7 +89,7 @@ export function CreatureImage({ item, large = false }) {
   return item.image ? (
     <img className={`creature-image ${large ? "large" : ""}`} src={item.image} alt={`${item.name} Aniimo`} width={large ? 148 : 86} height={large ? 148 : 86} loading={large ? "eager" : "lazy"} decoding="async" />
   ) : (
-    <div className={`creature-mark ${large ? "large" : ""}`}>{item.name.slice(0, 1)}</div>
+    <div className={`creature-mark ${large ? "large" : ""}`} role="img" aria-label={`${item.name}: illustration awaiting verification`}>{item.name.slice(0, 1)}</div>
   );
 }
 
@@ -110,11 +111,11 @@ export function QuickCard({ icon, title, text, href, navigate }) {
   );
 }
 
-export function SectionTitle({ icon, kicker, title }) {
+export function SectionTitle({ icon, kicker, title, as: Heading = "h2" }) {
   return (
     <div className="section-title">
       <span>{React.cloneElement(icon, { size: 18 })} {kicker}</span>
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
     </div>
   );
 }
@@ -200,17 +201,17 @@ export function SeoGuideBlock({ items, compact = false }) {
   );
 }
 
-export function SourcePanel({ source, status }) {
+export function SourcePanel({ source, status, checked, scope }) {
   const ui = uiMessages();
   return (
     <article className="info-panel source-panel">
       <h2>{ui.officialSource}</h2>
-      <p>{statuses[status]}</p>
+      <p>{scope ? `Reviewed scope: ${scope}. Other fields remain unverified.` : statuses[status]}</p>
       <dl>
         <dt>{ui.status}</dt>
         <dd>{status}</dd>
         <dt>{ui.lastUpdated}</dt>
-        <dd>{siteLastUpdated}</dd>
+        <dd>{checked || siteLastUpdated}</dd>
       </dl>
       <a className="text-link" href={source} target="_blank" rel="noreferrer">
         {ui.visitSource} <ChevronRight size={16} />

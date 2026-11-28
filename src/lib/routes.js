@@ -17,7 +17,7 @@ export const staticRoutes = [
     description: "Check Aniimo server status, known issues, official downloads, creature locations and the 90-entry Aniimo database.",
     nav: false,
   },
-  { path: "/aniimo/", label: "Database", title: "All 90 Aniimo: Names, Locations & Evolutions", description: "Search all 90 public Aniimo entries by name, element, role, region, stage and evolution, with source and location-verification status." },
+  { path: "/aniimo/", label: "Database", title: "90 Tracked Aniimo: Names, Habitats & Forms", description: "Search 90 tracked site entries with form-specific Wiki sources, habitats, elements, roles and clearly marked unresolved identities. This is not the complete official roster." },
   { path: "/map/", label: "Map", title: "Aniimo Map & Locations: 6 Region Route Guides", description: "Open route-planning maps for six Aniimo regions, find creature location guides and check source-labeled weather, time and spawn notes." },
   { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
   { path: "/codes/", label: "Codes", title: "Aniimo Codes: Active Redeem Codes & Rewards", description: "Check active Aniimo redeem codes, launch rewards, pre-registration bonuses and code verification status. Avoid expired or fake codes." },
@@ -69,10 +69,10 @@ export const navRoutes = primaryNavPaths
   .filter(Boolean);
 
 // An individual detail page is indexable only once its core game data is sourced.
-// Official Wiki name-only entries remain available in the database, but do not make
-// useful standalone search landing pages until their taxonomy and region are known.
+// A reviewed source may omit a habitat. That honest absence does not make a
+// substantive, form-specific record thin; unmatched legacy identities stay noindex.
 export function isIndexableAniimo(item) {
-  return item.status === "Confirmed" && item.element !== "Unknown" && item.role !== "Watchlist" && item.stage !== "Official Index" && item.region !== "Official Wiki";
+  return item.status === "Confirmed" && item.review?.matched === true && item.skills.length > 0 && item.elements.length > 0 && item.element !== "Unknown";
 }
 
 // These operational pages remain available to editors, but are not player-facing
@@ -93,7 +93,7 @@ export const archivedNoindexRoutes = [
   "/topics/aniimo-tgs/",
 ];
 
-export const noindexRoutes = [...maintenanceNoindexRoutes, ...archivedNoindexRoutes];
+export const noindexRoutes = [...maintenanceNoindexRoutes, ...archivedNoindexRoutes, ...aniimo.filter((item) => !isIndexableAniimo(item)).map((item) => `/aniimo/${item.id}/`)];
 
 export function isMaintenanceNoindexRoute(path) {
   return maintenanceNoindexRoutes.includes(normalizePath(path));
@@ -257,7 +257,7 @@ export function resolveRoute(path) {
   const aniimoMatch = normalized.match(/^\/aniimo\/([^/]+)\//);
   if (aniimoMatch) {
     const detail = findAniimoBySlug(aniimoMatch[1]);
-    if (detail && isIndexableAniimo(detail)) {
+    if (detail) {
       return {
         type: "aniimo",
         path: aniimoPath(detail),
@@ -422,7 +422,7 @@ export function fullSitemapRoutes() {
   const indexableAniimo = aniimo.filter(isIndexableAniimo);
   return uniqueRoutes([
     ...staticRoutes.filter((item) => !noindexRoutes.includes(item.path)).map((item) => item.path),
-    ...[...new Set(indexableAniimo.map((item) => item.element))].map(elementPath),
+    ...[...new Set(indexableAniimo.flatMap((item) => item.elements))].map(elementPath),
     ...[...new Set(indexableAniimo.map((item) => item.role))].map(rolePath),
     ...[...new Set(indexableAniimo.map((item) => item.stage))].map(stagePath),
     ...[...new Set(indexableAniimo.map((item) => item.status))].map(statusPath),
@@ -511,6 +511,8 @@ export function primarySitemapRoutes() {
 export function prerenderRoutes() {
   return uniqueRoutes([
     ...fullSitemapRoutes(),
+    // Preserve unresolved legacy entries as explanatory noindex pages.
+    ...aniimo.filter((item) => !isIndexableAniimo(item)).map(aniimoPath),
     // Keep this noindex support hub crawlable as a real 200 page.
     "/launch-tracker/",
     ...archivedNoindexRoutes,
@@ -521,9 +523,11 @@ export function prerenderRoutes() {
 export function pageFaqsForRoute(routeInfo) {
   const topic = topicForRoute(routeInfo);
   if (topic?.faq) return topic.faq;
+  if (routeInfo.newsTopic) return [];
 
   if (routeInfo.detail) {
     const detail = routeInfo.detail;
+    if (detail.faq) return detail.faq;
     return [
       [`Where can I find ${detail.name}?`, `${detail.name} is tracked under ${detail.region}. Spawn and route details stay separated from official index facts until verified.`],
       [`How does ${detail.name} evolve?`, detail.evolution],

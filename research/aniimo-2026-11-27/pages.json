@@ -1,0 +1,1841 @@
+[
+  {
+    "description": "Lively and energetic, the creatures like to follow Flameruffs around. Once their fluffy charcoal-like fur starts to burn, they grow.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Mistwoods",
+      "The Argent Strait",
+      "Echoback Landing",
+      "Beast Fang Ridge"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Emberpup",
+    "no": "001",
+    "skills": "Combat Skills\nInnate Skills\nFire Kick\nJumps up to dodge an attack, allowing flames to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and increases damage by 20% for 20s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n72\nPebble Kick\nJumps up to dodge an attack, allowing broken stones to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and inflicts [Lockdown] on hit targets for 8s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n40\nFire Bolt\nLaunches a fireball at the target and applies 2 stacks of [Fire Debuff] for 5s. Hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/001/basic-form",
+    "tags": [
+      "Fire",
+      "DPS"
+    ],
+    "trait": "Scorching Flames\nIncreases damage dealt to elementally countered targets by 25%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They burrow underground to camouflage as coral and bite any prey that comes near. However, they sometimes get impatient and peek around.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form"
+    ],
+    "habitats": [
+      "Crescent Bay",
+      "Rosy Mirelands"
+    ],
+    "mobility": "",
+    "name": "Reefish",
+    "no": "001",
+    "skills": "Combat Skills\nInnate Skills\nCoral Thicket\nCreates a patch of [Coral Thicket] in front that lasts 5s. It deals damage to the targets every second and applies 1 stack of [Earth Debuff].\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nQuicksand Trap\nCreates quicksand ahead, dealing damage to targets and applying [Stun] for 3s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n28",
+    "source": "https://wiki.aniimo.com/item/001/basic-form/300301",
+    "tags": [
+      "Rock",
+      "Water",
+      "REGEN"
+    ],
+    "trait": "Coral Cluster Reef\nWhen entering battle, restores 4 EP for each Earth-type Aniimo on the team. Cooldown: 15s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Pack creatures that prize loyalty and unity, these hunters have calm, focused eyes that conceal their fiery hearts.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Argent Strait",
+      "Echoback Landing",
+      "Beast Fang Ridge"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Flameruff",
+    "no": "002",
+    "skills": "Combat Skills\nInnate Skills\nFire Kick\nJumps up to dodge an attack, allowing flames to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and increases damage by 20% for 20s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n72\nPebble Kick\nJumps up to dodge an attack, allowing broken stones to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and inflicts [Lockdown] on hit targets for 8s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n40\nFire Bolt\nLaunches a fireball at the target and applies 2 stacks of [Fire Debuff] for 5s. Hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/002/basic-form",
+    "tags": [
+      "Fire",
+      "DPS"
+    ],
+    "trait": "Scorching Flames\nIncreases damage dealt to elementally countered targets by 25%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They love to bury themselves in sand, mimicking coral clumps. They use the glow of the coral on their head and back to lure creatures for a surprise attack.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form"
+    ],
+    "habitats": [
+      "Crescent Bay"
+    ],
+    "mobility": "",
+    "name": "Coraliz",
+    "no": "002",
+    "skills": "Combat Skills\nInnate Skills\nCoral Spike Growth\nDeals damage to the target and applies [Coral Spike] for 6s. When [Coral Spike] is removed, for each instance of Earth Element damage the target took for the duration, deals extra damage equal to 3 Might to the target and restores 0.8 Energy to the caster, up to a maximum of 24 Energy.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n10\nCoral Thicket\nCreates a patch of [Coral Thicket] in front that lasts 5s. It deals damage to the targets every second and applies 1 stack of [Earth Debuff].\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nQuicksand Trap\nCreates quicksand ahead, dealing damage to targets and applying [Stun] for 3s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n28",
+    "source": "https://wiki.aniimo.com/item/002/basic-form/300301",
+    "tags": [
+      "Rock",
+      "Water",
+      "REGEN"
+    ],
+    "trait": "Coral Cluster Reef\nWhen entering battle, restores 4 EP for each Earth-type Aniimo on the team. Cooldown: 15s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The scorch marks on their bodies are proof of victories in battle. They seek strong opponents to dominate.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Thunderstorm Form",
+      "Prismana Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Beast Fang Ridge"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Scorchhowl",
+    "no": "003",
+    "skills": "Combat Skills\nInnate Skills\nFire Kick\nJumps up to dodge an attack, allowing flames to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and increases damage by 20% for 20s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n72\nPebble Kick\nJumps up to dodge an attack, allowing broken stones to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and inflicts [Lockdown] on hit targets for 8s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n40\nBurn Breaker\nAfter charging, unleashes a powerful blast forward, dealing damage. At max charge, consumes all remaining EP. For every extra 10 EP consumed, deals 30% extra damage.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n84\nLightning Kick\nJumps up to dodge an attack, allowing lightning to swirl around it before diving down and dealing damage to targets around the landing point. A successful dodge also deals 120% damage and inflicts Paralysis on hit targets for 5s.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n40\nFire Bolt\nLaunches a fireball at the target and applies 2 stacks of [Fire Debuff] for 5s. Hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/003/basic-form",
+    "tags": [
+      "Fire",
+      "DPS"
+    ],
+    "trait": "Scorching Flames\nIncreases damage dealt to elementally countered targets by 25%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "A Flameruff who challenged the strong and lost. Having absorbed the souls of companions who fell with equal bitterness, it is driven by the desire for revenge.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Inferlupa",
+    "no": "004",
+    "skills": "Combat Skills\nInnate Skills\nBlazing Wolf Assault\nSummons 2 clones to attack the selected location. Summons 1 extra clone that gains [Super Armor] for 10s while in the [Full Energy] state.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n60\nHunting Pack\nSummons 2 clones to attack the selected location. Summons 1 extra clone while in the [Full Energy] state.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nCrossfire\nFires a flame ray that penetrates targets and deals up to 9 hits of damage. While [Full Energy] is active, Might increases by 45%.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n65\nUnbroken Flameruff Spirit\nFires a Flameruff Spirit that ricochets between targets, increasing BREAK efficiency against them by 10% per stack, up to 3 stacks, for 20s. Ricochets 5 times by default. While in the [Full Energy] state, ricochets 7 times.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60",
+    "source": "https://wiki.aniimo.com/item/004/basic-form",
+    "tags": [
+      "Fire",
+      "Dark",
+      "BREAK"
+    ],
+    "trait": "Full Energy\nAfter using 8 basic attacks in battle, Inferlupa enters Full Energy, enhancing its next skill. Damage dealt by that skill is treated as basic attack damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They prefer solitude and often move through the night. Their forms resemble mysterious mages draped in cloaks of stars, and they can teleport using psychic energy.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Forest of Falling Stars"
+    ],
+    "mobility": "",
+    "name": "Stellarys",
+    "no": "006",
+    "skills": "Combat Skills\nInnate Skills\nShadow Magic\nImmediately breaks free of control effects and retreats from the target, leaving a clone behind for 20s. The clone cannot be attacked and mimics the user’s basic attacks and skills, dealing damage equal to 20% of the user’s damage. Use the skill again to swap places with the clone. The clone is destroyed if it moves more than 20m away from the user.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nChill Glide\nFlies while dropping Ice element stars to attack the target for damage. Every 1 hits on a target applies 1 stack of Ice Debuff. After maintaining the skill state for 4s, can attack while moving for 15s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n74\nShooting Star Glide\nFlies while dropping stars to attack the target for damage. Hitting the same target 3 times increases the Aniimo’s Energy recovery speed by 10% for 10s. After maintaining the skill state for 4s, can attack while moving for 15s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n74\nShooting Stars\nFires 3 homing stars. Each time a star damages a target, the user gains a 1% Damage Boost, stacking up to 15 times.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n40\nAquatic Glide\nFlies while dropping Water element stars to attack the target for damage. Each hit reduces the target’s Energy by 3. After maintaining the skill state for 4s, can attack while moving for 15s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n74",
+    "source": "https://wiki.aniimo.com/item/006/basic-form",
+    "tags": [
+      "Dark",
+      "DPS"
+    ],
+    "trait": "Grand Sorcerer\nFor 5s after using a skill, basic attack hits deal additional damage equal to 6 Might.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They often hover at low altitudes, paying attention to every movement on the beach and causing a ruckus.",
+    "forms": [
+      "Basic Form",
+      "Beach Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Argent Strait",
+      "Beast Fang Ridge",
+      "Blitzwood"
+    ],
+    "mobility": "",
+    "name": "Chirpi",
+    "no": "007",
+    "skills": "Combat Skills\nInnate Skills\nLeaf Tornado\nReleases a leaf vortex at the target location, dealing damage and pulling enemies toward the center. Continuously absorbs puddles nearby, dealing 100% extra damage upon successful absorption.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nTornado Wind Orb\nLaunches a tornado wind orb that explodes on impact and generates a forward-propelling tornado.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n67\nMarch\nPlays music and gains the movement-series buff: [March], restoring 0.8% max HP every second for 20s. With 3 movement-series buffs active, all effects from those buffs are increased by 30%.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWater Tornado\nReleases a water vortex at the target location, dealing damage and pulling enemies toward the center. Each hit deducts 4 Energy from the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nTornado\nReleases an air vortex at the target location, dealing damage and pulling enemies toward the center.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n59",
+    "source": "https://wiki.aniimo.com/item/007/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Band Member\nWhen switching Aniimo in battle, restores 20 EP to the next Chirpi family member switched in. Triggers once every 20s at most.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They like having fun and producing rhythmic music, so don’t be surprised to see a grand symphony.",
+    "forms": [
+      "Basic Form",
+      "Beach Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "The Argent Strait"
+    ],
+    "mobility": "Take Off\nEnters the Flying state to evade attacks from ground enemies. Takes more DMG while airborne.",
+    "name": "Tromber",
+    "no": "008",
+    "skills": "Combat Skills\nInnate Skills\nLeaf Tornado\nReleases a leaf vortex at the target location, dealing damage and pulling enemies toward the center. Continuously absorbs puddles nearby, dealing 100% extra damage upon successful absorption.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nTornado\nReleases an air vortex at the target location, dealing damage and pulling enemies toward the center.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n59\nSpiral Blade\nFires a Wind Bomb at the target, dealing damage. After 1s, a second explosion erupts around the hit target, dealing additional AoE damage equal to 30% of the original Might. The second explosion reduces the Wind Resistance of hit targets by 3%, up to 5 stacks, for 20s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n62\nWater Tornado\nReleases a water vortex at the target location, dealing damage and pulling enemies toward the center. Each hit deducts 4 Energy from the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nWaltz\nPlays music and gains the movement-series buff: [Waltz], increasing Crit Damage by 27% for 20s. With 3 movement-series buffs active, all effects from those buffs are increased by 30%.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/008/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Band Member\nWhen switching Aniimo in battle, restores 20 EP to the next Chirpi family member switched in. Triggers once every 20s at most.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They can produce loud, piercing noises that resonate throughout the entire beach just to draw attention.",
+    "forms": [
+      "Basic Form",
+      "Beach Form",
+      "Prismana Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "The Argent Strait"
+    ],
+    "mobility": "Take Off\nEnters the Flying state to evade attacks from ground enemies. Takes more DMG while airborne.",
+    "name": "Cornet",
+    "no": "009",
+    "skills": "Combat Skills\nInnate Skills\nLightning Splitter\nFires multiple Electric Projectiles at nearby targets. If multiple projectiles hit the same unit, [paralyzes] the target for 5s. Hold the skill button to automatically enter the Fly state after the skill is cast.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nWind Bomb Rush\nGoes all out, rapidly firing a continuous barrage of Wind Bombs.\nElement:\nType:\nMagic\nCost:\n45\nPower:\n157\nTornado\nReleases an air vortex at the target location, dealing damage and pulling enemies toward the center.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n59\nScream Splitter\nFires multiple Screech Rounds at nearby targets. If multiple projectiles hit the same unit, Cornet’s damage increases by 30% for 15s. Hold the Skill button to automatically enter the Fly state after the skill is cast.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nWater Tornado\nReleases a water vortex at the target location, dealing damage and pulling enemies toward the center. Each hit deducts 4 Energy from the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nLeaf Tornado\nReleases a leaf vortex at the target location, dealing damage and pulling enemies toward the center. Continuously absorbs puddles nearby, dealing 100% extra damage upon successful absorption.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/009/basic-form",
+    "tags": [
+      "Wind",
+      "DPS"
+    ],
+    "trait": "Air Superiority\nIncreases Crit Rate by 20% while flying.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "It stretches its leafy feathers with lazy ease, always chewing away as it turns algae and slime into floating bubbles. One light hop, and off it drifts, riding the bubbles like a little boat in the breeze.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Crescent Bay"
+    ],
+    "mobility": "Bubble Drift\nBlows a large floating bubble.",
+    "name": "Bubbeep",
+    "no": "009",
+    "skills": "Combat Skills\nInnate Skills\nRipples of Floating Duckweed\nRides a bubble and releases healing pulses downward, healing all allies within the movable healing area. Restores 12% of the caster’s max HP over 6. In the [Energy Full] state, healing on Grass-type Aniimo is increased to 24%.\nElement:\nType:\nSupport\nCost:\n15\nPower:\n0\nBaa Bubble Wave\nLaunches a bubble wave that deals damage to enemies hit, while also granting allies along its path a Shield worth 7.0% of the caster’s Max HP for 10s. In the [Energy Full] state, the Shield value is increased to 14.0%.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50",
+    "source": "https://wiki.aniimo.com/item/009/basic-form/300301",
+    "tags": [
+      "Grass",
+      "Water",
+      "Heal"
+    ],
+    "trait": "Bubble Energy\nAfter entering battle, restores 1 [Bubble Energy] every 4s, and restores 3 [Bubble Energy] each time your skills damage a target. After storing 10, enters the [Energy Full] state, enhancing your next skill.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Creates deep, tuba-like sounds that match its steady, friendly character.",
+    "forms": [
+      "Basic Form",
+      "Beach Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "The Argent Strait"
+    ],
+    "mobility": "",
+    "name": "Tubster",
+    "no": "010",
+    "skills": "Combat Skills\nInnate Skills\nLeaf Tornado\nReleases a leaf vortex at the target location, dealing damage and pulling enemies toward the center. Continuously absorbs puddles nearby, dealing 100% extra damage upon successful absorption.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nResting Whirlwind\nFlaps its wings to fire 2 arcing whirlwinds, pulling targets along their paths. When the whirlwinds meet, they explode and deal AoE damage.\nElement:\nType:\nMagic\nCost:\n15\nPower:\n48\nWater Tornado\nReleases a water vortex at the target location, dealing damage and pulling enemies toward the center. Each hit deducts 4 Energy from the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45\nTornado\nReleases an air vortex at the target location, dealing damage and pulling enemies toward the center.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n59\nGale Guard\nAssumes a defensive stance and gains 20% Damage Reduction. When the defensive stance ends, gains a shield equal to 10% max HP for 20s. press the skill again to end it early. While in the defensive stance, each hit taken increases the shield gained by 10%, up to 100%.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n54",
+    "source": "https://wiki.aniimo.com/item/010/basic-form",
+    "tags": [
+      "Wind",
+      "BREAK"
+    ],
+    "trait": "Victory Concerto\nWhile shielded, BREAK efficiency +40%.When triggering BREAK, plays [Concerto], reducing the whole team’s stamina cost by 30%.When you have 3 Movement-series buffs, increases all Movement effects by 30%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Draped in fresh green leaf-feathers, Glameep moves lightly along the lake shore. It adores clear water most of all, especially when that water reflects its own graceful, unhurried beauty.",
+    "forms": [
+      "Basic Form",
+      "Tempest Form"
+    ],
+    "habitats": [
+      "Crescent Bay"
+    ],
+    "mobility": "Bubble Drift\nBlows a large floating bubble.",
+    "name": "Glameep",
+    "no": "010",
+    "skills": "Combat Skills\nInnate Skills\nBaa-Baa Leaf Shot\nLaunches a Grass Orb at the target. On hit, reduces its 8%Grass Resistance for 20s. While in the [Energy Full] state, Grass-type Aniimo in your team deal 15% increased damage for 20s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n20\nBaa Bubble Wave\nLaunches a bubble wave that deals damage to enemies hit, while also granting allies along its path a Shield worth 7.0% of the caster’s Max HP for 10s. In the [Energy Full] state, the Shield value is increased to 14.0%.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50\nDark Tide Wave Assault\nFires a wave of bubbly water, damaging targets hit and siphoning 50% of the Shield value from every target along its path to gain a Shield that lasts 10s. While in the [Energy Full] state, the percentage of Shield siphoned increases to 80%.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50\nRipples of Floating Duckweed\nRides a bubble and releases healing pulses downward, healing all allies within the movable healing area. Restores 12% of the caster’s max HP over 6. In the [Energy Full] state, healing on Grass-type Aniimo is increased to 24%.\nElement:\nType:\nSupport\nCost:\n15\nPower:\n0\nBaa-Baa Wind Bomb\nLaunches a Wind Bomb at the target. On hit, reduces the target’s healing received by 44% for 20s. While in the [Energy Full] state, Grass-type Aniimo in your team deal 15% increased damage for 20s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/010/basic-form/300301",
+    "tags": [
+      "Grass",
+      "Water",
+      "Heal"
+    ],
+    "trait": "Bubble Energy\nAfter entering battle, restores 1 [Bubble Energy] every 4s, and restores 3 [Bubble Energy] each time your skills damage a target. After storing 10, enters the [Energy Full] state, enhancing your next skill.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Iris possesses an extremely lightweight body, often lifted by the wind. It then either slowly spirals downward using the resistance from its petal skirt, or simply allows itself to be carried away by the wind.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Forest Form",
+      "Grassland Form",
+      "Prismana Form",
+      "Plateau Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Sea of Flowers"
+    ],
+    "mobility": "Blooming\nFlowers bloom wherever it dances.",
+    "name": "Iris",
+    "no": "011",
+    "skills": "Combat Skills\nInnate Skills\nFloral Storm\nSpins while moving and releases magical petals that track targets. The number of petals released increases by 1 over time, up to 3 at once. Press the skill again to stop casting.\nElement:\nType:\nMagic\nCost:\n13\nPower:\n30\nVortex of Petals\nGenerates a large vortex of petals at the feet of the target to attack it.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n60",
+    "source": "https://wiki.aniimo.com/item/011/basic-form",
+    "tags": [
+      "Grass",
+      "DPS"
+    ],
+    "trait": "Disco Aniimo\nWhile on Turf, Damage Amp increases by 30%. After entering battle, each skill hit grants 1 [Dance Power]. Hitting multiple targets does not grant extra [Dance Power]. At 24, the next skill costs no EP.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "It loves collecting colorful bubbles. They bob and sway inside its air sac as it moves, and when inspiration strikes, it uses them to doodle strange little wonders in the air.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Crescent Bay"
+    ],
+    "mobility": "Spit\nShoots a random-colored bubble in the direction you’re facing, leaving a paint splat where it lands.",
+    "name": "Popapus",
+    "no": "011",
+    "skills": "Combat Skills\nInnate Skills\nRigged Draw\nConsumes the bubbles of the least common color. The next basic attack is guaranteed to fire a bubble of the most common color, with 1.5x the damage area, and deals 125% additional damage.\nElement:\nType:\nSupport\nCost:\n5\nPower:\n0\nBubble Barrage\nContinuously runs the [Gacha] and spits bubbles at the target for 5s. The user can move while casting, but Movement Speed is reduced. Damage dealt counts as Basic Attack Damage.\nElement:\nType:\nPhysical\nCost:\n40\nPower:\n140",
+    "source": "https://wiki.aniimo.com/item/011/basic-form/300301",
+    "tags": [
+      "Water",
+      "DPS"
+    ],
+    "trait": "Bubble Gachapon\nEach basic attack triggers the [Gacha] once, randomly firing an orange, purple, blue, or gold bubble and adding that bubble color to the gacha slots. Gold bubbles have a 1% chance to appear, while each other color has a 33% chance to appear. When the slots hold 5 bubbles of the same color, or when a gold bubble appears, all bubbles are cleared and [Jackpot] begins for 10s. While [Jackpot] is active, basic attacks no longer trigger the gacha, and basic attack damage increases by 60%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Devoted to the art of dance, they constantly hone their craft, hoping to share the pure joy and energy of movement.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Forest Form",
+      "Grassland Form",
+      "Prismana Form",
+      "Plateau Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Sea of Flowers"
+    ],
+    "mobility": "Blooming\nFlowers bloom wherever it dances.",
+    "name": "Irisal",
+    "no": "012",
+    "skills": "Combat Skills\nInnate Skills\nFocused Beam\nFires an energy beam at targets ahead. After gaining 24 points of [Dance Power], the next skill cast has a larger range.\nElement:\nType:\nMagic\nCost:\n50\nPower:\n120\nFloral Storm\nSpins while moving and releases magical petals that track targets. The number of petals released increases by 1 over time, up to 3 at once. Press the skill again to stop casting.\nElement:\nType:\nMagic\nCost:\n13\nPower:\n30\nVortex of Petals\nGenerates a large vortex of petals at the feet of the target to attack it.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n60",
+    "source": "https://wiki.aniimo.com/item/012/basic-form",
+    "tags": [
+      "Grass",
+      "DPS"
+    ],
+    "trait": "Disco Aniimo\nWhile on Turf, Damage Amp increases by 30%. After entering battle, each skill hit grants 1 [Dance Power]. Hitting multiple targets does not grant extra [Dance Power]. At 24, the next skill costs no EP.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "With a quick tap from its nimble tentacles, it can launch all kinds of capsule bubbles from its head. No one knows what will pop out next, a delightful surprise or a complete accident.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Crescent Bay"
+    ],
+    "mobility": "Spit\nShoots a random-colored bubble in the direction you’re facing, leaving a paint splat where it lands.",
+    "name": "Gachapus",
+    "no": "012",
+    "skills": "Combat Skills\nInnate Skills\nBubble Barrage\nContinuously runs the [Gacha] and spits bubbles at the target for 5s. The user can move while casting, but Movement Speed is reduced. Damage dealt counts as Basic Attack Damage.\nElement:\nType:\nPhysical\nCost:\n40\nPower:\n140\nShadow Bubble\nSpits Dark Element bubbles at the target, dealing damage and inflicting [Silence] for 8s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n15\nRigged Draw\nConsumes the bubbles of the least common color. The next basic attack is guaranteed to fire a bubble of the most common color, with 1.5x the damage area, and deals 125% additional damage.\nElement:\nType:\nSupport\nCost:\n5\nPower:\n0\nEnhanced Bubble\nSpits an Enhanced Bubble at the target and performs a [Gacha] run. Different effects are triggered based on the bubble’s color: Orange bubbles deal AoE damage; Blue bubbles restore 5 Energy on hit; Purple bubbles deal an additional 20% damage; Gold bubbles and rainbow bubbles have the effects of all three colors. While in the [Jackpot] state, every shot is guaranteed to be a rainbow bubble.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n43",
+    "source": "https://wiki.aniimo.com/item/012/basic-form/300301",
+    "tags": [
+      "Water",
+      "DPS"
+    ],
+    "trait": "Bubble Gachapon\nEach basic attack triggers the [Gacha] once, randomly firing an orange, purple, blue, or gold bubble and adding that bubble color to the gacha slots. Gold bubbles have a 1% chance to appear, while each other color has a 33% chance to appear. When the slots hold 5 bubbles of the same color, or when a gold bubble appears, all bubbles are cleared and [Jackpot] begins for 10s. While [Jackpot] is active, basic attacks no longer trigger the gacha, and basic attack damage increases by 60%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They like to hide underwater and observe their surroundings using a lotus leaf as a strikingly ineffective disguise.",
+    "forms": [
+      "Basic Form",
+      "Flowerfield Form",
+      "Snowfield Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Mistwoods",
+      "Forest of Falling Stars"
+    ],
+    "mobility": "",
+    "name": "Skippy",
+    "no": "013",
+    "skills": "Combat Skills\nInnate Skills\nHealing Water\nRestores all allies’ HP by an amount equal to 8% of the caster’s max HP, and restores HP to the caster equal to 10% of their max HP over 5s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWater Orb\nShoots Water Orbs to attack a target. Press and hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nIce Orb\nFires an Ice Orb at the target, putting the target into a [Frozen] state for 2.5s. Hold the skill key to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/013/basic-form",
+    "tags": [
+      "Water",
+      "Heal"
+    ],
+    "trait": "Water Spirit\nWhile in water terrain, reduces the EP cost of all skills by 16%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They like to stay cool and moist. That’s what the layer of film over their bodies is for.",
+    "forms": [
+      "Basic Form",
+      "Flowerfield Form",
+      "Snowfield Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Mistwoods",
+      "Forest of Falling Stars"
+    ],
+    "mobility": "",
+    "name": "Pranky",
+    "no": "014",
+    "skills": "Combat Skills\nInnate Skills\nHealing Water\nRestores all allies’ HP by an amount equal to 8% of the caster’s max HP, and restores HP to the caster equal to 10% of their max HP over 5s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWater Orb\nShoots Water Orbs to attack a target. Press and hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nIce Orb\nFires an Ice Orb at the target, putting the target into a [Frozen] state for 2.5s. Hold the skill key to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/014/basic-form",
+    "tags": [
+      "Water",
+      "Heal"
+    ],
+    "trait": "Water Spirit\nWhile in water terrain, reduces the EP cost of all skills by 16%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They are elegant and kind Aniimo that always take care of weaker ones, and freeze anyone who crosses them in ice.",
+    "forms": [
+      "Basic Form",
+      "Flowerfield Form",
+      "Snowfield Form",
+      "Prismana Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Glacy",
+    "no": "015",
+    "skills": "Combat Skills\nInnate Skills\nHealing Water\nRestores all allies’ HP by an amount equal to 8% of the caster’s max HP, and restores HP to the caster equal to 10% of their max HP over 5s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nIce Orb\nFires an Ice Orb at the target, putting the target into a [Frozen] state for 2.5s. Hold the skill key to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20\nGlimmer Shot\nShoots a Light Orb to attack the target. On hit, increases the whole team’s damage by 15% for 20s. Press and hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20\nBubble Rush\nSpits bubbles to attack a target. Press and hold the skill button to keep spitting, continuously consuming EP and dealing damage to all targets hit.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n32\nWater Orb\nShoots Water Orbs to attack a target. Press and hold the skill button to aim.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/015/basic-form",
+    "tags": [
+      "Water",
+      "Ice",
+      "Heal"
+    ],
+    "trait": "Water Spirit\nWhile in water terrain, reduces the EP cost of all skills by 16%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They live among lotus flowers and use their lotus leaf tails to conceal their face and show off their elegant nature.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "The Mistwoods"
+    ],
+    "mobility": "",
+    "name": "Leafy",
+    "no": "016",
+    "skills": "Combat Skills\nInnate Skills\nVitality Blooms\nCreates a circular magic field underfoot, restoring 2.4 EP every second to Grass-type teammates within range for 12s. The field also upgrades nearby Turf into Vitality Blooms, restoring 1% HP every second to Grass-type teammates within range.\nElement:\nType:\nSupport\nCost:\n10\nPower:\n0\nCyclone of Leaves\nSwipes its tail and releases a forward-moving cyclone of leaves to attack targets. Turf is formed around the Aniimo and along the cyclone's path for 20s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n33\nVine Entanglement\nLaunches a circular magic attack around the target. If affected targets are on grass, they are bound by vines and enter a [Stunned] state for 3s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n16",
+    "source": "https://wiki.aniimo.com/item/016/basic-form",
+    "tags": [
+      "Grass",
+      "Water",
+      "REGEN"
+    ],
+    "trait": "Power of Nature\nWhile off field, creates a patch of Turf under a teammate after they cast 3 skills.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They live on the grassland in groups, they like burrowing for nutrients, and they love singing off-key together!",
+    "forms": [
+      "Basic Form",
+      "Mountain Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "The Mistwoods",
+      "The Argent Strait",
+      "Forest of Falling Stars",
+      "Blitzwood"
+    ],
+    "mobility": "Dig In\nRoots firmly into the ground.",
+    "name": "Hummin",
+    "no": "020",
+    "skills": "Combat Skills\nInnate Skills\nGravel Tackle\nRams into the target with its body, dealing Earth damage.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n39\nEuphoric Sonic Blast\nLets out a special scream, dealing damage to enemies in a frontal cone and restoring 10 energy.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n30\nPlant Charge\nRams into the target with the body.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n39",
+    "source": "https://wiki.aniimo.com/item/020/basic-form",
+    "tags": [
+      "Grass",
+      "BREAK"
+    ],
+    "trait": "Energized\nFor every 1,000 max HP, increases BREAK damage by 2%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They need to absorb nutrients from the soil through their roots to maintain vitality and hate leaving the ground.",
+    "forms": [
+      "Basic Form",
+      "Mountain Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Tuckin",
+    "no": "022",
+    "skills": "Combat Skills\nInnate Skills\nDraw Nourishment\nRoots itself firmly in the soil, granting self and Hummin 20% BREAK efficiency.Instantly restores 50% HP to all Hummins, and heals self and nearby Hummins for 2% HP every second.\nElement:\nType:\nSupport\nCost:\n30\nPower:\n0\nHaunting Choir\nCauses all Hummins to blink next to the target and unleash sonic attacks, dealing area damage and inflicting [Stun] for 1s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n47\nNoisy Strikes\nTeleports all Hummin units next to the target to unleash Gravel Tackle, dealing damage.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n39\nOff-Key Shock Wave\nTeleports all Hummins next to the target and unleashes a Tackle attack, dealing damage.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n39",
+    "source": "https://wiki.aniimo.com/item/022/basic-form",
+    "tags": [
+      "Grass",
+      "BREAK"
+    ],
+    "trait": "Prank Master\nIncreases BREAK damage by 2% for every 1,000 max HP. Upon entering battle, summons 1 Hummin to assist. An additional Hummin is summoned every 10s, up to a maximum of 3.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The lush plants that cover their shells convert sunlight into nutrients, so they don’t even need to eat on sunny days.",
+    "forms": [
+      "Basic Form",
+      "Mudflat Form",
+      "Beach Form",
+      "Bay Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "Tunnel\nEnters the Tunneling state, becoming immune to ranged attacks while continuously consuming stamina, but can be knocked into the air by pound skills.",
+    "name": "Shrubclaw",
+    "no": "024",
+    "skills": "Combat Skills\nInnate Skills\nThe Luminus Gust\nSpins Cores around itself, continuously dealing damage and applying [Earth Debuff] for 5.5s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n35\nCharged Blow\nRaises its pincers to charge. When fully charged or when the skill is cast again, performs 2 quick swings. Can move while charging.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n75\nLeaf Slash\nSpins leaves around itself, dealing damage for 5.5s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n40\nVerdant Beam\nFires an energy beam in the direction the camera is facing, continuously dealing damage to targets within range. Consecutive hits gradually increase its Might.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n67",
+    "source": "https://wiki.aniimo.com/item/024/basic-form",
+    "tags": [
+      "Rock",
+      "Grass",
+      "BREAK"
+    ],
+    "trait": "Stealth\nBuilds Momentum when dealing damage, up to 6 stacks. Momentum gain is doubled while tunneling. At max stacks, BREAK efficiency increases by 30% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They live in caves, feed on minerals, and use their beautifully crystallized shells to lure prey.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "Tunnel\nEnters the Tunneling state, becoming immune to ranged attacks while continuously consuming stamina, but can be knocked into the air by pound skills.",
+    "name": "Geoclaw",
+    "no": "025",
+    "skills": "Combat Skills\nInnate Skills\nIce Spikes\nCreates an ice spike ahead, attacking and [freezing] the target for 2.5s. Can be used during tunneling. Afterward, dashes forward and emerges from underground.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nIcy Gravel Dance\nSummons an Ice Storm that continuously builds up [Ice Debuff] on targets. The Ice Storm keeps moving forward until it hits a wall or a target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n67\nFrost Slam\nGathers icy vapor in both pincers, then slams them down to deal AoE damage in front and create an ice wall for 5s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n40",
+    "source": "https://wiki.aniimo.com/item/025/basic-form",
+    "tags": [
+      "Ice",
+      "BREAK"
+    ],
+    "trait": "Frostbite Sunder\nBasic attacks apply [Ice Debuff]. Deals 35% extra BREAK to targets with more than 5 stacks of [Ice Debuff].",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Though they look like fire, those flames are only flowing energy. They give off no heat at all—in fact, they absorb heat from their surroundings. Sometimes they use this to disguise themselves as campfires and play tricks on others.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Forest Form",
+      "Flowerfield Form"
+    ],
+    "habitats": [
+      "Nimbus Fields",
+      "Beast Fang Ridge",
+      "Blitzwood"
+    ],
+    "mobility": "",
+    "name": "Sparki",
+    "no": "026",
+    "skills": "Combat Skills\nInnate Skills\nTrick Fire Ring\nLaunches a fire ring that expands then contracts to attack the target. The farther the target is, the more damage it will take, up to 50% increased damage.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n42\nFire Orb\nThrows an explosive fireball at the target. Press and hold to aim.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50",
+    "source": "https://wiki.aniimo.com/item/026/basic-form",
+    "tags": [
+      "Fire",
+      "REGEN"
+    ],
+    "trait": "Blazing Flames\nSkills inflict [Fire Debuff] on the target. [Trick Fire Ring] applies 4 stacks, and [Fire Orb] applies 3 stacks. Also, permanently has 20 stacks of [Fire Debuff].",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They only come out at night. Since their bodies are made of gaseous energy, they can split at will and even create clones.",
+    "forms": [
+      "Basic Form",
+      "Highland Form",
+      "Forest Form",
+      "Flowerfield Form"
+    ],
+    "habitats": [
+      "Beast Fang Ridge"
+    ],
+    "mobility": "",
+    "name": "Flamerion",
+    "no": "027",
+    "skills": "Combat Skills\nInnate Skills\nTrick Fire Ring\nLaunches a fire ring that expands then contracts to attack the target. The farther the target is, the more damage it will take, up to 50% increased damage.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n42\nPhantom Barrage\nSlams all targets within range that are affected by [Fire Debuff] from a distance. Restores 3.2 EP for each stack of [Fire Debuff] on the target, up to 28.8 EP.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n30\nFire Orb\nThrows an explosive fireball at the target. Press and hold to aim.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50",
+    "source": "https://wiki.aniimo.com/item/027/basic-form",
+    "tags": [
+      "Fire",
+      "REGEN"
+    ],
+    "trait": "Blazing Flames\nSkills inflict [Fire Debuff] on the target. [Trick Fire Ring] applies 4 stacks, and [Fire Orb] applies 3 stacks. Also, permanently has 20 stacks of [Fire Debuff].",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They are timid and hide whenever they sense danger, but the fluorescent scales they shake off always give them away.",
+    "forms": [
+      "Basic Form",
+      "Flowerfield Form",
+      "Nighttime Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Sea of Flowers",
+      "Nimbus Fields",
+      "The Mistwoods",
+      "Blitzwood"
+    ],
+    "mobility": "Luminous Prowl\nEnters the Cloak state, concealed by pink mist.",
+    "name": "Flutternym",
+    "no": "028",
+    "skills": "Combat Skills\nInnate Skills\nPurifying Dance\nRemoves all debuffs on surrounding teammates. Once the debuffs are removed, increases their EP recovery rate by 20% for 10s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nHealing Dance\nCreates a warm wind area beneath the caster, continuously healing the entire team for 9% of the caster’s Max HP over 8s. Aniimo within the area also gain 40% BREAK damage reduction.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nPhantom Dance\nRemoves debuffs from the caster. When off-field, Gracewing automatically appears to remove debuffs from the active teammate.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWind of Rejuvenation\nCreates a warm wind area beneath the feet, continuously healing the entire team for 9% of the caster’s Max HP over 8s. Wind-type Aniimo receive an additional 3% healing.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWind of Regeneration\nGrants allies within the target area a shield equal to 12% of the caster’s Max HP for 20s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/028/basic-form",
+    "tags": [
+      "Wind",
+      "Heal"
+    ],
+    "trait": "Flutter Heal\nWhen entering battle as the active Aniimo, increases healing by 20%. If off field, appears as a phantom. When other Aniimo cast skills or Ultimates, restores HP equal to 0.5% of max HP.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Lone wanderers. They create illusions by shedding scales from their wings when threats approach.",
+    "forms": [
+      "Basic Form",
+      "Flowerfield Form",
+      "Nighttime Form",
+      "Timberline Form"
+    ],
+    "habitats": [],
+    "mobility": "Luminous Prowl\nEnters the Cloak state, concealed by pink mist.",
+    "name": "Gracewing",
+    "no": "029",
+    "skills": "Combat Skills\nInnate Skills\nPurifying Dance\nRemoves all debuffs on surrounding teammates. Once the debuffs are removed, increases their EP recovery rate by 20% for 10s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nHealing Dance\nCreates a warm wind area beneath the caster, continuously healing the entire team for 9% of the caster’s Max HP over 8s. Aniimo within the area also gain 40% BREAK damage reduction.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nPhantom Dance\nRemoves debuffs from the caster. When off-field, Gracewing automatically appears to remove debuffs from the active teammate.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWind of Rejuvenation\nCreates a warm wind area beneath the feet, continuously healing the entire team for 9% of the caster’s Max HP over 8s. Wind-type Aniimo receive an additional 3% healing.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nPhantomfly\nCreates a Phantomfly at the location, restoring 20 EP to all teammates that touch it after a 3s delay. There can be up to 2 Phantomflies at the same time.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nWind of Regeneration\nGrants allies within the target area a shield equal to 12% of the caster’s Max HP for 20s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/029/basic-form",
+    "tags": [
+      "Wind",
+      "Heal"
+    ],
+    "trait": "Flutter Heal\nWhen entering battle as the active Aniimo, increases healing by 20%. If off field, appears as a phantom. When other Aniimo cast skills or Ultimates, restores HP equal to 0.5% of max HP.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Their magnificent wings spread scales to help flowers grow and spread vitality wherever they fly.",
+    "forms": [
+      "Prismana Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Somniwing",
+    "no": "030",
+    "skills": "Combat Skills\nInnate Skills\nHypnotic Spores\nOn hit, puts the target into [Sleeping], increasing damage taken by the target by 25% and preventing action for 5s. Removed when the target takes damage. Ineffective against Grass-type Aniimo.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n28\nEnergy Orb\nCharges and gathers Energy above the target, then drops it to strike the target. Hold the Skill button to charge. Every 0.6s, consumes 10 Energy to increase the skill damage, up to 4 times. Stages 1 to 5 deal damage equal to 1/2/3/4.5/6x Might, respectively.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nEthereal Light Wave\nSends a light wave forward, absorbing enemy projectiles and increasing EP recovery rate by 24% for teammates along its path for 20s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/030/prismana-form",
+    "tags": [
+      "Wind",
+      "Grass",
+      "REGEN"
+    ],
+    "trait": "Energy Full\nIncreases max EP by 10.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "With their big ears perked up, they are extremely sensitive to sound. They won’t miss any movement that catches their attention, near or far.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Cloudreach Falls",
+      "Forest of Falling Stars"
+    ],
+    "mobility": "",
+    "name": "Eko",
+    "no": "031",
+    "skills": "Combat Skills\nInnate Skills\nSonar Attack\nFires a Sonar Attack in a cone, dealing damage 10 times to targets within range. The final hit applies Weakness Mark, reducing the Crit Resistance Rate of targets hit by 12% for 5s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n30\nArc Strike\nPerforms an arc-shaped sweep. Enemies hit while affected by [Weakness Mark] are also [stunned] for 2.5s.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/031/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Judgment Storm\nWhen applies a debuff to a target, Wind damage for the whole team increases by 16% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Curious and eager to search for traces and track targets. The ring on their tail amplifies ultrasound, allowing them to easily detect cloaked creatures.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Cloudreach Falls",
+      "Forest of Falling Stars"
+    ],
+    "mobility": "",
+    "name": "Eklue",
+    "no": "032",
+    "skills": "Combat Skills\nInnate Skills\nDetect Weakness\nUses its tail amplifier to continuously emit sonar, detecting the weak points of targets within range. Keeping the target’s Weakness at the center for 0.8s applies Weakness Mark to it, reducing its CRIT resistance by 12% for 20s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0\nArc Strike\nPerforms an arc-shaped sweep. Enemies hit while affected by [Weakness Mark] are also [stunned] for 2.5s.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n20\nTactical Kick\nQuickly charges toward the target, performs a backflip kick to deal damage, then jumps back to the initial position, reducing the Movement Speed of the target hit by 30% for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/032/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Judgment Storm\nWhen applies a debuff to a target, Wind damage for the whole team increases by 16% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The timid crybabies can also rise up against enemies when cornered. The buds on their heads will blossom as they do so.",
+    "forms": [
+      "Basic Form",
+      "Towerwood Form"
+    ],
+    "habitats": [
+      "Sea of Flowers",
+      "Rosetower Woods"
+    ],
+    "mobility": "",
+    "name": "Budsquire",
+    "no": "033",
+    "skills": "Combat Skills\nInnate Skills\nThorny Defense\nEnters a defensive stance, reducing damage taken by 20%. While in this state, it counters when attacked. If attacked just as the skill is used, its Crit Rate increases by 30% for 15s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n75\nThorny Impact\nThrusts toward the target. On hit, increases this Aniimo’s Crit Rate by 15% for 15s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n57",
+    "source": "https://wiki.aniimo.com/item/033/basic-form",
+    "tags": [
+      "Grass",
+      "DPS"
+    ],
+    "trait": "Sword Dance\nEach skill used grants 1 stack of [Sword Dance], up to 4 stacks, lasting 15s. Each basic attack costs 1 stack of [Sword Dance] to deal 180% extra damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The swords made from thorny stems are drawn only when it’s time to protect their family against enemies.",
+    "forms": [
+      "Basic Form",
+      "Thunderstorm Form",
+      "Prismana Form",
+      "Towerwood Form"
+    ],
+    "habitats": [
+      "Sea of Flowers"
+    ],
+    "mobility": "",
+    "name": "Thornblade",
+    "no": "034",
+    "skills": "Combat Skills\nInnate Skills\nThorny Defense\nEnters a defensive stance, reducing damage taken by 20%. While in this state, it counters when attacked. If attacked just as the skill is used, its Crit Rate increases by 30% for 15s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n75\nAqua Defense\nEnters a defensive stance, reducing damage taken by 20%. If attacked during the stance, counterattacks the target. If attacked at the moment the skill is cast, applies [Lockdown] to the target for 12s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n75\nThorny Impact\nThrusts toward the target. On hit, increases this Aniimo’s Crit Rate by 15% for 15s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n57\nLightning Impact\nThrusts toward the target. On hit, increases this Aniimo’s Crit Rate by 15% for 15s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n57\nThorny Rain\nRapidly attacks the target with its thorn blade. Can be used up to 3 times in a row.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/034/basic-form",
+    "tags": [
+      "Grass",
+      "DPS"
+    ],
+    "trait": "Sword Dance\nEach skill used grants 1 stack of [Sword Dance], up to 4 stacks, lasting 15s. Each basic attack costs 1 stack of [Sword Dance] to deal 180% extra damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "To quell disputes, they scatter fragrant petals, causing those who touch them to feel happiness and crush their fighting spirit.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Rosetower Woods"
+    ],
+    "mobility": "",
+    "name": "Melloblum",
+    "no": "035",
+    "skills": "Combat Skills\nInnate Skills\nThorny Blessing\nGrants Thorny Blessing to the whole team. When dealing Grass Crit Damage to a target, creates thorns beneath it that deal damage. Triggers up to 1 time every 0.5s for 15s.\nElement:\nType:\nMagic\nCost:\n30\nPower:\n25\nHealing Rose\nSummons a rose that explodes and applies Rose Mark to the target. Rose Mark blooms after the target takes 3 critical hits, healing all nearby allies for 5% of Melloblum's HP.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n40\nSparkling Rose\nRemoves negative effects on the whole team and releases a Light element rose to track and attack the target. The skill has an additional 15% Crit Rate.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n40\nBlasting Roses\nReleases petals that track and attack the target. This skill gains 35% extra Crit Rate.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n40",
+    "source": "https://wiki.aniimo.com/item/035/basic-form",
+    "tags": [
+      "Grass",
+      "Support"
+    ],
+    "trait": "Phantom Opening\nWhen a party member deals basic attack damage, gains 1 stack of [Rose Mark], up to 10 stacks. Each stack of [Rose Mark] reduces Melloblum’s EP cost by 3.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They retreat into their shells to rest, often getting mistaken for eggs. They fear battle but love a crowd, dancing with grass pompoms to cheer others on.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form",
+      "Highland Form",
+      "Flowerfield Form"
+    ],
+    "habitats": [
+      "Rosetower Woods"
+    ],
+    "mobility": "",
+    "name": "Pomegg",
+    "no": "036",
+    "skills": "Combat Skills\nInnate Skills\nFrost Strike\nStrikes targets around itself. Targets hit enter a Frozen state for 2.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nJittering Beats\nStrikes targets around itself. Targets hit enter a [Silence] state for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nRhythm Combo\nPerforms a rhythmic combo on the target. Can be used up to 3 times in a row.Casting with the right timing adds 1 extra stack of [Volume].\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n36",
+    "source": "https://wiki.aniimo.com/item/036/basic-form",
+    "tags": [
+      "Grass",
+      "BREAK"
+    ],
+    "trait": "Tuning\nEach skill cast grants 1 stack of [Volume], up to 6 stacks. At 6 stacks of [Volume], increases Crit Rate by 20% for 15s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Their towering manes display their wild nature, while their feral roars reveal their true colors. Their tails are built to store sound waves, releasing a sonic boom when they strike an opponent.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form",
+      "Highland Form",
+      "Flowerfield Form"
+    ],
+    "habitats": [
+      "Rosetower Woods"
+    ],
+    "mobility": "",
+    "name": "Pomawk",
+    "no": "037",
+    "skills": "Combat Skills\nInnate Skills\nWild Show\nHold to charge the microphone, then release to unleash a massive sound wave, damaging targets in front. A well-timed release deals an additional 30% BREAK damage.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n70\nFrost Strike\nStrikes targets around itself. Targets hit enter a Frozen state for 2.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nJittering Beats\nStrikes targets around itself. Targets hit enter a [Silence] state for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nRhythm Combo\nPerforms a rhythmic combo on the target. Can be used up to 3 times in a row.Casting with the right timing adds 1 extra stack of [Volume].\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n36",
+    "source": "https://wiki.aniimo.com/item/037/basic-form",
+    "tags": [
+      "Grass",
+      "BREAK"
+    ],
+    "trait": "Tuning\nEach skill cast grants 1 stack of [Volume], up to 6 stacks. At 6 stacks of [Volume], increases Crit Rate by 20% for 15s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "As partners to perfumers, they store and ferment nectar within their bodies, transforming it into perfume ingredients.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Sea of Flowers",
+      "Rosetower Woods"
+    ],
+    "mobility": "",
+    "name": "Dewy",
+    "no": "038",
+    "skills": "Combat Skills\nInnate Skills\nBlossoming Moment\nJumps up to dodge an attack, allowing a scent to encircle itself before dive-pecking the targets to deal damage. A successful dodge will generate a shield equal to 10% of max HP for 20s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n38\nWithering Bloom\nReleases a fragrance, dealing damage to targets within range and restoring HP to all team members equal to 5% of its own max HP. If there is only one target in range, the healing amount is doubled.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n10",
+    "source": "https://wiki.aniimo.com/item/038/basic-form",
+    "tags": [
+      "Dark",
+      "Support"
+    ],
+    "trait": "Dangerous Fragrance\nWhen deals damage to a target, reduces the target’s Dark Resistance by 12% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They’re picky about odors, so they harvest and store various nectar within them to craft unique perfume ingredients.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Sea of Flowers"
+    ],
+    "mobility": "Take Off\nEnters the Flying state to evade attacks from ground enemies. Takes more DMG while airborne.",
+    "name": "Fragrancier",
+    "no": "039",
+    "skills": "Combat Skills\nInnate Skills\nWithering Bloom\nReleases a fragrance, dealing damage to targets within range and restoring HP to all team members equal to 5% of its own max HP. If there is only one target in range, the healing amount is doubled.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n22\nBlossoming Moment\nJumps up to dodge an attack, allowing a scent to encircle itself before dive-pecking the targets to deal damage. A successful dodge will generate a shield equal to 10% of max HP for 20s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n38\nSecret Fragrance Mark\nDeals damage to targets in front and applies Secret Fragrance for 20s. While the marks are active, Dark-type basic attacks deal 50% extra damage to the targets.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/039/basic-form",
+    "tags": [
+      "Dark",
+      "Support"
+    ],
+    "trait": "Dangerous Fragrance\nWhen deals damage to a target, reduces the target’s Dark Resistance by 12% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "If the only way to evolve is to defeat other Wisptises, then there is no other choice but to keep their claws sharp.",
+    "forms": [
+      "Basic Form",
+      "Forest Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "Cloak\nEnter Cloak state.",
+    "name": "Wisptis",
+    "no": "040",
+    "skills": "Combat Skills\nInnate Skills\nScythe Dance\nSpins to slash, dealing Dark damage 4 times to all nearby targets. Each hit increases own damage by 4%, up to 32%, for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nForest Whirl\nSpins to slash, dealing Grass damage 4 times to all nearby targets. Each hit increases own damage by 4%, up to 32%, for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nDark Dash\nTackles the target with the power of shadows, increasing basic attack damage by 40% for 10s after casting.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n25",
+    "source": "https://wiki.aniimo.com/item/040/basic-form",
+    "tags": [
+      "Dark",
+      "DPS"
+    ],
+    "trait": "Battle Fervor\nDefeating a target grants 1 stack of Battlelust, increasing damage by 25% for 20s. Stacks up to 2 times.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They sharpen their blades and wait for the perfect moment, hiding in the shadows as they toy with their prey. As cold-blooded assassins, they seek to end every fight in a single strike.",
+    "forms": [
+      "Basic Form",
+      "Forest Form",
+      "Prismana Form",
+      "Highland Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "Cloak\nEnter Cloak state.",
+    "name": "Ignitis",
+    "no": "041",
+    "skills": "Combat Skills\nInnate Skills\nDark Soul\nTransports itself to a target and attacks. If the target has less than 50% HP left, for each 1% HP lost, increases the Aniimo’s damage by 1%. Defeating a target with this skill grants a time-limited free recast.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n50\nFire Dash\nTackles the target with the power of flame. After casting the skill, gains [Super Armor] for 5s.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n22\nDark Dash\nTackles the target with the power of shadows, increasing basic attack damage by 40% for 10s after casting.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n25\nScythe Dance\nSpins to slash, dealing Dark damage 4 times to all nearby targets. Each hit increases own damage by 4%, up to 32%, for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nForest Whirl\nSpins to slash, dealing Grass damage 4 times to all nearby targets. Each hit increases own damage by 4%, up to 32%, for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60",
+    "source": "https://wiki.aniimo.com/item/041/basic-form",
+    "tags": [
+      "Dark",
+      "DPS"
+    ],
+    "trait": "Battle Fervor\nDefeating a target grants 1 stack of Battlelust, increasing damage by 25% for 20s. Stacks up to 2 times.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "An energetic pup with a pair of big ears. The ice-bone bow tie on its chest is its favorite toy. It hates Emberpups that don’t respect personal space.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form"
+    ],
+    "habitats": [
+      "Beast Fang Ridge",
+      "Driftwise Meadow"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Bonesky",
+    "no": "042",
+    "skills": "Combat Skills\nInnate Skills\nIce Strikes\nLunges forward and spins to create a magic field that fires 3 ice blades for 3 hits, dealing damage and applying 5 stacks of [Ice Debuff].\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nNight Slash\nSteps forward and spins to release 3 shadow blades, dealing damage and [silencing] the target for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nBoomerang Blade\nThrows an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n39",
+    "source": "https://wiki.aniimo.com/item/042/basic-form",
+    "tags": [
+      "Ice",
+      "DPS"
+    ],
+    "trait": "Biting Wind\nWhen dealing damage to targets with more than 5 stacks of [Ice Debuff], increases Crit Rate of that damage by 15%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Resisting gentle pets that might soften its resolve, it leads family hunts with its ice blade.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form"
+    ],
+    "habitats": [
+      "Beast Fang Ridge",
+      "Driftwise Meadow"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Fenrier",
+    "no": "043",
+    "skills": "Combat Skills\nInnate Skills\nIce Strikes\nLunges forward and spins to create a magic field that fires 3 ice blades for 3 hits, dealing damage and applying 5 stacks of [Ice Debuff].\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nNight Slash\nSteps forward and spins to release 3 shadow blades, dealing damage and [silencing] the target for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nBoomerang Blade\nThrows an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n39",
+    "source": "https://wiki.aniimo.com/item/043/basic-form",
+    "tags": [
+      "Ice",
+      "DPS"
+    ],
+    "trait": "Biting Wind\nWhen dealing damage to targets with more than 5 stacks of [Ice Debuff], increases Crit Rate of that damage by 15%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Proud and confident warriors, they send shivers down their enemies’ spines with the chilling blades in their mouths.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form"
+    ],
+    "habitats": [
+      "Beast Fang Ridge"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Glynsera",
+    "no": "044",
+    "skills": "Combat Skills\nInnate Skills\nFrost Tail Strike\nFlips forward toward the target and slams the ground with a tail strike, dealing damage. Can consume 10 stacks of [Ice Debuff] to deal 85% extra damage.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n60\nBoomerang Blade\nThrows an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n39\nPrismana Slash\nLunges forward and spins to create a magic field that fires 3 light blades for 3 hits, dealing damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nIce Strikes\nLunges forward and spins to create a magic field that fires 3 ice blades for 3 hits, dealing damage and applying 5 stacks of [Ice Debuff].\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nNight Slash\nSteps forward and spins to release 3 shadow blades, dealing damage and [silencing] the target for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55",
+    "source": "https://wiki.aniimo.com/item/044/basic-form",
+    "tags": [
+      "Ice",
+      "DPS"
+    ],
+    "trait": "Biting Wind\nWhen dealing damage to targets with more than 5 stacks of [Ice Debuff], increases Crit Rate of that damage by 15%.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They live among the trees. When they attack, golden sparks flash from their tails with crackling electric sounds. Agile and quick on their feet, they are very difficult to catch.",
+    "forms": [
+      "Basic Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Blitzwood"
+    ],
+    "mobility": "High Jump\nAllows you to perform a higher jump.",
+    "name": "Bolty",
+    "no": "045",
+    "skills": "Combat Skills\nInnate Skills\nHigh-Voltage Dash\nWhile electrified, charges toward the target to deal damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n48\nThunder Tail\nChannels the power of lightning, swinging its tail to attack targets ahead. This skill grants 50% additional Crit Rate.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/045/basic-form",
+    "tags": [
+      "Lightning",
+      "BREAK"
+    ],
+    "trait": "Power Sustain\nAfter skills land 6 critical hits, becomes [Overcharged], immediately gaining a shield equal to 5% HP. All skills cost 12 less EP, but UP cannot be gained. Lasts 6s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "It stores power by using the static electricity in its special fur to attract charged particles from the air. Water weakens this ability, so it rarely appears on rainy days.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Blitzwood"
+    ],
+    "mobility": "High Jump\nAllows you to perform a higher jump.",
+    "name": "Blazen",
+    "no": "046",
+    "skills": "Combat Skills\nInnate Skills\nLightning Cross\nChannels the power of lightning, sending a lightning claw mark surging forward that deals up to 3 hits to the target. This skill grants an additional 50% CRIT Rate.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nElectrified Impact\nDashes toward the target with electricity and cannot be blocked during the dash. Restores 5 EP when landing a critical hit.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n33\nDark Claw\nUnleashes consecutive Dark claw strikes on the target, dealing damage and [silencing] the target for 4s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n30\nLightning Claw\nChannels the power of lightning and strikes the target with a three-hit claw combo. This skill grants an additional 50% CRIT Rate.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/046/basic-form",
+    "tags": [
+      "Lightning",
+      "BREAK"
+    ],
+    "trait": "Power Sustain\nAfter skills land 6 critical hits, becomes [Overcharged], immediately gaining a shield equal to 5% HP. All skills cost 12 less EP, but UP cannot be gained. Lasts 6s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Squashel has twin fist-like tails, giving its power a super-boost. Pinecones thrown with that force strike like cannonballs — not to be underestimated.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Blitzwood"
+    ],
+    "mobility": "",
+    "name": "Squashel",
+    "no": "048",
+    "skills": "Combat Skills\nInnate Skills\nPinecone Bomb\nThrows a flaming pinecone that bursts on impact, scattering an additional 3 pinecone fragments in all directions. Targets hit are marked with [Pinecone].\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n38\nHeavy Tail Strike\nThrows a punch forward. If the target hit has a [Pinecone] Mark, consumes the Mark to deal 50% more damage, launch the target, and stuns it for [Stun]2.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n40\nBlazing Fist Barrage\nThrows a two-hit punch forward. If the target hit carries the Pinecone mark, consumes the mark and empowers the next basic attack into [Punch Rush].[Punch Rush]: Continuously throws punches forward, dealing damage equal to 60 Might.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n85",
+    "source": "https://wiki.aniimo.com/item/048/basic-form",
+    "tags": [
+      "Fire",
+      "BREAK"
+    ],
+    "trait": "Raging Fire\nAfter using a skill, the next basic attack used within 10s will directly release the final hit of the basic attack, and its Might is increased from 4 to 25.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They select shells and make them into shovels. It’s said that they produce pink bubbles when they see someone they love.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form"
+    ],
+    "habitats": [
+      "Echoback Landing"
+    ],
+    "mobility": "",
+    "name": "Popota",
+    "no": "050",
+    "skills": "Combat Skills\nInnate Skills\nWater Cannon\nJumps up and hurls a huge water ball at the target, dealing AoE damage and creating a puddle.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n65\nWater Dash\nDashes at the target, dealing damage and knocking them back.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n74",
+    "source": "https://wiki.aniimo.com/item/050/basic-form",
+    "tags": [
+      "Water",
+      "BREAK"
+    ],
+    "trait": "Appeal\nWhen entering battle, if the party has an opposite-sex Susuta family member, increases own BREAK efficiency by 30% for 15s. Cooldown: 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Narcissistic little creatures who spend a large amount of time grooming their fur and striking the perfect pose.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Piopiota",
+    "no": "051",
+    "skills": "Combat Skills\nInnate Skills\nWater Cannon\nJumps up and hurls a huge water ball at the target, dealing AoE damage and creating a puddle.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n39\nSurge\nRestores HP to the entire team based on 4% of the Aniimo’s max HP. If within 10m of a water environment, absorbs water to boost healing—each puddle absorbed doubles the healing, up to 4 puddles at once.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n72\nDark Tide\nGains 15% BREAK Damage Reduction for 20s. If within 10m of a water environment, absorbs water to gain additional stacks of the effect—each puddle absorbed grants one additional stack, up to 4 puddles at once.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n76\nSurf\nSummons a wave underfoot, rides it toward the target to deal damage, and creates 4 puddles.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n50",
+    "source": "https://wiki.aniimo.com/item/051/basic-form",
+    "tags": [
+      "Water",
+      "Support"
+    ],
+    "trait": "Radiant Charm\nIncreases Water damage by16% for all opposite-sex Aniimo in the party.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They are strong and powerful, but they’d rather stay in their nests and decorate than show off their muscles.",
+    "forms": [
+      "Basic Form",
+      "Nighttime Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Echoback Landing"
+    ],
+    "mobility": "",
+    "name": "Panpanta",
+    "no": "052",
+    "skills": "Combat Skills\nInnate Skills\nWater Cannon\nJumps up and hurls a huge water ball at the target, dealing AoE damage and creating a puddle.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n65\nWater Cannonade\nJumps up and hurls a huge water ball at the target, dealing AoE damage, creating a water puddle, and applying 5 stacks of Water Debuff to targets hit.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n40\nHydro Roll\nRolls continuously to ram targets while draining stamina. If cast near a water environment, absorbs water to increase BREAK Efficiency by 30% for 15s.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n18\nSplash Shield\nGains a Water Shield equal to 11% of max HP for 15s. While active, each skill hit deals one additional instance of skill damage to the target. Trigger interval: 0.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/052/basic-form",
+    "tags": [
+      "Water",
+      "BREAK"
+    ],
+    "trait": "Appeal\nWhen entering battle, if the party has an opposite-sex Susuta family member, increases own BREAK efficiency by 30% for 15s. Cooldown: 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Conceals itself among beach shells using its soft appendages to hold shells in place. Remains sealed during daylight.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Crescent Bay",
+      "Echoback Landing"
+    ],
+    "mobility": "",
+    "name": "Shelly",
+    "no": "053",
+    "skills": "Combat Skills\nInnate Skills\nTorrent Slam\nThrows a shell at the target. If there are nearby puddles, puddles within the hit area deal additional damage equal to 30% of the original Might and increase Damage Amp by 15% for 20s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n47\nHydro Roll\nContinuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n83",
+    "source": "https://wiki.aniimo.com/item/053/basic-form",
+    "tags": [
+      "Water",
+      "DPS"
+    ],
+    "trait": "Tidal Heart\nWhile in water terrain or after absorbing water, increases Water damage by 20% for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Lying on their shells, they face the night sky, falling into a deep dream woven by the stars.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Echoback Landing"
+    ],
+    "mobility": "",
+    "name": "Sheldon",
+    "no": "054",
+    "skills": "Combat Skills\nInnate Skills\nTorrent Slam\nThrows a shell at the target. If there are nearby puddles, puddles within the hit area deal additional damage equal to 30% of the original Might and increase Damage Amp by 15% for 20s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n47\nHydro Roll\nContinuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n83",
+    "source": "https://wiki.aniimo.com/item/054/basic-form",
+    "tags": [
+      "Water",
+      "DPS"
+    ],
+    "trait": "Tidal Heart\nWhile in water terrain or after absorbing water, increases Water damage by 20% for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They turn the shells that once covered them into swords and shields to protect fragile Shellies along the coastline.",
+    "forms": [
+      "Basic Form",
+      "Thunderstorm Form",
+      "Prismana Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Sherro",
+    "no": "055",
+    "skills": "Combat Skills\nInnate Skills\nFlowing Water Slash\nGathers water and unleashes 3 consecutive slashes. Hitting the target with all slashes triggers an additional powerful slash. When near a water environment, absorbs water and empowers the slashes into water blade slashes, dealing additional damage equal to 30% Might.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n70\nPrismana Slam\nStrikes the target with a shell. If near a water environment, absorbs water to expand the damage range, deals additional damage equal to {0}% Might, and gains [Super Armor] for 5s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n47\nTorrent Slam\nThrows a shell at the target. If there are nearby puddles, puddles within the hit area deal additional damage equal to 30% of the original Might and increase Damage Amp by 15% for 20s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n47\nThunder Slam\nThrows a shell at a target to deal damage. If near water terrain, absorbs water to expand the hit area and deal {0}% extra damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n47\nHydro Roll\nContinuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n83",
+    "source": "https://wiki.aniimo.com/item/055/basic-form",
+    "tags": [
+      "Water",
+      "DPS"
+    ],
+    "trait": "Tidal Heart\nWhile in water terrain or after absorbing water, increases Water Elemental Boost by 25% for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "From the moment it’s born, it’s inseparable from its mud ball, rolling it again and again until it gets rounder and rounder. But the mud ball it pushes doesn’t seem as simple as it looks.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Baleetle",
+    "no": "056",
+    "skills": "Combat Skills\nInnate Skills\nMud Ball Drift\nSpins around to deal damage to a target in front. Each hit increases damage by 8% for 20s, stacking up to 4 times.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n61\nMud Ball Slice\nLifts a mud ball and rolls it at high speed, dealing damage to targets ahead.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nIce Ball Cutting\nRaises the ice ball and rolls forward, dealing a large amount of damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67",
+    "source": "https://wiki.aniimo.com/item/056/basic-form",
+    "tags": [
+      "Rock",
+      "DPS"
+    ],
+    "trait": "Overloaded Engine\nMoving and using skills builds [Overload Energy]. When [Overload Energy] is full, the next skill gains 40% bonus damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They move backwards like their kin, but in a much fancier way.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "Hustle\nEnters the Hustle state to move at high speed by continuously consuming stamina.",
+    "name": "Waleetle",
+    "no": "057",
+    "skills": "Combat Skills\nInnate Skills\nDarkwheel Slash\nLifts a mud ball and rolls it forward at high speed, dealing damage to enemies ahead and dealing 400% extra damage to shields.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nIce Ball Cutting\nRaises the ice ball and rolls forward, dealing a large amount of damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nMud Ball Slice\nLifts a mud ball and rolls it at high speed, dealing damage to targets ahead.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nMud Ball Drift\nSpins around to deal damage to a target in front. Each hit increases damage by 8% for 20s, stacking up to 4 times.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n61\nSandstorm Spin\nSpins around by continuously consuming EP, dealing damage. Deals 20% extra damage to BREAK targets. Spin speed gradually increases, raising damage frequency by up to 100% without increasing EP cost.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n18",
+    "source": "https://wiki.aniimo.com/item/057/basic-form",
+    "tags": [
+      "Rock",
+      "DPS"
+    ],
+    "trait": "Overloaded Engine\nMoving and using skills builds [Overload Energy]. When fully charged, the next skill deals 40% extra damage and immediately brings [Sandstorm Spin] to maximum speed.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The minerals packed into its mud ball gradually bind and compress through constant jolts, turning it into a stone ball and awakening consciousness within. Sick of being pushed around, it devours an insect body and can finally move by its own will.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form"
+    ],
+    "habitats": [
+      "Berylline Vale"
+    ],
+    "mobility": "",
+    "name": "Bouldus",
+    "no": "058",
+    "skills": "Combat Skills\nInnate Skills\nClay Ball\nThrows a clay ball in a straight line in the direction faced, dealing damage on hit and applying Disintegration.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n40\nRock Tackle\nCharges briefly in place, then rushes at the target and slams into it, dealing damage and creating 4 [Rock Piles] around the target.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n30\nIce Sphere\nTransforms into a ball that moves forward automatically for 15s. Direction can be adjusted. Hitting an enemy deals damage, while bouncing off a wall deals AoE damage equal to 15 Might to nearby targets. Jump is available in the Rolling Ball state, dealing AoE damage equal to 20 Might on landing. Jump cooldown: 5s.\nElement:\nType:\nPhysical\nCost:\n40\nPower:\n10\nRolling Ball\nTransforms into a ball that moves forward automatically for 15s. Direction can be adjusted. Hitting an enemy deals damage, while bouncing off a wall deals AoE damage equal to 15 Might to nearby targets. Jump is available in the Rolling Ball state, dealing AoE damage equal to 20 Might on landing. Jump cooldown: 5s.\nElement:\nType:\nPhysical\nCost:\n40\nPower:\n10",
+    "source": "https://wiki.aniimo.com/item/058/basic-form",
+    "tags": [
+      "Rock",
+      "Support"
+    ],
+    "trait": "Rock Empowerment\n[Rock Piles] created by Bouldus can be destroyed by Waleetle’s [Stone Ball Drift], releasing shock waves and applying [Disintegration] to the target. [Disintegration]: Each stack reduces Earth Resistance by 6% and Movement Speed by 5% for 20s, up to 6 stacks.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They always wear their signature smiles and invite other Aniimo to play. Their mischief and greed may get them into trouble now and then, but they’re always forgiven.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Driftwise Meadow"
+    ],
+    "mobility": "Scurry\nRushes forward a short distance.",
+    "name": "Fentuft",
+    "no": "059",
+    "skills": "Combat Skills\nInnate Skills\nThunder Field\nGenerates a thunder field that follows the target. When a target within the thunder field is hit by a Lightning attack, it is hit by an additional Lightning attack and inflicted with Lightning Debuff. Lightning attacks can trigger this effect no more than once every 0.2s. The thunder field lasts for 8s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n1\nLightning Dart\nLaunches a lightning dart at the target, dealing damage to all targets along the way while drawing them closer over time.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50",
+    "source": "https://wiki.aniimo.com/item/059/basic-form",
+    "tags": [
+      "Lightning",
+      "DPS"
+    ],
+    "trait": "Thunderbond\nWhen this Aniimo’s attack hits a target, it gains 1 stack of [Thunderbond]. At 30 stacks, it enters the [Thunderwing Stance] when using its next skill or Ultimate. Lasts 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "With their highly conductive fur, they harness the power of lightning to extend their wings and dash forth, dispelling the haze and lifting their spirits.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Driftwise Meadow"
+    ],
+    "mobility": "Scurry\nRushes forward a short distance.",
+    "name": "Fenmane",
+    "no": "060",
+    "skills": "Combat Skills\nInnate Skills\nThunder Field\nGenerates a thunder field that follows the target. When a target within the thunder field is hit by a Lightning attack, it is hit by an additional Lightning attack and inflicted with Lightning Debuff. Lightning attacks can trigger this effect no more than once every 0.2s. The thunder field lasts for 8s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n1\nLightning Dart\nLaunches a lightning dart at the target, dealing damage to all targets along the way while drawing them closer over time.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50\nThunder Imprint\nGains [Thunder Imprint]. While active, each hit against a target stores the damage dealt on the target. When the effect ends, all stored damage is dealt at once. Recasting the skill during this period triggers the stored damage early. Lasts 8s. If the target has 10 stacks of [Lightning Debuff], consumes them to deal an additional 100% damage.\nElement:\nType:\nMagic\nCost:\n30\nPower:\n2\nRadiant Dart\nLaunches a Radiant Dart at the target, continuously dealing damage to targets along its path. Each hit applies 1 stack of [Healing Reduction], up to 16 stacks. Each stack reduces healing received by 5% for 20s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n35",
+    "source": "https://wiki.aniimo.com/item/060/basic-form",
+    "tags": [
+      "Lightning",
+      "DPS"
+    ],
+    "trait": "Thunderbond\nWhen this Aniimo’s attack hits a target, it gains 1 stack of [Thunderbond]. At 30 stacks, it enters the [Thunderwing Stance] when using its next skill or Ultimate. Lasts 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "That tough helmet keeps its squishy body safe, while those extendable mouth-claws help it hunt.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Russet Highlands"
+    ],
+    "mobility": "Detection\nGives you a special detective vision that allows you to see metal objects and cloaked Aniimo nearby.",
+    "name": "Helmut",
+    "no": "061",
+    "skills": "Combat Skills\nInnate Skills\nBallistic Guard\nEnters the [Ballistic Guard] state, increasing the user’s damage reduction by 20% and greatly boosting interruption resistance. When attacked, releases a shock wave around the user that deals damage equal to 10 Might. This can trigger no more than once every 0.2s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n10\nGuardbreak Slam\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nGuardbreak Smash\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/061/basic-form",
+    "tags": [
+      "Dark",
+      "BREAK"
+    ],
+    "trait": "Guardbreak Resonance\nIncreases BREAK by 0.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Armed with a broken sword and armor, blessed with courage and might, it defends its friends and challenges its foes.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form",
+      "Timberline Form",
+      "Prismana Form"
+    ],
+    "habitats": [],
+    "mobility": "Hookshot\nStretch your arm toward the center of view. Pull yourself to walls or enemies on hit. Hold skill button to aim.",
+    "name": "Pawney",
+    "no": "062",
+    "skills": "Combat Skills\nInnate Skills\nWeakening Smash\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nElastic Sword\nExtends its arm and throws its sword at targets ahead. When the sword returns, it pulls common targets in front of itself.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n62\nShadow Cut\nCurls into a ball and spins with a blade sticking out, dealing damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n85\nWeakening Slam\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/062/basic-form",
+    "tags": [
+      "Dark",
+      "DPS"
+    ],
+    "trait": "Pursuit\nWhen dealing damage to targets in Controlled or Break State, increases an additional 30% Damage Amp.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Despite its imposing size, it is timid and gentle, always avoiding conflict. Whenever danger approaches, it curls up into a ball, but it always musters the courage to fight when its friends need protection.",
+    "forms": [
+      "Basic Form",
+      "Snowfield Form",
+      "Timberline Form"
+    ],
+    "habitats": [
+      "Russet Highlands"
+    ],
+    "mobility": "Detection\nGives you a special detective vision that allows you to see metal objects and cloaked Aniimo nearby.",
+    "name": "Rookey",
+    "no": "063",
+    "skills": "Combat Skills\nInnate Skills\nGuardbreak Slam\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nBouncy Sling\nCharges up in place and launches itself forward, dealing damage to the target hit and increasing its BREAK damage taken by 15% for 15s. If other targets are nearby after the hit, it ricochets to them up to {4} times. It can also ricochet to allies.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n55\nBallistic Guard\nTurns into a ball and jumps high into the air, damaging targets at the landing point. Enters [Ballistic Guard], increasing own damage reduction by 20% and greatly enhancing anti-interruption. When attacked, releases a shockwave around self that deals damage equal to 10 Might. Interval: No less than 0.2s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n52\nGuardbreak Smash\nJumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/063/basic-form",
+    "tags": [
+      "Dark",
+      "BREAK"
+    ],
+    "trait": "Guardbreak Resonance\nIncreases BREAK by 0.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "It loves to take a bite out of anything it comes across. Its highly flexible jaw can open extremely wide. It shows affection and happiness through gentle nibbles, and especially loves biting metal objects because they are hard to damage.",
+    "forms": [
+      "Basic Form",
+      "Mountain Form"
+    ],
+    "habitats": [
+      "Russet Highlands"
+    ],
+    "mobility": "Bilateral\nEnters Bilateral mode to see a different perspective.",
+    "name": "Jawling",
+    "no": "064",
+    "skills": "Combat Skills\nInnate Skills\nWind Tackle\nTackles and pushes small-sized targets. Increases own damage reduction by 15% for 10s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nOvercharged Claw Strike\nClaws a target, dealing damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n68",
+    "source": "https://wiki.aniimo.com/item/064/basic-form",
+    "tags": [
+      "Wind",
+      "BREAK"
+    ],
+    "trait": "Counter Strike\nAfter being attacked, increases BREAK efficiency by 25% for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "A fledgling dragon that hides its weakness beneath its helmet, yearning to grow stronger so it can soar freely to every corner of the world in search of hidden treasures.",
+    "forms": [
+      "Basic Form",
+      "Mountain Form"
+    ],
+    "habitats": [
+      "Russet Highlands"
+    ],
+    "mobility": "Bilateral\nEnters Bilateral mode to see a different perspective.",
+    "name": "Helmwhelp",
+    "no": "065",
+    "skills": "Combat Skills\nInnate Skills\nWind Tackle\nTackles and pushes small-sized targets. Increases own damage reduction by 15% for 10s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nOvercharged Claw Strike\nClaws a target, dealing damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n68",
+    "source": "https://wiki.aniimo.com/item/065/basic-form",
+    "tags": [
+      "Wind",
+      "BREAK"
+    ],
+    "trait": "Counter Strike\nAfter being attacked, increases BREAK efficiency by 25% for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Covered in hard armor, they look like tall statues when they stand still, as if standing guard over ancient treasures.",
+    "forms": [
+      "Basic Form",
+      "Mountain Form"
+    ],
+    "habitats": [
+      "Russet Highlands"
+    ],
+    "mobility": "Bilateral\nEnters Bilateral mode to see a different perspective.",
+    "name": "Helgon",
+    "no": "066",
+    "skills": "Combat Skills\nInnate Skills\nWind Tackle\nTackles and pushes small-sized targets. Increases own damage reduction by 15% for 10s.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nWind Counter\nEnters a defensive stance, increasing Damage Reduction by 30% and immediately counterattacking when hit. If attacked at the moment the skill is cast, additionally increases BREAK Efficiency by 20% for 10s and [stuns] the target for 1.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n69\nOvercharged Claw Strike\nClaws a target, dealing damage.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n68",
+    "source": "https://wiki.aniimo.com/item/066/basic-form",
+    "tags": [
+      "Wind",
+      "BREAK"
+    ],
+    "trait": "Counter Strike\nAfter being attacked, increases BREAK efficiency by 25% for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Clad in heavy metal armor forged in searing flames, it can unleash a fury of fire that turns everything around it into molten lava. If you don’t want to be reduced to ash, stay as far away from it as possible.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "Bilateral\nEnters Bilateral mode to see a different perspective.",
+    "name": "Infergon",
+    "no": "067",
+    "skills": "Combat Skills\nInnate Skills\nFiery Charge\nCharges at the target to deal damage. If used while flying, dives at the target and stops flying. On hit, gains a shield equal to 5% of max HP for 10s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nFlaming Claws\nCasts Flaming Claws at the target. A powerful claw strike can be cast again within 5s. Both 2 claw strikes can consume 2 stacks of [Fire Debuff] from the target to deal additional damage equal to 30% Might.\nElement:\nType:\nPhysical\nCost:\n15\nPower:\n45\nGale Charge\nRushes toward the target, dealing Damage. If used while in Fly state, dives at the target and ends Fly. During the charge, reflects incoming Projectile attacks.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n60\nLava Breath\nBreathes fire forward, attacking targets and applying 8 stacks of [Fire Debuff].\nElement:\nType:\nMagic\nCost:\n20\nPower:\n62",
+    "source": "https://wiki.aniimo.com/item/067/basic-form",
+    "tags": [
+      "Fire",
+      "DPS"
+    ],
+    "trait": "Power of Fire\nDeals 30% extra damage to targets with more than 5 stacks of Fire Debuff.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They spend their days sleepwalking. The moment they are awakened, they become agitated and lose control. Once they run out of energy, they peacefully drift back to sleep like a baby.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Rosetower Woods"
+    ],
+    "mobility": "Head Hammer\nUses Head Hammer to deliver a powerful impact.",
+    "name": "Cubbo",
+    "no": "068",
+    "skills": "Combat Skills\nInnate Skills\nFanatic Clawing\nClaws the target up to 3 times. When the third hit lands, the next skill gains double [Rage].In the [Enraged] state, each hit applies 2 stacks of [Claw Mark], up to 6 stacks.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30\nEarthquake\nStomps the ground to shockwave-strike targets in front, dealing damage and clearing all Claw Mark effects on the target. Each stack of Claw Mark deals additional damage equal to 10% Might and inflicts 2s of stun.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n38",
+    "source": "https://wiki.aniimo.com/item/068/basic-form",
+    "tags": [
+      "Rock",
+      "DPS"
+    ],
+    "trait": "Raging Rampage\nBuilds [Rage] during battle. Basic attacks grant 2 points, every 10 EP spent on skills grants 10, and taking damage grants 2. At 100 points, enters the [Enraged] state.[Enraged] increases own skill damage by 30%, increases the REGEN rate by 25%, and prevents [Rage] gain. Lasts 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Beneath their gentle exterior lies constant restraint and suppressed aggression. However, when provoked or hungry, they lose control and fall into a frenzy.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Rosetower Woods"
+    ],
+    "mobility": "Head Hammer\nUses Head Hammer to deliver a powerful impact.",
+    "name": "Grizbo",
+    "no": "069",
+    "skills": "Combat Skills\nInnate Skills\nClaw of Madness\nClaws the target up to 3 times. When the third hit lands, the next skill grants double [Rage].When in the [Enraged] state, each hit applies 2 stacks of [Claw Mark], up to 6 stacks.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30\nFanatic Clawing\nClaws the target up to 3 times. When the third hit lands, the next skill gains double [Rage].In the [Enraged] state, each hit applies 2 stacks of [Claw Mark], up to 6 stacks.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30\nEarthquake\nStomps the ground to shockwave-strike targets in front, dealing damage and clearing all Claw Mark effects on the target. Each stack of Claw Mark deals additional damage equal to 10% Might and inflicts 2s of stun.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n38\nCritical Hit\nStrikes hard to deal high damage and remove all [Claw Mark] effects from the target. Each stack of [Claw Mark] deals additional damage equal to 10% of Might.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n90",
+    "source": "https://wiki.aniimo.com/item/069/basic-form",
+    "tags": [
+      "Rock",
+      "DPS"
+    ],
+    "trait": "Raging Rampage\nBuilds [Rage] during battle. Basic attacks grant 2 points, every 10 EP spent on skills grants 10, and taking damage grants 2. At 100 points, enters the [Enraged] state.[Enraged] increases own skill damage by 30%, increases the REGEN rate by 25%, and prevents [Rage] gain. Lasts 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They are natural geologists who like eating all kinds of ores. And what they eat determines how they grow.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Zephyrus Landbridge"
+    ],
+    "mobility": "Tunnel\nEnters the Tunneling state, becoming immune to ranged attacks while continuously consuming stamina, but can be knocked into the air by pound skills.",
+    "name": "Pebbling",
+    "no": "070",
+    "skills": "Combat Skills\nInnate Skills\nEarth Spikes\nGenerates a line of stone spikes that extend forward, piercing all targets in their path.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n62\nStone Shell\nFires a stone shell at the target.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/070/basic-form",
+    "tags": [
+      "Rock",
+      "BREAK"
+    ],
+    "trait": "Earth Affinity\nWhile in [Tunneling] state, can cast skills and deal 20% extra BREAK damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They use hard claws to crush crystals and eat them to store heat, causing fiery red patterns to appear on their body. Though small, they can continuously spew high-heat flame streams from their mouth.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Zephyrus Landbridge"
+    ],
+    "mobility": "",
+    "name": "Lavazar",
+    "no": "071",
+    "skills": "Combat Skills\nInnate Skills\nFiery Punch\nDashes forward with a punch, dealing damage and piercing through targets. Also removes all [Fire Debuff] stacks from the target. Each stack of [Fire Debuff] deals additional damage equal to 5% Might.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n67\nLava Breath\nSprays flames at the target in front, dealing damage over time and applying [Fire Debuff] to the target hit.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n35",
+    "source": "https://wiki.aniimo.com/item/071/basic-form",
+    "tags": [
+      "Fire",
+      "Rock",
+      "BREAK"
+    ],
+    "trait": "Pyro Charge\nAfter spending a total of 50 EP, gains [Pyro Charge]. Every 2s, applies 1 stack of [Fire Debuff] to nearby targets for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Scorching crystals grow on their body like solidified lava. If the stored heat erupts, it can melt everything in their path.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Zephyrus Landbridge"
+    ],
+    "mobility": "Fast and Furious\nEnters Fast and Furious state, increasing movement speed while allowing you to knock away certain obstacles, consuming stamina.",
+    "name": "Magmarex",
+    "no": "072",
+    "skills": "Combat Skills\nInnate Skills\nLava Punch\nDashes forward with a punch, dealing damage and piercing through targets. Also removes all [Fire Debuff] stacks from the target. Each stack of [Fire Debuff] deals additional damage equal to 5% Might.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n64\nMagma Surge\nDrives both claws into the ground, causing underground crystals to erupt with magma. A cone of molten spikes surges forward, damaging targets. If it hits a target with more than 5 stacks of [Fire Debuff], it [stuns] them for 3.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n30\nDark Energy Surge\nPlunges both claws into the underground crystals, causing them to erupt and send a cone-shaped wave of Dark molten rock spikes surging forward. The spikes deal damage to targets and [stun] them for 2.5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n30\nLava Breath\nSprays flames at the target in front, dealing damage over time and applying [Fire Debuff] to the target hit.\nElement:\nType:\nPhysical\nCost:\n0\nPower:\n35",
+    "source": "https://wiki.aniimo.com/item/072/basic-form",
+    "tags": [
+      "Fire",
+      "Rock",
+      "BREAK"
+    ],
+    "trait": "Pyro Charge\nAfter spending a total of 50 EP, gains [Pyro Charge]. Every 2s, applies 1 stack of [Fire Debuff] to nearby targets for 10s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "The minerals they eat are refined within their bodies and transformed into crystal spines infused with pure energy.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "Tunnel\nEnters the Tunneling state, becoming immune to ranged attacks while continuously consuming stamina, but can be knocked into the air by pound skills.",
+    "name": "Geodeback",
+    "no": "073",
+    "skills": "Combat Skills\nInnate Skills\nEarth Spikes\nGenerates a line of stone spikes that extend forward, piercing all targets in their path.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n62\nStone Shell\nFires a stone shell at the target.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/073/basic-form",
+    "tags": [
+      "Rock",
+      "BREAK"
+    ],
+    "trait": "Earth Affinity\nWhile in [Tunneling] state, can cast skills and deal 20% extra BREAK damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Wherever crystal minerals are found, so are they. Their hard spines serve both as protection and as storage for energy.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "Tunnel\nEnters the Tunneling state, becoming immune to ranged attacks while continuously consuming stamina, but can be knocked into the air by pound skills.",
+    "name": "Minespine",
+    "no": "074",
+    "skills": "Combat Skills\nInnate Skills\nEarth Spikes\nGenerates a line of stone spikes that extend forward, piercing all targets in their path.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n62\nSeismic Wave\nContinuously releases shock waves, dealing damage every second for 8s.\nElement:\nType:\nMagic\nCost:\n40\nPower:\n120\nStone Shell\nFires a stone shell at the target.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/074/basic-form",
+    "tags": [
+      "Rock",
+      "BREAK"
+    ],
+    "trait": "Earth Affinity\nWhile in [Tunneling] state, can cast skills and deal 20% extra BREAK damage.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Cozites build their shells bit by bit with mud. When in danger, they spray smoke from the top hole to cover the surroundings and hide themselves.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Zephyrus Landbridge"
+    ],
+    "mobility": "",
+    "name": "Cozite",
+    "no": "075",
+    "skills": "Combat Skills\nInnate Skills\nShielding Smoke\nDeploys a smokescreen that obscures vision. Targets cannot be aimed at through the smoke.\nElement:\nType:\nSupport\nCost:\n10\nPower:\n0\nRolling Mud Ball\nKicks a mud ball forward, causing it to roll and deal AoE damage on impact. Hold to aim and lob it.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n31",
+    "source": "https://wiki.aniimo.com/item/075/basic-form",
+    "tags": [
+      "Rock",
+      "Support"
+    ],
+    "trait": "Potent Erosion\nWhen a skill or an Ultimate hits a target, reduces the target’s Earth Resistance by 2% for 20s. Stacks up to 10 times.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Their upper and lower bodies can rotate independently, allowing Bailites to survey their surroundings with ease and transform into turrets to drive off opponents.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Zephyrus Landbridge"
+    ],
+    "mobility": "",
+    "name": "Bailite",
+    "no": "076",
+    "skills": "Combat Skills\nInnate Skills\nShielding Smoke\nDeploys a smokescreen that obscures vision. Targets cannot be aimed at through the smoke.\nElement:\nType:\nSupport\nCost:\n10\nPower:\n0\nCannon Mode\nLowers its chassis and grips the ground. During this state, basic attacks are replaced with cannon fire that consumes EP and deals AoE damage.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n35\nCozite Nest Sentry\nLaunches Cozite to hover around itself. When a party member uses a Skill or Ultimate, Cozite performs a coordinated attack. Lasts 15s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n10",
+    "source": "https://wiki.aniimo.com/item/076/basic-form",
+    "tags": [
+      "Rock",
+      "Support"
+    ],
+    "trait": "Potent Erosion\nWhen a skill or an Ultimate hits a target, reduces the target’s Earth Resistance by 2% for 20s. Stacks up to 10 times.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Their first reaction to everything is to escape, and their bulb-like organs indicate whether they are healthy.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Tideblossom Coast"
+    ],
+    "mobility": "Glow\nEmits light from above to illuminate surroundings.",
+    "name": "Bulbly",
+    "no": "077",
+    "skills": "Combat Skills\nInnate Skills\nSwift Retreat\nQuickly retreats, leaving behind a jellyfish clone that releases a Lightning Discharge to attack targets and slow them by 15% for 10s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n53\nLightning Discharge\nFires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/077/basic-form",
+    "tags": [
+      "Lightning",
+      "Support"
+    ],
+    "trait": "Arc Surge\nTeammates who receive this Aniimo’s skill buff also gain a 12% Lightning boost for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "A light-dependent creature that glows when night falls, keeping its light on even while sleeping.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Tideblossom Coast"
+    ],
+    "mobility": "Glow\nEmits light from above to illuminate surroundings.",
+    "name": "Veilfloat",
+    "no": "078",
+    "skills": "Combat Skills\nInnate Skills\nSwift Retreat\nQuickly retreats, leaving behind a jellyfish clone that releases a Lightning Discharge to attack targets and slow them by 15% for 10s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n53\nLightning Discharge\nFires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20",
+    "source": "https://wiki.aniimo.com/item/078/basic-form",
+    "tags": [
+      "Lightning",
+      "Support"
+    ],
+    "trait": "Arc Surge\nTeammates who receive this Aniimo’s skill buff also gain a 12% Lightning boost for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Changes its glow to match its mood while its tentacles create mesmerizing patterns and deliver shocking attacks.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form",
+      "Prismana Form"
+    ],
+    "habitats": [
+      "Tideblossom Coast"
+    ],
+    "mobility": "Glow\nEmits light from above to illuminate surroundings.",
+    "name": "Luminelle",
+    "no": "079",
+    "skills": "Combat Skills\nInnate Skills\nHealing Impact\nFires an energy beam. Hold the skill key to keep firing, dealing damage to enemies in range and restoring 2% HP per second to allies in range. After 3s of continuous casting, removes negative status effects on self.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n15\nSwift Retreat\nQuickly retreats, leaving behind a jellyfish clone that releases a Lightning Discharge to attack targets and slow them by 15% for 10s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n53\nWater Rush\nFires a water jet. Hold the skill key to continuously cast, dealing damage to enemies in range and stealing up to 2 Energy per second from targets. Also restores 2% HP per second to Water element allies in range.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n15\nLightning Discharge\nFires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n20\nLightning Surge\nChannels energy to recharge allies. Lightning-type teammates’ basic attack damage increases by 27%, and their BREAK efficiency increases by 16% for 20s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/079/basic-form",
+    "tags": [
+      "Lightning",
+      "Support"
+    ],
+    "trait": "Arc Surge\nTeammates who receive this Aniimo’s skill buff also gain a 12% Lightning boost for 20s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They rub the oils on their bodies to create lots of foam that cleans and protects them, though they sometimes step on it and slip.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Tideblossom Coast"
+    ],
+    "mobility": "Floaty Bubble\nScrubs itself to create a large bubble around itself.",
+    "name": "Fahloo",
+    "no": "080",
+    "skills": "Combat Skills\nInnate Skills\nHere Comes the Bubble\nReleases a giant bubble, reducing the movement speed of targets within range by 15% and their EP recovery rate by 20%. Also increases the movement speed of allies within range by 15%. Lasts for 15s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nBubble Blast\nShoots a bubble in the target direction, knocking targets back and dealing damage, while leaving a bubble behind that lasts 9s. This skill can be cast consecutively, storing up to 3 charges.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/080/basic-form",
+    "tags": [
+      "Water",
+      "REGEN"
+    ],
+    "trait": "Bubble\nEvery 12s, enters Bathing. The next skill cast creates a puddle.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Their feathers constantly secrete oil, which produces all kinds of bubbles with just a little rubbing. Naturally, they use the softest, fluffiest foam to protect the Fahloos on their backs.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [
+      "Tideblossom Coast"
+    ],
+    "mobility": "Floaty Bubble\nScrubs itself to create a large bubble around itself.",
+    "name": "Erlath",
+    "no": "081",
+    "skills": "Combat Skills\nInnate Skills\nBubbles\nCreates a bubble field. Each time a teammate casts a Water skill inside the field, 1 bubble is generated, up to 6 bubbles. Lasts 15s. Press the skill button again to detonate all bubbles. Each bubble restores 4 EP. After absorbing a puddle, restores an additional 10 EP.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0\nHere Comes the Bubble\nReleases a giant bubble, reducing the movement speed of targets within range by 15% and their EP recovery rate by 20%. Also increases the movement speed of allies within range by 15%. Lasts for 15s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nBubble Blast\nShoots a bubble in the target direction, knocking targets back and dealing damage, while leaving a bubble behind that lasts 9s. This skill can be cast consecutively, storing up to 3 charges.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30",
+    "source": "https://wiki.aniimo.com/item/081/basic-form",
+    "tags": [
+      "Water",
+      "REGEN"
+    ],
+    "trait": "Bubble\nEvery 12s, enters Bathing. The next skill cast creates a puddle.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Troubled by the beat of its own heart, Besauce constantly searches for rhythms to drown it out. It loves to groove to music and has a passion for avant-garde music.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Besauce",
+    "no": "082",
+    "skills": "Combat Skills\nInnate Skills\nDisruptive Current\nReleases a current of electricity, damaging targets ahead.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n34\nCharged Geyser\nRestores 15 Energy and restores 0.8 Energy per second for 12s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0\nBeat of Passion\nKeeps playing, sending sound waves forward to damage targets.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n52",
+    "source": "https://wiki.aniimo.com/item/082/basic-form",
+    "tags": [
+      "Lightning",
+      "REGEN"
+    ],
+    "trait": "Power Surge\nWhen casting a skill with less than 20 EP, restores 4 EP.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "They have flexible limbs and love to show off their flashy kicks to anyone watching. They wear their shed skin over their heads like a cool hood.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Dazmand",
+    "no": "10002",
+    "skills": "Combat Skills\nInnate Skills\nLightning Break\nAttacks the targets while break dancing.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n54\nThunder Sweep\nPerforms a rapid spinning kick, dealing area damage and pulling in nearby targets in front of the user. Increases the entire team’s CRIT Rate for Lightning damage by 20% for 20s.\nElement:\nType:\nPhysical\nCost:\n30\nPower:\n80\nElectricity Shock\nCurls into a ball and dashes at the target, dealing damage and applying 5 stacks of Lightning Debuff. If the target has more than 5 stacks of Lightning Debuff after being hit, applies [Paralysis] for 5s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n40",
+    "source": "https://wiki.aniimo.com/item/10002/basic-form",
+    "tags": [
+      "Lightning",
+      "Support"
+    ],
+    "trait": "Spotlight Moment\nThe first skill this Aniimo uses within 5s of entering battle does not consume EP. Cooldown: 15s.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  },
+  {
+    "description": "Evolved from a Wisptis with broken forelimbs absorbing the power of lightning. The reshaped reverse blades are incredibly sharp and flash with dazzling electric light.",
+    "forms": [
+      "Basic Form",
+      "Prismana Form"
+    ],
+    "habitats": [],
+    "mobility": "Cloak\nEnter Cloak state.",
+    "name": "Fulmintis",
+    "no": "10003",
+    "skills": "Combat Skills\nInnate Skills\nLightning Blade Storm\nAfter dashing to close in on the target, it continuously consumes Energy to perform consecutive slashes. When Energy is depleted or clicked again, it unleashes a Spinning Slash that deals 26 Might damage. For every 3 consecutive slashes accumulated by this skill, the final Spinning Slash deals 100% increased damage.\nElement:\nType:\nPhysical\nCost:\n10\nPower:\n35\nLightning Blade Impact\nHold to enter Aim Mode and fire two Electric Blade Shock Waves. Critical hits inflict [Paralysis] on the target for 6s.\nElement:\nType:\nPhysical\nCost:\n20\nPower:\n45\nEnhanced Lightning Blade\nEnhances the blade, increasing skill Crit Rate by 35% for 20s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0\nEnhanced Light Blade\nGrants the blade Light Elemental Boost, increasing skill Crit Rate by 35% for 20s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/10003/basic-form",
+    "tags": [
+      "Lightning",
+      "DPS"
+    ],
+    "trait": "Electro Stash\nRestores 4 EP when a skill lands a critical hit.",
+    "observed": "2026-11-27",
+    "publicationDate": null
+  }
+]

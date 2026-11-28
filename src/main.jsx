@@ -89,8 +89,8 @@ function App() {
     }
   }, [path]);
 
-  const elements = ["All", ...new Set(aniimo.map((item) => item.element))];
-  const regionNames = ["All", ...new Set(aniimo.map((item) => item.region))];
+  const elements = ["All", ...new Set(aniimo.flatMap((item) => item.elements))];
+  const regionNames = ["All", ...new Set(aniimo.flatMap((item) => item.habitats || [item.region]))];
   const roles = ["All", ...new Set(aniimo.map((item) => item.role))];
   const stages = ["All", ...new Set(aniimo.map((item) => item.stage))];
 
@@ -99,8 +99,8 @@ function App() {
       const text = `${item.name} ${item.element} ${item.region} ${item.ability} ${item.description}`.toLowerCase();
       return (
         text.includes(query.toLowerCase()) &&
-        (element === "All" || item.element === element) &&
-        (region === "All" || item.region === region) &&
+        (element === "All" || item.elements.includes(element)) &&
+        (region === "All" || (item.habitats || [item.region]).includes(region)) &&
         (role === "All" || item.role === role) &&
         (stage === "All" || item.stage === stage)
       );
@@ -199,7 +199,7 @@ function App() {
       <main>
         {routeInfo.type === "localized-aniimo" ? (
           <AniimoDetail item={routeInfo.detail} navigate={navigate} localized />
-        ) : detail && isIndexableAniimo(detail) ? (
+        ) : detail ? (
           <AniimoDetail item={detail} navigate={navigate} />
         ) : regionDetail ? (
           <RegionDetail region={regionDetail} navigate={navigate} />

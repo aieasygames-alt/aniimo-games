@@ -156,7 +156,7 @@ export const editorialGuides = {
     ["Verification rule", "A code should only be marked active after it appears on an official channel or can be redeemed in-game."],
   ],
   wiki: [
-    ["Aniimo index", "The database currently tracks all 90 public Aniimo entries discoverable from the official Wiki probe page. Entries with incomplete element, role or stage data remain labeled as watchlist fields."],
+    ["Aniimo index", "The database retains 90 site entries: 85 matched official Wiki records and five unresolved legacy identities, reviewed November 27, 2026. It is a subset of the current official index; stages and capture requirements remain unverified."],
     ["Map index", "Six modeled world regions are connected to guide pages with official artwork and representative Aniimo. Whisperwake Isles is tracked separately until its new routes are verified."],
     ["Maintenance", "New official Wiki and site updates should flow into the changelog before pages are refreshed."],
   ],
@@ -169,9 +169,9 @@ export const faqs = {
     ["What is Twine in Aniimo?", "Twine lets players become collected Aniimo and use their skills for puzzles, battles, traversal and exploration."],
   ],
   database: [
-    ["Where can I find Aniimo characters?", "Use the Aniimo database to search all 90 public creatures by name, element, role, region, stage and evolution. Each detail page links to its current source-labeled location guide."],
-    ["How many Aniimo names are listed?", "This site currently tracks 90 public Aniimo names discoverable from the official Aniimo Wiki probe page."],
-    ["Are elements and roles official?", "Confirmed entries use official Wiki element, role and stage labels. Newly synced index-only entries keep unknown fields labeled until verified."],
+    ["Where can I find Aniimo characters?", "Search the 90 tracked site entries by name, element, role and Wiki-listed habitat. Source-linked detail pages distinguish listed variants from unverified evolution and acquisition requirements."],
+    ["How many Aniimo names are listed?", "This site retains 90 entries: 85 matched official Wiki records and five unresolved legacy names. The official index has additional names not yet included here."],
+    ["Are elements and roles official?", "Matched entries use the element and role on a specific official Wiki form page. Stages remain unverified. Five unmatched legacy names retain Unknown classification."],
   ],
   map: [
     ["How big is the Aniimo map?", "A final measured Aniimo world size is not confirmed here yet. Aniimo.games currently tracks six modeled region pages and a separate Whisperwake Isles verification queue; measurements will be added only after official or reproducible evidence is available."],
@@ -189,13 +189,14 @@ export const faqs = {
     ["Is Aniimo out yet?", "Yes. Aniimo is live on PC, consoles, iOS and Android. Availability can still vary by country, storefront and device."],
     ["Is Aniimo on Steam?", "Yes. Aniimo is live through its official Steam listing for PC."],
     ["Are there Aniimo codes?", "No public redeem code is confirmed on Aniimo.games yet. Confirmed pre-registration and milestone rewards are tracked separately from redeem codes."],
-    ["How many Aniimo are confirmed?", "Aniimo.games currently tracks 90 public Aniimo names from the official Wiki probe workflow."],
+    ["How many Aniimo are confirmed?", "The November 27 review matched 85 of the 90 tracked site entries to official Wiki records. Five legacy identities remain unresolved; 90 is not the total game roster."],
     ["Is Aniimo free to play?", "Official storefront language describes Aniimo as a free-to-play creature-catching open-world RPG."],
     ["Is Aniimo on mobile?", "Yes. Aniimo is live on iOS and Android. Check the official App Store or Google Play listing for your country and device."],
   ],
 };
 
 export const updates = [
+  { date: "2026-11-27", title: "Three basic-form records and current official news reviewed", text: "Corrected Celestis, Budclaw and Susuta from their exact official Wiki pages, added field-specific review boundaries, refreshed the November 26 notice and Season 2 announcement, and fixed daily Egg Heist scheduling. Other legacy records still await review." },
   { date: "2026-11-14", title: "November 12 update and current event support refreshed", text: "Updated the current patch to Aniimo Affinity, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and the November 12 platform, mobile and Egg Heist fixes. Event windows now use the official November notice where available." },
   { date: "2026-11-08", title: "November fixes and Season 1 Part 2 event windows refreshed", text: "Updated the directly verified issue log through November 4, added Aniimo Go! and the three Prismana Photo phases from the Season 1 Part 2 notice, and kept the November 6 build signal pending primary-source verification." },
   { date: "2026-10-30", title: "Season 1 Part 2 and post-update support coverage refreshed", text: "Updated the current version to the October 29 Season 1 Part 2 launch, added Whisperwake Isles, 51 new Aniimo, 1v1 Spar and Egg Heist PvP coverage, and added the official iOS storage notice and post-update known-issues source." },

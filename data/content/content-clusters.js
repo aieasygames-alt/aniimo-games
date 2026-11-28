@@ -583,7 +583,25 @@ export const newsTopics = [
   ["closed-beta", "Aniimo Closed Beta Timeline", "Closed beta signup and start dates are treated as past milestones, separate from global launch timing.", officialLinks.main],
   ["platform-announcement", "Aniimo Platform Announcement", "Platform pages cover PC, console, iOS and Android official storefront availability.", officialLinks.website],
   ["pre-registration-rewards", "Aniimo Pre-Registration Rewards News", "Pre-registration rewards include milestone items and campaign rewards tracked from official sources.", officialLinks.website],
-].map(([slug, title, summary, source]) => ({ slug, title, summary, source, date: "2026-08-28" }));
+].map(([slug, title, summary, source]) => ({ slug, title, summary, source, date: "2026-08-28" })).concat([
+  { slug: "november-26-update", title: "Aniimo November 26 Update: Entry Requirements and Events", date: "2026-11-23", checked: "2026-11-27", source: officialLinks.novemberTwentySixUpdate,
+    summary: "The notice published November 23 schedules the November 26 update, lowers Whisperwake Isles entry requirements and adds Fantasy Resonance, Annual Carnival, Return to Idyll and Homeland improvements.",
+    points: [
+      ["Whisperwake Isles entry", "Reach Level 50 and Wayfarer III, and complete Breezy Plains: A New Journey. Rainbow of the Ground now requires Level 45 and Wayfarer II."],
+      ["Annual Carnival", "November 27 14:00 to December 1 12:00 on each server's published time zone: Europe UTC+0, Americas UTC−4, APAC UTC+8. Student I players can claim a free gift at Shop > Pack. Starlight Echoes rewards spending; it is not a free code."],
+      ["Fantasy Resonance", "Student I; from the update until December 17 03:59 on the server schedule. Jaguaraun appears daily at 04:00; complete tasks for tokens and Offering Recipes."],
+      ["Return to Idyll", "Requires Student I, at least 14 consecutive days offline and at least 42 days since the last activation. It ends at 04:00 on the fifteenth day after activation."],
+      ["Homeland changes", "The largest RV model and RV skin changes unlock at Level 16. Rain automatically waters crops."],
+      ["Availability", "These details come from the official notice, checked November 27. Maintenance completion and actual client availability have not been tested."],
+    ] },
+  { slug: "season-2-announcement", title: "Aniimo Season 2: Echoes of the Singing Sea Announced", date: "2026-11-27", checked: "2026-11-27", source: officialLinks.seasonTwoAnnouncement,
+    summary: "The official November 27 announcement schedules Season 2: Echoes of the Singing Sea for December 10, with a separate new-version pre-registration campaign and mailbox rewards at version launch.",
+    points: [
+      ["Season date", "The official announcement schedules Season 2 for December 10. This is an announced future release, not current live availability."],
+      ["New-version pre-registration", "November 27 to December 10 at 14:00 UTC+8. Sign in on the official event page; rewards arrive through the mailbox when the new version launches."],
+      ["Campaign distinction", "This campaign is separate from global-launch pre-registration and redeem codes. Use the linked official announcement for eligibility and reward terms."],
+    ] },
+]);
 
 export const choiceTopics = [
   ["best-starter-aniimo", "Best Starter Aniimo to Track", "A pre-launch watchlist for early Aniimo choices, written without final tier-list claims."],
@@ -874,7 +892,7 @@ export const searchSuggestionTopics = [
       ["After launch", "Add exact routes, screenshots and tested ability notes once live verification exists."],
     ],
     faq: [
-      ["How many Aniimo characters are listed?", "Aniimo.games currently tracks 90 public Aniimo entries from the official Wiki workflow."],
+      ["How many Aniimo characters are listed?", "Aniimo.games retains 90 site entries: 85 matched official Wiki records and five unresolved legacy names, reviewed November 27, 2026. This is not the complete official index."],
       ["Are all characters playable?", "The site should avoid final playable claims unless official or in-game sources confirm the exact status."],
     ],
   },
@@ -925,8 +943,8 @@ export const searchSuggestionTopics = [
   },
   {
     slug: "aniimo-wiki-dex",
-    title: "Aniimo Wiki Dex: All 90 Creatures, Names & Evolutions",
-    description: "Browse the Aniimo wiki dex and all 90 creature entries with official names, numbers, roles, elements, evolutions and source notes.",
+    title: "Aniimo Wiki Dex: 90 Tracked Entries, Habitats & Forms",
+    description: "Browse 90 tracked site entries with form-specific sources, roles, elements, habitats and listed variants. Five legacy identities remain unresolved; the official index includes additional names.",
     intro: "Wiki, dex, all Aniimo and list searches usually mean users want a complete creature index. This page connects that intent to the Aniimo.games database while keeping official Wiki facts and launch-only route claims separate.",
     points: [
       ["Database path", "Use the Aniimo database for tracked names, official numbers, elements, roles, stages, images and source status."],
@@ -936,7 +954,7 @@ export const searchSuggestionTopics = [
     faq: [
       ["Does Aniimo.games have an Aniimo dex?", "The database acts as a dex-style index for currently tracked public Aniimo entries."],
       ["Where is the full Aniimo list?", "Use the Aniimo database for the full tracked list, then open individual detail pages for location, evolution, forms and source notes."],
-      ["Are all Aniimo names confirmed?", "Aniimo.games tracks public official Wiki entries and keeps incomplete fields labeled until verified."],
+      ["Are all Aniimo names confirmed?", "No. The November 27 review matched 85 site entries to official Wiki pages. Witchin, Cheekie, Wavwal, Malangel and Malevsera were not found in the current official index and remain unresolved."],
     ],
   },
   {
@@ -1266,7 +1284,7 @@ export const searchSuggestionTopics = [
     description: "Browse the Aniimo evolution list with forms, Lumin/Gamma/Nova stages, creature families and requirements awaiting official verification.",
     intro: "Evolution-list searches come from players trying to understand forms and progression. Aniimo.games can support this intent through current stages and evolution notes while avoiding unverified requirements.",
     points: [
-      ["Current database path", "Use the Aniimo database and evolution guide for tracked stages, families, official descriptions and detail pages."],
+      ["Current database path", "Use the database for source-linked descriptions and listed variants. The November 27 review withdrew unsupported stage and family assignments; variants are not an evolution chain."],
       ["What remains unverified", "Exact evolution items, levels, quest requirements, route triggers and alternate forms need official or live-game confirmation."],
       ["Page workflow", "When an evolution requirement is verified, update the individual Aniimo detail page, evolution hub, related stage pages and source archive."],
     ],
@@ -1297,7 +1315,7 @@ export const searchSuggestionTopics = [
     intro: "Shiny, rare form and special form searches are common in creature-collecting games and now appear in early query data. Aniimo.games answers this intent carefully by separating confirmed forms, official names and any future rare-variant system.",
     points: [
       ["Current status", "Aniimo.games does not confirm shiny forms unless official sources or live-game evidence verify a rare color or variant system."],
-      ["What is already tracked", "The database tracks public names, stages, elements, roles, evolution lines, aliases and source status."],
+      ["What is already tracked", "The reviewed database tracks exact names, form-specific elements and roles, listed variants, habitat fields and source status. Stages, evolution links and unlock requirements remain unverified."],
       ["After launch", "If rare forms exist, capture name, appearance, route, odds or trigger, screenshot evidence, platform and last verified date."],
     ],
     faq: [

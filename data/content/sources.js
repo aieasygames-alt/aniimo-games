@@ -12,6 +12,8 @@ export const officialLinks = {
   octoberKnownIssues: "https://www.aniimo.com/newslist/detail/100208",
   octoberPartTwoPreview: "https://www.aniimo.com/newslist/detail/100219",
   octoberPartTwoLaunch: "https://aniimo.com/newslist/detail/100244",
+  novemberTwentySixUpdate: "https://www.aniimo.com/newslist/detail/100312",
+  seasonTwoAnnouncement: "https://www.aniimo.com/newslist/detail/100342",
   novemberTwelveUpdate: "https://aniimo.com/newslist/detail/100298",
   octoberPostLaunchIssues: "https://www.aniimo.com/newslist/detail/100275",
   octoberPartTwoKnownIssues: "https://aniimo.com/newslist/detail/100263",

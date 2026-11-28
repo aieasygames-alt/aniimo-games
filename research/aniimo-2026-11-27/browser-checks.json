@@ -1,0 +1,82 @@
+[
+  {
+    "heading": "Somniwing Location, Evolution, Forms & Abilities",
+    "location": "LOCATION ANSWER\nWhere is Somniwing?\n\nThe reviewed official page does not list a habitat. The previous region assignment has been withdrawn. No wild-spawn location or acquisition route is established by this absence.\n\nUnconfirmed\nExact route, time and conditions need official or reproducible in-game verification.",
+    "robots": "index,follow",
+    "url": "http://127.0.0.1:4173/aniimo/somniwing/"
+  },
+  {
+    "facts": "001\nWiki number\nRock / Water\nElement\nREGEN\nRole\nCrescent Bay, Rosy Mirelands\nRegion",
+    "heading": "Reefish Location, Evolution, Forms & Abilities",
+    "robots": "index,follow",
+    "source": [
+      "https://wiki.aniimo.com/item/001/basic-form/300301",
+      "https://wiki.aniimo.com/item/001/basic-form/300301"
+    ],
+    "url": "http://127.0.0.1:4173/aniimo/reefish/"
+  },
+  {
+    "facts": "10002\nWiki number\nLightning\nElement\nSupport\nRole\nNo habitat listed on the reviewed page\nRegion",
+    "heading": "Dazmand Location, Evolution, Forms & Abilities",
+    "robots": "index,follow",
+    "source": [
+      "https://wiki.aniimo.com/item/10002/basic-form",
+      "https://wiki.aniimo.com/item/10002/basic-form"
+    ],
+    "url": "http://127.0.0.1:4173/aniimo/dazmand/"
+  },
+  {
+    "facts": "Unverified\nWiki number\nUnknown\nElement\nWatchlist\nRole\nHabitat unverified\nRegion",
+    "heading": "Witchin Location, Evolution, Forms & Abilities",
+    "placeholder": "Witchin: illustration awaiting verification",
+    "robots": "noindex,follow",
+    "source": [
+      "https://wiki.aniimo.com/",
+      "https://wiki.aniimo.com/"
+    ],
+    "url": "http://127.0.0.1:4173/aniimo/witchin/"
+  },
+  {
+    "facts": "045\nWiki number\nLightning\nElement\nBREAK\nRole\nBlitzwood\nRegion",
+    "heading": "Bolty Location, Evolution, Forms & Abilities",
+    "placeholder": "Bolty: illustration awaiting verification",
+    "robots": "index,follow",
+    "source": [
+      "https://wiki.aniimo.com/item/045/basic-form",
+      "https://wiki.aniimo.com/item/045/basic-form"
+    ],
+    "url": "http://127.0.0.1:4173/aniimo/bolty/"
+  },
+  {
+    "cards": [
+      "Reefish",
+      "Coraliz"
+    ],
+    "summary": "Showing 2 of 90 Aniimo",
+    "test": "Rock + REGEN + Crescent Bay"
+  },
+  {
+    "case": "team-builder",
+    "observed": "2026-11-27",
+    "url": "http://127.0.0.1:4173/team-builder/?ids=reefish,coraliz,somniwing",
+    "summary": "7"
+  },
+  {
+    "case": "Blitzwood habitats",
+    "observed": "2026-11-27",
+    "url": "http://127.0.0.1:4173/regions/blitzwood/",
+    "text": "Known Aniimo\nEncounter\nChirpi\nEncounter\nBolty\nEncounter\nBlazen\nEncounter\nHummin\nEncounter\nSparki\nEncounter\nFlutternym\nEncounter\nSquashel\nEVIDENCE SUMMARY\nBlitzwood has 7 listed Aniimo associations\nConfirmed\nSOURCE\nOpen source\nLAST CHECKED\n2026-11-27\nNEXT STEP\nOpen an Aniimo detail page; exact coordinates and encounter conditions remain unconfirmed.\nLocation Answer\nCurrent region association\nChirpi, Bolty, Blazen, Hummin, Sparki, Flutternym, Squashel are currently listed for Blitzwood.\nWhat this means\nThis is a source-labeled region association, not an exact coordinate or guaranteed encounter condition.\nNext step\nOpen an Aniimo detail page for its role, forms and current location notes.\n"
+  },
+  {
+    "case": "Mistwoods habitats",
+    "observed": "2026-11-27",
+    "url": "http://127.0.0.1:4173/regions/mistwoods/",
+    "text": "Known Aniimo\nEncounter\nEmberpup\nEncounter\nSkippy\nEncounter\nPranky\nEncounter\nLeafy\nEncounter\nHummin\nEncounter\nFlutternym\nEVIDENCE SUMMARY\nMistwoods has 6 listed Aniimo associations\nConfirmed\nSOURCE\nOpen source\nLAST CHECKED\n2026-11-27\nNEXT STEP\nOpen an Aniimo detail page; exact coordinates and encounter conditions remain unconfirmed.\nLocation Answer\nCurrent region association\nEmberpup, Skippy, Pranky, Leafy, Hummin, Flutternym are currently listed for Mistwoods.\nWhat this means\nThis is a source-labeled region association, not an exact coordinate or guaranteed encounter condition.\nNext step\nOpen an Aniimo detail page for its role, forms and current location notes.\n"
+  },
+  {
+    "case": "database review scope",
+    "observed": "2026-11-27",
+    "url": "http://127.0.0.1:4173/aniimo/",
+    "text": "Aniimo Database\n\nBrowse 90 tracked site entries: 85 matched official Wiki records and five unresolved legacy names. Numbers are local to regions and records. This is a reviewed subset of the official roster; stages, capture conditions and individual variant data remain unverified.\n\nStart with high-signal Aniimo searches\nCoraliz\nCrescent Bay habitat, REGEN role. Open the detail page for reviewed facts and verification boundaries.\nBubbeep\nCrescent Bay habitat, Heal role. Open the detail page for reviewed facts and verification boundaries.\nPiopiota\nNo habitat listed, Support role. Open the detail page for reviewed facts and verification boundaries.\nGeoclaw\nNo habitat listed, BREAK role. Open the detail page for reviewed facts and verification boundaries.\nSomniwing\nNo habitat listed, REGEN role. Open the detail page for reviewed facts and verification boundaries.\n90\ntracked site entries\nSearch\nname, element, role or region\nStatus\nconfirmed, watchlist or verified\nEVIDENCE SUMMARY\n85 official Wiki records matched; five legacy identities unresolved\nWatchlist\nSOURCE\nOpen source\nLAST CHECKED\n2026-11-27\nNEXT STEP\nUse the reviewed detail pages; five legacy names still need an exact official source match.\n"
+  }
+]

@@ -138,6 +138,7 @@
   margin-bottom: 8px;
 }
 
+.section-title h1,
 .section-title h2 {
   margin-bottom: 0;
   font-size: clamp(30px, 4vw, 48px);

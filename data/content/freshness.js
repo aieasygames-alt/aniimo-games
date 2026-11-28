@@ -6,10 +6,12 @@ export const freshnessPages = [
     slug: "official-news",
     title: "Aniimo Official News Tracker",
     description: "Track official Aniimo news, launch announcements, platform posts, reward updates and source-aware page refreshes.",
-    intro: "This tracker turns official Aniimo updates into a repeatable publishing workflow. Each item records the source, the site pages affected and the next action before claims are expanded.",
+    intro: "Read the latest official update requirements, event windows and season announcements. Publication dates and scheduled release dates are recorded separately; check your server client for actual availability.",
     sourceType: "Official news",
-    source: officialLinks.novemberTwelveUpdate,
+    source: officialLinks.novemberTwentySixUpdate,
     points: [
+      ["November 27: Season 2 announced", "Echoes of the Singing Sea is scheduled for December 10. New-version pre-registration runs November 27 to December 10 at 14:00 UTC+8; rewards are delivered through the mailbox at version launch. This is separate from the old launch campaign."],
+      ["November 26 update (notice published November 23)", "Whisperwake Isles requires Level 50, Wayfarer III and completion of Breezy Plains: A New Journey. The notice adds Fantasy Resonance, Return to Idyll and RV upgrades to Level 16; scheduled maintenance is not proof of current-client availability."],
       ["November 12 update", "The official notice adds Aniimo Affinity, two Crescent Bay Journey Quests, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and mobile, console and Egg Heist fixes. Restart the client after maintenance."],
       ["Season 1 Part 2 launch", "The October 29 update adds Whisperwake Isles, 51 new Aniimo, new Prismana forms, a level cap increase to 70, real-time 1v1 and an Egg Heist PvP test. Restart the client after maintenance."],
       ["iOS update storage issue", "The official notice says some iOS updates require more than 40 GB of free storage during the update process; the expected installed size is approximately 20 GB. Compensation is listed separately."],
@@ -62,12 +64,16 @@ export const freshnessPages = [
 ];
 
 export const liveUpdate = {
-  title: "November 12 update: Affinity, Aniimo Dash & Prismana Snapshots",
-  date: "2026-11-12",
-  source: officialLinks.novemberTwelveUpdate,
-  summary: "The November 12 update adds Aniimo Affinity, two Crescent Bay Journey Quests, Aniimo Dash, Prismana Snapshots and mobile, console and Egg Heist fixes. Restart the client after maintenance.",
-  maintenance: "The APAC maintenance window was listed as 14:00–19:00 UTC+8 on November 12, with Glimmer ×500 compensation for eligible Pathfinders registered before the Season 2 version update.",
+  title: "November 26 update: Whisperwake Isles requirements & events",
+  date: "2026-11-26",
+  published: "2026-11-23",
+  checked: "2026-11-27",
+  source: officialLinks.novemberTwentySixUpdate,
+  summary: "The official November 26 notice lists Whisperwake Isles entry requirements, Fantasy Resonance, Return to Idyll, Annual Carnival and RV upgrades to Level 16. Season 2 is announced for December 10; confirm actual availability in your server's client.",
+  maintenance: "Scheduled November 26: Europe 06:00–11:00 UTC+0; Americas 02:00–07:00 UTC−4; APAC 14:00–19:00 UTC+8. Notice published November 23; maintenance completion has not been checked in the client.",
   events: [
+    { name: "Annual Carnival", startDate: "2026-11-27", endDate: "2026-12-01", serverSchedule: "November 27 14:00 to December 1 12:00, server-specific time. Confirm your server clock.", requirements: "Reach Student I; open Shop > Pack for the free gift.", detail: "The official notice lists a free gift during Annual Carnival. Starlight Echoes shares the window but is a spending-reward event, not a free redeem code.", source: officialLinks.novemberTwentySixUpdate, checked: "2026-11-27" },
+    { name: "Fantasy Resonance", startDate: "2026-11-26", endDate: "2026-12-17", serverSchedule: "After the November 26 update until December 17 03:59, server-specific time. Confirm your server clock.", requirements: "Reach Student I.", detail: "Jaguaraun appears daily at 04:00 on the server schedule. Collect event tokens and recipes; check the client for the current tasks.", source: officialLinks.novemberTwentySixUpdate, checked: "2026-11-27" },
     { name: "Season 1 Part 2: Whisperwake Isles", startsAt: "2026-10-29T15:00:00+08:00", endsAt: "2026-12-10T03:59:00+08:00", requirements: "Complete the current story and client unlock requirements; exact progression should be checked in-game.", detail: "Explore four new island regions, discover 51 new Aniimo and follow the new season story. The update window ends with the December 10 season transition listed by the official notice.", source: officialLinks.octoberPartTwoLaunch, checked: "2026-10-30" },
     { name: "Aniimo Go!", startsAt: "2026-11-12T10:00:00+08:00", endsAt: "2026-12-10T07:59:00+08:00", requirements: "Reach Pathfinder Level 40.", detail: "An open-world racing event with three tracks. Full Throttle is solo and open all day; Speed Showdown is multiplayer, open daily 18:00–24:00 UTC+8, with up to eight Pathfinders.", source: officialLinks.novemberTwelveUpdate, checked: "2026-11-14" },
     { name: "Prismana Photo: Phase 1", startDate: "2026-11-12", endDate: "2026-11-16", requirements: "Reach Student II and use the in-game camera.", detail: "Capture different Sparkling types of the phase target Aniimo. The official notice limits regular progress to the first five different types and adds a separate reward for the first Dazzling or Shadow Sparkling capture.", source: officialLinks.novemberTwelveUpdate, checked: "2026-11-14" },
@@ -76,8 +82,8 @@ export const liveUpdate = {
     { name: "Real-time 1v1 Spar", startsAt: "2026-10-29T15:00:00+08:00", endsAt: "2026-12-10T03:59:00+08:00", requirements: "Check the current Spar mode for rank, lineup and matchmaking requirements.", detail: "Season 1 Part 2 adds real-time 1v1 competition. Detailed balance and matchmaking advice is not established here yet.", source: officialLinks.octoberPartTwoLaunch, checked: "2026-10-30" },
     { name: "Prismana Inferlupa: Nimbus Fields", startDate: "2026-10-12", endDate: "2026-10-19", checked: octoberReviewDate, requirements: "Confirm entry requirements in your server's client; the post does not list a level.", detail: "Nurture the bloom in Nimbus Fields and trigger a Prismana Flow to attract special Prismana Inferlupa. Limited-time availability, not a permanent spawn. Exact closing hour and time zone are unspecified.", source: inferlupaEventSource },
     { name: "Legendary Journey: Windchaser's Departure", startsAt: "2026-09-25T04:00:00+08:00", endsAt: "2026-12-10T03:59:00+08:00", requirements: "Follow the current Legendary Journey progression in the client.", detail: "The Version 1.1 update introduces Irisalis and related Aniipod progression through this journey. Exact progression steps and weekly limits should be confirmed in the current client.", source: officialLinks.versionOneOne },
-    { name: "Holo-Battle Interlink", startsAt: "2026-09-24T04:00:00+08:00", endsAt: null, recurrence: { opens: 4 * 1440 + 240, closes: 1 * 1440 + 240 }, requirements: "Reach Trailblazer I.", detail: "Open Thursday 04:00 through Monday 03:59 UTC+8 for co-op or AI play, with three replayable routes. Star and Support rewards reset weekly; confirm current-client changes.", source: officialLinks.versionOneOne },
-    { name: "Egg Heist PvP Test", startsAt: "2026-10-29T00:00:00+08:00", endsAt: "2026-12-10T03:59:00+08:00", recurrence: { opens: 18 * 60, closes: 24 * 60 }, requirements: "Reach the published character and Egg Heist rank requirements; verify eligibility in the current mode screen.", detail: "Three teams compete for one Legendary Giga-Egg in a fair mode with adjusted Aniimo stats and no carried equipment or items. The official notice describes this as a test; confirm the daily opening window in the client.", source: officialLinks.octoberPartTwoLaunch, checked: "2026-10-30" },
+    { name: "Holo-Battle Interlink", startsAt: "2026-09-24T04:00:00+08:00", endsAt: null, recurrence: { period: "weekly", opens: 4 * 1440 + 240, closes: 1 * 1440 + 240 }, requirements: "Reach Trailblazer I.", detail: "Open Thursday 04:00 through Monday 03:59 UTC+8 for co-op or AI play, with three replayable routes. Star and Support rewards reset weekly; confirm current-client changes.", source: officialLinks.versionOneOne },
+    { name: "Egg Heist PvP Test", startsAt: "2026-10-29T00:00:00+08:00", endsAt: "2026-12-10T03:59:00+08:00", recurrence: { period: "daily", opens: 18 * 60, closes: 24 * 60 }, requirements: "Reach the published character and Egg Heist rank requirements; verify eligibility in the current mode screen.", detail: "Three teams compete for one Legendary Giga-Egg in a fair mode with adjusted Aniimo stats and no carried equipment or items. The official notice describes this as a test; confirm the daily opening window in the client.", source: officialLinks.octoberPartTwoLaunch, checked: "2026-10-30" },
     { name: "Egg Heist Team Mode: Chaos Mode", startsAt: "2026-09-24T04:00:00+08:00", endsAt: null, requirements: "Reach Tier IV: Elite Egg Seeker and use a Chaos Ticket.", detail: "Higher Prismana Aniimo Egg and Prismatic Collectible drop rates are listed; strict escape conditions apply and team play is recommended.", source: officialLinks.versionOneOne },
     { name: "Glamour Star", startsAt: "2026-09-25T04:00:00+08:00", endsAt: "2026-10-02T03:59:00+08:00", requirements: "Reach Student II.", detail: "Submit a Floral Soiree-themed Aniimo entry for score-milestone rewards.", source: officialLinks.versionOneOne },
     { name: "Aniimo Discovery", startsAt: "2026-09-25T04:00:00+08:00", endsAt: "2026-10-09T03:59:00+08:00", requirements: "Reach Student II.", detail: "Free Search Attempts replenish periodically and do not stack; use Search Buffs as research progresses.", source: officialLinks.versionOneOne },
@@ -89,16 +95,16 @@ export const liveUpdate = {
 };
 
 export const currentPatch = {
-  title: "November 12 update",
-  date: "2026-11-12",
-  source: officialLinks.novemberTwelveUpdate,
-  summary: "The November 12 update adds Aniimo Affinity, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and platform, mobile and Egg Heist fixes.",
-  eligibility: "Glimmer ×500 compensation is listed for Pathfinders registered before the Season 2 version update; check the in-game mailbox.",
+  title: "November 26 update",
+  date: "2026-11-26", published: "2026-11-23", checked: "2026-11-27",
+  source: officialLinks.novemberTwentySixUpdate,
+  summary: "The scheduled November 26 update covers Whisperwake Isles entry, Fantasy Resonance, Return to Idyll and RV upgrades. This summary follows the official notice; current-client availability has not been tested.",
+  eligibility: "The notice lists Glimmer ×500 for Pathfinders registered before Season 2; check your in-game mailbox and server eligibility.",
   highlights: [
-    ["Affinity", "Affinity can unlock renaming and improve Heal and Swoleshroom effects, with daily and weekly gain limits."],
-    ["Aniimo Dash", "Full Throttle is solo and all-day; Speed Showdown is multiplayer from 18:00 to 24:00 UTC+8."],
-    ["Prismana Snapshots", "Student II players photograph Sparkling types across three phases; duplicate types do not add progress."],
-    ["Mobile, console and Egg Heist", "The notice includes iOS storage checks, mobile camera, Egg Heist report support, PS5 fixes and many bug fixes."],
+    ["Whisperwake Isles", "Level 50, Wayfarer III and completion of Breezy Plains: A New Journey are required. Rainbow of the Ground requires Level 45 and Wayfarer II."],
+    ["Fantasy Resonance", "Student I; from the update to December 17 03:59 on the server schedule. Jaguaraun appears daily at 04:00."],
+    ["Return to Idyll", "Student I, at least 14 days offline and at least 42 days since the previous activation. The return period ends at 04:00 on its fifteenth day."],
+    ["Homeland", "RV models can reach Level 16; rain automatically waters plants."],
   ],
 };
 
@@ -119,17 +125,24 @@ export function eventStatus(event, now = new Date()) {
   if (end && now > end) return "Ended";
   if (event.recurrence) {
     const local = new Date(now.getTime() + 8 * 60 * 60 * 1000);
-    const minute = local.getUTCDay() * 1440 + local.getUTCHours() * 60 + local.getUTCMinutes();
+    const minute = (event.recurrence.period === "daily" ? 0 : local.getUTCDay() * 1440) + local.getUTCHours() * 60 + local.getUTCMinutes();
     const { opens, closes } = event.recurrence;
     const open = opens > closes ? minute >= opens || minute < closes : minute >= opens && minute < closes;
-    return open ? "Active" : "Closed this week";
+    return open ? "Active" : event.recurrence.period === "daily" ? "Closed today" : "Closed this week";
   }
   return "Active";
 }
 
 export function eventSchedule(event) {
+  if (event.serverSchedule) return event.serverSchedule;
   if (event.startDate) return `${event.startDate} to ${event.endDate} — dates only; exact closing hour and time zone not specified. Check your server's client.`;
-  if (event.recurrence) return "Every Thursday 04:00 to Monday 03:59 UTC+8; check current-client changes.";
+  if (event.recurrence) {
+    const { period, opens, closes } = event.recurrence;
+    const format = (minute) => `${String(Math.floor((minute % 1440) / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+    if (period === "daily") return `Daily ${format(opens)} to ${closes === 1440 ? "24:00" : format(closes)} UTC+8; closing boundary excluded. Check current-client changes.`;
+    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    return `Every ${days[Math.floor(opens / 1440)]} ${format(opens)} to ${days[Math.floor(closes / 1440)]} ${format(closes)} UTC+8; closing boundary excluded. Check current-client changes.`;
+  }
   const start = new Date(event.startsAt).toLocaleString("en-GB", { timeZone: "Asia/Shanghai", dateStyle: "medium", timeStyle: "short" });
   const end = event.endsAt ? new Date(event.endsAt).toLocaleString("en-GB", { timeZone: "Asia/Shanghai", dateStyle: "medium", timeStyle: "short" }) : "No end time listed";
   return `${start} to ${end} UTC+8`;

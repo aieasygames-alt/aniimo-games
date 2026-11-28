@@ -1,3 +1,4 @@
+import { regions as reviewedRegions } from "./regions.js";
 import { gscObservationDate, sourceLastChecked } from "./site-meta.js";
 import { officialLinks, releaseInfo } from "./sources.js";
 
@@ -261,9 +262,10 @@ export const searchIntentStatus = {
 
 export const wikiProbeGaps = {
   status: "Watchlist",
-  lastChecked: sourceLastChecked,
-  note: "A missing individual Wiki route is a retrieval gap, not proof that a local Aniimo was removed. Keep the local name-only record until a stable official source or correction confirms a change.",
-  numbers: ["083", "084", "085", "086", "087", "088", "089", "090", "091", "092", "093"],
+  lastChecked: "2026-11-27",
+  note: "A missing individual Wiki route is a retrieval gap, not proof that a local Aniimo was removed. The five unresolved names are Witchin, Cheekie, Wavwal, Malangel and Malevsera. Numbers below are legacy site references, not current official IDs. Keep these records until a matching primary source confirms their identities.",
+  numbers: ["legacy-022", "legacy-086", "legacy-087", "legacy-092", "legacy-093"],
+  identities: ["Witchin", "Cheekie", "Wavwal", "Malangel", "Malevsera"],
 };
 
 export const launchPriorityPages = [
@@ -302,12 +304,7 @@ export const verificationTemplates = {
 };
 
 export const spawnVerificationQueue = [
-  ["Mistwoods", "Emberpup, Flameruff, Hummin, Tuckin", "Add route screenshots, weather notes and time-of-day checks after launch."],
-  ["Echoback Landing", "Chirpi, Tromber, Cornet, Shelly, Reefish", "Verify beach routes, sound cues and Twine traversal notes."],
-  ["Sea of Flowers", "Iris, Irisal, Leafy, Flutternym, Bubbeep", "Verify collection paths, perfume village routes and environmental encounter notes."],
-  ["Blitzwood", "Bolty, Blazen, Sparki, Eko, Eklue", "Verify electric phenomena, weather timing and charged route behavior."],
-  ["Nimbus Fields", "Glacy, Fentuft, Cubbo, Grizbo", "Verify open-field traversal, cold routes and sky-adjacent travel notes."],
-  ["Forest of Falling Stars", "Celestis, Stellarys, Susuta, Popota", "Verify story route timing, rare encounter cues and special discoveries."],
+  ...reviewedRegions.map((region) => [region.name, region.aniimo.join(", "), "Verify exact coordinates and current-client encounter conditions for the Wiki-listed habitats; do not infer variant requirements."]),
   ["Whisperwake Isles", "51 new Aniimo and new Prismana forms", "Verify the four new area names, unlock path, route screenshots, encounter conditions and current-client availability before publishing individual location pages."],
 ].map(([region, aniimo, task]) => ({
   region,
