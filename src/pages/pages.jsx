@@ -1042,7 +1042,7 @@ export function FreshnessPage({ topic }) {
       {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <InfoPanel title="Community Search Answer" rows={[["Official status", "Use only links verified by Aniimo or Pawprint Studio."], ["What this page provides", "A source-safe path for launch, codes, server and player-report questions."], ["What is not confirmed", "Third-party invites, screenshots and rumors are not official facts."]]}/>}
       {topic.slug === "aniimo-controller-support" && <InfoPanel title="Controller Support Status" rows={[["Steam PC", "Disable Steam Input in Aniimo's Steam Controller properties, restart, then retest native controller input."], ["Latest update", "The November 12 update added mobile control-area adjustment, camera and storage improvements, plus console and Egg Heist fixes; verify the current client before treating a dated fix as unresolved."], ["Console", "Xbox and PS5 controls should be treated separately from the Steam Input path."], ["Mobile and Steam Deck", "Bluetooth/mobile and handheld compatibility still need separate verification."]]}/>}
       {topic.slug === "aniimo-controller-support" && <ControllerTroubleshootingFlow navigate={navigate} />}
-      {topic.slug === "aniimo-server-status" && <InfoPanel title="Current Server Check" rows={[["Aniimo-wide outage", "No active outage is marked confirmed here."], ["Check first", "Official Aniimo news, platform store notices and the launch-day hub."], ["If only you are affected", "Check account, platform, region and known issues before retrying."], ["Evidence standard", "Official notice or repeatable live evidence with platform and time."]]}/>}
+      {topic.slug === "aniimo-server-status" && <InfoPanel title="Server availability: what is known" rows={[["Aniimo-wide outage", "No active outage is marked confirmed here."], ["Check first", "Official Aniimo news, platform store notices and the launch-day hub."], ["If only you are affected", "Check account, platform, region and known issues before retrying."], ["Evidence standard", "Official notice or repeatable live evidence with platform and time."]]}/>}
       {topic.slug === "aniimo-ai" && <InfoPanel title="AI Search Answer" rows={[["Current answer", "No official source reviewed here confirms that Aniimo is made with generative AI."], ["Evidence rule", "Trailer style, upscaling or visual polish is not proof of AI use."], ["Next check", "Update this answer only when the developer, publisher or platform publishes a direct disclosure."]]}/>}
       {topic.slug === "aniimo-tier-list" && <InfoPanel title="Tier List Search Answer" rows={[["Current answer", "This is a source-labeled watchlist, not a final competitive ranking."], ["How to compare", "Use role, element, stage and source status until live balance evidence exists."], ["Next update", "Add dated PvE, PvP and early-game testing from the current client."]]}/>}
       <div className="detail-panels">
@@ -1798,6 +1798,7 @@ export function SourceArchivePage() {
 }
 
 export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
+  const isSupport = ["aniimo-server-status", "aniimo-known-issues"].includes(topic.slug);
   const relatedLinks = topicRelatedLinks(topic);
   const evidenceQueue = topicEvidenceQueue(topic);
   const intentStatus = searchIntentStatus[topic.slug];
@@ -1808,20 +1809,27 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       <SectionTitle icon={icon} kicker={kicker} title={topic.title} as="h1" />
       {topic.image && <img className="page-banner" src={topic.image} alt={topic.title} width="1600" height="900" loading="lazy" decoding="async" />}
       <p className="section-copy">{topic.intro}</p>
-      <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />
-      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>Facts and community leads are kept separate.</span></div>
-      {statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
-      {intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "aniimo-server-status" && <LiveSupportStatus />}
+      {topic.slug === "aniimo-known-issues" && <>
+        <InfoPanel title="Start with your symptom" rows={[
+          ["Cannot log in / network error", <a className="text-link" href="/troubleshooting/aniimo-server-status/">Check the maintenance schedule and login steps first.</a>],
+          ["PS5 / Xbox black screen or lag", "Update and restart, then compare the exact RV, login or menu symptom with the November fix records below."],
+          ["Mobile crash or storage warning", "Record device, OS and client build. Galaxy S25 Ultra, Android background downloads and iOS storage are separate cases."],
+          ["Rewards or quest progress", "Check the campaign or quest, eligibility and mail expiry. Save the exact failure and time for official support."],
+        ]} />
+        <LiveIssueTable />
+      </>}
+      {!isSupport && <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />}
+      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>Facts and community leads are kept separate.</span></div>
+      {!isSupport && statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
+      {!isSupport && intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "is-aniimo-on-switch" && <InfoPanel title="Nintendo Switch Status" rows={[["Current answer", "Aniimo.games does not treat Nintendo Switch or Switch 2 as confirmed without an official store listing or platform announcement."], ["Confirmed paths", "Current tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."], ["Next check", `Review official Aniimo news and the source archive. Last site review: ${sourceLastChecked}.`], ["Avoid confusion", "A search result, community post or compatibility question is not evidence of a confirmed Switch release."]]}/>}
       {topic.slug === "aniimo-ps4" && <InfoPanel title="PlayStation Availability Status" rows={[["Current answer", "Aniimo.games tracks PlayStation 5 through the official listing; PS4 is not treated as confirmed."], ["What to verify", "Check the official PlayStation listing and Aniimo news for any separate PS4 announcement."], ["Next step", "If you already have access problems, use Server Status and Known Issues instead of assuming the console is unsupported."], ["Last site review", sourceLastChecked]]}/>}
       <FieldNotes path={`/${topic.slug}/`} />
-      {topic.slug === "aniimo-known-issues" && <FieldNotes path="/troubleshooting/aniimo-known-issues/" />}
+
       <FieldNotes path={`/mechanics/${topic.slug}/`} />
       <FieldNotes path={`/guides/${topic.slug}/`} />
-      {topic.slug === "aniimo-known-issues" && <LiveIssueTable />}
-      {topic.slug === "aniimo-known-issues" && <FeedbackPanel topic="Aniimo Known Issues" />}
-      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Historical October iOS storage notice" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Historical requirement", "The October notice described more than 40 GB temporary space and approximately 20 GB installed size. November 12 improves storage checks; use the current client requirement."], ["Compensation", "Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 are planned for delivery through in-game mail."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
+
       {topic.slug === "aniimo-discord" && <InfoPanel title="Official Community Path" rows={[
         ["Verification", "Use a Discord destination only when it is linked by Aniimo, Pawprint Studio, or another verified official Aniimo channel."],
         ["Last reviewed", sourceLastChecked],
@@ -1844,10 +1852,11 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {(["is-aniimo-pay-to-win", "aniimo-price", "aniimo-vs-genshin"].includes(topic.slug)) && <InfoPanel title="Economy Fact Status" rows={[["Confirmed", "Aniimo is free to play; Steam and Google Play identify in-app purchases."], ["Player feedback", "Shop density, paid packs and gacha-like expectations are active discussion topics, not a final mechanism verdict."], ["Not established here", "Whether optional purchases create a competitive advantage, progression gate or mode-specific imbalance."], ["Review standard", "Official purchase detail plus repeatable live-game evidence of cost, earnable alternatives and impact."]]} />}
       {(["is-aniimo-pay-to-win", "aniimo-price", "aniimo-vs-genshin"].includes(topic.slug)) && <InfoPanel title={postLaunchEvidence.monetization.title} rows={postLaunchEvidence.monetization.rows} />}
       {(["aniimo-beginner-tips", "aniimo-first-hour-guide", "aniimo-beginner-mistakes"].includes(topic.slug)) && <InfoPanel title="First Week: Evidence-First Priorities" rows={postLaunchEvidence.firstWeek} />}
-      {(["aniimo-download-not-available", "aniimo-region-availability", "aniimo-known-issues"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
+      {(["aniimo-download-not-available", "aniimo-region-availability"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
       <EditorialBlock title="Key Points" items={topic.points} />
       {topic.links?.length > 0 && <LinkGroup title="Sources and related guides" items={topic.links} navigate={navigate} />}
-      {evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
+      {!isSupport && evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
+      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Historical October iOS storage notice" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Historical requirement", "The October notice described more than 40 GB temporary space and approximately 20 GB installed size. November 12 improves storage checks; use the current client requirement."], ["Historical compensation announcement", "The October notice announced Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 by mail. Current eligibility and claim availability have not been verified."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
       {children}
       <EditorialBlock title="Next Checks" items={relatedLinks.map(([label, href, text]) => [
         label,
@@ -1872,7 +1881,7 @@ function LiveSupportStatus() {
   return (
     <>
       <AnswerStatus status={liveSupportStatus.status} checked={liveSupportStatus.lastChecked} sourceType={liveSupportStatus.sourceType} next={liveSupportStatus.nextAction} />
-      <InfoPanel title="Current Server Check" rows={[
+      <InfoPanel title="Server availability: what is known" rows={[
         ["Current state", liveSupportStatus.state],
         ["Last checked", liveSupportStatus.lastChecked],
         ["Platform scope", liveSupportStatus.platformScope],
@@ -1881,7 +1890,7 @@ function LiveSupportStatus() {
       <div className="hero-actions section-actions">
         <a className="primary-action" href="/troubleshooting/aniimo-known-issues/">Open known issues <ChevronRight size={16} /></a>
         <a className="secondary-action" href="/download/">Check official downloads <ChevronRight size={16} /></a>
-        <a className="secondary-action" href="/topics/aniimo-discord/">Open community source path <ChevronRight size={16} /></a>
+        <a className="secondary-action" href="https://www.aniimo.com/newslist" target="_blank" rel="noreferrer">Read official news <ChevronRight size={16} /></a>
       </div>
       <section className="related-section">
         <h2>Confirmed Maintenance History</h2>
@@ -1897,18 +1906,22 @@ function LiveSupportStatus() {
 }
 
 function LiveIssueTable() {
-  return (
-    <section className="related-section">
-      <h2>Current Issue Index</h2>
-      <p className="section-copy">Use the table as a triage index, not proof that every player report is a confirmed defect. Check the platform, client version, region, exact error and last-checked date before changing account settings or reinstalling.</p>
+  const groups = [
+    ["Official fix record", "Official dated fix records", "These labels confirm what the official notice says. They do not confirm a successful retest on every device or that every similar symptom is resolved."],
+    ["Troubleshooting", "Symptoms to troubleshoot", "These are diagnostic paths, not a list of confirmed active defects. Use the matching platform and capture the exact failure before changing settings or reinstalling."],
+  ];
+  return <>{groups.map(([category, title, detail]) => (
+    <section className="related-section" key={category}>
+      <h2>{title}</h2>
+      <p className="section-copy">{detail} Source review: November 28, 2026.</p>
       <div className="table-shell freshness-table">
         <table>
-          <thead><tr><th>Category</th><th>Issue</th><th>Affected scope</th><th>Status</th><th>Safe next step</th><th>Checked</th></tr></thead>
-          <tbody>{liveIssueRegistry.map((item) => <tr key={item.issue}><td>{item.category || "General"}</td><td>{item.issue}</td><td>{item.platforms}</td><td><StatusBadge status={item.status} /></td><td>{item.workaround} <a className="text-link" href={item.source} target="_blank" rel="noreferrer">Source</a></td><td>{item.checked}</td></tr>)}</tbody>
+          <thead><tr><th>Symptom</th><th>Platform / scope</th><th>Evidence</th><th>Next step and source</th></tr></thead>
+          <tbody>{liveIssueRegistry.filter((item) => item.category === category).map((item) => <tr key={item.issue}><td>{item.issue}</td><td>{item.platforms}</td><td>{item.evidence}</td><td>{item.workaround} <a className="text-link" href={item.source} target="_blank" rel="noreferrer">{category === "Official fix record" ? "Official fix notice" : "Reference notice"}</a></td></tr>)}</tbody>
         </table>
       </div>
     </section>
-  );
+  ))}</>;
 }
 
 function FeedbackPanel({ topic }) {

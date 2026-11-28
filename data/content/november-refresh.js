@@ -169,11 +169,6 @@ export const novemberTopicAdditions = {
   "aniimo-egg-heist-guide": [
     ["November 26 reward update", "Team Mode common and prized collectible drop rates increase by 100% from chests and Umbral Aniimo, at every difficulty, until December 9 23:59 in each server's listed zone. This is not a guaranteed drop or a blanket egg-rate bonus. Prismatic Iris · Dark is also added to Chaos Mode."],
   ],
-  "aniimo-known-issues": [
-    ["November 26 console and mobile fixes", "The patch lists PS5/Xbox RV black-screen, Home batch-action, sorting/releasing and Dash frame-drop fixes; mobile changes include Galaxy S25 Ultra stutter and unexpected Android restarts during background downloads. These are official fix claims, not a fresh test on each device."],
-    ["Use the network status display", "Network status is now visible in the Function Menu. For a repeatable multiplayer problem, record platform, server, client version, time and the observed network status before contacting official support. A player's lag report is not proof of a global outage."],
-    ["Older iOS storage notice", "The October notice's temporary-space guidance is historical. November 12 lists improved iOS storage checks and messages. Re-read the current client requirement before treating the older more-than-40-GB warning as universal today."],
-  ],
   "aniimo-pre-register-guide": [
     ["Current Season 2 reservation", "A separate new-version campaign runs November 27 to December 10 at 14:00 UTC+8 on the official reservation page. Distribution runs December 10 at 19:00 to January 21, 2027 at 14:00 UTC+8. Delivered mail expires after seven days. Earlier launch-campaign rewards are not automatically included."],
   ],

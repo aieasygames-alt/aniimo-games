@@ -1,3 +1,4 @@
+import { liveSupportStatus, liveIssueRegistry } from "../data/content/verification.js";
 import { currentGuideLinks } from "../data/content/november-refresh.js";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,6 +12,16 @@ const indexHtml = "dist/index.html";
 const indexTemplate = readFileSync(indexHtml, "utf8");
 const routes = prerenderRoutes();
 
+
+function supportFallback(path) {
+  if (path === "/troubleshooting/aniimo-server-status/") {
+    return `<section><h2>${escapeHtml(liveSupportStatus.state)}</h2><p>${escapeHtml(liveSupportStatus.summary)}</p><p>Official news reviewed ${escapeHtml(liveSupportStatus.lastChecked)}; no live login test.</p><p>${escapeHtml(liveSupportStatus.nextAction)}</p><a href="${escapeHtml(liveSupportStatus.source)}">Official maintenance notice</a><h2>Recorded maintenance windows</h2>${liveSupportStatus.incidentHistory.map((item) => `<article><h3>${escapeHtml(item.date)} — ${escapeHtml(item.state)}</h3><p>${escapeHtml(item.scope)}</p><p>${escapeHtml(item.detail)}</p><a href="${escapeHtml(item.source)}">Official source</a></article>`).join("")}</section>`;
+  }
+  if (path === "/troubleshooting/aniimo-known-issues/") {
+    return `<section><h2>Official fix records and symptom checks</h2><p>Official fix claims are dated records, not independent reproduction tests. Troubleshooting categories do not establish a current global incident.</p>${["Official fix record", "Troubleshooting"].map((category) => `<section><h2>${category === "Official fix record" ? "Dated official fixes" : "If your symptom continues"}</h2>${liveIssueRegistry.filter((item) => item.category === category).map((item) => `<article><h3>${escapeHtml(item.issue)}</h3><p>${escapeHtml(item.evidence)} · ${escapeHtml(item.platforms)} · Reviewed ${escapeHtml(item.checked)}</p><p>${escapeHtml(item.workaround)}</p><a href="${escapeHtml(item.source)}">Source</a></article>`).join("")}</section>`).join("")}</section>`;
+  }
+  return "";
+}
 
 function injectMeta(html, route) {
   const routeInfo = resolveRoute(route);
@@ -104,7 +115,7 @@ function fallbackBody(routeInfo) {
     const topic = routeInfo.beginnerTopic || routeInfo.downloadTopic || routeInfo.codeRewardTopic || routeInfo.newsTopic || routeInfo.officialPitchTopic || routeInfo.socialIntentTopic || routeInfo.searchSuggestionTopic || routeInfo.glossaryTopic || routeInfo.troubleshootingTopic || routeInfo.mechanicDeepDiveTopic || routeInfo.mediaDetailTopic || routeInfo.conversionTopic || routeInfo.refreshPlanningTopic || routeInfo.freshnessPage || routeInfo.localizedTopic;
     const points = topic.points?.map(([title, text]) => `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`).join("") || "";
     const faq = topic.faq?.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("") || "";
-    return `<section><h2>${escapeHtml(topic.title)}</h2><p>${escapeHtml(topic.intro || topic.description || topic.summary || "")}</p>${points}${faq}${topic.links?.length ? `<nav aria-label="Sources and related guides"><ul>${topic.links.map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav>` : ""}<section><h2>Source and update standard</h2><p>Aniimo.games links readers to official Aniimo, publisher and storefront information where available. Claims about availability, rewards, codes, routes and live gameplay are updated only when the current source supports them.</p><p>Last source review: ${escapeHtml(topic.checked || sourceLastChecked)}. ${topic.source ? `<a href="${escapeHtml(topic.source)}">Official source</a>` : ""} Check the linked official source before acting on time-sensitive information.</p></section></section>`;
+    return `<section><h2>${escapeHtml(topic.title)}</h2><p>${escapeHtml(topic.intro || topic.description || topic.summary || "")}</p>${supportFallback(routeInfo.path)}${points}${faq}${topic.links?.length ? `<nav aria-label="Sources and related guides"><ul>${topic.links.map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav>` : ""}<section><h2>Source and update standard</h2><p>Aniimo.games links readers to official Aniimo, publisher and storefront information where available. Claims about availability, rewards, codes, routes and live gameplay are updated only when the current source supports them.</p><p>Last source review: ${escapeHtml(topic.checked || sourceLastChecked)}. ${topic.source ? `<a href="${escapeHtml(topic.source)}">Official source</a>` : ""} Check the linked official source before acting on time-sensitive information.</p></section></section>`;
   }
 
   if (routeInfo.detail) {
