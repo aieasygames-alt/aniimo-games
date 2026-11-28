@@ -193,14 +193,14 @@ Success criteria:
 | Aniimo character list | Database | Index browsing | Current database | V3 |
 | Aniimo creatures | Database | Index browsing | Current database | V3 |
 | Aniimo monsters | Database | Index browsing | Current database | V3 |
-| Aniimo evolution list | Database | Collection browsing | Watchlist | V3 |
-| Aniimo locations | Database | Location browsing | Watchlist | V3 |
+| Aniimo evolution list | Database | Collection browsing | October 27 Ascension rules; species chains unverified | V3 |
+| Aniimo locations | Database | Location browsing | Reviewed form habitats and dated events; coordinates unverified | V3 |
 | Aniimo elements | Database | Taxonomy browsing | Current database | V3 |
 | Aniimo roles | Database | Taxonomy browsing | Current database | V3 |
 | Best starter Aniimo | Database | Choice planning | Watchlist | V3 |
 | Aniimo gameplay | Mechanics | Game understanding | Confirmed public systems | V4 |
 | Aniimo combat | Mechanics | Game understanding | Watchlist | V4 |
-| Can you play Aniimo solo? | Mechanics | Play style | Watchlist | V4 |
+| Can you play Aniimo solo? | Mechanics | Play style | October 27 solo Interlink and Aniimo Go rules; other modes separate | V4 |
 | Aniimo Twine | Mechanics | Definition | Confirmed public system | V4 |
 | Aniimo Egg Heist | Mechanics | Mode explanation | Confirmed public system | V4 |
 | Aniimo Homeland | Mechanics | System explanation | Confirmed public system | V4 |
@@ -284,3 +284,5 @@ Improve the static HTML fallback that crawlers see before React hydration:
 - Every new indexable page must be reachable from an existing hub, included in `fullSitemapRoutes()`, prerendered, and covered by `npm run check:content`.
 - Every high-risk page must include an official-source path and a clear "do not use unofficial downloads or keys" safety note.
 - Every launch-sensitive page should have a refresh trigger tied to official news, storefront changes, launch testing or GSC queries.
+
+November 28 system-guide review: the three rows above now cite published rules rather than prelaunch placeholders. This does not confirm species evolution chains, exact capture coordinates or solo completion of every mode.

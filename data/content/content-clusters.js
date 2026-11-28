@@ -1,3 +1,4 @@
+import { applySystemGuideReview } from "./system-guides.js";
 import { applyPlayerTopicReview } from "./player-guides.js";
 import { novemberGuideTopics, applyNovemberReview } from "./november-refresh.js";
 import { gameInfo, officialLinks, releaseInfo } from "./sources.js";
@@ -1817,3 +1818,5 @@ sourceArchiveItems.unshift(...[
 
 // Fully reviewed player workflows replace earlier editorial placeholders.
 for (const topics of [officialPitchTopics, mechanicDeepDiveTopics]) topics.forEach(applyPlayerTopicReview);
+
+for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics]) topics.forEach(applySystemGuideReview);
