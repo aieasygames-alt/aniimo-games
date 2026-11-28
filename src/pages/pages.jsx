@@ -1,9 +1,10 @@
+import { choiceHub, choiceCandidates, choiceReviewDate, comparisonFields, selectedAniimo, compareSelectionPath } from "../../data/content/choice-guides.js";
 import { habitatGuide, playerGuideDate } from "../../data/content/player-guides.js";
 import { currentGuideLinks, novemberReviewDate } from "../../data/content/november-refresh.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { fieldNotesForPath, updateOutlook } from "../../data/content/october-field-notes.js";
 import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Compass, Download, Gift, Map, Search, Sparkles, Plus, X, Copy, Download as DownloadIcon } from "lucide-react";
-import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificationTemplate, codes, conversionTopics, currentPatch, downloadTopics, editorialGuides, eventSchedule, eventStatus, faqs, freshnessPages, freshnessWatchlist, gameInfo, glossaryTopics, gscLatestObservations, gscObservationTemplate, launchDayCommandCenter, launchEvidenceQueues, launchPriorityPages, launchRewards, launchStatusEntries, launchTracker, liveIssueRegistry, liveSupportStatus, liveUpdate, localizedTopics, mapGuide, mechanicDeepDiveTopics, mechanics, mediaDetailTopics, mediaGalleryItems, newsTopics, officialLinks, officialPitchTopics, platformStatusByName, platformUnlockQueue, platforms, postLaunchEvidence, refreshPlanningTopics, regions, releaseInfo, searchIntentStatus, searchPriorityAniimoIds, searchSuggestionTopics, seoGuides, siteLastUpdated, socialDiscussionResearch, socialIntentTopics, sourceArchiveItems, sourceLastChecked, spawnVerificationQueue, statuses, tierListSnapshots, troubleshootingTopics, updates, updateWorkflowMatrix, verificationTemplates } from "../../data/content.js";
+import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificationTemplate, codes, conversionTopics, currentPatch, downloadTopics, editorialGuides, eventSchedule, eventStatus, faqs, freshnessPages, freshnessWatchlist, gameInfo, glossaryTopics, gscLatestObservations, gscObservationTemplate, launchDayCommandCenter, launchEvidenceQueues, launchPriorityPages, launchRewards, launchStatusEntries, launchTracker, liveIssueRegistry, liveSupportStatus, liveUpdate, localizedTopics, mapGuide, mechanicDeepDiveTopics, mechanics, mediaDetailTopics, mediaGalleryItems, newsTopics, officialLinks, officialPitchTopics, platformStatusByName, platformUnlockQueue, platforms, postLaunchEvidence, refreshPlanningTopics, regions, releaseInfo, searchIntentStatus, searchPriorityAniimoIds, searchSuggestionTopics, seoGuides, siteLastUpdated, socialDiscussionResearch, socialIntentTopics, sourceArchiveItems, sourceLastChecked, spawnVerificationQueue, statuses, troubleshootingTopics, updates, updateWorkflowMatrix, verificationTemplates } from "../../data/content.js";
 import { aniimoPath, beginnerTopicPath, choiceTopicPath, codeRewardTopicPath, conversionTopicPath, downloadTopicPath, elementPath, freshnessPagePath, glossaryTopicPath, isIndexableAniimo, localizedTopicPath, locationTopicPath, mechanicDeepDiveTopicPath, mediaDetailTopicPath, newsTopicPath, officialPitchTopicPath, refreshPlanningTopicPath, regionPath, rolePath, searchSuggestionTopicPath, socialIntentTopicPath, stagePath, staticRoutes, statusPath, troubleshootingTopicPath } from "../lib/routes.js";
 import { AnswerStatus, CreatureImage, EditorialBlock, EvidenceCard, FaqBlock, FreshnessNotice, GuideItem, InfoPanel, LaunchStatusPanel, QuickCard, RegionImage, RelatedAniimo, RelatedRegions, SectionTitle, Select, SeoGuideBlock, SourcePanel, StatusBadge, TaxonomyLinks } from "../components/ui.jsx";
 
@@ -1532,33 +1533,38 @@ function ToolShell({ kicker, title, intro, children }) {
 
 function AniimoPicker({ selected, onToggle, limit = 4 }) {
   const [query, setQuery] = useState("");
-  const results = aniimo.filter((item) => `${item.name} ${item.element} ${item.role}`.toLowerCase().includes(query.toLowerCase())).slice(0, 18);
+  const results = aniimo.filter((item) => item.status === "Confirmed" && item.review).filter((item) => `${item.name} ${item.element} ${item.role}`.toLowerCase().includes(query.toLowerCase())).slice(0, 18);
   return <div className="tool-picker"><label className="search-field"><Search size={17} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search Aniimo" /></label><div className="picker-grid">{results.map((item) => { const active = selected.some((entry) => entry.id === item.id); return <button type="button" className={`picker-item ${active ? "active" : ""}`} key={item.id} onClick={() => onToggle(item)} disabled={!active && selected.length >= limit}><CreatureImage item={item} /><span><strong>{item.name}</strong><small>{item.element} · {item.role}</small></span>{active ? <X size={15} /> : <Plus size={15} />}</button>; })}</div></div>;
 }
 
 export function AniimoComparePage({ navigate }) {
-  const initial = new URLSearchParams(window.location.search).get("ids")?.split(",").map((id) => aniimo.find((item) => item.id === id)).filter(Boolean);
-  const [selected, setSelected] = useState(initial?.length ? initial.slice(0, 4) : aniimo.slice(0, 2));
+  const initial = selectedAniimo(window.location.search, aniimo, 4);
+  const [selected, setSelected] = useState(initial.length ? initial : aniimo.filter(item => item.status === "Confirmed" && item.review).slice(0, 2));
   const toggle = (item) => setSelected((current) => current.some((entry) => entry.id === item.id) ? current.filter((entry) => entry.id !== item.id) : current.length < 4 ? [...current, item] : current);
-  return <ToolShell kicker="Aniimo Tool" title="Compare Aniimo" intro="Select up to four Aniimo to compare public index data, evolution, abilities, regions and verification status.">
+  return <ToolShell kicker="Aniimo Tool" title="Compare Aniimo" intro="Compare up to four reviewed forms by elements, role, habitats, mobility, trait and displayed skills. Official local numbers do not identify an evolution chain.">
     <AniimoPicker selected={selected} onToggle={toggle} />
     <div className="tool-actions"><button type="button" className="secondary-action" onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/compare/aniimo/?ids=${selected.map((item) => item.id).join(",")}`)}><Copy size={16} /> Copy comparison link</button><a className="text-link" href="/aniimo/" onClick={(e) => navigate(e, "/aniimo/")}>Browse full database <ChevronRight size={16} /></a></div>
-    <div className="comparison-table table-shell"><table><thead><tr><th>Field</th>{selected.map((item) => <th key={item.id}>{item.name}</th>)}</tr></thead><tbody>{[["No.", (item) => item.no], ["Element", (item) => item.element], ["Role", (item) => item.role], ["Stage", (item) => item.stage], ["Region", (item) => item.region], ["Forms", (item) => item.forms.join(", ")], ["Ability", (item) => item.ability], ["Use", (item) => item.use], ["Status", (item) => item.status]].map(([label, get]) => <tr key={label}><th>{label}</th>{selected.map((item) => <td key={item.id}>{get(item)}</td>)}</tr>)}</tbody></table></div>
+    <div className="comparison-table table-shell"><table><thead><tr><th>Field</th>{selected.map((item) => <th key={item.id}>{item.name}</th>)}</tr></thead><tbody>{comparisonFields.map(([label, get]) => <tr key={label}><th>{label}</th>{selected.map((item) => <td key={item.id}>{label === "Displayed skills" ? item.skills.map(([name, text]) => <p key={name}><strong>{name}:</strong> {text}</p>) : get(item)}</td>)}</tr>)}</tbody></table></div>
+    <p className="small">Source links correspond to the form in each column; listed skills are not a live damage simulation. No verified evolution sequence is implied.</p>
+    <div className="detail-panels">{selected.map(item => <a key={item.id} className="text-link" href={item.source} target="_blank" rel="noreferrer">{item.name} · official {item.sourceForm} form</a>)}</div>
   </ToolShell>;
 }
 
 export function TeamBuilderPage({ navigate }) {
-  const initial = new URLSearchParams(window.location.search).get("ids")?.split(",").map((id) => aniimo.find((item) => item.id === id)).filter(Boolean);
+  const initial = selectedAniimo(window.location.search, aniimo, 6);
   const [team, setTeam] = useState(initial?.length ? initial.slice(0, 6) : []);
   const [copied, setCopied] = useState(false);
   const toggle = (item) => setTeam((current) => current.some((entry) => entry.id === item.id) ? current.filter((entry) => entry.id !== item.id) : current.length < 6 ? [...current, item] : current);
+  const comparisonPath = compareSelectionPath(team);
   const elements = [...new Set(team.flatMap((item) => item.elements))]; const roles = [...new Set(team.map((item) => item.role))];
   const copy = () => { navigator.clipboard?.writeText(`${window.location.origin}/team-builder/?ids=${team.map((item) => item.id).join(",")}`); setCopied(true); setTimeout(() => setCopied(false), 1800); };
-  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Build a six-slot team from the public database. Coverage is descriptive, not a final combat ranking, until live balance data is verified.">
+  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Save up to six reviewed forms as a party shortlist. These are planning slots, not a claim about the active party limit of every mode. Element and role counts describe the shortlist; they do not simulate damage or guarantee synergy.">
     <div className="team-slots">{Array.from({ length: 6 }, (_, index) => { const item = team[index]; return <div className="team-slot" key={item?.id || index}>{item ? <><CreatureImage item={item} /><strong>{item.name}</strong><button type="button" aria-label={`Remove ${item.name}`} onClick={() => toggle(item)}><X size={14} /></button></> : <span>Slot {index + 1}</span>}</div>; })}</div>
     <AniimoPicker selected={team} onToggle={toggle} limit={6} />
     <div className="coverage-grid"><InfoPanel title="Element coverage" rows={elements.length ? elements.map((value) => [value, `${team.filter((item) => item.elements.includes(value)).length} selected`]) : [["Elements", "Choose Aniimo to see coverage"]]} /><InfoPanel title="Role coverage" rows={roles.length ? roles.map((value) => [value, `${team.filter((item) => item.role === value).length} selected`]) : [["Roles", "Choose Aniimo to see coverage"]]} /></div>
-    <div className="tool-actions"><button type="button" className="secondary-action" onClick={copy}><Copy size={16} /> {copied ? "Copied" : "Copy team link"}</button><a className="text-link" href="/compare/aniimo/" onClick={(e) => navigate(e, "/compare/aniimo/")}>Compare selected Aniimo <ChevronRight size={16} /></a></div>
+    <div className="tool-actions"><button type="button" className="secondary-action" onClick={copy}><Copy size={16} /> {copied ? "Copied" : "Copy team link"}</button><a className="text-link" href={comparisonPath} onClick={(e) => navigate(e, comparisonPath)}>{team.length > 4 ? "Compare first 4 selected forms" : "Compare selected forms"} <ChevronRight size={16} /></a></div>
+    <InfoPanel title="Check what the party is missing" rows={[["HP or shields", "Look for a healing or shield skill and its target restrictions. Heal and Support are labels, not interchangeable effects."], ["Energy", "REGEN examples include Coraliz’s mark recovery and Somniwing Prismana’s EP recovery path; do not count these as automatic HP healing."], ["BREAK and control", "Read stack requirements, immunity and control removal rules before planning the sequence."], ["Compare limit", "The comparison tool accepts four forms. For a larger shortlist, it opens the first four shown above."]]} />
+    <LinkGroup title="Plan the next change" items={[["Healing versus REGEN", "/guides/aniimo-healing-vs-regen/", "Choose the resource your party actually needs."], ["BREAK and control", "/guides/aniimo-break-and-control/", "Check stacks, sleep and stamina conditions."]]} navigate={navigate} />
   </ToolShell>;
 }
 
@@ -2284,56 +2290,32 @@ export function LocationTopicPage({ region, navigate }) {
 }
 
 export function ChoiceTopicPage({ topic, navigate }) {
-  const filterMap = {
-    "best-fire-aniimo": (item) => item.element === "Fire",
-    "best-support-aniimo": (item) => item.role === "Support",
-    "best-dps-aniimo": (item) => item.role === "DPS",
-    "best-healer-aniimo": (item) => item.role === "Heal",
-  };
-  const picks = aniimo.filter(filterMap[topic.slug] || ((item) => item.element !== "Unknown" && item.role !== "Watchlist")).slice(0, 9);
-
+  const picks = choiceCandidates(topic, aniimo);
+  const comparisonPath = compareSelectionPath(picks);
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<Sparkles />} kicker="Watchlist" title={topic.title} />
-      <p className="section-copy">{topic.description} Final rankings should wait for live balance, route access and team testing.</p>
-      {topic.slug === "aniimo-tier-list" && <InfoPanel title="Tier List Quick Answer" rows={[["Current status", "Pre-launch watchlist, not a final ranking"], ["How to use", "Compare confirmed role, element, stage and source status"], ["Next update", "Add dated PvE, PvP and early-game evidence after launch"]]} />}
-      {topic.slug === "aniimo-tier-list" && (
-        <section className="tier-snapshot" aria-label="Tier list evidence">
-          <h2>Ranking Evidence</h2>
-          <div className="detail-panels">
-            {tierListSnapshots.map((snapshot) => (
-              <InfoPanel key={snapshot.id} title={snapshot.label} rows={[
-                ["Status", snapshot.status],
-                ["Updated", snapshot.updated],
-                ["Context", snapshot.context],
-                ["Evidence", snapshot.evidence],
-                ["Next check", snapshot.nextCheck],
-              ]} />
-            ))}
+      <SectionTitle icon={<Sparkles />} kicker="Choose by job and form" title={topic.title} as="h1" />
+      <p className="section-copy">{topic.intro}</p>
+      <p className="small">Official-source comparison reviewed {choiceReviewDate}. Candidate order is not a strength ranking.</p>
+      <div className="detail-panels">{topic.points.map(([title, text]) => <InfoPanel key={title} title={title} rows={[["How to use it", text]]} />)}</div>
+      <div className="tool-actions"><a className="secondary-action" href={comparisonPath} onClick={event => navigate(event, comparisonPath)}>Compare first {Math.min(4, picks.length)} candidates <ChevronRight size={16} /></a><a className="text-link" href="/team-builder/" onClick={event => navigate(event, "/team-builder/")}>Build a party shortlist <ChevronRight size={16} /></a></div>
+      <h2>{picks.length} reviewed candidates{["best-starter-aniimo", "aniimo-tier-list"].includes(topic.slug) ? " to illustrate different jobs" : " in this category"}</h2>
+      <p className="section-copy">This covers the site’s reviewed records, not the full official roster. Read each form’s skill conditions; matching a role does not prove the same effect or accessibility.</p>
+      <div className="aniimo-grid">{picks.map(item => (
+        <article className="aniimo-card" key={item.id}>
+          <CreatureImage item={item} />
+          <div><div className="card-heading"><h3>{item.name}</h3><StatusBadge status={item.status} /></div>
+            <p><strong>{item.sourceForm} form · {item.element} · {item.role}</strong></p>
+            <p>Listed habitats: {item.habitats?.join(", ") || "No habitat listed on the reviewed page"}.</p>
+            <p>{item.ability}</p>
+            <details><summary>Read {item.skills.length} displayed skills</summary>{item.skills.map(([name, text]) => <p key={name}><strong>{name}:</strong> {text}</p>)}</details>
+            <a className="text-link" href={aniimoPath(item)} onClick={event => navigate(event, aniimoPath(item))}>View form guide <ChevronRight size={16} /></a>
+            <p><a className="text-link" href={item.source} target="_blank" rel="noreferrer">Official {item.sourceForm}-form source</a></p>
           </div>
-        </section>
-      )}
-      <div className="aniimo-grid">
-        {picks.map((item) => (
-          <article className="aniimo-card" key={item.id}>
-            <CreatureImage item={item} />
-            <div>
-              <div className="card-heading">
-                <h3>{item.name}</h3>
-                <StatusBadge status={item.status} />
-              </div>
-              <p>{item.use}</p>
-              <a className="text-link" href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}>
-                View Aniimo guide <ChevronRight size={16} />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <FaqBlock items={[
-        ["Is this a final Aniimo tier list?", "No. This is a source-labeled watchlist until current testing confirms balance, availability and team value."],
-        ["How are picks chosen?", "Picks use confirmed public entries, role labels, element labels, evolution lines and source status."],
-      ]} />
+        </article>
+      ))}</div>
+      <LinkGroup title="Sources and related guides" items={topic.links.map(([label, href]) => [label, href, ""])} navigate={navigate} />
+      <FaqBlock items={topic.faq} />
     </section>
   );
 }
@@ -2355,52 +2337,15 @@ function LinkGroup({ title, items, navigate }) {
 }
 
 export function BestAniimoPage({ navigate }) {
-  const picks = [
-    ...aniimo.filter((item) => item.status === "Confirmed" && item.role === "DPS").slice(0, 4),
-    ...aniimo.filter((item) => item.status === "Confirmed" && item.role === "Support").slice(0, 4),
-  ].slice(0, 8);
-
-  return (
-    <section className="section sources-band">
-      <SectionTitle icon={<Sparkles />} kicker="Guide" title="Best Aniimo Watchlist" />
-      <p className="section-copy">
-        This source-labeled list focuses on confirmed public entries that are useful for planning:
-        damage roles, support utility, region coverage and clear official descriptions.
-        It is not a final tier list because launch balance, exact abilities and team data
-        still need in-game verification.
-      </p>
-      <div className="aniimo-grid">
-        {picks.map((item) => (
-          <article className="aniimo-card" key={item.id}>
-            <CreatureImage item={item} />
-            <div>
-              <div className="card-heading">
-                <h3>{item.name}</h3>
-                <StatusBadge status={item.status} />
-              </div>
-              <p>{item.use}</p>
-              <dl>
-                <dt>Region</dt>
-                <dd>{item.region}</dd>
-                <dt>Element</dt>
-                <dd>{item.element}</dd>
-                <dt>Role</dt>
-                <dd>{item.role}</dd>
-              </dl>
-              <a className="text-link" href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}>
-                View Aniimo guide <ChevronRight size={16} />
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <SeoGuideBlock items={[
-        { title: "How this list is chosen", body: "The list prioritizes official entries that already have confirmed roles, elements, descriptions and useful internal links. It remains a watchlist, not a final competitive ranking." },
-        { title: "What still needs evidence", body: "Add dated combat performance, Twine utility, route access, team synergy and early-game availability only after current-client testing." },
-        { title: "Best next step", body: "Use this page to jump into detail pages, then compare same-role and same-region Aniimo before deciding what to play or track." },
-      ]} />
-    </section>
-  );
+  return <section className="section sources-band">
+    <SectionTitle icon={<Sparkles />} kicker="Choose the missing job" title={choiceHub.title} as="h1" />
+    <p className="section-copy">{choiceHub.intro}</p>
+    <p className="small">Official-source decision guides reviewed {choiceReviewDate}.</p>
+    <div className="detail-panels">{choiceHub.points.map(([title,text]) => <InfoPanel key={title} title={title} rows={[["What to check",text]]} />)}</div>
+    <LinkGroup title="Choose a comparison guide" items={choiceTopics.map(topic => [topic.title,choiceTopicPath(topic),topic.description])} navigate={navigate} />
+    <LinkGroup title="Understand the skill conditions" items={[["Healing versus REGEN", "/guides/aniimo-healing-vs-regen/", "HP, shields and energy need different checks."],["BREAK and control", "/guides/aniimo-break-and-control/", "Stacks, sleep and tunneling limits."],["Compare forms", "/compare/aniimo/", "Put up to four reviewed forms side by side."],["Party shortlist", "/team-builder/", "Save and share the forms you want to try."]]} navigate={navigate} />
+    <FaqBlock items={choiceHub.faq} />
+  </section>;
 }
 
 export function PlatformPage({ type }) {

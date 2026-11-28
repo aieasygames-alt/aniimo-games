@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { canonicalUrl, fullSitemapRoutes, localizedTopicPath, resolveRoute, sitemapRoutes } from "../src/lib/routes.js";
-import { localizedTopics } from "../data/content.js";
+import { localizedTopics, choiceTopics } from "../data/content.js";
 
 const planPath = "CONTENT_EXPANSION_PLAN.md";
 const issues = [];
@@ -54,6 +54,13 @@ if (!existsSync(planPath)) {
 
   if (!plan.includes("Success criteria")) {
     issues.push("Expansion plan is missing success criteria.");
+  }
+}
+
+// Choice pages must show the evidence boundary in visible copy, not just metadata.
+for (const topic of choiceTopics) {
+  if (!topic.checked || !topic.points?.length || !topic.links?.length || !topic.faq?.some(([,answer]) => /no tested universal best/.test(answer))) {
+    issues.push(`Choice page needs dated conditions, sources and an explicit ranking boundary: ${topic.slug}`);
   }
 }
 

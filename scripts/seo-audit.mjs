@@ -120,8 +120,9 @@ for (const route of expectedDiscoverableRoutes) {
 
   for (const href of [...html.matchAll(/\shref="([^"]+)"/g)].map((match) => match[1])) {
     if (href.startsWith("/") && !href.startsWith("//") && !href.includes("#")) {
-      const target = href === "/" ? "dist/index.html" : `dist${href.replace(/\/$/, "")}/index.html`;
-      if (!existsSync(target) && !href.includes(".")) issues.push(`Broken internal link in ${htmlPath}: ${href}`);
+      const pathname = href.split("?")[0];
+      const target = pathname === "/" ? "dist/index.html" : `dist${pathname.replace(/\/$/, "")}/index.html`;
+      if (!existsSync(target) && !pathname.includes(".")) issues.push(`Broken internal link in ${htmlPath}: ${href}`);
     }
   }
 

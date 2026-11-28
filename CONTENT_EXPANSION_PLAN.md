@@ -197,7 +197,7 @@ Success criteria:
 | Aniimo locations | Database | Location browsing | Reviewed form habitats and dated events; coordinates unverified | V3 |
 | Aniimo elements | Database | Taxonomy browsing | Current database | V3 |
 | Aniimo roles | Database | Taxonomy browsing | Current database | V3 |
-| Best starter Aniimo | Database | Choice planning | Watchlist | V3 |
+| Best starter Aniimo | Database | Form and role selection; no tested ranking | Reviewed official skills, conditional advice | V3 |
 | Aniimo gameplay | Mechanics | Game understanding | Confirmed public systems | V4 |
 | Aniimo combat | Mechanics | Game understanding | Form-specific skills and published mode rules; no tested rankings | V4 |
 | Can you play Aniimo solo? | Mechanics | Play style | October 27 solo Interlink and Aniimo Go rules; other modes separate | V4 |

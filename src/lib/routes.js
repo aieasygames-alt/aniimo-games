@@ -1,3 +1,4 @@
+import { choiceHub } from "../../data/content/choice-guides.js";
 import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, siteLastUpdated, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
 
 export const siteUrl = "https://aniimo.games";
@@ -42,9 +43,9 @@ export const staticRoutes = [
   { path: "/media/", label: "Media", title: "Aniimo Images, Screenshots & Media Gallery", description: "Browse Aniimo.games media assets, official-style banners, region art and image source notes." },
   { path: "/troubleshooting/", label: "Troubleshooting", title: "Aniimo Download & Store Availability Troubleshooting", description: "Fix Aniimo download, storefront visibility, login, region and reward-claim questions using official paths." },
   { path: "/source-archive/", label: "Source Archive", title: "Aniimo Source Archive", description: "Track official Aniimo sources, storefront links, checked dates and which pages each source supports." },
-  { path: "/best-aniimo/", label: "Best Aniimo", title: "Best Aniimo Watchlist | Aniimo Wiki", description: "Review source-labeled Aniimo picks by role, element, region coverage and current evidence status; this is not a final tier list." },
-  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare Aniimo by element, role, stage, region, evolution, abilities and source status." },
-  { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a six-slot Aniimo team while checking element coverage, role coverage, regions, stages and public data status." },
+  { path: "/best-aniimo/", label: "Best Aniimo", title: choiceHub.title, description: choiceHub.description },
+  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." },
+  { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." },
   { path: "/collection-tracker/", label: "Collection Tracker", title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." },
   { path: "/platforms/steam/", label: "Steam", title: "Aniimo Steam Download Guide", description: "Open the official Aniimo Steam page, check PC requirements and use safe download guidance." },
   { path: "/platforms/mobile/", label: "Mobile", title: "Aniimo Mobile Download: iOS, Android & Availability", description: "Check Aniimo mobile availability by country, official App Store and Google Play links, device guidance and safe install paths." },
@@ -106,6 +107,13 @@ export function isNoindexRoute(path) {
 export function normalizePath(path) {
   if (!path || path === "/") return "/";
   return path.endsWith("/") ? path : `${path}/`;
+}
+
+// Keep route lookup separate from the query that carries a saved tool selection.
+export function navigationTarget(href) {
+  const url = new URL(href, siteUrl);
+  const path = normalizePath(url.pathname);
+  return { path, href: `${path}${url.search}${url.hash}` };
 }
 
 export function aniimoPath(item) {
@@ -250,8 +258,8 @@ export function resolveRoute(path) {
       freshnessPage: target,
     };
   }
-  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare Aniimo by element, role, stage, region, evolution, abilities and source status." };
-  if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a six-slot Aniimo team while checking element coverage, role coverage, regions, stages and public data status." };
+  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." };
+  if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." };
   if (normalized === "/collection-tracker/") return { type: "collection-tracker", path: normalized, title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." };
   if (normalized === "/weekly-plan/") return { type: "weekly-plan", path: normalized, title: "Aniimo Weekly Plan: Current Events & Repeatable Activities", description: "Plan a useful Aniimo week using current event status, known repeatable activities, eligibility checks and official source links." };
   const aniimoMatch = normalized.match(/^\/aniimo\/([^/]+)\//);
@@ -521,6 +529,7 @@ export function prerenderRoutes() {
 }
 
 export function pageFaqsForRoute(routeInfo) {
+  if (routeInfo.path === "/best-aniimo/") return choiceHub.faq;
   const topic = topicForRoute(routeInfo);
   if (topic?.faq) return topic.faq;
   if (routeInfo.newsTopic) return [];

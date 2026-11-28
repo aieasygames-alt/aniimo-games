@@ -9,6 +9,7 @@ import {
   findRegionBySlug,
   navRoutes,
   normalizePath,
+  navigationTarget,
   resolveRoute,
 } from "./lib/routes.js";
 import { applySeo } from "./seo/runtime.js";
@@ -110,9 +111,9 @@ function App() {
   function navigate(event, href) {
     if (!href.startsWith("/")) return;
     event.preventDefault();
-    const nextPath = normalizePath(href);
-    window.history.pushState({}, "", nextPath);
-    setPath(nextPath);
+    const target = navigationTarget(href);
+    window.history.pushState({}, "", target.href);
+    setPath(target.path);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

@@ -10,10 +10,10 @@ export const detailPlayerGuides = {
       ["Find the right habitat", "The Basic-form Wiki lists Crescent Bay. Start there, then check the live Aniilog for encounter conditions; no exact coordinate, bait or time window was established."],
       ["Swimming and mobility", "Pathfinding is Swim Lv. 1. Bubble Drift is a separate mobility skill that creates a large floating bubble. Neither field supplies a travel-speed ranking."],
       ["Build Bubble Energy", "The trait adds 1 Bubble Energy every 4 seconds after entering battle and 3 when each skill damages a target. At 10, Energy Full enhances the next skill."],
-      ["Choose the next support skill", "Ripples of Floating Duckweed costs 15 EP and creates a movable healing area: 12% of caster max HP, enhanced to 24% by Energy Full. Baa Bubble Wave costs 20 EP, has 50 Power and grants a 10-second shield of 7% max HP, enhanced to 14%. Practical reading: watch the energy state before choosing healing or shielding; this is not a tested rotation."],
+      ["Choose the next support skill", "Ripples of Floating Duckweed costs 15 EP and creates a movable healing area: 12% of caster max HP, enhanced to 24% for Grass-type Aniimo in Energy Full. Baa Bubble Wave costs 20 EP, has 50 Power and grants a 10-second shield of 7% max HP, enhanced to 14%. Practical reading: watch the energy state before choosing healing or shielding; this is not a tested rotation."],
     ],
     sources: [["Official Bubbeep Basic form", "https://wiki.aniimo.com/item/009/basic-form/300301"]],
-    faq: [["Can Bubbeep swim?", "Yes. Its reviewed Basic-form page lists Swim Lv. 1 and separately lists Bubble Drift mobility. No fastest-swimmer ranking is established."], ["How does Bubbeep Energy Full work?", "Bubble Energy reaches Energy Full at 10; the next skill is enhanced. The displayed heal changes from 12% to 24% max HP, or the wave shield from 7% to 14% max HP, depending on the skill used."]],
+    faq: [["Can Bubbeep swim?", "Yes. Its reviewed Basic-form page lists Swim Lv. 1 and separately lists Bubble Drift mobility. No fastest-swimmer ranking is established."], ["How does Bubbeep Energy Full work?", "Bubble Energy reaches Energy Full at 10; the next skill is enhanced. The displayed heal changes from 12% to 24% caster max HP for Grass-type Aniimo in Energy Full, or the wave shield from 7% to 14% max HP, depending on the skill used."]],
   },
   coraliz: {
     title: "Coraliz Basic vs Rainfall: typing and energy recovery",

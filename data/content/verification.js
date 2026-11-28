@@ -158,17 +158,12 @@ export const liveIssueRegistry = [
   },
 ];
 
-export const tierListSnapshots = [
-  {
-    id: "pre-launch-watchlist",
-    label: "Live-data watchlist",
-    status: "Watchlist",
-    updated: gscObservationDate,
-    context: "No complete balance, ability values, team synergy or progression data has been verified here yet.",
-    evidence: "Official Aniimo names, public roles, elements, stages, descriptions, and release materials.",
-    nextCheck: "Replace this snapshot with dated PVE, PVP, support and early-game notes after direct current-client testing.",
-  },
-];
+export const tierListSnapshots = [{
+ id: "role-form-comparison", label: "Official-source role comparison", status: "Watchlist", updated: "2026-11-28",
+ context: "Reviewed form-specific skills support selection by job; no current-client performance ranking was tested.",
+ evidence: "Exact form, elements, role, listed habitat, trait and displayed skill conditions from linked official Wiki pages.",
+ nextCheck: "A future strength ranking needs reproducible mode, build, loadout and encounter comparisons.",
+}];
 
 export const searchIntentStatus = {
   "aniimo-discord": { statusId: "discord", action: "Verify invite from the official website before publishing it as official." },

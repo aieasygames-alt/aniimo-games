@@ -1,4 +1,4 @@
-import { launchPriorityPages, launchStatusEntries, tierListSnapshots, gscLatestObservations, platformUnlockQueue, sourceLastChecked, siteLastUpdated } from "../data/content.js";
+import { launchPriorityPages, launchStatusEntries, tierListSnapshots, platformUnlockQueue, sourceLastChecked, siteLastUpdated } from "../data/content.js";
 import { indexingCandidateSections } from "./indexing-candidate-rules.mjs";
 
 const issues = [];
@@ -23,7 +23,7 @@ for (const item of platformUnlockQueue) {
 }
 
 for (const snapshot of tierListSnapshots) {
-  if (snapshot.updated !== gscLatestObservations.date) issues.push(`Tier snapshot ${snapshot.id} is stale: ${snapshot.updated}.`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.updated) || snapshot.updated < sourceLastChecked || snapshot.updated > siteLastUpdated) issues.push(`Tier snapshot ${snapshot.id} is stale: ${snapshot.updated}.`);
 }
 
 const priorityUrls = indexingCandidateSections().urls;

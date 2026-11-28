@@ -1,3 +1,4 @@
+import { reviewedChoiceTopics, decisionGuideTopics } from "./choice-guides.js";
 import { explorationGuideTopics, applyExplorationGuideReview } from "./exploration-guides.js";
 import { applySystemGuideReview } from "./system-guides.js";
 import { applyPlayerTopicReview } from "./player-guides.js";
@@ -607,14 +608,7 @@ export const newsTopics = [
     ] },
 ]);
 
-export const choiceTopics = [
-  ["best-starter-aniimo", "Best Starter Aniimo to Track", "A pre-launch watchlist for early Aniimo choices, written without final tier-list claims."],
-  ["best-fire-aniimo", "Best Fire Aniimo to Track", "Compare confirmed Fire Aniimo for pre-launch planning by role, stage and evolution line."],
-  ["best-support-aniimo", "Best Support Aniimo to Track", "Compare confirmed Support Aniimo before launch by utility, region and source status."],
-  ["best-dps-aniimo", "Best DPS Aniimo to Track", "Compare confirmed DPS Aniimo before launch by element, evolution line and source status."],
-  ["best-healer-aniimo", "Best Healer Aniimo to Track", "Compare Heal-tagged Aniimo before launch by recovery role, element and route notes."],
-  ["aniimo-tier-list", "Aniimo Tier List Watchlist", "A cautious pre-launch tier-list watchlist that explains provisional ordering before live testing exists."],
-].map(([slug, title, description]) => ({ slug, title, description }));
+export const choiceTopics = reviewedChoiceTopics;
 
 export const officialPitchTopics = [
   {
@@ -690,7 +684,7 @@ export const officialPitchTopics = [
       ["How do I activate Park Buffs?", "Check the buff panel in your current client for unlock conditions, ingredients and active-effect indicators. Exact recipes and stacking rules are not verified here; crafting alone should not be assumed to activate an effect."],
     ],
   },
-].concat(novemberGuideTopics, explorationGuideTopics);
+].concat(novemberGuideTopics, explorationGuideTopics, decisionGuideTopics);
 
 export const socialIntentTopics = [
   {
