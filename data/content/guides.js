@@ -46,11 +46,11 @@ export const mechanics = [
 ].map(([title, text]) => ({ title, text, source: officialLinks.googlePlay }));
 
 export const mapGuide = [
-  ["Region coverage", "All six public world regions have official artwork, a route guide and a linked community-map entrance for planning."],
-  ["Map size searches", "Aniimo.games tracks map-size intent through the six public regions, visible region art and launch verification queues. Exact world scale, border size and travel-time measurements should be added only after official or in-game confirmation."],
-  ["Encounter routing", "Each region links to representative Aniimo, a usable route-planning map and source-labeled location notes; exact spawns remain separate until verified."],
-  ["Verification pass", "After launch, update each area with coordinates, weather windows, time-of-day notes and traversal requirements."],
-  ["Internal linking", "Region pages link back into Aniimo details so search visitors can move between map, evolution and database pages."],
+  ["Coverage and island access", "Six regional tools are linked below; they are not a complete count of the game world. Whisperwake Isles has Crescent Bay, Rosy Mirelands, Wildwater Gorge and Cloudreach Falls, with a separate source-linked entry guide."],
+  ["Choose a precise target", "Match the Aniimo name and form to its reviewed habitat record before opening a community pin. Basic, Rainfall and Prismana records can have different acquisition conditions."],
+  ["Energy and event spawns", "If Prismana Flow triggers while visiting another world, return to your own world and check its map. Timed Vein Abundance appearances follow their own phase, region and server clock."],
+  ["Missing map indicators", "November 12 lists fixes for some Lumin Marking completion indicators and Pathfinder Challenge marker counts. November 26 prevents placing Mark Sharing markers within Bloom range; this is not proof that the Bloom is missing."],
+  ["World size", "No complete measured world area is verified here. A count of site region pages, community pins or map layers cannot establish a square-kilometer measurement."],
 ];
 
 export const seoGuides = {
@@ -117,25 +117,21 @@ export const seoGuides = {
   ],
   map: [
     {
-      title: "How the Aniimo map guide works",
-      body:
-        "The Aniimo map guide organizes the currently modeled regions into search-friendly route pages. Each region page connects official scenery, representative Aniimo, mechanics and verification notes. Season 1 Part 2 also adds Whisperwake Isles and four new areas; those routes remain a separate verification queue until names, access conditions and in-game markers are confirmed locally.",
+      title: "Choose habitat, event or challenge",
+      body: "For an Aniimo catch, choose the exact form and its reviewed habitat. For a timed target, check the event phase and server clock. For a challenge, distinguish Challenge from the harder Rematch marker. These are different route decisions."
     },
     {
-      title: "What can change after launch?",
-      body:
-        "Exact spawn points, time windows, weather requirements and traversal locks should be verified after players can test the live game. The current map avoids pretending that preview footage is a final coordinate table. Instead, it separates confirmed region names and public mechanics from launch-day route details that still need in-game confirmation.",
+      title: "Whisperwake Isles access",
+      body: "The November 26 notice requires Level 50, Wayfarer III and completion of A New Journey. Its four areas are Crescent Bay, Rosy Mirelands, Wildwater Gorge and Cloudreach Falls. The six community-map links below cover the regional tools already modeled on this site, not the whole world."
     },
     {
-      title: "How big is the Aniimo map?",
-      body:
-        "Aniimo.games does not list a final square-kilometer map size yet because official sources have not published a complete measured world scale. The map guide currently tracks six modeled region pages, while Whisperwake Isles is tracked as a new Season 1 Part 2 exploration area pending route verification. Add travel-time checks, border screenshots, route screenshots and region-to-region path notes before making exact map-size claims.",
+      title: "Use community markers carefully",
+      body: "Start with one target layer and a return point, then compare the marker with your current client. A reviewed habitat establishes an area, not exact coordinates, weather, time or variant availability. Community map contents can change independently of this guide."
     },
     {
-      title: "Best next map upgrades",
-      body:
-        "After launch, the strongest map upgrades will be coordinates, route screenshots, weather filters, time-of-day filters, required Twine abilities and internal links from every region to related Aniimo pages. That structure helps both players and search crawlers understand the relationship between locations, elements, roles and evolution lines.",
-    },
+      title: "If a marker looks missing",
+      body: "Return to your own world to inspect a Prismana Flow spawn triggered while visiting someone else. For challenge-count or Lumin Amber completion mismatches, update the client and compare the specific November 12 fix. Mark Sharing placement near Blooms is restricted by the November 26 update."
+    }
   ],
 };
 
@@ -157,8 +153,8 @@ export const editorialGuides = {
   ],
   wiki: [
     ["Aniimo index", "The database retains 90 site entries: 85 matched official Wiki records and five unresolved legacy identities, reviewed November 27, 2026. It is a subset of the current official index; stages and capture requirements remain unverified."],
-    ["Map index", "Six modeled world regions are connected to guide pages with official artwork and representative Aniimo. Whisperwake Isles is tracked separately until its new routes are verified."],
-    ["Maintenance", "New official Wiki and site updates should flow into the changelog before pages are refreshed."],
+    ["Map index", "Six regional tools link reviewed creature habitats with community maps. Whisperwake Isles entry requirements and four area names are covered in the linked island guide; exact catch coordinates remain unverified."],
+    ["Choose the right record", "Open the exact form and source before planning a catch. A region association is useful evidence, but it does not establish a guaranteed spawn or a form unlock."],
   ],
 };
 
@@ -174,7 +170,7 @@ export const faqs = {
     ["Are elements and roles official?", "Matched entries use the element and role on a specific official Wiki form page. Stages remain unverified. Five unmatched legacy names retain Unknown classification."],
   ],
   map: [
-    ["How big is the Aniimo map?", "A final measured Aniimo world size is not confirmed here yet. Aniimo.games currently tracks six modeled region pages and a separate Whisperwake Isles verification queue; measurements will be added only after official or reproducible evidence is available."],
+    ["How big is the Aniimo map?", "A final measured Aniimo world size is not confirmed here yet. Aniimo.games currently tracks six modeled region pages and a separate Whisperwake Isles access guide; measurements will be added only after official or reproducible evidence is available."],
     ["Where can I find Aniimo locations?", "Search by region or creature name, then open the linked region guide and community map for current source-labeled location notes. Exact spawn coordinates, weather and time conditions need verification in the live game."],
   ],
   codes: [

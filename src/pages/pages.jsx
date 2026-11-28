@@ -389,13 +389,13 @@ export function MapPage({ compact, navigate }) {
   });
   return (
         <section id="map" className="section">
-          <SectionTitle icon={<Compass />} kicker="World" title="Map & Region Guides" />
+          <SectionTitle icon={<Compass />} kicker="World" title="Map & Region Guides" as={compact ? "h2" : "h1"} />
           {!compact && <SeoGuideBlock items={seoGuides.map} />}
           {!compact && (
             <InfoPanel title="Map Size Status" rows={[
               ["Current map-size answer", "No final measured world size is confirmed on Aniimo.games yet."],
-              ["Public region count", `${regions.length} regions with official artwork are tracked.`],
-              ["Next verification", "Add travel-time, border and route screenshots after launch before publishing exact size claims."],
+              ["Site coverage", `${regions.length} regional tools; this is not a complete world-region count.`],
+              ["Island access", "Whisperwake Isles entry: Level 50, Wayfarer III and A New Journey, per the November 26 notice."],
             ]} />
           )}
           {!compact && <HabitatGuide navigate={navigate} />}
@@ -403,10 +403,10 @@ export function MapPage({ compact, navigate }) {
           {!compact && <FreshnessNotice subject="Map routes" checked={sourceLastChecked} sourceType="official region material and live-client verification policy" message="External map markers are route-planning aids; weather, time and exact spawn details remain unconfirmed until reproduced in the current client." />}
           {!compact && <div className="map-toolbar"><label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search regions, Aniimo or mechanics" /></label><Select label="Region" value={regionFilter} onChange={setRegionFilter} options={["All", ...regions.map((item) => item.name)]} /><button type="button" className="secondary-action" onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/map/?q=${encodeURIComponent(query)}&region=${encodeURIComponent(regionFilter)}`)}><Copy size={16} /> Copy map link</button></div>}
           {!compact && <p className="section-copy map-answer">Find an Aniimo location by opening one of the {regions.length} regional map tools below. A final measured world size is not confirmed yet, and exact spawn routes stay source-labeled until verified.</p>}
-          {!compact && <section className="action-priority" aria-label="High-intent region routes"><div><span className="eyebrow">Most searched routes</span><h2>Start with the region players are already looking for.</h2><p>Choose a target, then open a dedicated route guide before loading a full marker layer.</p></div><div className="hero-actions">{["sea-of-flowers", "forest-of-falling-stars", "blitzwood"].map((id) => { const region = regions.find((item) => item.id === id); return region ? <a className="secondary-action" key={id} href={regionPath(region)} onClick={(event) => navigate(event, regionPath(region))}><Map size={16} /> {region.name}</a> : null; })}</div></section>}
+          {!compact && <section className="action-priority" aria-label="Choose a regional route"><div><span className="eyebrow">Choose a region</span><h2>Pick a region, then choose a target.</h2><p>Choose a target, then open a dedicated route guide before loading a full marker layer.</p></div><div className="hero-actions">{["sea-of-flowers", "forest-of-falling-stars", "blitzwood"].map((id) => { const region = regions.find((item) => item.id === id); return region ? <a className="secondary-action" key={id} href={regionPath(region)} onClick={(event) => navigate(event, regionPath(region))}><Map size={16} /> {region.name}</a> : null; })}</div></section>}
           {!compact && <InfoPanel title="Map and Location Answer" rows={[["Find a region", "Search the map by region, Aniimo name or mechanic, then open the region guide."], ["Find a creature", "Region pages connect Celestis, Eko, Sherro and other listed Aniimo to current source-labeled location notes."], ["Exact spawns", "Coordinates, weather and time conditions stay unconfirmed until supported by official or reproducible evidence."]]} />}
           {!compact && <section className="map-tool-summary" aria-label="Community map availability"><div><span className="eyebrow">Route tools</span><h2>{mappedRegions.length} regions have a usable community map</h2><p>Open these planning tools for markers and route building, then use the live game to verify final encounters.</p></div><div>{mappedRegions.map((item) => <a className="secondary-action" key={item.id} href={item.map.mapUrl} target="_blank" rel="noreferrer"><Map size={16} /> {item.name}</a>)}</div></section>}
-          {!compact && <LinkGroup title="Map Search Answers" items={[["Map Size", "/map/", "See the current measured-size status and public region count."], ["Aniimo Locations", "/topics/aniimo-locations/", "Find the verification plan for creature spawn routes."], ["Evolution List", "/topics/aniimo-evolution-list/", "Browse creature forms and evolution coverage."]]} navigate={navigate} />}
+          {!compact && <LinkGroup title="Map and Activity Guides" items={[["Whisperwake entry", "/guides/whisperwake-isles-unlock/", "Check level, title and story requirements."], ["Prismatic Energy", "/guides/aniimo-prismatic-energy/", "Check whose world receives Energy and where spawns appear."], ["Pathfinder Challenge", "/guides/aniimo-pathfinder-challenge/", "Distinguish Rematch markers and rewardless repeats."], ["Aniimo Locations", "/topics/aniimo-locations/", "Check exact forms, reviewed habitats and timed appearances."], ["Evolution List", "/topics/aniimo-evolution-list/", "Browse creature forms and evolution coverage."]]} navigate={navigate} />}
           <div className="region-grid">
             {filteredRegions.map((item) => (
               <article className="region-card" key={item.id}>
@@ -431,8 +431,9 @@ export function MapPage({ compact, navigate }) {
               ))}
             </div>
           )}
+          {!compact && <LinkGroup title="Map update sources" items={[["November 12 marker fixes", "https://www.aniimo.com/newslist/detail/100298", "Published November 9; reviewed November 28."], ["November 26 access and interface changes", "https://www.aniimo.com/newslist/detail/100312", "Published November 23; reviewed November 28."]]} navigate={navigate} />}
           {!compact && <FaqBlock items={faqs.map} />}
-          {!compact && <EditorialBlock title="Map Maintenance Notes" items={editorialGuides.wiki} />}
+          {!compact && <EditorialBlock title="Reading the map records" items={editorialGuides.wiki} />}
         </section>
   );
 }
@@ -1494,7 +1495,7 @@ export function GuideHubPage({ navigate }) {
 
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<BookOpen />} kicker="Guides" title="Aniimo Guides Hub" />
+      <SectionTitle icon={<BookOpen />} kicker="Guides" title="Aniimo Guides Hub" as="h1" />
       <p className="section-copy">
         Start here for Aniimo beginner systems, official feature explanations,
         mechanic deep dives and recurring glossary terms.
@@ -1847,6 +1848,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       </>}
       {!isSupport && !playerWorkflow && <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />}
       <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>{playerWorkflow ? "Dated rules and practical advice are labeled in the guide." : "Facts and community leads are kept separate."}</span></div>
+      {playerWorkflow && <p className="small">Source review: {topic.checked}. This guide interprets the linked published rules; gameplay has not been independently tested.</p>}
       {!isSupport && !playerWorkflow && statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
       {!isSupport && !playerWorkflow && intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "is-aniimo-on-switch" && <InfoPanel title="Nintendo Switch Status" rows={[["Current answer", "Aniimo.games does not treat Nintendo Switch or Switch 2 as confirmed without an official store listing or platform announcement."], ["Confirmed paths", "Current tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."], ["Next check", `Review official Aniimo news and the source archive. Last site review: ${sourceLastChecked}.`], ["Avoid confusion", "A search result, community post or compatibility question is not evidence of a confirmed Switch release."]]}/>}
@@ -2263,15 +2265,15 @@ export function LocationTopicPage({ region, navigate }) {
 
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<Map />} kicker="Locations" title={`${region.name} Aniimo Location Guide`} />
+      <SectionTitle icon={<Map />} kicker="Locations" title={`${region.name} Aniimo Location Guide`} as="h1" />
       <p className="section-copy">
-        Track {region.name} encounters, route notes and spawn verification tasks without
-        publishing exact coordinates before live-game checks are available.
+        Choose a source-listed {region.name} Aniimo and form, then use the map to plan a visit.
+        A habitat record identifies an area; it does not guarantee a particular pin is active.
       </p>
       <RegionImage region={region} />
       <div className="detail-panels">
         <InfoPanel title="Region Focus" rows={[["Theme", region.theme], ["Mechanics", region.mechanics.join(", ")], ["Status", region.status]]} />
-        <InfoPanel title="Verification Queue" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
+        <InfoPanel title="Before travelling" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
       </div>
       <section className="section compact-section" aria-label={`${region.name} route starting steps`}><SectionTitle icon={<Compass />} kicker="Start here" title={`Get a useful ${region.name} route in three steps`} />{region.map?.searchIntent && <p className="section-copy">{region.map.searchIntent}</p>}<div className="guide-columns">{startHere.map((step, index) => <GuideItem key={step} title={`Step ${index + 1}`} text={step} />)}</div></section>
       {region.map && <section className="location-map-link" aria-label={`${region.name} map link`}><div><span className="eyebrow">Plan the route</span><h2>Open the {region.name} community map</h2><p>{region.map.mapSummary}</p></div><a className="primary-action" href={region.map.mapUrl} target="_blank" rel="noreferrer"><Map size={18} /> Open map</a><p className="small">External community markers are planning aids. Confirm the encounter in the live game before treating a marker as permanent.</p></section>}
@@ -2770,12 +2772,12 @@ export function RegionDetail({ region, navigate }) {
         </div>
       </div>
       <div className="detail-panels">
-        <FieldNotes path={regionPath(region)} />
+        <InfoPanel title="Choose the next check" rows={[["Habitat", "Match the creature and exact form before using a map pin."], ["Timed target", "Check the event phase and server clock separately."], ["Source review", region.checked]]} />
         <InfoPanel title="Known Aniimo" rows={region.aniimo.map((name) => ["Encounter", name])} />
         <EvidenceCard conclusion={`${region.name} has ${region.aniimo.length} listed Aniimo associations`} status={region.status} source={region.source} checked={region.checked || sourceLastChecked} next="Open an Aniimo detail page; exact coordinates and encounter conditions remain unconfirmed." />
         <InfoPanel title="Location Answer" rows={[["Current region association", `${region.aniimo.join(", ")} are currently listed for ${region.name}.`], ["What this means", "This is a source-labeled region association, not an exact coordinate or guaranteed encounter condition."], ["Next step", "Open an Aniimo detail page for its role, forms and current location notes."]]} />
-        <InfoPanel title="Route Notes" rows={[["Exploration", region.theme], ["Mechanics", region.mechanics.join(", ")], ["Data status", statuses[region.status]], ["Last updated", siteLastUpdated]]} />
-        <InfoPanel title="Launch Checklist" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
+        <InfoPanel title="Route Notes" rows={[["Exploration", region.theme], ["Mechanics", region.mechanics.join(", ")], ["Data status", statuses[region.status]], ["Last source review", region.checked]]} />
+        <InfoPanel title="Before travelling" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
       </div>
       {region.map && <section className="community-map-callout" aria-label={`${region.name} community map`}>
         <div>
@@ -2790,8 +2792,8 @@ export function RegionDetail({ region, navigate }) {
         <p className="community-map-disclaimer">External community data can change. Aniimo.games does not copy or republish its map tiles or markers; confirm the final encounter in your live game.</p>
       </section>}
       <div className="detail-editorial">
-        <GuideItem title={`${region.name} guide plan`} text={region.guideNote} />
-        <GuideItem title="Verification priority" text={`After launch, add route screenshots, exact encounter notes and mechanic-specific checks for ${region.mechanics.join(", ")}.`} />
+        <GuideItem title={`${region.name} route method`} text={region.guideNote} />
+        <GuideItem title="If a marker looks wrong" text={<>Check the current layer, form and event phase first. The <a href="https://www.aniimo.com/newslist/detail/100298" target="_blank" rel="noreferrer">November 12 notice</a> fixes some Challenge counts and Lumin completion markers; <a href="https://www.aniimo.com/newslist/detail/100312" target="_blank" rel="noreferrer">November 26</a> restricts Mark Sharing placement within Bloom range. Route guidance reviewed {region.routeReviewed}.</>} />
         <GuideItem title="Source note" text={region.map ? `Official region material remains the primary source. The linked ${region.map.mapProvider} is an external planning tool; its specific markers should be confirmed in the live game before being treated as permanent route facts.` : "This page uses official region material first. Community route findings should be added only after they can be checked against the live game."} />
       </div>
       <div className="hero-actions section-actions">
@@ -2801,7 +2803,7 @@ export function RegionDetail({ region, navigate }) {
       <FaqBlock items={[
         [`Which Aniimo appear in ${region.name}?`, `Current listed encounters include ${region.aniimo.join(", ")}.`],
         [`Where are ${region.aniimo[0]} in Aniimo?`, `${region.aniimo[0]} is currently associated with ${region.name}. Exact spawn points and conditions need official or reproducible in-game verification.`],
-        [`Is the ${region.name} route confirmed?`, `This region is marked ${region.status}. Update it after official launch or in-game verification.`],
+        [`Is the ${region.name} route confirmed?`, `The listed habitats are sourced to reviewed Wiki records. Community pins, precise coordinates and encounter conditions need their own current evidence.`],
       ]} />
     </section>
   );

@@ -357,7 +357,7 @@ export function resolveRoute(path) {
         type: "location-topic",
         path: locationTopicPath(locationRegion),
         title: `${locationRegion.name} Aniimo Location Guide`,
-        description: `Track ${locationRegion.name} Aniimo locations, route checks, public region notes and post-launch spawn verification tasks.`,
+        description: `Choose a source-listed ${locationRegion.name} Aniimo and exact form, compare its habitat and plan a visit using the linked community map.`,
         locationRegion,
       };
     }

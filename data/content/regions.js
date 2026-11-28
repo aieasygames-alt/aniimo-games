@@ -19,7 +19,7 @@ const regionDetails = {
     mapProvider: "Aniimo Guide community map",
     mapSummary: "Use the map's region filter to show Sea of Flowers, then enable Aniimo, Eggs, Lumin Amber or travel layers based on your objective.",
     practicalNotes: ["Search the region first, then select an Aniimo in the map rail to reveal its recorded habitat zones.", "Check current-client conditions before relying on a creature marker; variant requirements were not established by the habitat review.", "Pin a transporter or Bloom before clearing nearby eggs and resource loops so return travel stays simple."],
-    searchIntent: "Search demand is concentrated around Sea of Flowers. Start with the region answer, then choose a concrete creature or resource target and use map layers as a route planner.",
+    searchIntent: "Choose a Sea of Flowers target from the reviewed habitat list, then filter the community map for that creature or collection objective.",
     startHere: ["Choose one objective: an Aniimo, egg, Lumin Amber or travel point.", "Open the Sea of Flowers filter and show only the matching layer.", "Pin a nearby transporter or Bloom before starting a collection loop."],
   },
   "forest-of-falling-stars": {
@@ -27,16 +27,16 @@ const regionDetails = {
     mapProvider: "Aniipedia community map",
     mapSummary: "The community map groups creature zones, teleporters, a Nomad Challenge, a dungeon, eggs and Lumin Amber for this region.",
     practicalNotes: ["Start from the region teleporter and set the map to the creature or resource layer you need.", "Use the creature filter for Stellarys; verify weather and variant requirements in the current client.", "Collect route objectives in one pass: nearby eggs, Lumin Amber, challenge, then creature habitat zones."],
-    searchIntent: "Players searching Forest of Falling Stars usually need a usable route, not a general description. Answer the region first, then give the next travel or collection decision.",
+    searchIntent: "Start with a reviewed Forest of Falling Stars habitat record, then choose a travel point and a single collection objective.",
     startHere: ["Start from the region teleporter and pick one layer: creature, egg, Lumin Amber or challenge.", "Check live weather before treating a Stellarys-related marker as available.", "Bundle nearby collection objectives into one return route before changing layers."],
   },
   "blitzwood": {
     mapUrl: "https://aniimo.cc/map?region=blitzwood",
     mapProvider: "Aniimo.cc community map",
     mapSummary: "Open the Blitzwood region filter and choose an Aniimo marker or resource layer; use the map as a route aid, then verify the encounter in your live client.",
-    practicalNotes: ["Filter to an individual Aniimo before traveling so markers are not buried under the full collection layer.", "Plan separate daylight and night checks for conditional encounters; do not assume one visit covers every spawn.", "Keep a nearby travel point selected before exploring the electric-woodland routes and returning to a resource loop."],
-    searchIntent: "Blitzwood already has strong search visibility, so the page should answer the first route decision immediately and avoid unsupported spawn coordinates.",
-    startHere: ["Pick a Wiki-listed target such as Bolty, Blazen, Sparki or Squashel.", "Use the Blitzwood filter and hide unrelated marker layers.", "Separate day and night checks, then verify the encounter in the live client."],
+    practicalNotes: ["Filter to an individual Aniimo before traveling so markers are not buried under the full collection layer.", "Check the selected form for explicit encounter conditions; do not infer a day or night requirement from the region theme.", "Keep a nearby travel point selected before exploring the electric-woodland routes and returning to a resource loop."],
+    searchIntent: "Choose a Wiki-listed Blitzwood creature and its exact form before opening a community marker. The habitat list does not establish an exact spawn time or coordinate.",
+    startHere: ["Pick a Wiki-listed target such as Bolty, Blazen, Sparki or Squashel.", "Use the Blitzwood filter and hide unrelated marker layers.", "Compare the selected form’s source and current encounter display before spending a limited catching item."],
   },
   "nimbus-fields": {
     mapUrl: "https://aniimoguide.com/interactive-map?region=nimbus+fields",
@@ -87,6 +87,8 @@ for (const region of regions) {
   region.wikiHabitat = region.id === "mistwoods" ? "The Mistwoods" : region.name;
   region.aniimo = reviewedAniimoData.filter((item) => item.habitats.includes(region.wikiHabitat)).map((item) => item.name);
   region.checked = "2026-11-27";
+  region.routeReviewed = "2026-11-28";
+  region.guideNote = `Choose an exact form from the ${region.name} habitat list, inspect its source and then open one matching community-map layer. Pick a nearby return point; a habitat association alone does not establish a guaranteed spawn.`;
   region.source = officialLinks.officialWiki;
   region.checklist = [
     `Check current encounter conditions for ${region.name} in the client.`,

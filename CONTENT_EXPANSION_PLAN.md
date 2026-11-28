@@ -199,13 +199,13 @@ Success criteria:
 | Aniimo roles | Database | Taxonomy browsing | Current database | V3 |
 | Best starter Aniimo | Database | Choice planning | Watchlist | V3 |
 | Aniimo gameplay | Mechanics | Game understanding | Confirmed public systems | V4 |
-| Aniimo combat | Mechanics | Game understanding | Watchlist | V4 |
+| Aniimo combat | Mechanics | Game understanding | Form-specific skills and published mode rules; no tested rankings | V4 |
 | Can you play Aniimo solo? | Mechanics | Play style | October 27 solo Interlink and Aniimo Go rules; other modes separate | V4 |
 | Aniimo Twine | Mechanics | Definition | Confirmed public system | V4 |
 | Aniimo Egg Heist | Mechanics | Mode explanation | Confirmed public system | V4 |
 | Aniimo Homeland | Mechanics | System explanation | Confirmed public system | V4 |
-| Aniimo first hour | Beginner | Launch onboarding | Watchlist | V4 |
-| Aniimo best settings | Beginner | Setup | Post-launch verification | V4 |
+| Aniimo first hour | Beginner | Current onboarding | Published account and November systems; suggested order, no speedrun claim | V4 |
+| Aniimo best settings | Beginner | Setup | Published mobile control and network paths; no tested numerical preset | V4 |
 | Aniimo vs Pokemon | Comparison | Genre comparison | Source-safe comparison | V5 |
 | Aniimo vs Palworld | Comparison | Genre comparison | Source-safe comparison | V5 |
 | Aniimo vs Genshin | Comparison | Genre comparison | Source-safe comparison | V5 |

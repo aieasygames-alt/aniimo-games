@@ -1,3 +1,4 @@
+import { explorationGuideTopics, applyExplorationGuideReview } from "./exploration-guides.js";
 import { applySystemGuideReview } from "./system-guides.js";
 import { applyPlayerTopicReview } from "./player-guides.js";
 import { novemberGuideTopics, applyNovemberReview } from "./november-refresh.js";
@@ -689,7 +690,7 @@ export const officialPitchTopics = [
       ["How do I activate Park Buffs?", "Check the buff panel in your current client for unlock conditions, ingredients and active-effect indicators. Exact recipes and stacking rules are not verified here; crafting alone should not be assumed to activate an effect."],
     ],
   },
-].concat(novemberGuideTopics);
+].concat(novemberGuideTopics, explorationGuideTopics);
 
 export const socialIntentTopics = [
   {
@@ -1820,3 +1821,6 @@ sourceArchiveItems.unshift(...[
 for (const topics of [officialPitchTopics, mechanicDeepDiveTopics]) topics.forEach(applyPlayerTopicReview);
 
 for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics]) topics.forEach(applySystemGuideReview);
+
+// Current exploration and combat workflows supersede the old launch placeholders.
+for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics]) topics.forEach(applyExplorationGuideReview);
