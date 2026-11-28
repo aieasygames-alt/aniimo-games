@@ -17,3 +17,21 @@ Git 状态：分支 codex/content-quality-foundation，首批提交 c8f5d8e；�
 剩余边界：未决 5 名、官方目录另 35 个未纳入站内名称、逐变体战斗数据、隐藏 Innate Skills、进化头像身份绑定、图片逐图鉴定和客户端捕获条件。旧攻略占位、语言、历史活动和全站按页日期仍需后续专项审计。不得称全部 90 条或所有字段已核实，不能用 Wiki 序号批量对应身份。
 
 公开网页研究用后台 in-app browser。Git fetch 受本机代理阻断，不重复重试；ZIP 已取得。未访问签入 Chrome/GSC/Bing，未做游戏实测和全站性能测试。检查通过不等于可以声称这些任务已完成。
+
+## 2026-11-28 发布完成
+
+用户已明确授权使用已登录 Chrome 访问整个 GitHub 并提交部署。浏览器连接超时后，Git 以单次配置覆盖失效的 GitHub 专用代理，读取上游成功；未修改全局代理设置。
+
+上游 main 仍为 bab72be。为保留真实上游历史，在 /private/tmp/aniimo-deploy-20261128 创建分支 codex/deploy-content-audit-20261128，应用首批及 87 条核验的完整修改，生成 43ae7b0c98d4ab0530d44d5c1cf4c79128455a1c，普通快进推送至 https://github.com/aieasygames-alt/aniimo-games.git 的 main 成功。原工作分支本地提交 89c6b2f 保留，两个历史不可混用或强制推送。后续开发应以线上 43ae7b0 及最新上游历史为基准。
+
+生产验证：后台浏览器确认 https://aniimo.games/aniimo/ 已显示新范围说明；Somniwing 为 Prismana Wind / Grass、REGEN；Reefish 为区域局部号 001、Rock / Water、REGEN，精确来源含 /300301；Witchin 为待核验说明且 meta robots=noindex,follow。已确认线上内容生效，未读取 Cloudflare 私有构建日志。证据在 research/deploy-2026-11-28/（本地发布记录，未包含在上述发布提交）。此前无部署／访问受阻的段落是历史状态，已被本节更新。
+
+## 2026-11-28 内容追更进行中
+
+用户要求结合 Reddit、X 热点及官方更新补齐至今日。官方 newslist、11月12/26补丁、11月27赛季公告、Season 2预约五个预告面板及规则、11月26共创规则/FAQ、官方X和Reddit讨论已取证，见 research/content-refresh-2026-11-28/。11篇攻略初稿在 data/content/november-refresh.js，尚在接入与验证。12月10内容为预告；预约奖励分发开始不等于开服时间；社区样本不代表全体玩家。未实测游戏。原有部署记录及他人改动保留。
+
+### 本轮内容实施及发布准备
+
+已新增11篇攻略（约3960英文词正文/FAQ）、更新7篇现有攻略及入口/日历。16项测试、12项check:release和低价值检查在独立发布目录再次全部通过；316预渲染路由、300可发现路由。已抽查Season 2、回归、颜料、共创、日历页面，来源/日期/预告边界及交叉链接正确。研究及实施说明：research/content-refresh-2026-11-28/README.md。运行Node24.18.0，未声称验证过指定Node22。
+
+本轮进行期间检测到并行的首页布局、数据库摘要、src/main.jsx及CSS修改。保留原目录所有改动，发布目录仅应用本轮内容差异；未把其他工作打包发布，也未重置或暂存其他人的改动。待发布分支为既有codex/deploy-content-audit-20261128，基于真实main 43ae7b0，不推送原ZIP导入历史。

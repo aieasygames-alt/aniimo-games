@@ -1,0 +1,5 @@
+Browser tab: 19, Title: "Aniimo Season 2 - Echoes of the Singing Sea Launches December 10!", URL: "https://www.aniimo.com/en/version-reservation?activity_entry_source=official".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
++	47 container CookiebotWidget
++		48 button Open cookie settings widget
+The focused UI element is 1 AXWebArea Aniimo Season 2 - Echoes of the Singing Sea Launches December 10!, URL: aniimo.com/en/version-reservation?activity_entry_source=official

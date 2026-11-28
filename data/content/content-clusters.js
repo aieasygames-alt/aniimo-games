@@ -1,3 +1,4 @@
+import { novemberGuideTopics, applyNovemberReview } from "./november-refresh.js";
 import { gameInfo, officialLinks, releaseInfo } from "./sources.js";
 import { sourceLastChecked } from "./site-meta.js";
 
@@ -686,7 +687,7 @@ export const officialPitchTopics = [
       ["How do I activate Park Buffs?", "Check the buff panel in your current client for unlock conditions, ingredients and active-effect indicators. Exact recipes and stacking rules are not verified here; crafting alone should not be assumed to activate an effect."],
     ],
   },
-];
+].concat(novemberGuideTopics);
 
 export const socialIntentTopics = [
   {
@@ -1798,3 +1799,13 @@ export const sourceArchiveItems = [
   ["App Store", officialLinks.appStore, "iOS pre-order, mobile release visibility and regional storefront wording."],
   ["Google Play", officialLinks.googlePlay, "Android pre-registration, mobile release visibility and store-description changes."],
 ].map(([title, url, scope]) => ({ title, url, scope, lastChecked: sourceLastChecked }));
+
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, searchSuggestionTopics, troubleshootingTopics, conversionTopics]) topics.forEach(applyNovemberReview);
+
+sourceArchiveItems.unshift(...[
+  ["November 26 patch — reviewed November 28", officialLinks.novemberTwentySixUpdate, "Progression, activities, rewards, RV and platform fix announcements."],
+  ["November 12 patch — reviewed November 28", officialLinks.novemberTwelveUpdate, "Affinity, Dash and Snapshots rules and regional deadlines."],
+  ["Season 2 reservation and preview", "https://www.aniimo.com/en/version-reservation?activity_entry_source=official", "Upcoming December 10 content and reservation/mail rules; not current-client confirmation."],
+  ["Co-Dev Contest rules", "https://www.aniimo.com/newslist/detail/100323", "Entry steps, original-art requirements, eligibility, prizes and license."],
+  ["Co-Dev Contest FAQ", "https://www.aniimo.com/newslist/detail/100322", "Process records, traditional art, resubmission and no-AI rule."],
+].map(([title, url, scope]) => ({ title, url, scope, lastChecked: "2026-11-28" })));

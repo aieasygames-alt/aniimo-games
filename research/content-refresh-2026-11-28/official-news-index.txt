@@ -1,0 +1,14 @@
+Browser tab: 19, Title: "Aniimo Official Website - Global Launch Announced! | aniimo", URL: "https://www.aniimo.com/newslist".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 40
++			45 link Description: read news: season 1 "departure with the wind: part 2" update notice, Value: aniimo.com/newslist/detail/100244
++			46 link Description: read news: season 1 departure with the wind:part 1 — weekly update notice, Value: aniimo.com/newslist/detail/100198
++			47 link Description: read news: season 1 departure with the wind:part 1 — known issues & fixes, Value: aniimo.com/newslist/detail/100208
++			48 link Description: read news: season 1 departure with the wind:part 2 update preview, Value: aniimo.com/newslist/detail/100219
++			49 link Description: read news: september 16–september 22 violation ban notice, Value: aniimo.com/newslist/detail/100175
++			50 link Description: read news: aniimo is officially live on mobile—embark on your twine journey anytime, anywhere!, Value: aniimo.com/newslist/detail/100147
++			51 link Description: read news: aniimo mobile pre-download now available! coming to all platforms on september 23!, Value: aniimo.com/newslist/detail/100137
++			52 link Description: read news: september 23 update notice — setting out in pursuit of the wind: part i, Value: aniimo.com/newslist/detail/100145
++			53 link Description: read news: aniimo is now live on pc & console! , Value: aniimo.com/newslist/detail/100115
++			54 link Description: read news: important notice: how to claim your beta test rewards, Value: aniimo.com/newslist/detail/100111
+The focused UI element is 1 AXWebArea Aniimo Official Website - Global Launch Announced! | aniimo, URL: aniimo.com/newslist

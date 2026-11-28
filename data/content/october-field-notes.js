@@ -11,9 +11,9 @@ const inferlupaNotes = {
   ],
 };
 const eggHeistNotes = {
-  title: "Egg Heist: official feedback, October 13", source: eggHeistFeedbackSource, checked: octoberReviewDate,
+  title: "Historical Egg Heist feedback: October 13", source: eggHeistFeedbackSource, checked: octoberReviewDate,
   points: [
-    ["Current official explanation", "The team says it made no related numerical changes to spawn quantity or chest probabilities. Reports about spawns, disengagement delay and aggro range are being investigated. This is not confirmation of a hidden balance change or a completed fix."],
+    ["October explanation", "The team says it made no related numerical changes to spawn quantity or chest probabilities. Reports about spawns, disengagement delay and aggro range are being investigated. This is not confirmation of a hidden balance change or a completed fix."],
     ["Why more enemies can appear", "Creatures may spawn at dungeon initialization, as exploration time passes, or after special events. Digging rare eggs or collecting certain objects can awaken creatures; the starting enemies may not be the entire run."],
     ["Rescue: planned, not live", "Easier teammate rescue and recognition or rewards for rescuers are planned. Wait for a release notice before treating them as available."],
     ["Chaos improvements: planned", "More team choices, chip sources, temporary dungeon abilities and optional high-difficulty challenges are planned. New collectible acquisition paths and returns of older collectibles are future plans, not a current reward table."],
@@ -38,26 +38,26 @@ const homelandNotes = {
   ],
 };
 const knownIssueNotes = {
-  title: "Official known issues and fixes: November 12", source: "https://www.aniimo.com/newslist/detail/100298", checked: "2026-11-14",
+  title: "Official fixes: November 26", source: "https://www.aniimo.com/newslist/detail/100312", checked: "2026-11-28",
   points: [
-    ["Current issue examples", "The November 12 notice adds an in-match Egg Heist report button, mobile control-area adjustments, camera and storage improvements, and new PS5/Xbox fixes; the linked known-issues page retains older dated items."],
+    ["November 26 fixes", "The notice lists console RV black screens, Home actions, sorting/releasing and Dash performance fixes, plus Samsung S25 Ultra stutter and Android background-download restart fixes. These are dated official claims; devices have not been independently tested."],
     ["Safe Android workaround", "For the Stars and the Knight Journey freeze, the official notice suggests Performance Mode or disabling Shadows, or using the upper-right skip button."],
-    ["Recent fixes", "The official notices record fixes from October 29 through November 12. Treat each item as date-scoped rather than as proof that every current client is unaffected."],
+    ["Recent fixes", "The official notices record fixes from October 29 through November 26. Treat each item as date-scoped rather than as proof that every current client is unaffected."],
     ["Version boundary", "A listed issue or fix belongs to the official notice date. Check the current client and later notices before treating it as still active."],
   ],
 };
 export function fieldNotesForPath(path) {
-  if (["/", "/events/", "/weekly-plan/", "/aniimo/inferlupa/", "/regions/nimbus-fields/"].includes(path)) return [inferlupaNotes];
+  if (["/aniimo/inferlupa/", "/regions/nimbus-fields/"].includes(path)) return [inferlupaNotes];
   if (["/mechanics/egg-heist-rules/", "/mechanics/egg-heist-rewards/", "/guides/aniimo-egg-heist-guide/"].includes(path)) return [eggHeistNotes, statNotes];
   if (path === "/guides/aniimo-homeland-guide/") return [homelandNotes];
   if (["/troubleshooting/aniimo-known-issues/", "/troubleshooting/", "/launch-day/"].includes(path)) return [knownIssueNotes];
   return [];
 }
 export const updateOutlook = {
-  title: "November 12 update: confirmed features and next checks", source: "https://aniimo.com/newslist/detail/100298", checked: "2026-11-14",
+  title: "Next season: December 10 preview", source: "https://www.aniimo.com/newslist/detail/100342", checked: "2026-11-28",
   points: [
-    ["Confirmed update", "The November 12 official notice confirms Aniimo Affinity, two Crescent Bay Journey Quests, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and platform/mobile fixes."],
-    ["Next verification", "Check Affinity daily and weekly gain limits, event rewards, racing track conditions, in-match report behavior and the current client before publishing detailed guides."],
-    ["Do not overstate", "Creator videos and search snippets can suggest strategies or names, but they do not replace the official notice or reproducible in-game evidence."],
+    ["Announced, not yet live", "Season 2: Echoes of the Singing Sea is scheduled for December 10. The official reservation page previews 69 new Aniimo, Tempestra, four new regions and winter/Home events."],
+    ["Reservation deadline", "December 10 at 14:00 UTC+8. Distribution runs December 10 at 19:00 through January 21, 2027 at 14:00 UTC+8; delivered reward mail lasts seven days."],
+    ["Before the transition", "Check Snapshots Phase 3, Annual Carnival, Home Shop stock, Dash, the Egg Heist collectible bonus and Gracewing reset against their individual server deadlines. They do not all end at season launch."],
   ],
 };

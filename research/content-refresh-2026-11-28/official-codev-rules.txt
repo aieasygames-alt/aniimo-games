@@ -1,0 +1,10 @@
+Browser tab: 19, Title: "AN ANIIMO IS BORN – CO-DEV CONTEST | aniimo", URL: "https://www.aniimo.com/newslist/detail/100323".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 8, 10-11, 15
++			148 text ANIIMO
++		149 text 
++		150 text 
++			151 text 
++	152 container CookiebotWidget
++		153 button Open cookie settings widget
+The focused UI element is 1 AXWebArea AN ANIIMO IS BORN – CO-DEV CONTEST | aniimo, URL: aniimo.com/newslist/detail/100323

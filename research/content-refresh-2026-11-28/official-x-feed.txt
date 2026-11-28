@@ -1,0 +1,6 @@
+Browser tab: 22, Title: "Aniimo (@Aniimo_EN) / X", URL: "https://x.com/Aniimo_EN".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 67
+~				54 link 已置顶 @Aniimo_EN Aniimo 认证账号 @Aniimo_EN · 14小时 更多 Beyond the waves lies a land shaped by the sea... Listen closely, Pathfinder. The echoes of the singing sea are calling, and a new chapter of adventure is about to unfold. Season 2: Echoes of the Singing Sea arrives December 10! Season 2 arrives December 10! Season 2 arrives December 10! 自 aniimo.com 36 回复、212 转帖、2249 点赞、286 书签、91903 次观看
++							207 link Description: Season 2 arrives December 10!, Value: aniimo.onelink.me/jOqe/v3lxj8g4
+The focused UI element is 0 AXWebArea Aniimo (@Aniimo_EN) / X, URL: x.com/Aniimo_EN

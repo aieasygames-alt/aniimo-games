@@ -1,3 +1,4 @@
+import { currentGuideLinks, novemberReviewDate } from "../../data/content/november-refresh.js";
 import React, { useEffect, useMemo, useState } from "react";
 import { fieldNotesForPath, updateOutlook } from "../../data/content/october-field-notes.js";
 import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Compass, Download, Gift, Map, Search, Sparkles, Plus, X, Copy, Download as DownloadIcon } from "lucide-react";
@@ -13,6 +14,11 @@ function FieldNotes({ path, outlook = false }) {
     <dl>{note.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
     <a className="text-link" href={note.source} target="_blank" rel="noreferrer">{note.checked ? "Read the official announcement" : "Official game information"} <ChevronRight size={16} /></a>
   </section>);
+}
+
+function CurrentGuides({ navigate, rewards = false, compact = false }) {
+  const items = rewards ? currentGuideLinks.filter(([, path]) => /annual-carnival|return-to-idyll|aniimo-season-2|renewal-pigment/.test(path)) : compact ? currentGuideLinks.filter(([, path]) => /aniimo-season-2|annual-carnival|return-to-idyll|whisperwake|jaguaraun|prismana-snapshots/.test(path)) : currentGuideLinks;
+  return <section className="section compact-section" aria-label="November guide updates"><p className="eyebrow">Reviewed November 28, 2026</p><LinkGroup title={rewards ? "Current reward campaigns" : "November catch-up: activities, progression and Season 2"} items={items} navigate={navigate} /></section>;
 }
 
 function priorityAniimoPages() {
@@ -92,10 +98,11 @@ export function HomePage(props) {
           </div>
         </section>
 
+        <CurrentGuides navigate={props.navigate} compact />
         <section className="section launch-answer-strip" aria-label="Quick Aniimo answers">
           <div className="answer-card"><strong>Checked</strong><span>server status: {liveSupportStatus.lastChecked}</span><a href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>Check status <ChevronRight size={15} /></a></div>
           <div className="answer-card"><strong>Live</strong><span>PC and console platforms</span><a href="/download/" onClick={(event) => props.navigate(event, "/download/")}>Open download guide <ChevronRight size={15} /></a></div>
-          <div className="answer-card"><strong>{activeEventCount}</strong><span>Version 1.1 events active now</span><a href="/events/" onClick={(event) => props.navigate(event, "/events/")}>Check events <ChevronRight size={15} /></a></div>
+          <div className="answer-card"><strong>{activeEventCount}</strong><span>published activity windows open now</span><a href="/events/" onClick={(event) => props.navigate(event, "/events/")}>Check events <ChevronRight size={15} /></a></div>
           <div className="answer-card"><strong>{aniimo.length}</strong><span>public Aniimo entries</span><a href="/aniimo/" onClick={(event) => props.navigate(event, "/aniimo/")}>Open database <ChevronRight size={15} /></a></div>
         </section>
 
@@ -186,7 +193,7 @@ export function HomePage(props) {
         <CodesPage compact navigate={props.navigate} />
         <DownloadPage compact navigate={props.navigate} />
         <BeginnerPage compact navigate={props.navigate} />
-        <UpdatesPage compact />
+        <UpdatesPage compact navigate={props.navigate} />
         <SourcesPage compact />
         <GuideSummary />
         <StatusGuide />
@@ -553,11 +560,11 @@ export function CodesPage({ navigate }) {
 export function RewardsPage({ navigate }) {
   return (
     <section id="rewards" className="section">
-      <SectionTitle icon={<Gift />} kicker="Rewards" title="Aniimo Rewards & Claim Status" />
+      <SectionTitle icon={<Gift />} kicker="Rewards" title="Aniimo Rewards: Current Campaigns & Claim Status" />
+      <CurrentGuides navigate={navigate} rewards />
           <img className="page-banner" src="/images/banners/banner-susuta-hunt.webp" alt="Aniimo Susuta Hunt event" width="1600" height="900" loading="lazy" decoding="async" />
       <p className="section-copy">
-        Confirmed official reward campaigns include milestone items, a Prismana Aniimo choice for
-        Junior Wayfarers, and a mysterious Susuta egg for official pre-registration. Claim delivery
+        Current campaigns include Annual Carnival, Return to Idyll and Season 2 reservation. The older launch rewards below include milestone items, a Junior Wayfarer choice and a Susuta egg; they belong to their original campaign rules. Claim delivery
         needs to be checked on the same account, server and platform used for the campaign.
       </p>
       <section className="action-priority" aria-label="Reward claim starting points">
@@ -838,11 +845,12 @@ function PlayerActionStatus({ navigate, focus = "code" }) {
   );
 }
 
-export function UpdatesPage() {
+export function UpdatesPage({ navigate, compact = false }) {
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Current Game" title="Aniimo Updates, Events & Player Guides" as="h1" />
-      <p className="section-copy">Check the Season 1 Part 2 update, current activities, mobile update help and the next useful game guide. The site changelog and source-monitoring detail remain below for readers who need them.</p>
+      {!compact && <CurrentGuides navigate={navigate} compact />}
+      <p className="section-copy">Catch up on the November 12 and 26 updates, current activity deadlines, return rewards and the December 10 Season 2 preview. The site changelog and source-monitoring detail remain below for readers who need them.</p>
       <section className="current-update-callout" aria-label="Current Aniimo update">
         <div>
           <span className="eyebrow">Current update</span>
@@ -950,20 +958,21 @@ export function UpdatesPage() {
 }
 
 export function EventsPage({ navigate }) {
-  const eventOrder = { Active: 0, "Check in client": 1, Upcoming: 2, "Closed this week": 3, Ended: 4 };
-  const orderedEvents = [...liveUpdate.events].sort((left, right) => eventOrder[eventStatus(left)] - eventOrder[eventStatus(right)] || new Date(left.startsAt || left.startDate) - new Date(right.startsAt || right.startDate));
+  const eventOrder = { Active: 0, "Check in client": 1, Upcoming: 2, "Closed this week": 3, "Closed today": 3, Ended: 4 };
+  const orderedEvents = [...liveUpdate.events].sort((left, right) => eventOrder[eventStatus(left)] - eventOrder[eventStatus(right)] || (Date.parse(left.startsAt || left.startDate) || 0) - (Date.parse(right.startsAt || right.startDate) || 0));
   const activeEvents = orderedEvents.filter((event) => eventStatus(event) === "Active");
   const upcomingEvents = orderedEvents.filter((event) => eventStatus(event) === "Upcoming");
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo events: current windows and what to check" />
-      <p className="section-copy">Season 1 Part 2 adds Whisperwake Isles, real-time 1v1 Spar and an Egg Heist PvP test. Older timed notices use UTC+8 and date-only activities still require a client check. A listed event is not proof that it is open on every server.</p>
+      <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo events: current windows and what to check" as="h1" />
+      <CurrentGuides navigate={navigate} compact />
+      <p className="section-copy">Check November activities, personal return rewards and upcoming Season 2 registration. Europe UTC+0, Americas UTC−4 and APAC UTC+8 deadlines are listed separately when the official notice distinguishes them. A listed event is not proof that it is open on every server.</p>
       <FieldNotes path="/events/" />
       <FieldNotes outlook />
-      <AnswerStatus status="Confirmed" checked={sourceLastChecked} sourceType="Official Aniimo October update notice" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
-      <FreshnessNotice subject="October event schedule" checked={sourceLastChecked} sourceType="official update and known-issue notices" message="Regional Harvest Gathering times are published separately; date-only activities require a client check." />
+      <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November update notices" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
+      <FreshnessNotice subject="November event schedule" checked={novemberReviewDate} sourceType="official update and known-issue notices" message="Use the published Europe UTC+0, Americas UTC−4 or APAC UTC+8 schedule. Server-specific and personal windows require a client check." />
       <div className="detail-panels">
-        <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Published", liveUpdate.date], ["Time standard", "PvP and season windows use the published regional schedule where available; date-only activities require a client check."], ["Mobile", "iOS and Android are live; some iOS updates may require more than 40 GB free during installation"]]} />
+        <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Notice published", liveUpdate.published], ["Scheduled update", liveUpdate.date], ["Time standard", "PvP and season windows use the published regional schedule where available; date-only activities require a client check."], ["Mobile", "November 12 improves iOS storage checks; November 26 lists S25 Ultra and Android background-download fixes. Use current client storage guidance."]]} />
         <InfoPanel title="Last Recorded Resource Update" rows={[["Patch", `${currentPatch.title} (${currentPatch.date})`], ["Player action", currentPatch.summary], ["Eligibility", currentPatch.eligibility]]} />
       </div>
       <IrisalisJourneyPanel navigate={navigate} />
@@ -989,7 +998,7 @@ export function EventsPage({ navigate }) {
       <SeoGuideBlock items={[
         { title: "Use official timing", body: "Each activity lists its own time precision. Dates without a source time zone need a client check, not an exact countdown. Recurring activities can be closed between weekly windows." },
         { title: "Keep event facts narrow", body: "This page records official dates, entry requirements and publicly stated details. Drop rates, optimal routes, team builds and economy advice need current-client evidence before publication." },
-        { title: "What to do if an event is unavailable", body: "Restart after the Season 1 Part 2 update, then check your character requirement, server, local storefront version and the official notice before relying on community screenshots or workaround guides." },
+        { title: "What to do if an event is unavailable", body: "Restart after the latest update, then check your character requirement, server, local storefront version and the official notice before relying on community screenshots or workaround guides." },
       ]} />
       <div className="hero-actions section-actions">
         <a className="primary-action" href={liveUpdate.source} target="_blank" rel="noreferrer"><Search size={18} /> Check official update</a>
@@ -1002,19 +1011,20 @@ export function EventsPage({ navigate }) {
 }
 
 export function WeeklyPlanPage({ navigate }) {
-  const repeatableNames = new Set(["Legendary Journey: Windchaser's Departure", "Holo-Battle Interlink", "Egg Heist Team Mode: Chaos Mode", "Egg Heist PvP Test", "Real-time 1v1 Spar", "Aniimo Go!"]);
+  const repeatableNames = new Set(["Legendary Journey: Windchaser's Departure", "Holo-Battle Interlink", "Egg Heist Team Mode: Chaos Mode", "Egg Heist PvP Test", "Real-time 1v1 Spar", "Aniimo Dash"]);
   const activeEvents = liveUpdate.events.filter((event) => eventStatus(event) === "Active");
   const repeatableEvents = liveUpdate.events.filter((event) => repeatableNames.has(event.name));
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Plan your next useful Aniimo session" />
+      <CurrentGuides navigate={navigate} compact />
       <p className="section-copy">This page turns the current official event schedule into a short planning checklist. It does not invent daily tasks, reward quantities or reset rules that still require current-client verification.</p>
       <FieldNotes path="/weekly-plan/" />
-      <AnswerStatus status="Confirmed" checked={sourceLastChecked} sourceType="Official October event notice" next="Check the current client before relying on a requirement, reset timing or availability state." />
+      <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November event notices" next="Check the current client before relying on a requirement, reset timing or availability state." />
       <FreshnessNotice subject="Weekly plan" checked={sourceLastChecked} sourceType="official event notices" message="This is a planning layer over published events, not a claim that unlisted daily caps, resets or rewards are current." />
       <section className="event-summary-grid" aria-label="Weekly activity counts"><article><span className="eyebrow">Active windows</span><strong>{activeEvents.length}</strong><p>Current time-window activities listed by the official update.</p></article><article><span className="eyebrow">Repeatable focus</span><strong>{repeatableEvents.length}</strong><p>Season progression, Holo-Battle, Egg Heist and the new PvP activities are tracked separately from one-off windows.</p></article></section>
       <section className="section compact-section" aria-label="Repeatable activity plan"><SectionTitle icon={<Compass />} kicker="Start here" title="Choose one repeatable goal before opening a map" /><div className="detail-panels">{repeatableEvents.map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><dl><div><dt>Requirement</dt><dd>{event.requirements}</dd></div><div><dt>Schedule</dt><dd>{eventSchedule(event)}</dd></div></dl><a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official details <ChevronRight size={16} /></a></article>)}</div></section>
-      <section className="section compact-section" aria-label="Current limited time events"><SectionTitle icon={<Sparkles />} kicker="Time-limited" title="Check these windows before they end" /><div className="detail-panels">{activeEvents.filter((event) => !repeatableNames.has(event.name)).map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><p className="small"><strong>Requirement:</strong> {event.requirements}</p><p className="small"><strong>Window:</strong> {eventSchedule(event)}</p></article>)}</div></section>
+      <section className="section compact-section" aria-label="Current limited time events"><SectionTitle icon={<Sparkles />} kicker="Time-limited" title="Check these windows before they end" /><div className="detail-panels">{liveUpdate.events.filter((event) => !repeatableNames.has(event.name) && ["Active", "Check in client"].includes(eventStatus(event))).map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><p className="small"><strong>Requirement:</strong> {event.requirements}</p><p className="small"><strong>Window:</strong> {eventSchedule(event)}</p></article>)}</div></section>
       <InfoPanel title="Before You Finish a Session" rows={[["Update check", "Restart the client after the October 29 season update, then retry a repeatable issue before reporting it."], ["New-region check", "Confirm the Whisperwake Isles story or account requirement in the current client before planning a route."], ["PvP check", "Egg Heist PvP and 1v1 Spar have separate rules; verify opening windows, lineup and eligibility in the mode screen."], ["Progress proof", "Record platform, server, client version and a screenshot when an eligibility or reward state differs from the official notice."], ["Map objective", "For exploration, pick one creature or resource objective and use the matching region guide instead of opening every marker layer."], ["No claimed reset", "Daily and weekly reset hours, caps and reward quantities stay out of this plan unless confirmed in the live client or an official update."]]} />
       <div className="hero-actions section-actions"><a className="primary-action" href="/events/" onClick={(event) => navigate(event, "/events/")}><CalendarDays size={18} /> Full event schedule</a><a className="secondary-action" href="/map/" onClick={(event) => navigate(event, "/map/")}><Map size={18} /> Pick a region route</a><a className="secondary-action" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-known-issues/")}><CheckCircle2 size={18} /> Resolve an issue</a></div>
     </section>
@@ -1487,6 +1497,7 @@ export function GuideHubPage({ navigate }) {
         Start here for Aniimo beginner systems, official feature explanations,
         mechanic deep dives and recurring glossary terms.
       </p>
+      <CurrentGuides navigate={navigate} />
       <div className="site-index-grid">
         <LinkGroup title="Beginner Guides" items={beginnerPages} navigate={navigate} />
         <LinkGroup title="Official Feature Guides" items={officialPages} navigate={navigate} />
@@ -1817,10 +1828,10 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
 
   return (
     <section className="section sources-band">
-      <SectionTitle icon={icon} kicker={kicker} title={topic.title} />
+      <SectionTitle icon={icon} kicker={kicker} title={topic.title} as="h1" />
       {topic.image && <img className="page-banner" src={topic.image} alt={topic.title} width="1600" height="900" loading="lazy" decoding="async" />}
       <p className="section-copy">{topic.intro}</p>
-      <EvidenceCard conclusion={topic.title} status="Watchlist" source={topic.source} checked={sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />
+      <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />
       <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>Facts and community leads are kept separate.</span></div>
       {statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
       {intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
@@ -1833,7 +1844,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       <FieldNotes path={`/guides/${topic.slug}/`} />
       {topic.slug === "aniimo-known-issues" && <LiveIssueTable />}
       {topic.slug === "aniimo-known-issues" && <FeedbackPanel topic="Aniimo Known Issues" />}
-      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Season 1 Part 2 iOS Update Issue" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Temporary requirement", "The official notice says more than 40 GB free may be required during the update process; expected installed size is approximately 20 GB."], ["Compensation", "Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 are planned for delivery through in-game mail."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
+      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Historical October iOS storage notice" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Historical requirement", "The October notice described more than 40 GB temporary space and approximately 20 GB installed size. November 12 improves storage checks; use the current client requirement."], ["Compensation", "Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 are planned for delivery through in-game mail."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
       {topic.slug === "aniimo-discord" && <InfoPanel title="Official Community Path" rows={[
         ["Verification", "Use a Discord destination only when it is linked by Aniimo, Pawprint Studio, or another verified official Aniimo channel."],
         ["Last reviewed", sourceLastChecked],
@@ -1858,6 +1869,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {(["aniimo-beginner-tips", "aniimo-first-hour-guide", "aniimo-beginner-mistakes"].includes(topic.slug)) && <InfoPanel title="First Week: Evidence-First Priorities" rows={postLaunchEvidence.firstWeek} />}
       {(["aniimo-download-not-available", "aniimo-region-availability", "aniimo-known-issues"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
       <EditorialBlock title="Key Points" items={topic.points} />
+      {topic.links?.length > 0 && <LinkGroup title="Sources and related guides" items={topic.links} navigate={navigate} />}
       {evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
       {children}
       <EditorialBlock title="Next Checks" items={relatedLinks.map(([label, href, text]) => [
@@ -1933,6 +1945,7 @@ function FeedbackPanel({ topic }) {
 }
 
 function topicRelatedLinks(topic) {
+  if (topic.published === novemberReviewDate) return [["Current activities", "/events/", "Check server-specific event deadlines"], ["More guides", "/guides/", "Explore the November catch-up guides"]];
   const slug = topic.slug || "";
   const links = [
     ["Launch Day", "/launch-day/", "Open the launch-day command center"],
@@ -2312,7 +2325,7 @@ function LinkGroup({ title, items, navigate }) {
       <h2>{title}</h2>
       <div className="link-list">
         {items.map(([label, href, text]) => (
-          <a key={href} href={href} onClick={(event) => navigate(event, href)}>
+          <a key={href} href={href} onClick={(event) => { if (navigate && href.startsWith("/")) navigate(event, href); }}>
             <strong>{label}</strong>
             <span>{text}</span>
           </a>

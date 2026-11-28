@@ -1,0 +1,3 @@
+Browser tab: 19, Title: "Aniimo Season 2 - Echoes of the Singing Sea Launches December 10!", URL: "https://www.aniimo.com/en/version-reservation?activity_entry_source=official".
+There has been no change in the accessibility tree.
+The focused UI element is 36 tab (selected, settable, boolean) Description: Winter Events, Value: 1, ID: pc-new-content-tab-3

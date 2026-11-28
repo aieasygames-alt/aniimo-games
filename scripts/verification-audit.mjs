@@ -55,8 +55,12 @@ if (wikiProbeGaps.status !== "Watchlist" || !wikiProbeGaps.lastChecked || !wikiP
 }
 
 for (const event of liveUpdate.events) {
-  if (!event.name || !(event.startsAt || event.startDate) || !event.detail || !event.source) issues.push(`Live update event is incomplete: ${JSON.stringify(event)}`);
+  if (!event.name || !(event.startsAt || event.startDate || event.personalWindow) || !event.detail || !event.source) issues.push(`Live update event is incomplete: ${JSON.stringify(event)}`);
   if (event.startDate && (!/^\d{4}-\d{2}-\d{2}$/.test(event.startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(event.endDate || ""))) issues.push(`Date-only event must include both ISO dates: ${event.name}`);
+  if (event.personalWindow) {
+    if (!event.serverSchedule || !event.requirements || event.startsAt || event.startDate || event.endsAt || event.endDate || eventStatus(event) !== "Check in client") issues.push(`Personal event must have eligibility and a personal schedule, not global dates: ${event.name}`);
+    continue;
+  }
   const start = new Date(event.startsAt || event.startDate);
   const end = event.endsAt || event.endDate ? new Date(event.endsAt || event.endDate) : null;
   if (Number.isNaN(start.valueOf()) || (end && Number.isNaN(end.valueOf()))) issues.push(`Live update event has an invalid date: ${event.name}`);

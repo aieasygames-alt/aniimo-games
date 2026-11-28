@@ -1,0 +1,120 @@
+
+> aniimo-wiki@0.1.0 check:release
+> node scripts/release-check.mjs
+
+
+== Build ==
+
+> aniimo-wiki@0.1.0 prebuild
+> node scripts/generate-sitemap.mjs
+
+
+> aniimo-wiki@0.1.0 build
+> rm -rf dist && vite build && node scripts/prerender.mjs && node scripts/build-artifact-audit.mjs
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 1609 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         2.29 kB │ gzip:   0.82 kB
+dist/assets/index-COjbggHI.css         32.87 kB │ gzip:   6.83 kB
+dist/assets/seo-wrt9Z7OU.js             2.77 kB │ gzip:   1.29 kB
+dist/assets/icons-vendor-Cc1ELn2p.js    3.85 kB │ gzip:   1.75 kB
+dist/assets/components-CSuPcOrX.js      7.64 kB │ gzip:   2.18 kB
+dist/assets/index-BEe6JGJI.js           9.57 kB │ gzip:   3.27 kB
+dist/assets/vendor-D15nxQPq.js         11.63 kB │ gzip:   4.49 kB
+dist/assets/routes-DYpu8gEp.js         18.80 kB │ gzip:   5.71 kB
+dist/assets/pages-DFdwXImm.js         170.96 kB │ gzip:  44.69 kB
+dist/assets/react-vendor-1sF4SZw-.js  180.48 kB │ gzip:  56.36 kB
+dist/assets/content-BSFP0wQk.js       385.16 kB │ gzip: 105.91 kB
+✓ built in 2.77s
+Prerendered 316 routes.
+Build artifact audit passed: 316 HTML routes verified.
+
+== Build artifact audit ==
+
+> aniimo-wiki@0.1.0 check:build
+> node scripts/build-artifact-audit.mjs
+
+Build artifact audit passed: 316 HTML routes verified.
+
+== Content audit ==
+
+> aniimo-wiki@0.1.0 check:content
+> node scripts/content-audit.mjs
+
+Content audit passed: 90 Aniimo entries and 127 topic pages checked.
+
+== Content expansion audit ==
+
+> aniimo-wiki@0.1.0 check:expansion
+> node scripts/content-expansion-audit.mjs
+
+Content expansion audit passed.
+
+== SEO audit ==
+
+> aniimo-wiki@0.1.0 check:seo
+> node scripts/seo-audit.mjs
+
+SEO audit passed: 151 sitemap URLs, 90 Aniimo pages, 6 region pages.
+
+== Framework audit ==
+
+> aniimo-wiki@0.1.0 check:framework
+> node scripts/framework-audit.mjs
+
+Framework audit passed: 151 sitemap routes, 316 prerender routes, 114 referenced assets.
+
+== Internal link audit ==
+
+> aniimo-wiki@0.1.0 check:links
+> node scripts/internal-link-audit.mjs
+
+Internal link audit passed: 151 primary routes and 421 source links checked.
+
+== Asset audit ==
+
+> aniimo-wiki@0.1.0 check:assets
+> node scripts/asset-audit.mjs
+
+Asset audit passed: 113 referenced assets checked.
+
+== Size audit ==
+
+> aniimo-wiki@0.1.0 check:size
+> node scripts/size-audit.mjs
+
+Size audit summary:
+- Largest JS asset: 376KB
+- Largest CSS asset: 32KB
+- Prerendered HTML files: 317
+- Public files: 132
+- Public images: 123 files, 5.1MiB
+- Largest public image: public/images/regions/region-forest-of-falling-stars.webp (342KB)
+
+Size audit passed.
+
+== Verification audit ==
+
+> aniimo-wiki@0.1.0 check:verification
+> node scripts/verification-audit.mjs
+
+Verification audit passed: 7 spawn queues, 6 platform queues, 6 launch statuses.
+
+== GSC watchlist audit ==
+
+> aniimo-wiki@0.1.0 check:gsc-watchlist
+> node scripts/gsc-watchlist-audit.mjs
+
+GSC watchlist audit passed: 37 queries mapped.
+
+== Launch readiness audit ==
+
+> aniimo-wiki@0.1.0 check:launch-readiness
+> node scripts/launch-readiness-audit.mjs
+
+Launch readiness audit passed: 6 statuses, 6 platform queues, 1 tier snapshots.
+
+Release check passed.

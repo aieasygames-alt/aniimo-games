@@ -98,5 +98,5 @@ test("daily Egg Heist opens on consecutive days, not one weekday", () => {
 test("server-local notices do not imply a global active instant", () => {
   const carnival = liveUpdate.events.find((entry) => entry.name === "Annual Carnival");
   assert.equal(eventStatus(carnival, new Date("2026-11-28T00:00:00Z")), "Check in client");
-  assert.match(eventSchedule(carnival), /server-specific time/);
+  for (const zone of ["Europe UTC+0", "Americas UTC−4", "APAC UTC+8"]) assert.ok(eventSchedule(carnival).includes(zone));
 });

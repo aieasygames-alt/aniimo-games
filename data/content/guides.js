@@ -196,6 +196,7 @@ export const faqs = {
 };
 
 export const updates = [
+  { date: "2026-11-28", title: "November content catch-up and Season 2 preview", text: "Added 11 detailed guides from official November notices and current community questions; refreshed seven existing guides, reward entry points and server-specific event schedules. Upcoming December 10 content remains labeled as a preview, with reservation and mailbox deadlines recorded separately." },
   { date: "2026-11-27", title: "Three basic-form records and current official news reviewed", text: "Corrected Celestis, Budclaw and Susuta from their exact official Wiki pages, added field-specific review boundaries, refreshed the November 26 notice and Season 2 announcement, and fixed daily Egg Heist scheduling. Other legacy records still await review." },
   { date: "2026-11-14", title: "November 12 update and current event support refreshed", text: "Updated the current patch to Aniimo Affinity, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and the November 12 platform, mobile and Egg Heist fixes. Event windows now use the official November notice where available." },
   { date: "2026-11-08", title: "November fixes and Season 1 Part 2 event windows refreshed", text: "Updated the directly verified issue log through November 4, added Aniimo Go! and the three Prismana Photo phases from the Season 1 Part 2 notice, and kept the November 6 build signal pending primary-source verification." },

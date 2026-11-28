@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { aniimo, regions, siteLastUpdated, sourceArchiveItems, sourceLastChecked } from "../data/content.js";
+import { aniimo, regions, siteLastUpdated, sourceArchiveItems } from "../data/content.js";
 import { canonicalUrl, fullSitemapRoutes, pageFaqsForRoute, resolveRoute, sitemapRoutes, siteUrl, structuredDataForRoute } from "../src/lib/routes.js";
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
 const supplementalSitemap = readFileSync("public/sitemap-supplemental.xml", "utf8");
@@ -50,7 +50,7 @@ for (const lastmod of [...sitemapLastmods, ...supplementalLastmods]) {
 }
 
 for (const source of sourceArchiveItems) {
-  if (source.lastChecked !== sourceLastChecked) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(source.lastChecked) || !Number.isFinite(Date.parse(source.lastChecked)) || source.lastChecked > siteLastUpdated) {
     issues.push(`Source archive freshness mismatch for ${source.title}: ${source.lastChecked}`);
   }
 }

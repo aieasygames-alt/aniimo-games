@@ -30,10 +30,26 @@ test("timed, ongoing and invalid dates have explicit states", () => {
   assert.equal(eventStatus({ startsAt: "bad" }), "Check in client");
 });
 test("linked event pages share the same reviewed source", () => {
-  for (const path of ["/events/", "/aniimo/inferlupa/", "/regions/nimbus-fields/"]) {
+  for (const path of ["/aniimo/inferlupa/", "/regions/nimbus-fields/"]) {
     assert.equal(fieldNotesForPath(path)[0].source, inferlupa.source);
   }
   assert.equal(fieldNotesForPath("/mechanics/egg-heist-rules/").length, 2);
   assert.equal(fieldNotesForPath("/guides/aniimo-homeland-guide/").length, 1);
   assert.equal(fieldNotesForPath("/guides/aniimo-egg-heist-guide/").length, 2);
+});
+
+test("current hubs do not spotlight the expired October Inferlupa event", () => {
+  for (const path of ["/", "/events/", "/weekly-plan/"]) {
+    assert.ok(fieldNotesForPath(path).every((note) => note.source !== inferlupa.source));
+  }
+});
+test("server-specific and personal windows never use one global active state", () => {
+  const now = new Date("2026-11-28T12:00:00Z");
+  for (const name of ["Aniimo Dash", "Annual Carnival", "Return to Idyll", "Prismana Snapshots: Phase 3"]) {
+    const event = liveUpdate.events.find((item) => item.name === name);
+    assert.ok(event, name);
+    assert.equal(eventStatus(event, now), "Check in client", name);
+  }
+  assert.match(eventSchedule(liveUpdate.events.find((item) => item.name === "Aniimo Dash")), /Americas December 9 19:59 UTC−4/);
+  assert.match(eventSchedule(liveUpdate.events.find((item) => item.name === "Gracewing reset")), /December 11 04:00 UTC\+8/);
 });
