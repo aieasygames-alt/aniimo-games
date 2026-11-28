@@ -188,7 +188,7 @@ function App() {
         </a>
         <nav>
           {navRoutes.map(({ label, path: navPath }) => (
-            <a key={label} href={navPath} onClick={(event) => navigate(event, navPath)}>
+            <a key={label} href={navPath} aria-current={path === navPath ? "page" : undefined} onClick={(event) => navigate(event, navPath)}>
               {localeForPath(path) === "pt-BR" ? ({ Database: ui.nav.database, Map: ui.nav.map, Guides: ui.nav.guides, Launch: ui.nav.launch, Codes: ui.nav.codes }[label] || label) : label}
             </a>
           ))}

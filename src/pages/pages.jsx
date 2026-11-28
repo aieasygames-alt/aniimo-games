@@ -72,24 +72,20 @@ export function HomePage(props) {
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">Independent Aniimo game guide</p>
-            <h1>Aniimo server status, known issues, downloads and 90-creature database.</h1>
-            <p>{gameInfo.summary} Start with server status, known issues, downloads or platform availability, then search the 90-entry database and source-labeled region guides without sorting through rumor fixes.</p>
+            <h1>Aniimo status, updates &amp; 90-creature guide.</h1>
+            <p>Check server status, November 26 patch notes, downloads and our 85-source-matched Aniimo database without sorting through rumor fixes.</p>
             <div className="hero-actions">
               <a className="primary-action" href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>
                 <CheckCircle2 size={18} />
                 Server status
               </a>
-              <a className="secondary-action" href="/download/" onClick={(event) => props.navigate(event, "/download/")}>
-                <Download size={18} />
-                Choose a platform
+              <a className="secondary-action" href="/aniimo/" onClick={(event) => props.navigate(event, "/aniimo/")}>
+                <Search size={18} />
+                Browse Aniimo
               </a>
               <a className="secondary-action" href="/map/" onClick={(event) => props.navigate(event, "/map/")}>
                 <Map size={18} />
                 Open map guides
-              </a>
-              <a className="secondary-action" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-known-issues/")}>
-                <BookOpen size={18} />
-                Known issues
               </a>
             </div>
           </div>
@@ -98,7 +94,6 @@ export function HomePage(props) {
           </div>
         </section>
 
-        <CurrentGuides navigate={props.navigate} compact />
         <section className="section launch-answer-strip" aria-label="Quick Aniimo answers">
           <div className="answer-card"><strong>Checked</strong><span>server status: {liveSupportStatus.lastChecked}</span><a href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>Check status <ChevronRight size={15} /></a></div>
           <div className="answer-card"><strong>Live</strong><span>PC and console platforms</span><a href="/download/" onClick={(event) => props.navigate(event, "/download/")}>Open download guide <ChevronRight size={15} /></a></div>
@@ -106,29 +101,16 @@ export function HomePage(props) {
           <div className="answer-card"><strong>{aniimo.length}</strong><span>public Aniimo entries</span><a href="/aniimo/" onClick={(event) => props.navigate(event, "/aniimo/")}>Open database <ChevronRight size={15} /></a></div>
         </section>
 
-        <section className="section" aria-label="Live player support shortcuts">
-          <SectionTitle icon={<CheckCircle2 />} kicker="Live player support" title="Answer the urgent question first" />
+        <CurrentGuides navigate={props.navigate} compact />
+
+        <section className="section" aria-label="Core player tasks">
+          <SectionTitle icon={<CheckCircle2 />} kicker="Start with a task" title="Answer the urgent question first" />
           <div className="quick-grid">
             <QuickCard icon={<CheckCircle2 />} title="Is Aniimo down?" text="See the dated status, maintenance history and what to check when only your account is affected." href="/troubleshooting/aniimo-server-status/" navigate={props.navigate} />
             <QuickCard icon={<BookOpen />} title="Known issue or bug?" text="Match login, loading, update, reward and controller symptoms to a safe next step." href="/troubleshooting/aniimo-known-issues/" navigate={props.navigate} />
             <QuickCard icon={<Download />} title="Where can I play?" text="Compare confirmed PC, console and mobile paths, including the unconfirmed Switch and PS4 questions." href="/download/" navigate={props.navigate} />
             <QuickCard icon={<Search />} title="Find an Aniimo" text="Search the database by name, stage, element, role or region, with watchlist fields clearly marked." href="/aniimo/" navigate={props.navigate} />
           </div>
-        </section>
-
-        <section className="section player-entry-grid" aria-label="Aniimo game starting points">
-          <article>
-            <span className="eyebrow">Find locations</span>
-            <h2>Find a creature, then open its region and map.</h2>
-            <p>All six tracked regions include official-region context, a community-map entrance and route-planning checks.</p>
-            <a className="primary-action" href="/map/" onClick={(event) => props.navigate(event, "/map/")}><Map size={18} /> Browse map guides</a>
-          </article>
-          <article>
-            <span className="eyebrow">Get the game</span>
-            <h2>Choose a store before downloading.</h2>
-            <p>Use verified Steam, Epic, PlayStation, Xbox, App Store and Google Play paths. Country and device can still affect storefront visibility.</p>
-            <a className="secondary-action" href="/download/" onClick={(event) => props.navigate(event, "/download/")}><Download size={18} /> Open official downloads</a>
-          </article>
         </section>
 
         <section className="section player-desk" aria-label="Player field desk">
@@ -139,14 +121,6 @@ export function HomePage(props) {
             <article><span className="eyebrow">03 / Go deeper</span><h2>Make your next run count</h2><p>Read the official Egg Heist explanation or optimize a useful Homeland.</p><a href="/mechanics/egg-heist-rules/">Egg Heist rules <ChevronRight size={16} /></a><a href="/guides/aniimo-homeland-guide/">Homeland optimizer <ChevronRight size={16} /></a></article>
           </div>
           <FieldNotes path="/" />
-        </section>
-
-        <section className="quick-grid primary-task-grid" aria-label="Start with a task">
-          <QuickCard icon={<CheckCircle2 />} title="Check server status" text="See the dated outage, maintenance and platform-status answer first." href="/troubleshooting/aniimo-server-status/" navigate={props.navigate} />
-          <QuickCard icon={<Download />} title="Download safely" text="Choose your device, then open the matching official store path." href="/download/" navigate={props.navigate} />
-          <QuickCard icon={<BookOpen />} title="Known issues" text="Check login, loading, store and reward guidance before trying community fixes." href="/troubleshooting/aniimo-known-issues/" navigate={props.navigate} />
-          <QuickCard icon={<CalendarDays />} title="Current events" text="Review Version 1.1 windows, requirements and official event details." href="/events/" navigate={props.navigate} />
-          <QuickCard icon={<Search />} title="Find an Aniimo" text="Search all public entries by name, region, element, role and stage." href="/aniimo/" navigate={props.navigate} />
         </section>
 
         <section className="section sources-band">
@@ -174,11 +148,14 @@ export function HomePage(props) {
               ["Beta Key Safety", "/topics/aniimo-beta-key/", "Avoid key buying and fake test access."],
               ["Official Website", "/topics/aniimo-official-website/", "Find verified site, Wiki and storefront links."],
             ]} navigate={props.navigate} />
-            <LinkGroup title="International Entrypoints" items={localizedTopics.map((item) => [
-              item.title,
-              localizedTopicPath(item),
-              item.description,
-            ])} navigate={props.navigate} />
+            <LinkGroup title="International Entrypoints" items={[
+              ...["pt", "fr", "de", "es"].map((loc) => localizedTopics.find((item) => item.locale === loc)).filter(Boolean).map((item) => [
+                item.title,
+                localizedTopicPath(item),
+                item.description,
+              ]),
+              ["All language guides", "/site-index/", `Browse all ${localizedTopics.length} localized pages in the site index.`],
+            ]} navigate={props.navigate} />
             <LinkGroup title="Popular Aniimo Now" items={priorityAniimoPages().map((item) => [
               item.name,
               aniimoPath(item),
@@ -188,15 +165,7 @@ export function HomePage(props) {
         </section>
 
         <DatabasePage compact {...props} />
-        <MapPage compact navigate={props.navigate} />
-        <EvolutionPage compact />
-        <CodesPage compact navigate={props.navigate} />
-        <DownloadPage compact navigate={props.navigate} />
-        <BeginnerPage compact navigate={props.navigate} />
         <UpdatesPage compact navigate={props.navigate} />
-        <SourcesPage compact />
-        <GuideSummary />
-        <StatusGuide />
     </>
   );
 }
@@ -236,7 +205,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
             <Select label="Sort" value={sortBy} onChange={setSortBy} options={["Number", "Name"]} />
           </div>
           </details>
-          <div className="filter-summary-row"><p className="filter-summary" aria-live="polite">Showing {statusFilteredAniimo.length} of {aniimo.length} Aniimo</p><button type="button" className="mini-action" onClick={() => { setQuery(""); setElement("All"); setRegion("All"); setRole("All"); setStage("All"); setStatusFilter("All"); setSortBy("Number"); }}>Clear filters</button></div>
+          <div className="filter-summary-row"><p className="filter-summary" aria-live="polite">{compact && statusFilteredAniimo.length > 6 ? `Previewing 6 of ${statusFilteredAniimo.length} matching Aniimo (${aniimo.length} total)` : `Showing ${statusFilteredAniimo.length} of ${aniimo.length} Aniimo`}</p><button type="button" className="mini-action" onClick={() => { setQuery(""); setElement("All"); setRegion("All"); setRole("All"); setStage("All"); setStatusFilter("All"); setSortBy("Number"); }}>Clear filters</button></div>
           {!statusFilteredAniimo.length && <InfoPanel title="No matching creatures" rows={[["Try this", "Clear a filter or search by name, region, element, role or stage."], ["Browse instead", "Open the full creature list or use the popular search shortcuts below."]]} />}
           {!compact && <div className="query-shortcuts" aria-label="Popular database searches">
             <span>Popular searches</span>
@@ -266,7 +235,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
             </section>
           )}
           <div className="aniimo-grid">
-            {statusFilteredAniimo.map((item) => (
+            {(compact ? statusFilteredAniimo.slice(0, 6) : statusFilteredAniimo).map((item) => (
               <article className="aniimo-card" key={item.id}>
                 <CreatureImage item={item} />
                 <div>
@@ -848,9 +817,9 @@ function PlayerActionStatus({ navigate, focus = "code" }) {
 export function UpdatesPage({ navigate, compact = false }) {
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Current Game" title="Aniimo Updates, Events & Player Guides" as="h1" />
+      <SectionTitle icon={<CalendarDays />} kicker="Current Game" title="Aniimo Updates, Events & Player Guides" as={compact ? "h2" : "h1"} />
       {!compact && <CurrentGuides navigate={navigate} compact />}
-      <p className="section-copy">Catch up on the November 12 and 26 updates, current activity deadlines, return rewards and the December 10 Season 2 preview. The site changelog and source-monitoring detail remain below for readers who need them.</p>
+      <p className="section-copy">Catch up on the November 12 and 26 updates, current activity deadlines, return rewards and the December 10 Season 2 preview.{compact ? "" : " The site changelog and source-monitoring detail remain below for readers who need them."}</p>
       <section className="current-update-callout" aria-label="Current Aniimo update">
         <div>
           <span className="eyebrow">Current update</span>
@@ -864,8 +833,14 @@ export function UpdatesPage({ navigate, compact = false }) {
           <div><dt>Player impact</dt><dd>Whisperwake Isles, 51 new Aniimo, PvP activities and post-update mobile issues are covered in the current notes.</dd></div>
         </dl>
       </section>
-      <LinkGroup title="Latest official announcements" items={newsTopics.filter((topic) => topic.checked).map((topic) => [topic.title, newsTopicPath(topic), topic.summary])} />
-      <div className="site-index-grid player-update-links">
+      <LinkGroup title="Latest official announcements" items={newsTopics.filter((topic) => topic.checked).map((topic) => [topic.title, newsTopicPath(topic), topic.summary])} navigate={navigate} />
+      {compact ? (
+        <a className="section-more" href="/updates/" onClick={(event) => navigate?.(event, "/updates/")}>
+          View all updates &amp; changelog <ChevronRight size={17} />
+        </a>
+      ) : (
+        <>
+          <div className="site-index-grid player-update-links">
         <LinkGroup title="Play Now" items={[["Current Events", "/events/", "Check active event requirements, time windows and official details."], ["Known Issues", "/troubleshooting/aniimo-known-issues/", "Check current login, loading, reward and platform fixes."], ["Official Download", "/download/", "Open the right official store for your device."], ["Map and Locations", "/map/", "Find a region guide and use a source-labeled route workflow."]]} />
         <LinkGroup title="Track the Game" items={[["Official News", "/updates/official-news/", "Review official announcements and affected guides."], ["Source Archive", "/source-archive/", "See the primary sources used for current claims."], ["Site Changelog", "/updates/site-changelog/", "Review material Aniimo.games updates."], ["Known Issues", "/troubleshooting/aniimo-known-issues/", "Check current login, loading and reward fixes."]]} />
       </div>
@@ -953,6 +928,8 @@ export function UpdatesPage({ navigate, compact = false }) {
           </article>
         ))}
       </div>
+        </>
+      )}
     </section>
   );
 }

@@ -1,19 +1,19 @@
 .quick-grid,
 .section {
-  padding-inline: clamp(18px, 5vw, 72px);
+  padding-inline: var(--container-pad);
 }
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 24px;
-  padding-bottom: 42px;
-  background: #eef4e7;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 36px;
+  background: var(--bg-tint);
 }
 
 .primary-task-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 .primary-task-grid .quick-card {
@@ -29,9 +29,19 @@
 .faq-list article,
 .status-grid article,
 .guide-columns article {
-  border: 1px solid rgba(23, 32, 29, 0.1);
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.quick-card:hover,
+.aniimo-card:hover,
+.region-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
 }
 
 .launch-status-panel {
@@ -125,12 +135,12 @@
 }
 
 .section {
-  padding-top: 76px;
-  padding-bottom: 76px;
+  padding-top: clamp(40px, 5vw, 56px);
+  padding-bottom: clamp(40px, 5vw, 56px);
 }
 
 .section-title {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .section-title span {
@@ -141,8 +151,8 @@
 .section-title h1,
 .section-title h2 {
   margin-bottom: 0;
-  font-size: clamp(30px, 4vw, 48px);
-  line-height: 1;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.08;
 }
 
 .filters {
