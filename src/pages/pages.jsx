@@ -1,3 +1,4 @@
+import { eventServerStates } from "../../data/content/freshness.js";
 import { collectionGuide, collectionAuditDate } from "../../data/content/collection-guides.js";
 import { choiceHub, choiceCandidates, choiceReviewDate, comparisonFields, selectedAniimo, compareSelectionPath } from "../../data/content/choice-guides.js";
 import { habitatGuide, playerGuideDate } from "../../data/content/player-guides.js";
@@ -912,10 +913,15 @@ export function UpdatesPage({ navigate, compact = false }) {
 }
 
 export function EventsPage({ navigate }) {
+  const [scheduleNow, setScheduleNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = setInterval(() => setScheduleNow(new Date()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const eventOrder = { Active: 0, "Check in client": 1, Upcoming: 2, "Closed this week": 3, "Closed today": 3, Ended: 4 };
-  const orderedEvents = [...liveUpdate.events].sort((left, right) => eventOrder[eventStatus(left)] - eventOrder[eventStatus(right)] || (Date.parse(left.startsAt || left.startDate) || 0) - (Date.parse(right.startsAt || right.startDate) || 0));
-  const activeEvents = orderedEvents.filter((event) => eventStatus(event) === "Active");
-  const upcomingEvents = orderedEvents.filter((event) => eventStatus(event) === "Upcoming");
+  const orderedEvents = [...liveUpdate.events].sort((left, right) => eventOrder[eventStatus(left, scheduleNow)] - eventOrder[eventStatus(right, scheduleNow)] || (Date.parse(left.startsAt || left.startDate) || 0) - (Date.parse(right.startsAt || right.startDate) || 0));
+  const activeEvents = orderedEvents.filter((event) => eventStatus(event, scheduleNow) === "Active");
+  const upcomingEvents = orderedEvents.filter((event) => eventStatus(event, scheduleNow) === "Upcoming");
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo events: current windows and what to check" as="h1" />
@@ -924,7 +930,7 @@ export function EventsPage({ navigate }) {
       <FieldNotes path="/events/" />
       <FieldNotes outlook />
       <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November update notices" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
-      <FreshnessNotice subject="November event schedule" checked={novemberReviewDate} sourceType="official update and known-issue notices" message="Use the published Europe UTC+0, Americas UTC−4 or APAC UTC+8 schedule. Server-specific and personal windows require a client check." />
+      <FreshnessNotice subject="November event schedule" checked={novemberReviewDate} sourceType="official update and known-issue notices" message="Use the published Europe UTC+0, Americas UTC−4 or APAC UTC+8 schedule. Per-server labels follow the published clock windows and refresh every 30 seconds while this page is open; they do not measure live service availability. Personal windows require a client check." />
       <div className="detail-panels">
         <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Notice published", liveUpdate.published], ["Scheduled update", liveUpdate.date], ["Time standard", "PvP and season windows use the published regional schedule where available; date-only activities require a client check."], ["Mobile", "November 12 improves iOS storage checks; November 26 lists S25 Ultra and Android background-download fixes. Use current client storage guidance."]]} />
         <InfoPanel title="Last Recorded Resource Update" rows={[["Patch", `${currentPatch.title} (${currentPatch.date})`], ["Player action", currentPatch.summary], ["Eligibility", currentPatch.eligibility]]} />
@@ -945,10 +951,10 @@ export function EventsPage({ navigate }) {
       <div className="table-shell freshness-table">
         <table>
           <thead><tr><th>Event</th><th>Status</th><th>Schedule</th><th>Requirements</th><th>Official details</th></tr></thead>
-          <tbody>{orderedEvents.filter((event) => eventStatus(event) !== "Ended").map((event) => <tr key={event.name}><td>{event.name}</td><td><StatusBadge status={eventStatus(event)} /></td><td>{eventSchedule(event)}</td><td>{event.requirements}</td><td>{event.detail} <a href={event.source} target="_blank" rel="noreferrer">Source</a>{event.checked && <small> Reviewed {event.checked}</small>}</td></tr>)}</tbody>
+          <tbody>{orderedEvents.filter((event) => eventStatus(event, scheduleNow) !== "Ended").map((event) => <tr key={event.name}><td>{event.name}</td><td><StatusBadge status={eventStatus(event, scheduleNow)} /></td><td>{eventSchedule(event)}{eventServerStates(event, scheduleNow).length > 0 && <p className="small"><strong>Published window now:</strong> {eventServerStates(event, scheduleNow).map(item => `${item.server}: ${item.status}`).join(" · ")}. Schedule-based; confirm entry in the client.</p>}</td><td>{event.requirements}</td><td>{event.detail} <a href={event.source} target="_blank" rel="noreferrer">Source</a>{event.checked && <small> Reviewed {event.checked}</small>}</td></tr>)}</tbody>
         </table>
       </div>
-      <details className="event-archive"><summary>Past event windows ({orderedEvents.filter((event) => eventStatus(event) === "Ended").length})</summary>{orderedEvents.filter((event) => eventStatus(event) === "Ended").map((event) => <article key={event.name}><h3>{event.name}</h3><p>{eventSchedule(event)}</p><p>{event.detail}</p><a href={event.source} target="_blank" rel="noreferrer">Historical official notice</a></article>)}</details>
+      <details className="event-archive"><summary>Past event windows ({orderedEvents.filter((event) => eventStatus(event, scheduleNow) === "Ended").length})</summary>{orderedEvents.filter((event) => eventStatus(event, scheduleNow) === "Ended").map((event) => <article key={event.name}><h3>{event.name}</h3><p>{eventSchedule(event)}</p><p>{event.detail}</p><a href={event.source} target="_blank" rel="noreferrer">Historical official notice</a></article>)}</details>
       <SeoGuideBlock items={[
         { title: "Use official timing", body: "Each activity lists its own time precision. Dates without a source time zone need a client check, not an exact countdown. Recurring activities can be closed between weekly windows." },
         { title: "Keep event facts narrow", body: "This page records official dates, entry requirements and publicly stated details. Drop rates, optimal routes, team builds and economy advice need current-client evidence before publication." },

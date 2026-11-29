@@ -1,3 +1,4 @@
+import { applyEntryReview } from "./entry-guides.js";
 import { reviewedChoiceTopics, decisionGuideTopics } from "./choice-guides.js";
 import { explorationGuideTopics, applyExplorationGuideReview } from "./exploration-guides.js";
 import { applySystemGuideReview } from "./system-guides.js";
@@ -1818,3 +1819,6 @@ for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTo
 
 // Current exploration and combat workflows supersede the old launch placeholders.
 for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics]) topics.forEach(applyExplorationGuideReview);
+
+// Dated player-facing entries replace remaining prelaunch templates.
+for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, searchSuggestionTopics]) topics.forEach(applyEntryReview);

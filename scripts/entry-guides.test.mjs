@@ -1,0 +1,19 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { entryReviews } from "../data/content/entry-guides.js";
+import { prerenderRoutes, resolveRoute, pageFaqsForRoute } from "../src/lib/routes.js";
+
+test("reviewed entry pages resolve with shared visible and schema FAQs and valid related links", () => {
+  const found = new Set();
+  for (const path of prerenderRoutes()) {
+    const route = resolveRoute(path);
+    const topic = route.socialIntentTopic || route.glossaryTopic || route.conversionTopic || route.searchSuggestionTopic;
+    if (!topic || !entryReviews[topic.slug]) continue;
+    found.add(topic.slug);
+    assert.deepEqual(topic.faq, entryReviews[topic.slug].faq, path);
+    assert.deepEqual(pageFaqsForRoute(route), topic.faq, path);
+    for (const [,href] of topic.links) if (href.startsWith("/")) assert.notEqual(resolveRoute(href).type, "not-found", href);
+    assert.doesNotMatch(JSON.stringify([topic.intro,topic.points,topic.faq]), /before launch|launch verification|Update workflow|commercial-intent/);
+  }
+  assert.equal(found.size, 14);
+});

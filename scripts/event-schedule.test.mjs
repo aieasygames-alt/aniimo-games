@@ -53,3 +53,27 @@ test("server-specific and personal windows never use one global active state", (
   assert.match(eventSchedule(liveUpdate.events.find((item) => item.name === "Aniimo Dash")), /Americas December 9 19:59 UTC−4/);
   assert.match(eventSchedule(liveUpdate.events.find((item) => item.name === "Gracewing reset")), /December 11 04:00 UTC\+8/);
 });
+
+test("Snapshots closing minutes and server offsets remain distinct", async () => {
+  const { eventServerStates } = await import("../data/content/freshness.js");
+  const event = liveUpdate.events.find(item => item.name === "Prismana Snapshots: Phase 3");
+  const states = date => Object.fromEntries(eventServerStates(event, new Date(date)).map(item => [item.server, item.status]));
+  assert.deepEqual(states("2026-11-29T19:59:59Z"), { Europe: "Within published window", Americas: "Within published window", APAC: "Within published window" });
+  assert.deepEqual(states("2026-11-29T20:00:00Z"), { Europe: "Within published window", Americas: "Within published window", APAC: "Ended" });
+  assert.deepEqual(states("2026-11-30T04:00:00Z"), { Europe: "Ended", Americas: "Within published window", APAC: "Ended" });
+  assert.equal(eventStatus(event, new Date("2026-11-30T07:59:59Z")), "Check in client");
+  assert.equal(eventStatus(event, new Date("2026-11-30T08:00:00Z")), "Ended");
+  assert.equal(eventStatus(event, new Date("2026-12-01T11:00:00Z")), "Ended");
+  assert.equal(states("2026-11-22T19:59:59Z").APAC, "Upcoming");
+  assert.equal(states("2026-11-22T20:00:00Z").APAC, "Within published window");
+});
+
+test("unknown update openings, exact reset deadlines and personal windows stay cautious", async () => {
+  const { eventServerStates } = await import("../data/content/freshness.js");
+  const reset = liveUpdate.events.find(item => item.name === "Gracewing reset");
+  assert.ok(eventServerStates(reset, new Date("2026-12-10T19:59:59Z")).every(item => item.status === "Check in client"));
+  assert.equal(eventStatus(reset, new Date("2026-12-10T20:00:00Z")), "Ended");
+  assert.deepEqual(eventServerStates({ personalWindow: true, serverWindows: reset.serverWindows }), []);
+  assert.deepEqual(eventServerStates(reset, new Date("bad")), []);
+  assert.equal(eventStatus({serverWindows:[{server:"APAC",startsAt:"bad",endsBefore:"bad"}] }), "Check in client");
+});

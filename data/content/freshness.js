@@ -115,8 +115,52 @@ export const currentPatch = {
   ],
 };
 
+// Published server windows; an omitted start means “after update”, not a guessed unlock.
+const serverOffsets = { Europe: "+00:00", Americas: "-04:00", APAC: "+08:00" };
+const localWindows = {
+  "Annual Carnival": ["2026-11-27T14:00", "2026-12-01T12:00"],
+  "Starlight Echoes": ["2026-11-27T14:00", "2026-12-01T12:00"],
+  "Home Shop Resource Exchange": ["2026-11-27T04:00", "2026-12-02T03:59"],
+  "Fantasy Resonance: Jaguaraun": [null, "2026-12-17T03:59"],
+  "Egg Heist Team Mode collectible bonus": [null, "2026-12-09T23:59"],
+  "Prismana Snapshots: Phase 1": [null, "2026-11-16T03:59"],
+  "Prismana Snapshots: Phase 2": ["2026-11-16T04:00", "2026-11-23T03:59"],
+  "Prismana Snapshots: Phase 3": ["2026-11-23T04:00", "2026-11-30T03:59"],
+};
+for (const event of liveUpdate.events) {
+  const window = localWindows[event.name];
+  if (window) event.serverWindows = Object.entries(serverOffsets).map(([server, offset]) => ({
+    server, startsAt: window[0] ? `${window[0]}:00${offset}` : null,
+    // A published HH:MM closing minute is inclusive; next minute is excluded.
+    endsBefore: new Date(Date.parse(`${window[1]}:00${offset}`) + 60000).toISOString(),
+  }));
+  if (event.name === "Gracewing reset" || event.name === "Aniimo Dash") {
+    const end = event.name === "Gracewing reset" ? "2026-12-10T20:00:00Z" : "2026-12-10T00:00:00Z";
+    event.serverWindows = Object.keys(serverOffsets).map(server => ({ server, startsAt: null, endsBefore: end }));
+  }
+}
+
+export function eventServerStates(event, now = new Date()) {
+  if (event.personalWindow || !Number.isFinite(now.getTime())) return [];
+  return (event.serverWindows || []).map(window => {
+    const end = Date.parse(window.endsBefore);
+    const start = window.startsAt ? Date.parse(window.startsAt) : NaN;
+    const status = !Number.isFinite(end) ? "Check in client"
+      : now.getTime() >= end ? "Ended"
+      : Number.isFinite(start) ? (now.getTime() < start ? "Upcoming" : "Within published window")
+      : "Check in client";
+    return { server: window.server, status };
+  });
+}
+
 export function eventStatus(event, now = new Date()) {
   if (!Number.isFinite(now.getTime()) || event.personalWindow) return "Check in client";
+  const serverStates = eventServerStates(event, now);
+  if (serverStates.length) {
+    if (serverStates.every(item => item.status === "Ended")) return "Ended";
+    if (serverStates.every(item => item.status === "Upcoming")) return "Upcoming";
+    return "Check in client";
+  }
   if (event.startDate) {
     // Unknown source time zone: UTC±14 guard band, never assert Active.
     const earliestStart = Date.parse(`${event.startDate}T00:00:00+14:00`);
