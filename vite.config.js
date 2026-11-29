@@ -1,9 +1,11 @@
+import { topicContentPlugin } from "./scripts/build/topic-content-plugin.mjs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [topicContentPlugin(), react()],
   build: {
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {

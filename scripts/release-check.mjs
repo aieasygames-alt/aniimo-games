@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 
 const steps = [
   ["Build", ["npm", ["run", "build"]]],
+  ["Deferred topic audit", ["npm", ["run", "check:loading"]]],
   ["Build artifact audit", ["npm", ["run", "check:build"]]],
   ["Content audit", ["npm", ["run", "check:content"]]],
   ["Content expansion audit", ["npm", ["run", "check:expansion"]]],

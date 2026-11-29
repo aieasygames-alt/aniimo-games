@@ -1,6 +1,8 @@
+import { localeForPath } from "../data/locales/index.js";
+import { localeAlternatesForRoute } from "../data/locales/alternates.js";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { isNoindexRoute, prerenderRoutes, resolveRoute } from "../src/lib/routes.js";
+import { canonicalUrl, isIndexableAniimo, isNoindexRoute, prerenderRoutes, resolveRoute } from "../src/lib/routes.js";
 
 export function validateBuildArtifacts({ html, route, expectedRobots }) {
   const issues = [];
@@ -24,6 +26,14 @@ if (process.argv[1]?.endsWith("build-artifact-audit.mjs")) {
     const routeInfo = resolveRoute(route);
     const expectedRobots = routeInfo.type === "not-found" || isNoindexRoute(routeInfo.path) ? "noindex,follow" : "index,follow";
     validateBuildArtifacts({ html, route, expectedRobots }).forEach((issue) => issues.push(issue));
+    if (!routeInfo.redirectTo && !(routeInfo.detail && !isIndexableAniimo(routeInfo.detail))) {
+      const locale = localeForPath(routeInfo.path);
+      if (!html.includes(`<html lang="${locale}">`)) issues.push(`HTML language mismatch: ${route}`);
+      const actual = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"/g)].map(([,lang,href]) => ({lang,href}));
+      const expected = localeAlternatesForRoute(routeInfo, locale).map(({lang,href}) => ({lang,href:canonicalUrl(href)}));
+      if (JSON.stringify(actual) !== JSON.stringify(expected)) issues.push(`Language alternates mismatch: ${route}`);
+    }
+
   }
 
   if (!existsSync("dist/assets")) issues.push("Missing dist/assets directory");

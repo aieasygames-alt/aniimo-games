@@ -6,7 +6,8 @@ export const supportedLocales = Object.keys(locales);
 export const defaultLocale = "en";
 
 export function localeForPath(path) {
-  return /^\/(pt-br|pt)\//i.test(path) ? "pt-BR" : defaultLocale;
+  const prefix = path.split("/")[1]?.toLowerCase();
+  return ({ "pt-br": "pt-BR", pt: "pt-BR", fr: "fr", de: "de", es: "es" })[prefix] || defaultLocale;
 }
 
 export function localePrefix(locale) {

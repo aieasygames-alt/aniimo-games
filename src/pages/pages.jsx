@@ -203,7 +203,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
   const setTracking = (item, value) => setTracked((current) => { const next = { ...current, [item.id]: value }; localStorage.setItem("aniimo-tracker", JSON.stringify(next)); return next; });
   return (
         <section id="database" className="section">
-          <SectionTitle icon={<Search />} kicker="Index" title="Aniimo Database" />
+          <SectionTitle icon={<Search />} kicker="Index" title="Aniimo Database" as={compact ? "h2" : "h1"} />
           <p className="section-copy">
             Browse {aniimo.length} tracked site entries: 85 matched official Wiki records and five unresolved legacy names.
             Numbers are local to regions and records. This is a reviewed subset of the official roster;

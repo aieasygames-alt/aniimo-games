@@ -23,6 +23,7 @@
     "check:expansion": "node scripts/content-expansion-audit.mjs",
     "check:content": "node scripts/content-audit.mjs",
     "check:assets": "node scripts/asset-audit.mjs",
+    "check:loading": "node scripts/topic-loading-audit.mjs",
     "check:size": "node scripts/size-audit.mjs",
     "check:verification": "node scripts/verification-audit.mjs",
     "check:gsc-watchlist": "node scripts/gsc-watchlist-audit.mjs",

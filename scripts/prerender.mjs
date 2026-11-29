@@ -1,3 +1,4 @@
+import { localeAlternatesForRoute } from "../data/locales/alternates.js";
 import { collectionGuide, collectionAuditDate } from "../data/content/collection-guides.js";
 import { choiceHub, reviewedChoiceTopics, choiceCandidates, choiceReviewDate, comparisonFields, compareSelectionPath } from "../data/content/choice-guides.js";
 import { explorationGuideTopics } from "../data/content/exploration-guides.js";
@@ -67,7 +68,7 @@ function injectMeta(html, route) {
     .replaceAll("<", "\\u003c")
     .replaceAll(">", "\\u003e")
     .replaceAll("&", "\\u0026");
-  const englishAlternate = routeInfo.type === "localized-aniimo" ? canonicalUrl(aniimoPath(routeInfo.detail)) : canonicalUrl(lang === "pt-BR" ? "/" : routeInfo.path);
+  const alternateHtml = localeAlternatesForRoute(routeInfo, lang).map(({lang, href}) => `<link rel="alternate" hreflang="${lang}" href="${canonicalUrl(href)}">`).join("");
   html = html.replace(/<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]+"\s*\/?\s*>/g, "");
   return html
     .replace(/<html lang="[^"]+">/, `<html lang="${lang}">`)
@@ -79,7 +80,7 @@ function injectMeta(html, route) {
     .replace(/<meta\s+property="og:url"\s+content="[^"]+"\s*\/>/, `<meta property="og:url" content="${url}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]+"\s*\/>/, `<meta property="og:description" content="${escapeHtml(desc)}" />`)
     .replace('<div id="root"></div>', `<div id="root">${fallback}</div>`)
-    .replace("</head>", `<link rel="alternate" hreflang="${lang === "pt-BR" ? "pt-BR" : "en"}" href="${url}"><link rel="alternate" hreflang="en" href="${englishAlternate}"><link rel="alternate" hreflang="x-default" href="${englishAlternate}"><script type="application/ld+json">${structuredData}</script></head>`);
+    .replace("</head>", `${alternateHtml}<script type="application/ld+json" id="route-jsonld">${structuredData}</script></head>`);
 }
 
 function escapeHtml(value) {

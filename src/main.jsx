@@ -67,6 +67,13 @@ import {
 import { localizedAniimoPath } from "./lib/routes.js";
 import "./styles.css";
 
+// Topic bodies are loaded before rendering, so visible text and FAQ metadata agree.
+async function loadRouteTopic(path) {
+  await Promise.all(Object.values(resolveRoute(path)).filter(value => value?.loadBody).map(topic => topic.loadBody()));
+}
+
+let navigationRequest = 0;
+
 function App() {
   const [path, setPath] = useState(normalizePath(window.location.pathname));
   const [query, setQuery] = useState(new URLSearchParams(window.location.search).get("q") || "");
@@ -108,10 +115,18 @@ function App() {
     });
   }, [query, element, region, role, stage]);
 
-  function navigate(event, href) {
-    if (!href.startsWith("/")) return;
+  async function navigate(event, href) {
+    if (!href.startsWith("/") || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     event.preventDefault();
     const target = navigationTarget(href);
+    const request = ++navigationRequest;
+    try {
+      await loadRouteTopic(target.path);
+    } catch {
+      if (request === navigationRequest) window.location.assign(target.href);
+      return;
+    }
+    if (request !== navigationRequest) return;
     window.history.pushState({}, "", target.href);
     setPath(target.path);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -132,7 +147,16 @@ function App() {
   }, [path, query, element, region, role, stage, statusFilter, sortBy]);
 
   React.useEffect(() => {
-    const onPopState = () => setPath(normalizePath(window.location.pathname));
+    const onPopState = async () => {
+      const request = ++navigationRequest;
+      const next = normalizePath(window.location.pathname);
+      try {
+        await loadRouteTopic(next);
+        if (request === navigationRequest) setPath(next);
+      } catch {
+        if (request === navigationRequest) window.location.reload();
+      }
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -183,7 +207,7 @@ function App() {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" lang={ui.code}>
         <a className="brand" href="/" onClick={(event) => navigate(event, "/")}>
           <img src="/images/brand/aniimo-logo.webp" alt="Aniimo Wiki" width="180" height="78" />
         </a>
@@ -336,7 +360,7 @@ function App() {
           <NotFoundPage navigate={navigate} />
         )}
       </main>
-      <footer className="site-footer">
+      <footer className="site-footer" lang="en">
         <div>
           <strong>Aniimo.games</strong>
           <p>Independent Aniimo wiki and launch guide using official public sources and clearly labeled verification notes.</p>
@@ -356,4 +380,6 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+loadRouteTopic(normalizePath(window.location.pathname))
+  .then(() => createRoot(document.getElementById("root")).render(<App />))
+  .catch(error => console.error("Interactive guide could not load; the published HTML remains available.", error));
