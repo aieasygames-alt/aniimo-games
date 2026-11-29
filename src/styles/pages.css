@@ -640,3 +640,11 @@ th {
   .player-desk-grid { grid-template-columns: 1fr; }
   .field-note dl > div { grid-template-columns: 1fr; gap: 6px; }
 }
+
+.topic-comparison { margin: 24px 0; max-width: 100%; }
+.topic-comparison table { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; }
+.topic-comparison caption { padding: 16px; text-align: left; font-weight: 700; color: #1f6d55; }
+.topic-comparison th, .topic-comparison td { padding: 16px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid #e1e8e2; }
+.topic-comparison thead { background: #eef7ef; }
+.topic-comparison th:first-child { width: 23%; }
+.topic-comparison:focus-visible { outline: 3px solid #1f6d55; outline-offset: 3px; }

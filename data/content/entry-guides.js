@@ -1,3 +1,5 @@
+import { comparisonReviews } from "./comparison-guides.js";
+
 // Focused entry-page review, November 29, 2026. No independent gameplay tests.
 export const entryReviews = {
   "aniimo-multiplayer": {
@@ -1809,6 +1811,8 @@ Object.assign(entryReviews, {
 });
 
 for (const slug of ["aniimo-screenshots", "aniimo-region-art"]) entryReviews[slug].sourceType = "Site media archive; original image provenance unverified";
+
+Object.assign(entryReviews, comparisonReviews);
 
 export function applyEntryReview(topic) {
   const review = entryReviews[topic.slug];

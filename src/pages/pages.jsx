@@ -1839,8 +1839,8 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         ["Conta e loja", "Use a mesma conta e configuracao de pais esperadas pela loja oficial; depois confirme a versao atual e o aviso da campanha."],
         ["Precisa de ajuda", "Abra o guia mobile ou a pagina de solucao de problemas de recompensas antes de usar instaladores ou listas de codigos nao oficiais."],
       ]} />}
-      {(["is-aniimo-pay-to-win", "aniimo-price", "aniimo-vs-genshin"].includes(topic.slug)) && <InfoPanel title="Economy Fact Status" rows={[["Confirmed", "Aniimo is free to play; Steam and Google Play identify in-app purchases."], ["Player feedback", "Shop density, paid packs and gacha-like expectations are active discussion topics, not a final mechanism verdict."], ["Not established here", "Whether optional purchases create a competitive advantage, progression gate or mode-specific imbalance."], ["Review standard", "Official purchase detail plus repeatable live-game evidence of cost, earnable alternatives and impact."]]} />}
-      {(["is-aniimo-pay-to-win", "aniimo-price", "aniimo-vs-genshin"].includes(topic.slug)) && <InfoPanel title={postLaunchEvidence.monetization.title} rows={postLaunchEvidence.monetization.rows} />}
+      {(["is-aniimo-pay-to-win", "aniimo-price"].includes(topic.slug)) && <InfoPanel title="Economy Fact Status" rows={[["Confirmed", "Aniimo is free to play; Steam and Google Play identify in-app purchases."], ["Player feedback", "Shop density, paid packs and gacha-like expectations are active discussion topics, not a final mechanism verdict."], ["Not established here", "Whether optional purchases create a competitive advantage, progression gate or mode-specific imbalance."], ["Review standard", "Official purchase detail plus repeatable live-game evidence of cost, earnable alternatives and impact."]]} />}
+      {(["is-aniimo-pay-to-win", "aniimo-price"].includes(topic.slug)) && <InfoPanel title={postLaunchEvidence.monetization.title} rows={postLaunchEvidence.monetization.rows} />}
       {!playerWorkflow && (["aniimo-beginner-tips", "aniimo-first-hour-guide", "aniimo-beginner-mistakes"].includes(topic.slug)) && <InfoPanel title="First Week: Evidence-First Priorities" rows={postLaunchEvidence.firstWeek} />}
       {(["aniimo-download-not-available", "aniimo-region-availability"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
       {topic.gallery?.length > 0 && <section aria-label="Image gallery" className="topic-gallery">
@@ -1850,6 +1850,13 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
           <figcaption><h3>{item.title}</h3><p>{item.caption}</p><p><a className="text-link" href={item.image}>Open full-size image</a></p><a className="text-link" href={item.href}>{item.linkLabel}</a></figcaption>
         </figure>)}</div>
       </section>}
+      {topic.comparison && <div className="table-shell topic-comparison" role="region" aria-label={topic.comparison.caption} tabIndex={0}>
+        <table>
+          <caption>{topic.comparison.caption}</caption>
+          <thead><tr>{topic.comparison.headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead>
+          <tbody>{topic.comparison.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>}
       <EditorialBlock title="Key Points" items={topic.points} />
       {topic.links?.length > 0 && <LinkGroup title="Sources and related guides" items={topic.links} navigate={navigate} />}
       {!isSupport && !playerWorkflow && evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
