@@ -1833,7 +1833,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         ["Reward boundary", "The update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates, but not exact probabilities or full reward tables."],
         ["Still to verify", "Matchmaking, scoring, party limits, route strategy, and final competitive rules require current official or reproducible in-game evidence."],
       ]} />}
-      {topic.slug === "aniimo-pre-registro" && <InfoPanel title="Mobile Availability and Reward Status" rows={[
+      {!playerWorkflow && topic.slug === "aniimo-pre-registro" && <InfoPanel title="Mobile Availability and Reward Status" rows={[
         ["Disponibilidade atual", "Aniimo esta disponivel no iOS e Android. Abra a loja oficial do seu pais e dispositivo."],
         ["Pre-registro", "Trate o pre-registro como uma campanha anterior. Confirme elegibilidade atual e entrega da recompensa antes de supor que existe um resgate pendente."],
         ["Conta e loja", "Use a mesma conta e configuracao de pais esperadas pela loja oficial; depois confirme a versao atual e o aviso da campanha."],
@@ -2052,7 +2052,7 @@ function topicExactRelatedLinks(slug) {
     ],
     "aniimo-mobile": [
       ["Download oficial", "/pt-br/aniimo-download/", "Abra as fontes oficiais para Android, iOS e PC"],
-      ["Pré-registro e recompensas", "/pt-br/aniimo-pre-registro/", "Confira campanhas antigas e entrega de itens"],
+      ["Pré-registro e recompensas", "/pt-br/aniimo-pre-registro/", "Confira a campanha atual e a entrega de itens"],
       ["Problemas conhecidos", "/troubleshooting/aniimo-known-issues/", "Resolva login, atualização e instalação"],
     ],
     "aniimo-site-oficial": [

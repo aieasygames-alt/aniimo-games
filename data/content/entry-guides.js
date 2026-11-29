@@ -1386,6 +1386,428 @@ Object.assign(entryReviews, {
   }
 });
 
+Object.assign(entryReviews, {
+  "aniimo-download-not-available": {
+    "title": "Aniimo Download Help: Missing Store, Install & Launcher Fixes",
+    "description": "Fix Aniimo store visibility, incompatible-device warnings, stalled downloads and launcher errors with official download paths and symptom-specific steps.",
+    "intro": "Start with the exact failure: no store listing, an incompatible-device message, a stalled download, or an installed game that will not open. These need different checks. Aniimo has live PC, console and mobile download paths; a missing button alone does not mean the game has not launched.",
+    "points": [
+      [
+        "No listing or install button",
+        "Open the official download hub below and choose the store for your platform. Check that the signed-in store account, country and device match the listing. A page visible in a browser does not guarantee installation on every device or in every region. If the store rejects your device or country, record its exact message for platform support."
+      ],
+      [
+        "Device or Windows version rejected",
+        "Read the requirements currently shown by your store or the official website. The September 14 PC support FAQ specifies 64-bit Windows 10 or later and excludes Windows 7/8 and 32-bit systems. That historical minimum does not establish that every newer PC or phone is supported. Console support in the same FAQ covers PS5/PS5 Pro, not PS4."
+      ],
+      [
+        "Download stuck or space warning",
+        "Check the target installation drive and the current client’s requested free space, including temporary extraction space. The September FAQ says an updater may process local files while the progress bar pauses, and specifically identifies 94% as resource verification. Let that work finish; if it remains stalled, restart the launcher and record the percentage and error. Old September storage figures are not a universal requirement for today’s build."
+      ],
+      [
+        "Installed, but files or launch fail",
+        "For file-verification errors, loading freezes or a black screen after updating, the official PC FAQ gives launcher Settings → Quick Repair with the game closed, then restarting the launcher. If the files are on another drive, Settings → Choose another folder locates the installation. Old test clients need the current launcher and client; they are not a shortcut into the live version."
+      ],
+      [
+        "Installation succeeds but login fails",
+        "Switch to the server-status or known-issues guide. Record platform, server, client version, exact error and local time with time zone. A login incident is different from store visibility. For console account linking, read the official FAQ before the first login: skipping the existing-account link prompt creates a new Aniimo Pass and prevents linking an existing Pass later."
+      ],
+      [
+        "What to send to support",
+        "For PC client problems, the linked FAQ names support_en@aniimo.com. Include device/OS, store or launcher, client version, installation stage, available space and an error screenshot with private account details removed. For a store-country or device eligibility message, use that platform’s support. Seasonal reservation campaigns and reward mail do not install the game."
+      ]
+    ],
+    "faq": [
+      [
+        "Why can I see Aniimo online but not install it?",
+        "Store visibility and installation eligibility differ. Open the official listing for your signed-in account and device, then check its country, device and current requirement message. This page does not guarantee availability for every country or device."
+      ],
+      [
+        "Why is the Aniimo launcher stuck at 94%?",
+        "The September 14 official support FAQ describes 94% as resource verification. Allow processing time, then restart the launcher if needed. For a persistent failure, record the client version and exact symptom for official support."
+      ],
+      [
+        "Should I use an old beta client?",
+        "No. The official FAQ says previous test clients cannot be used for the live game and directs players to the latest launcher and game client."
+      ],
+      [
+        "How much free space does Aniimo need now?",
+        "Use the requirement shown by the current store or client and allow for extraction. Historical PC, console and iOS notices describe different builds and installation stages; their numbers should not be combined into one current requirement."
+      ]
+    ],
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "links": [
+      [
+        "Official download hub",
+        "/download/",
+        "Choose the PC, console or mobile store."
+      ],
+      [
+        "Official PC and console support FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Published September 14; installation, repair and account-linking instructions."
+      ],
+      [
+        "Current official website",
+        "https://www.aniimo.com/main",
+        "Check the current download and specification controls."
+      ],
+      [
+        "Known issues",
+        "/troubleshooting/aniimo-known-issues/",
+        "Compare your symptom with dated fix records."
+      ],
+      [
+        "Server and login help",
+        "/troubleshooting/aniimo-server-status/",
+        "Check maintenance separately from installation."
+      ],
+      [
+        "Reservation help",
+        "/troubleshooting/aniimo-pre-registration-not-working/",
+        "Separate campaign registration from downloading."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official PC/console support FAQ (September 14) and current official download entry; reviewed November 29"
+  },
+  "aniimo-trailers": {
+    "title": "Aniimo Trailers: Official Videos & Season 1 Showcase",
+    "description": "Watch six Aniimo videos linked by the official Media Center, including the Season 1 Part 2 showcase, catching feature and launch announcements.",
+    "intro": "Choose a video below from the official Media Center’s Videos directory. The titles and destinations were checked on November 29, 2026. This is a selected directory, not a claim that every official video is listed or that promotional footage represents performance on your device.",
+    "points": [
+      [
+        "For the current Season 1 update",
+        "Start with “Season 1: Departure with the Wind Part 2 | Gameplay Showcase,” then read the November 26 update notice. A showcase and a rules notice serve different purposes: use the notice for access requirements, activity windows and rewards."
+      ],
+      [
+        "For catching and development context",
+        "“Catching Just Feels Right” and “Behind the Scenes” are separate entries in the official directory. The links preserve those titles so you can choose the subject you want. Exact catch odds, damage values and routes need published rules or reproducible client evidence."
+      ],
+      [
+        "For mobile and launch history",
+        "“Adventure On-The-Go!” is listed alongside two launch announcement videos. Older announcement titles do not mean installation is still pending today. Use current stores for availability, supported devices and downloads."
+      ],
+      [
+        "Find more videos at the source",
+        "Open Media Center → Videos, then use the version filters or next page. The directory showed All, Season 1 and Global Closed Beta filters when checked. The official website also links the Aniimo_EN YouTube channel. If a YouTube player does not load, the direct video links below provide the same destinations."
+      ],
+      [
+        "Dates and footage boundaries",
+        "The directory view did not expose publication dates for these individual videos, so none are invented here. November 29 is our observation date. Video titles and links were verified; this page does not claim a frame-by-frame footage review, independent gameplay testing or confirmed frame rates."
+      ]
+    ],
+    "faq": [
+      [
+        "Where can I watch official Aniimo trailers?",
+        "Use the six direct YouTube links here or open the official Media Center and select Videos. The official website links the Aniimo_EN YouTube channel."
+      ],
+      [
+        "Is the Season 1 Part 2 showcase a Season 2 trailer?",
+        "No. Its official title identifies Season 1: Departure with the Wind Part 2. Use the separate Season 2 announcement for the December 10 preview."
+      ],
+      [
+        "Do these videos confirm performance on my phone or PC?",
+        "No. Promotional video playback does not establish performance on a particular device. Check current requirements and seek tests that name the hardware, client build and settings."
+      ]
+    ],
+    "source": "https://www.aniimo.com/media-center",
+    "links": [
+      [
+        "Watch: Aniimo | Catching Just Feels Right",
+        "https://www.youtube.com/watch?v=TGGZXRqc4dE",
+        "Catching-themed promotional entry. Pair it with the catching guide for the published mechanics."
+      ],
+      [
+        "Watch: Aniimo | Behind the Scenes",
+        "https://www.youtube.com/watch?v=zGNa4bcpL0k",
+        "Production feature, separate from a player performance test or independent review."
+      ],
+      [
+        "Watch: Aniimo | Season 1: Departure with the Wind Part 2 | Gameplay Showcase",
+        "https://www.youtube.com/watch?v=CexATcRVd1k",
+        "Season 1 Part 2 showcase. Read the November 26 notice for eligibility and timed activities."
+      ],
+      [
+        "Watch: Aniimo | Adventure On-The-Go!",
+        "https://www.youtube.com/watch?v=3oZo6QDYvvM",
+        "Mobile-themed promotional entry. Use the official store for your device’s requirements."
+      ],
+      [
+        "Watch: Aniimo | Official Launch Trailer Announcement",
+        "https://www.youtube.com/watch?v=2wHs17CPUmk",
+        "Launch promotion; check the current download page rather than assuming a new release is pending."
+      ],
+      [
+        "Watch: Aniimo | Launch Date Announcement",
+        "https://www.youtube.com/watch?v=LMHKfDQfDi4",
+        "Historical launch announcement. Keep its release context separate from the upcoming Season 2 campaign."
+      ],
+      [
+        "Official Media Center",
+        "https://www.aniimo.com/media-center",
+        "Select Videos for version filters and the full directory."
+      ],
+      [
+        "Official YouTube channel",
+        "https://www.youtube.com/@Aniimo_EN",
+        "Linked by the official Aniimo website."
+      ],
+      [
+        "November 26 rules",
+        "https://www.aniimo.com/newslist/detail/100312",
+        "Read the update conditions and activity windows."
+      ],
+      [
+        "Season 2 preview",
+        "/guides/aniimo-season-2/",
+        "Keep the upcoming version separate from Season 1 footage."
+      ],
+      [
+        "Download Aniimo",
+        "/download/",
+        "Use the current official store destinations."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official Media Center video titles and links; observed November 29, individual publication dates not shown"
+  },
+  "aniimo-logo": {
+    "title": "Aniimo Logo: Official Reference & Reuse Guidelines",
+    "description": "Find Aniimo’s official brand reference and derivative-works rules. Check logo permissions and source limitations before looking for PNG or press-kit assets.",
+    "intro": "For the Aniimo logo, start with the official website’s header and the published Derivative Works Guidelines. This guide provides reference and usage context. We have not verified a public logo PNG, vector pack or press-kit download, so this page does not offer one as an official asset.",
+    "points": [
+      [
+        "Identify the official reference",
+        "Open the official Aniimo website below to compare the current wordmark and branding. A repost, search thumbnail or an image on an independent fan site does not establish an official downloadable brand pack."
+      ],
+      [
+        "PNG, WebP and vector files",
+        "The existing Aniimo.games navigation image is a WebP file, not a PNG or vector master. Its original asset download URL and license have not been recovered. Renaming a file extension or converting an image would not establish official provenance, trademark rights or a new reuse permission."
+      ],
+      [
+        "What the published logo rule says",
+        "Section 2 of the official Derivative Works Guidelines permits referring to the game by name in guide titles and descriptions, but prohibits implying official endorsement. It also says using the logos or trademarks as your own branding, or combining them with other brands, needs written permission. Read the full current rules for your intended use."
+      ],
+      [
+        "Screenshots and downloadable assets differ",
+        "The guidelines distinguish names and logos naturally appearing in gameplay screenshots or recordings from using them as your branding. They also distinguish reasonable image display in guides from distributing original assets. A logo visible on a guide is not automatically an authorized standalone download."
+      ],
+      [
+        "For a brand or commercial project",
+        "Check the published guidelines before production. Their permission section identifies support@aniimo.com for requests requiring separate written permission. This guide cannot grant permission or confirm that your project qualifies. Aniimo.games is an independent fan guide and does not represent Pawprint."
+      ]
+    ],
+    "faq": [
+      [
+        "Is there an official Aniimo logo PNG download here?",
+        "No verified public PNG or vector press kit is provided here. Use the official website for the brand reference and consult the current published guidelines for reuse."
+      ],
+      [
+        "Is the Aniimo.games logo image an official press-kit file?",
+        "No such provenance has been established. The existing navigation copy is WebP; an image format does not establish a license or official press-kit status."
+      ],
+      [
+        "Can I use the Aniimo logo as my own brand?",
+        "Section 2 of the official guidelines says using its logos or trademarks as your own branding, or combining them with other brands, requires written permission. Read the full current rules rather than treating an image download as permission."
+      ]
+    ],
+    "source": "https://www.aniimo.com/aniimo-derivative-works-guidelines",
+    "links": [
+      [
+        "Official Aniimo brand reference",
+        "https://www.aniimo.com/main",
+        "View the current official site header."
+      ],
+      [
+        "Official Derivative Works Guidelines",
+        "https://www.aniimo.com/aniimo-derivative-works-guidelines",
+        "Read logo, asset distribution and permission rules."
+      ],
+      [
+        "Official Media Center",
+        "https://www.aniimo.com/media-center",
+        "Browse the publisher’s media destinations; not a verified logo press kit."
+      ],
+      [
+        "Official videos",
+        "/media/aniimo-trailers/",
+        "Open videos listed by the official Media Center."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official website and Derivative Works Guidelines; site navigation image provenance unresolved"
+  },
+  "aniimo-review": {
+    "title": "Aniimo Review Guide: Is Its Published Gameplay for You?",
+    "description": "Decide whether to try Aniimo using its published Twine, catching and multiplayer systems, plus device, account and spending checks. No hands-on score.",
+    "intro": "Aniimo combines creature catching, exploration and Twine with several distinct online modes. This guide helps you decide what to try and what to verify first using published features and rules. It is an editorial assessment of those materials; we have not independently played the current build or assigned a review score.",
+    "points": [
+      [
+        "Try it for creature-led exploration",
+        "If catching creatures and using their abilities to explore appeal to you, start with catching and Twine. Twine lets a Pathfinder merge with an Aniimo, connecting traversal and combat to the chosen creature. Published feature descriptions establish that design, but they do not measure how responsive or repetitive it feels after extended play."
+      ],
+      [
+        "Choose the online mode you actually want",
+        "For invited duels, inspect Spar’s 4V4 Aniimo lineups in Twine state. For an objective-based team activity, inspect Egg Heist. The October 27 notice also allows Interlink matching, teams or solo paths at Trailblazer I. These are different experiences; do not assume every activity supports the same party size or matchmaking."
+      ],
+      [
+        "Before you move an existing account",
+        "Choose your server and read the account-link instructions first. The September FAQ shares progress across platforms within the same server and keeps different servers independent. Console players have a first-login linking restriction; skipping the existing-account prompt creates a new Pass. This is worth checking before investing time in a second character."
+      ],
+      [
+        "Performance needs device-specific evidence",
+        "Use current requirements, then look for a test naming device, OS, client build, graphics settings and the activity tested. Published fixes for a particular console or phone do not prove universal stability. This site has not measured frame rates, battery drain, thermal behavior or long-session crashes."
+      ],
+      [
+        "Check spending against your intended mode",
+        "The game is presented as free to play with optional purchases. Before spending, inspect the current shop, earnable alternatives, time limits and whether the item affects the mode you intend to play. This guide does not establish that all purchases are cosmetic or settle a pay-to-win verdict. Check the price and monetization guide for sourced details."
+      ],
+      [
+        "A practical first session",
+        "Confirm installation and account linking, try catching and Twine, then check the eligibility for one mode that interests you. Compare that experience with your own goals before buying packs. If you are returning, read the November update and the Season 2 preview separately: upcoming features are not evidence that they are playable today."
+      ]
+    ],
+    "faq": [
+      [
+        "Is this a hands-on Aniimo review?",
+        "No. It is a decision guide based on published features and rules. We have not independently played the current build, measured performance or assigned a review score."
+      ],
+      [
+        "Who might want to try Aniimo?",
+        "Players interested in creature catching, Twine-based traversal and combat, or the published Spar and Egg Heist activities have concrete systems to investigate. Whether those systems feel satisfying requires actual play."
+      ],
+      [
+        "Does shared progress mean every server can play together?",
+        "No. The official account FAQ says progress is shared across platforms within one server; different servers keep independent data. That rule alone does not establish every cross-platform matchmaking pool."
+      ]
+    ],
+    "source": "https://www.aniimo.com/main",
+    "links": [
+      [
+        "Official features",
+        "https://www.aniimo.com/main",
+        "Read the developer’s published positioning."
+      ],
+      [
+        "Twine guide",
+        "/guides/aniimo-twine-guide/",
+        "Understand merging, traversal and combat context."
+      ],
+      [
+        "Multiplayer guide",
+        "/compare/aniimo-multiplayer/",
+        "Compare Spar, Egg Heist and Interlink."
+      ],
+      [
+        "Account and console support",
+        "https://aniimo.com/newslist/detail/100089",
+        "Read account linking before first console login."
+      ],
+      [
+        "Price and purchases",
+        "/compare/aniimo-price/",
+        "Check the sourced economy information."
+      ],
+      [
+        "Official downloads",
+        "/download/",
+        "Choose a store and check device eligibility."
+      ],
+      [
+        "Known issues",
+        "/troubleshooting/aniimo-known-issues/",
+        "Inspect dated fix records before treating them as current incidents."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Editorial assessment of official features and dated support/mode rules; no independent gameplay test"
+  }
+});
+
+Object.assign(entryReviews, {
+  "aniimo-pre-registro": {
+    "title": "Aniimo Pré-registro: Temporada 2 e Recompensas",
+    "description": "Confira o pré-registro da Temporada 2 de Aniimo: prazo em UTC+8, conta, personagem, envio por correio e validade de 7 dias das recompensas.",
+    "intro": "Há uma campanha de pré-registro da Temporada 2, separada do antigo pré-registro de lançamento. As regras oficiais foram conferidas em 29 de novembro de 2026. O jogo já tem downloads oficiais; reservar a nova versão não instala o cliente e não equivale a resgatar um código.",
+    "points": [
+      [
+        "Prazo da reserva",
+        "A campanha vai de 27 de novembro até 10 de dezembro de 2026, às 14:00 (UTC+8). Esse horário corresponde a 03:00 de 10 de dezembro em Brasília (UTC−3). Use o fuso indicado nas regras; o prazo não é 14:00 no Brasil."
+      ],
+      [
+        "Conta e personagem",
+        "Entre na página oficial e confirme a conta e o personagem escolhido. As recompensas são enviadas ao correio desse personagem após a atualização. Antes de criar outra conta, confira onde está seu progresso e qual servidor você utiliza."
+      ],
+      [
+        "Quando começa o envio",
+        "A distribuição anunciada vai de 10 de dezembro de 2026, às 19:00, até 21 de janeiro de 2027, às 14:00 (UTC+8). O início equivale a 08:00 de 10 de dezembro em Brasília. O início da distribuição não confirma o horário de liberação de todos os servidores."
+      ],
+      [
+        "Validade e entrega",
+        "O correio expira após 7 dias. A regra informa que pode haver demora no envio devido ao volume de recompensas. Na data desta revisão, 29 de novembro, o período de distribuição ainda não começou; não trate a ausência do correio como falha de entrega."
+      ],
+      [
+        "Ainda não criou um personagem?",
+        "A regra orienta criar um personagem e receber as recompensas até 21 de janeiro de 2027 (UTC+8); não haverá envio após esse prazo. O fim anunciado da distribuição é 14:00 UTC+8, equivalente a 03:00 em Brasília. Confira as condições atuais na página oficial."
+      ],
+      [
+        "Se a reserva ou recompensa não aparecer",
+        "Confirme conta, personagem, prazo e aviso da campanha. Para uma recompensa antiga, consulte as regras daquela campanha: os prazos da Temporada 2 não reabrem benefícios de lançamento. Guarde o erro e o horário para o suporte, sem publicar credenciais."
+      ]
+    ],
+    "faq": [
+      [
+        "Ainda existe pré-registro de Aniimo?",
+        "Em 29 de novembro de 2026, a página oficial apresenta uma reserva da Temporada 2 até 10 de dezembro, às 14:00 UTC+8 (03:00 em Brasília). É uma campanha distinta do lançamento."
+      ],
+      [
+        "Quando chegam as recompensas da Temporada 2?",
+        "O período anunciado começa em 10 de dezembro de 2026, às 19:00 UTC+8 (08:00 em Brasília). O envio pode demorar, vai ao personagem escolhido e o correio expira após 7 dias."
+      ],
+      [
+        "Pré-registro é um código resgatável?",
+        "Não. Esta campanha usa login, reserva e entrega por correio ao personagem escolhido. Não há uma sequência de código confirmada por essas regras."
+      ]
+    ],
+    "source": "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+    "links": [
+      [
+        "Reserva oficial da Temporada 2",
+        "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+        "Abra Event Rules para ler as condições atuais."
+      ],
+      [
+        "Download oficial",
+        "/pt-br/aniimo-download/",
+        "Escolha a loja para seu dispositivo."
+      ],
+      [
+        "Recompensas",
+        "/pt-br/aniimo-recompensas/",
+        "Separe campanhas e códigos."
+      ],
+      [
+        "Ajuda com a reserva",
+        "/troubleshooting/aniimo-pre-registration-not-working/",
+        "Guia detalhado em inglês sobre conta e correio."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Regras oficiais da reserva da Temporada 2; conferidas em 29/11/2026"
+  }
+});
+
 for (const slug of ["aniimo-screenshots", "aniimo-region-art"]) entryReviews[slug].sourceType = "Site media archive; original image provenance unverified";
 
 export function applyEntryReview(topic) {
