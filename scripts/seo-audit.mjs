@@ -111,8 +111,9 @@ for (const route of expectedDiscoverableRoutes) {
   if ((route === `${siteUrl}/aniimo/` || route === `${siteUrl}/map/`) && !collectionPage) {
     issues.push(`Missing CollectionPage schema for ${route}`);
   }
-  if (article?.dateModified && article.dateModified !== siteLastUpdated) {
-    issues.push(`Article schema dateModified mismatch for ${route}: ${article.dateModified}`);
+  // An unchanged article retains its own review date when another page is updated.
+  if (article && (!/^\d{4}-\d{2}-\d{2}$/.test(article.dateModified || "") || !Number.isFinite(Date.parse(article.dateModified)) || article.dateModified > siteLastUpdated)) {
+    issues.push(`Article schema dateModified must be a valid date no later than siteLastUpdated for ${route}: ${article.dateModified}`);
   }
 
   if (title) titleCounts.set(title, [...(titleCounts.get(title) || []), htmlPath]);

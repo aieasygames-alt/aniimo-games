@@ -11,7 +11,7 @@ export const reviewedAniimo = {
     trait: "Grand Sorcerer: for 5 seconds after using a skill, basic attack hits deal additional damage equal to 6 Might.",
     skills: [
       ["Shooting Stars", "Magic · Cost 20 · Power 61. Shoots stars at the target."],
-      ["Star Glide", "Magic · Cost 20 · Power 74. Drops stars while flying overhead; hitting the same target three times increases its EP recovery by 10% for 10 seconds."],
+      ["Star Glide", "Magic · Cost 20 · Power 74. Drops stars while flying overhead; hitting the same target three times increases Celestis’s own EP recovery rate by 10% for 10 seconds."],
     ],
     mobility: "Climb Lv. 1; Fly Lv. 1", forms: ["Basic"],
     source: "https://wiki.aniimo.com/item/005/basic-form",

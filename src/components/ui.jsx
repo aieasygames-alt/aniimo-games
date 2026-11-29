@@ -56,7 +56,7 @@ export function TaxonomyLinks({ navigate }) {
   const sourced = aniimo.filter(isIndexableAniimo);
   const elementNames = [...new Set(sourced.flatMap((item) => item.elements))];
   const roleNames = [...new Set(sourced.map((item) => item.role))];
-  const stageNames = [...new Set(sourced.map((item) => item.stage))];
+  const stageNames = [...new Set(sourced.map((item) => item.stage))].filter(stage => stage !== "Unverified");
   const statusNames = [...new Set(sourced.map((item) => item.status))];
 
   return (

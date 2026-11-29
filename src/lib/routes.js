@@ -1,3 +1,4 @@
+import { collectionGuide } from "../../data/content/collection-guides.js";
 import { choiceHub } from "../../data/content/choice-guides.js";
 import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, siteLastUpdated, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
 
@@ -269,8 +270,8 @@ export function resolveRoute(path) {
       return {
         type: "aniimo",
         path: aniimoPath(detail),
-        title: `${detail.name}: Location, Evolution & Abilities | Aniimo`,
-        description: `Find ${detail.name} location, element, region, forms, evolution notes, ability, official description, and source status in the Aniimo Wiki.`,
+        title: `${detail.name}: Location, Forms & Skills | Aniimo`,
+        description: `Check ${detail.name} by reviewed form: elements, role, habitats, trait, skills and official-source scope. Evolution and capture requirements are labeled separately.`,
         detail,
       };
     }
@@ -300,19 +301,19 @@ export function resolveRoute(path) {
       type: "element",
       path: elementPath(elementMatch[1]),
       title: `${label} Aniimo Element Guide | Aniimo Wiki`,
-      description: `Browse ${label} Aniimo by official Wiki number, role, stage, region and related detail pages.`,
+      description: `Compare reviewed ${label} Aniimo forms, including secondary elements, roles, skill conditions, habitats and official sources.`,
       element: elementMatch[1],
     };
   }
 
   const roleMatch = normalized.match(/^\/roles\/([^/]+)\//);
   if (roleMatch) {
-    const label = roleMatch[1].toUpperCase() === "DPS" ? "DPS" : titleCase(roleMatch[1]);
+    const label = collectionGuide(aniimo, "role", roleMatch[1]).label;
     return {
       type: "role",
       path: rolePath(roleMatch[1]),
       title: `${label} Aniimo Role Guide | Aniimo Wiki`,
-      description: `Browse ${label} Aniimo by official Wiki number, element, stage, region and related detail pages.`,
+      description: `Compare reviewed ${label} Aniimo forms by elements, skill conditions, habitats and official sources.`,
       role: roleMatch[1],
     };
   }
@@ -529,6 +530,7 @@ export function prerenderRoutes() {
 }
 
 export function pageFaqsForRoute(routeInfo) {
+  if (["element", "role", "stage", "status"].includes(routeInfo.type)) return collectionGuide(aniimo, routeInfo.type, routeInfo[routeInfo.type]).faq;
   if (routeInfo.path === "/best-aniimo/") return choiceHub.faq;
   const topic = topicForRoute(routeInfo);
   if (topic?.faq) return topic.faq;

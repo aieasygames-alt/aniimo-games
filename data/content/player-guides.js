@@ -4,6 +4,204 @@ const patch = "https://www.aniimo.com/newslist/detail/100312";
 const season = "https://aniimo.com/newslist/detail/100244";
 export const playerGuideDate = "2026-11-28";
 export const detailPlayerGuides = {
+  "emberpup": {
+    "title": "Emberpup Basic: countered targets, dodge skills and Hustle",
+    "points": [
+      [
+        "Choose a habitat, then verify the encounter",
+        "The Basic-form page lists Nimbus Fields, The Mistwoods, The Argent Strait, Echoback Landing and Beast Fang Ridge. Use these to narrow your search in the live Aniilog. No precise coordinate, capture item or Highland/Timberline unlock is established by this review."
+      ],
+      [
+        "Use the trait against the right target",
+        "Scorching Flames increases damage to elementally countered targets by 25%. This is a conditional bonus, not a permanent increase against every enemy. Check the target and current elemental interaction before spending upgrades around it."
+      ],
+      [
+        "Read the successful-dodge clause",
+        "Fire Kick costs 0 and has 72 Power; its description adds 120% damage and a 20% damage increase for 20 seconds on a successful dodge. Pebble Kick costs 0 and has 40 Power, with 120% damage and an 8-second Lockdown on a successful dodge. Do not combine these numbers into an unverified multiplier or assume the extra effects trigger without a dodge."
+      ],
+      [
+        "Budget Fire Bolt and travel stamina",
+        "Fire Bolt costs 10, has 30 Power and applies two Fire Debuff stacks for 5 seconds; holding the button aims it. Hustle continuously consumes stamina for fast movement. Zero displayed cost on a kick does not establish that the entire kit or travel is resource-free."
+      ]
+    ],
+    "faq": [
+      [
+        "Is Emberpup’s 25% damage bonus always active?",
+        "No. Scorching Flames specifies elementally countered targets. The dodge skill bonuses have separate successful-dodge conditions."
+      ],
+      [
+        "Does Emberpup Hustle consume stamina?",
+        "Yes. The Basic-form description says it continuously consumes stamina. No fastest-travel ranking was tested."
+      ]
+    ],
+    "checked": "2026-11-29",
+    "sources": [
+      [
+        "Official Emberpup Basic form",
+        "https://wiki.aniimo.com/item/001/basic-form"
+      ]
+    ]
+  },
+  "chirpi": {
+    "title": "Chirpi Basic: family EP, vortex control and March",
+    "pathfinding": "Fly Lv. 1",
+    "points": [
+      [
+        "Keep the recipient restriction",
+        "Band Member restores 20 EP to the next Chirpi family member switched in during battle, at most once every 20 seconds. It does not promise 20 EP to any arbitrary teammate. The trait names a family but this review does not establish an evolution chain or which other identities qualify."
+      ],
+      [
+        "Choose what your vortex should do",
+        "Leaf Tornado costs 20 and has 45 Power, pulls targets and deals 100% extra damage on successful absorption of nearby puddles. Water Tornado also costs 20 with 45 Power and deducts 4 Energy from the target per hit. That deduction is not a statement that Chirpi gains the Energy."
+      ],
+      [
+        "Check March’s buff condition",
+        "March costs 20 and displays 0 Power. It grants the March movement-series buff, restoring 0.8% max HP every second for 20 seconds; with three movement-series buffs active, all those buff effects increase by 30%. The displayed text does not promise a team-wide heal or explain a complete three-buff setup."
+      ],
+      [
+        "Separate flight from combat utility",
+        "The page lists Fly Lv. 1 under Pathfinding. It lists Nimbus Fields, The Argent Strait, Beast Fang Ridge and Blitzwood as habitats. Low-altitude flavor text is not the evidence for flight; the Pathfinding field is. Exact capture conditions and Beach/Highland form data need their own sources."
+      ]
+    ],
+    "faq": [
+      [
+        "Can Chirpi fly?",
+        "The reviewed Basic-form page explicitly lists Fly Lv. 1 under Pathfinding. It does not give a flight-speed ranking."
+      ],
+      [
+        "Does Chirpi restore EP to every teammate when switching?",
+        "No. Band Member specifies the next Chirpi family member switched in, with at most one trigger every 20 seconds."
+      ],
+      [
+        "Does Water Tornado restore 4 Energy to Chirpi?",
+        "Its displayed text says each hit deducts 4 Energy from the target; it does not state a transfer to Chirpi."
+      ]
+    ],
+    "checked": "2026-11-29",
+    "sources": [
+      [
+        "Official Chirpi Basic form",
+        "https://wiki.aniimo.com/item/007/basic-form"
+      ]
+    ]
+  },
+  "budclaw": {
+    "title": "Budclaw Basic: Momentum, BREAK windows and tunneling",
+    "points": [
+      [
+        "Use both listed elements",
+        "Basic Budclaw is Rock / Grass with the BREAK role. The source lists Zephyrus Landbridge, Nimbus Fields, Berylline Vale and Beast Fang Ridge. Mudflat, Beach and Bay are listed variants; their names do not establish an acquisition condition or guarantee identical typing."
+      ],
+      [
+        "Build Momentum before the BREAK window",
+        "Stealth builds Momentum when dealing damage, up to six stacks; gain is doubled while tunneling. At maximum stacks, BREAK efficiency increases by 30% for 20 seconds. This is a BREAK-efficiency window, not a universal 30% damage boost, and the source does not specify a fixed hit count to reach it."
+      ],
+      [
+        "Tunnel with a stamina reserve",
+        "Tunnel continuously consumes stamina and grants ranged-attack immunity. Pound skills can knock Budclaw into the air. Plan around the attacks you face; the description does not grant immunity to every attack or free movement underground."
+      ],
+      [
+        "Pick an affordable damage pattern",
+        "The Luminus Gust costs 10 with 35 Power and applies Earth Debuff for 5.5 seconds while dealing damage around the caster. Leaf Slash costs 10 with 40 Power and lasts 5.5 seconds. Verdant Beam costs 20 with 67 Power, aims with the camera and increases Might on consecutive hits; its final multiplier is not supplied."
+      ]
+    ],
+    "faq": [
+      [
+        "How does Budclaw gain extra BREAK efficiency?",
+        "Its trait builds up to six Momentum stacks. At maximum stacks, BREAK efficiency rises by 30% for 20 seconds; tunneling doubles Momentum gain."
+      ],
+      [
+        "Is Budclaw immune to all damage underground?",
+        "No. The page specifies ranged-attack immunity, continuous stamina consumption and vulnerability to being knocked up by pound skills."
+      ]
+    ],
+    "checked": "2026-11-29",
+    "sources": [
+      [
+        "Official Budclaw Basic form",
+        "https://wiki.aniimo.com/item/023/basic-form"
+      ]
+    ]
+  },
+  "celestis": {
+    "title": "Celestis Basic: skill-to-basic attacks and Star Glide EP recovery",
+    "pathfinding": "Climb Lv. 1; Fly Lv. 1",
+    "points": [
+      [
+        "Use the five-second basic-attack window",
+        "Grand Sorcerer makes basic attack hits deal additional damage equal to 6 Might for 5 seconds after using a skill. A practical reading is to follow a skill with basic attacks when safe. The text does not establish stacking, a best rotation or a six-times multiplier on total damage."
+      ],
+      [
+        "Keep Star Glide’s recovery on the caster",
+        "Star Glide costs 20 with 74 Power. Hitting the same target three times increases this Aniimo’s EP recovery rate by 10% for 10 seconds. This is Celestis’s own recovery rate, not instant 10 EP, not HP healing and not a buff for the enemy hit."
+      ],
+      [
+        "Compare the other displayed skill",
+        "Shooting Stars costs 20 and has 61 Power, launching stars at a target. Both displayed skills cost 20, so read the available EP and the target’s movement before committing to repeated casts; no tested damage-per-second ranking follows from Power alone."
+      ],
+      [
+        "Separate pathfinding and habitat evidence",
+        "The Basic page lists Climb Lv. 1 and Fly Lv. 1. Habitats are Nimbus Fields, The Argent Strait, Echoback Landing and Forest of Falling Stars. These are starting regions, not precise spawn pins, and the page does not establish a fastest-flyer claim."
+      ]
+    ],
+    "faq": [
+      [
+        "Does Celestis Star Glide restore EP to the enemy?",
+        "No. The official text says this Aniimo’s EP recovery rate increases by 10% for 10 seconds after hitting the same target three times. It refers to Celestis."
+      ],
+      [
+        "Can Celestis fly and climb?",
+        "Its reviewed Basic-form Pathfinding lists Climb Lv. 1 and Fly Lv. 1. No relative travel speed was tested."
+      ]
+    ],
+    "checked": "2026-11-29",
+    "sources": [
+      [
+        "Official Celestis Basic form",
+        "https://wiki.aniimo.com/item/005/basic-form"
+      ]
+    ]
+  },
+  "susuta": {
+    "title": "Susuta Basic: Appeal conditions, puddles and swimming",
+    "pathfinding": "Swim Lv. 1",
+    "points": [
+      [
+        "Check the party before entering battle",
+        "Appeal increases Susuta’s own BREAK efficiency by 30% for 15 seconds when entering battle if the party contains an opposite-sex Susuta family member. Cooldown is 20 seconds. It is not an unconditional team-wide bonus, and this source does not identify every eligible family member."
+      ],
+      [
+        "Choose puddle placement or knockback",
+        "Water Cannon costs 20 with 65 Power, dealing area damage and creating a puddle. Water Dash costs 20 with 74 Power and knocks targets back. A puddle may be useful when considering Chirpi’s stated puddle-absorption condition, but this particular pairing has not been tested here."
+      ],
+      [
+        "Avoid reading a form name as a spawn rule",
+        "The Basic record lists Water, BREAK, Echoback Landing and Swim Lv. 1. A Nighttime variant appears as a separate link. That link does not prove when Basic Susuta spawns or how to acquire Nighttime Susuta. Check the correct form in the live Aniilog."
+      ],
+      [
+        "Plan the short BREAK window",
+        "If Appeal’s party condition is met, prepare to act during its 15-second duration. Re-entering earlier than the 20-second cooldown is not promised to refresh it. The 30% applies to BREAK efficiency rather than all damage."
+      ]
+    ],
+    "faq": [
+      [
+        "Why might Susuta’s Appeal not trigger?",
+        "Check that the party has an opposite-sex Susuta family member when entering battle and that the 20-second cooldown has elapsed. The buff affects Susuta’s own BREAK efficiency."
+      ],
+      [
+        "Where is Susuta and can it swim?",
+        "The reviewed Basic-form page lists Echoback Landing and Swim Lv. 1. Exact coordinates and Nighttime-form acquisition remain unverified."
+      ]
+    ],
+    "checked": "2026-11-29",
+    "sources": [
+      [
+        "Official Susuta Basic form",
+        "https://wiki.aniimo.com/item/049/basic-form"
+      ]
+    ]
+  },
+
   bubbeep: {
     title: "Bubbeep: swimming, healing and Bubble Energy",
     points: [
@@ -54,9 +252,9 @@ export const detailPlayerGuides = {
 export function enrichPlayerDetail(item) {
   const guide = detailPlayerGuides[item.id];
   if (!guide) return item;
-  const pathfinding = { bubbeep: "Swim Lv. 1", coraliz: "Swim Lv. 1", somniwing: "Fly Lv. 2" }[item.id];
+  const pathfinding = { bubbeep: "Swim Lv. 1", coraliz: "Swim Lv. 1", somniwing: "Fly Lv. 2" }[item.id] || guide.pathfinding;
   return { ...item, playerGuide: guide, pathfinding,
-    sourceNote: item.sourceNote + ` Focused skill, pathfinding and player-answer supplement reviewed ${playerGuideDate}; see the linked form-specific sources above.`,
+    sourceNote: item.sourceNote + ` Focused skill, pathfinding and player-answer supplement reviewed ${guide.checked || playerGuideDate}; see the linked form-specific sources above.`,
     faq: [...item.faq, ...guide.faq] };
 }
 
