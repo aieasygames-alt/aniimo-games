@@ -777,6 +777,617 @@ export const entryReviews = {
   }
 };
 
+Object.assign(entryReviews, {
+  "aniimo-pre-registration-not-working": {
+    "title": "Aniimo Season 2 Reservation: Account and Missing Reward Help",
+    "description": "For the current Season 2 campaign, first check the signed-in account and chosen character, then compare the reservation period with the later reward distribution period. A successful reservation does not mean the reward should already be in your mailbox.",
+    "intro": "For the current Season 2 campaign, first check the signed-in account and chosen character, then compare the reservation period with the later reward distribution period. A successful reservation does not mean the reward should already be in your mailbox.",
+    "points": [
+      [
+        "1. Check which campaign you used",
+        "The Season 2 Echoes of the Singing Sea reservation is a separate campaign from the original launch reservation. Open the official Season 2 page and check its rules before troubleshooting an old launch reward."
+      ],
+      [
+        "2. Check the account and chosen character",
+        "The rules say to sign in and pre-register on the campaign page. Rewards go to the mailbox of the chosen character after the update. Confirm the displayed account and character before completing your own reservation; a store wishlist or following a social account is not the same campaign action."
+      ],
+      [
+        "3. Compare the two periods",
+        "Reservation runs November 27–December 10, 2026, 14:00 (UTC+8). Reward distribution runs December 10, 2026, 19:00–January 21, 2027, 14:00 (UTC+8). Before distribution starts, an empty mailbox alone is not evidence that registration failed. These are campaign times, not a universal server unlock hour."
+      ],
+      [
+        "4. Allow delivery time and claim promptly",
+        "The official rules warn that large reward volumes can delay delivery. Delivered mail expires after 7 days. If you have no character yet, the rules say to create one and claim by January 21, 2027 (UTC+8); rewards will not be sent after the deadline."
+      ],
+      [
+        "5. If the page or reward still fails",
+        "Reopen the campaign from the official site, check your session and character selection, and record the visible error and time. For missing mail during distribution, check the selected character and expiry first, then use official support. Keep account details private; no code or third-party installer is required by these reservation rules."
+      ]
+    ],
+    "faq": [
+      [
+        "Why have I not received my Season 2 reservation reward?",
+        "Distribution begins December 10 at 19:00 (UTC+8), later than the reservation cutoff at 14:00. Delivery may take time; then check the selected character and seven-day mail expiry."
+      ],
+      [
+        "Does the original launch reservation count for Season 2?",
+        "Treat them as separate campaigns. Use the Season 2 page and its own sign-in, character selection and reservation rules."
+      ]
+    ],
+    "source": "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+    "links": [
+      [
+        "Open Season 2 reservation",
+        "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+        "Check your own account and chosen character."
+      ],
+      [
+        "Official Season 2 announcement",
+        "https://www.aniimo.com/newslist/detail/100342",
+        "Read the upcoming version announcement."
+      ],
+      [
+        "Reward help",
+        "/rewards/",
+        "Choose the reward campaign you actually joined."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official campaign and gameplay sources; reviewed November 29"
+  },
+  "lost-isles-guide": {
+    "title": "Aniimo Lost Isles: Egg Heist Modes and Objectives",
+    "description": "Lost Isles is the setting associated with Egg Heist. Choose the mode and its objective first: the official store describes three-player PVEVP team play, while the October 27 notice separately explains a fair PvP test with three competing teams.",
+    "intro": "Lost Isles is the setting associated with Egg Heist. Choose the mode and its objective first: the official store describes three-player PVEVP team play, while the October 27 notice separately explains a fair PvP test with three competing teams.",
+    "points": [
+      [
+        "Choose the mode before a route",
+        "Check the client’s mode description, entry requirement and queue before following a guide. The Lost Isles name does not establish an extraction route, a fixed enemy layout or the rules of every Egg Heist variant."
+      ],
+      [
+        "Fair PvP eligibility",
+        "The October 27 fair PvP test requires Level 50 and Rising Egg Scout rank. Its published daily window is 18:00–24:00, without an explicit time zone in that line. Check the current client schedule. Equipment loadouts and carried items are excluded and deployed Aniimo stats are balanced."
+      ],
+      [
+        "The Giga-Egg determines the winner",
+        "In the fair test, three teams compete for one Legendary Giga-Egg. Staying in Twine builds activation. At 100% activation or match end, the team currently in Twine with it wins. An early capture alone does not secure victory."
+      ],
+      [
+        "Know where rewards go",
+        "The notice says gameplay eggs move to Inventory Warehouse after settlement. Each winning fair PvP member receives a Giga-Egg guaranteeing an Umbral Egg, with a small unspecified Prismana Egg chance. A threshold chest can have season Collectibles; the notice does not publish exact odds or the activation threshold."
+      ],
+      [
+        "Lost Isles and Whisperwake Isles are different",
+        "Whisperwake Isles has its own Level 50, Wayfarer III and A New Journey entry conditions in the November 26 notice. Those exploration unlock requirements must not be applied to Lost Isles or used as Egg Heist entry rules."
+      ]
+    ],
+    "faq": [
+      [
+        "Is Lost Isles the same as Whisperwake Isles?",
+        "No. This guide covers the Egg Heist setting. Whisperwake Isles is a separate exploration destination with its own progression requirements."
+      ],
+      [
+        "How do I win the fair Lost Isles PvP test?",
+        "Maintain Twine with the Legendary Giga-Egg. The current Twine owner wins when activation reaches 100% or the match ends, under the October 27 published rules."
+      ]
+    ],
+    "source": "https://aniimo.com/newslist/detail/100244",
+    "links": [
+      [
+        "Official fair PvP rules",
+        "https://aniimo.com/newslist/detail/100244",
+        "Read eligibility, objectives and settlement."
+      ],
+      [
+        "Egg Heist rules",
+        "/mechanics/egg-heist-rules/",
+        "Compare the mode-specific rules."
+      ],
+      [
+        "Egg Heist rewards",
+        "/mechanics/egg-heist-rewards/",
+        "Check reward destinations and conditions."
+      ],
+      [
+        "Whisperwake unlock",
+        "/guides/whisperwake-isles-unlock/",
+        "Use the separate exploration guide."
+      ],
+      [
+        "Official store overview",
+        "https://play.google.com/store/apps/details?hl=en&id=com.x.aniimos",
+        "Three-player PVEVP description."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official campaign and gameplay sources; reviewed November 29"
+  },
+  "aniimo-official-website": {
+    "title": "Aniimo Official Website: News, Wiki and Season 2 Links",
+    "description": "The official Aniimo website is https://www.aniimo.com/. Use its main page for platform links, the official Wiki for form-specific information, and the Season 2 campaign page for its own reservation rules. Aniimo.games is an independent fan guide.",
+    "intro": "The official Aniimo website is https://www.aniimo.com/. Use its main page for platform links, the official Wiki for form-specific information, and the Season 2 campaign page for its own reservation rules. Aniimo.games is an independent fan guide.",
+    "points": [
+      [
+        "Find the right destination",
+        "The official main page is https://www.aniimo.com/main. Follow its platform choices for the store serving your country and device; platform visibility and updates can vary."
+      ],
+      [
+        "Read dated update rules",
+        "For a gameplay change, use the full official notice and its publication date. The November 26 update and Season 2 announcement concern different content windows: a preview does not prove that a feature is already available."
+      ],
+      [
+        "Check an exact Aniimo form",
+        "The official Wiki is https://wiki.aniimo.com/. Match the form name, element and skill conditions before using a stat or habitat statement. A screenshot alone cannot establish a spawn condition."
+      ],
+      [
+        "Reserve Season 2 separately",
+        "Use the official version-reservation page for the current campaign. Its reservation cutoff, distribution period and seven-day mail expiry are separate from the original launch campaign."
+      ]
+    ],
+    "faq": [
+      [
+        "What is the official Aniimo website?",
+        "https://www.aniimo.com/ is the official website; https://www.aniimo.com/main is its main game page. Aniimo.games is an independent fan guide."
+      ],
+      [
+        "Where should I download Aniimo?",
+        "Use the platform destinations linked from the official main page, then check the storefront for your country and device. Use the download guide if you need help choosing a platform."
+      ]
+    ],
+    "source": "https://www.aniimo.com/",
+    "links": [
+      [
+        "Official main site",
+        "https://www.aniimo.com/main",
+        "Platform choices and game information."
+      ],
+      [
+        "Official Wiki",
+        "https://wiki.aniimo.com/",
+        "Form-specific skills and habitats."
+      ],
+      [
+        "November 26 update",
+        "https://www.aniimo.com/newslist/detail/100312",
+        "Published gameplay changes."
+      ],
+      [
+        "Season 2 announcement",
+        "https://www.aniimo.com/newslist/detail/100342",
+        "Upcoming version details."
+      ],
+      [
+        "Season 2 reservation",
+        "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+        "Campaign rules and character selection."
+      ],
+      [
+        "Download guide",
+        "/download/",
+        "Choose the official platform route."
+      ],
+      [
+        "Reservation troubleshooting",
+        "/troubleshooting/aniimo-pre-registration-not-working/",
+        "Account, delivery and expiry help."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official campaign and gameplay sources; reviewed November 29"
+  },
+  "aniimo-screenshots": {
+    "title": "Aniimo Screenshots: Traversal, Combat and Team Previews",
+    "description": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image links to a practical guide and can be opened at full size. These older previews do not document the current game build.",
+    "intro": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image links to a practical guide and can be opened at full size. These older previews do not document the current game build.",
+    "points": [
+      [
+        "Choose what to inspect",
+        "Start with traversal for movement context, combat for the Twine interface, or the promotional team image for a broad multiplayer preview. Use the linked guides for dated gameplay rules."
+      ],
+      [
+        "Archive provenance",
+        "These files are retained in the existing Aniimo.games media archive. Original capture dates, game builds and individual source URLs are not preserved in the reviewed asset records, so this gallery does not label them as newly captured or source-verified official screenshots."
+      ],
+      [
+        "Region artwork is separate",
+        "Use the region gallery for the six regional illustrations. Neither a preview frame nor artwork proves exact spawn coordinates, encounter timing, device support or reuse permission."
+      ]
+    ],
+    "faq": [
+      [
+        "Are these current gameplay screenshots?",
+        "They are archived previews with unverified capture dates and builds; one explicitly says Work in Progress and another is promotional artwork. Use current notices and guides for rules."
+      ],
+      [
+        "Can I view the pictures at full size?",
+        "Yes. Select Open full-size image below each caption. The related guide link takes you to the relevant gameplay explanation."
+      ]
+    ],
+    "source": "https://www.aniimo.com/main",
+    "links": [
+      [
+        "Region artwork",
+        "/media/aniimo-region-art/",
+        "Browse the six regional illustrations."
+      ],
+      [
+        "Official game site",
+        "https://www.aniimo.com/main",
+        "Find current official media and announcements."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official campaign and gameplay sources; reviewed November 29",
+    "gallery": [
+      {
+        "title": "Woodland traversal preview",
+        "image": "/images/media/aniimo-exploration-footage.webp",
+        "alt": "Winged Aniimo moving through woodland with traversal controls visible",
+        "caption": "Archived footage frame with an “IN-GAME FOOTAGE – WORK IN PROGRESS” label. It illustrates traversal, not a verified current route or performance result.",
+        "href": "/mechanics/twine-abilities/",
+        "linkLabel": "Read Twine abilities"
+      },
+      {
+        "title": "Twine combat preview",
+        "image": "/images/media/aniimo-twine-combat.webp",
+        "alt": "Twine combat interface during a rainy encounter with a winged enemy",
+        "caption": "Archived combat frame with keyboard prompts and ability effects. The image does not establish current damage, platform performance or final controls.",
+        "href": "/topics/aniimo-combat/",
+        "linkLabel": "Read combat guide"
+      },
+      {
+        "title": "Team challenge promotional image",
+        "image": "/images/media/aniimo-real-time-challenges.webp",
+        "alt": "Promotional challenge image showing a player, Aniimo and the text Team Up With Friends",
+        "caption": "A promotional image with overlaid text, rather than an unedited gameplay capture. Read the multiplayer guide for the separate Spar, Egg Heist and Interlink rules.",
+        "href": "/compare/aniimo-multiplayer/",
+        "linkLabel": "Compare multiplayer modes"
+      }
+    ]
+  },
+  "aniimo-region-art": {
+    "title": "Aniimo Region Art: Six Illustrated Region Guides",
+    "description": "Browse the six regional illustrations used by Aniimo.games, then open the matching region guide for reviewed habitats and map tools. This is the site’s existing six-region selection, not a complete count of the game’s world regions.",
+    "intro": "Browse the six regional illustrations used by Aniimo.games, then open the matching region guide for reviewed habitats and map tools. This is the site’s existing six-region selection, not a complete count of the game’s world regions.",
+    "points": [
+      [
+        "Choose a region",
+        "The gallery covers Mistwoods, Echoback Landing, Sea of Flowers, Blitzwood, Nimbus Fields and Forest of Falling Stars. Every caption links directly to its matching region guide."
+      ],
+      [
+        "Artwork and route evidence",
+        "These illustrations provide visual context. Use the region guide’s exact-form habitat sources and the current client for encounter conditions; landscape art cannot establish a coordinate or guaranteed spawn."
+      ],
+      [
+        "Archive and reuse",
+        "The images come from the existing site archive. Their individual artists, original dates and source URLs are not preserved in the reviewed asset records. They are not presented as a verified official art pack or a grant of reuse rights."
+      ],
+      [
+        "Looking for newer exploration areas?",
+        "The six-image archive does not include every later area. Use the separate Whisperwake Isles unlock guide for its current entry requirements and named areas."
+      ]
+    ],
+    "faq": [
+      [
+        "Does this show every Aniimo region?",
+        "No. It shows six illustrations already used by this site. Later destinations such as Whisperwake Isles have their own guides."
+      ],
+      [
+        "Are the images exact location maps?",
+        "No. They are region illustrations. Open the matching guide for habitat sources and map tools, then verify encounter conditions in the client."
+      ]
+    ],
+    "source": "https://www.aniimo.com/main",
+    "links": [
+      [
+        "Map and region hub",
+        "/map/",
+        "Choose habitats and map tools."
+      ],
+      [
+        "Whisperwake Isles",
+        "/guides/whisperwake-isles-unlock/",
+        "Read the newer area’s entry requirements."
+      ],
+      [
+        "Gameplay previews",
+        "/media/aniimo-screenshots/",
+        "Browse traversal and combat visuals."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official campaign and gameplay sources; reviewed November 29",
+    "gallery": [
+      {
+        "title": "Mistwoods",
+        "image": "/images/regions/region-mistwoods.webp",
+        "alt": "Mistwoods region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/mistwoods/",
+        "linkLabel": "Open Mistwoods guide"
+      },
+      {
+        "title": "Echoback Landing",
+        "image": "/images/regions/region-echoback-landing.webp",
+        "alt": "Echoback Landing region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/echoback-landing/",
+        "linkLabel": "Open Echoback Landing guide"
+      },
+      {
+        "title": "Sea of Flowers",
+        "image": "/images/regions/region-sea-of-flowers.webp",
+        "alt": "Sea of Flowers region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/sea-of-flowers/",
+        "linkLabel": "Open Sea of Flowers guide"
+      },
+      {
+        "title": "Blitzwood",
+        "image": "/images/regions/region-blitzwood.webp",
+        "alt": "Blitzwood region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/blitzwood/",
+        "linkLabel": "Open Blitzwood guide"
+      },
+      {
+        "title": "Nimbus Fields",
+        "image": "/images/regions/region-nimbus-fields.webp",
+        "alt": "Nimbus Fields region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/nimbus-fields/",
+        "linkLabel": "Open Nimbus Fields guide"
+      },
+      {
+        "title": "Forest of Falling Stars",
+        "image": "/images/regions/region-forest-of-falling-stars.webp",
+        "alt": "Forest of Falling Stars region illustration used in the Aniimo.games archive",
+        "caption": "Archived region illustration. Use the linked guide for reviewed habitats and map tools; this image is not a spawn map. Individual artist, original publication date and source URL have not been recovered.",
+        "href": "/regions/forest-of-falling-stars/",
+        "linkLabel": "Open Forest of Falling Stars guide"
+      }
+    ]
+  }
+});
+
+Object.assign(entryReviews, {
+  "aniimo-official-features": {
+    "title": "Aniimo Features: Catching, Twine, Homeland and Online Modes",
+    "description": "Aniimo is a free-to-play creature-catching open-world RPG set in Idyll. Start with catching and Twine for exploration, Homeland for home activities, or the mode guides for Spar, Egg Heist and Interlink. Published rules vary by activity.",
+    "intro": "Aniimo is a free-to-play creature-catching open-world RPG set in Idyll. Start with catching and Twine for exploration, Homeland for home activities, or the mode guides for Spar, Egg Heist and Interlink. Published rules vary by activity.",
+    "points": [
+      [
+        "Catching and exact forms",
+        "Use Aniipods to catch Aniimo, then check the exact form’s Wiki record for elements, skills and habitats. A region association alone does not establish a guaranteed spawn; a different form can have different typing and abilities."
+      ],
+      [
+        "Twine for movement and combat",
+        "Twine lets you become a collected Aniimo and use its abilities. Mobility and skill conditions differ by form; read the traversal guide and skill descriptions before assuming that every creature can fly, swim or solve the same obstacle."
+      ],
+      [
+        "Homeland and the RV",
+        "Homeland includes crops, decorations and Aniimo interactions. The November 26 notice adds RV Level 16 support for the largest RV model and skins, and rain automatically waters crops. Read the Homeland guide for the distinctions between RV progression and home activities."
+      ],
+      [
+        "Online activities have separate rules",
+        "Spar invitations use 4V4 Aniimo battles in Twine state under the October notice. Egg Heist includes team play and a separate fair PvP test; Interlink supports matching, team or solo paths. Check the mode’s entry conditions rather than applying one party-size rule everywhere."
+      ],
+      [
+        "Choose your next objective",
+        "Use the first-hour guide if you are starting, the exact-form database when choosing a creature, or the multiplayer guide before joining friends. For upcoming Season 2 features, consult the dated announcement rather than treating a preview as current availability."
+      ]
+    ],
+    "faq": [
+      [
+        "What do you do in Aniimo?",
+        "Catch Aniimo, use Twine for exploration and combat, build a Homeland around an RV, and choose among mode-specific online activities such as Spar, Egg Heist and Interlink."
+      ],
+      [
+        "Can I play every activity solo?",
+        "Options depend on the mode. The October notice explicitly supports solo Interlink paths, but that does not make every multiplayer mode a solo activity. Read the solo and multiplayer guides for the boundaries."
+      ]
+    ],
+    "source": "https://play.google.com/store/apps/details?hl=en&id=com.x.aniimos",
+    "links": [
+      [
+        "First hour",
+        "/aniimo-first-hour-guide/",
+        "Choose an initial progression goal."
+      ],
+      [
+        "Reviewed Aniimo",
+        "/aniimo/",
+        "Inspect exact forms and skills."
+      ],
+      [
+        "Twine abilities",
+        "/mechanics/twine-abilities/",
+        "Compare movement and combat uses."
+      ],
+      [
+        "Homeland guide",
+        "/guides/aniimo-homeland-guide/",
+        "Crops, RV and home systems."
+      ],
+      [
+        "Multiplayer modes",
+        "/compare/aniimo-multiplayer/",
+        "Spar, Egg Heist and Interlink."
+      ],
+      [
+        "November 26 notice",
+        "https://www.aniimo.com/newslist/detail/100312",
+        "RV changes and current activities."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official published notices, Wiki and storefront; reviewed November 29"
+  },
+  "aniimo-characters": {
+    "title": "Aniimo Creature List: Names, Forms, Elements and Skills",
+    "description": "Looking for Aniimo names or a creature to catch? Open the reviewed database, choose an exact form, then compare its elements, skills and listed habitats. This creature guide does not provide a complete roster of human story characters.",
+    "intro": "Looking for Aniimo names or a creature to catch? Open the reviewed database, choose an exact form, then compare its elements, skills and listed habitats. This creature guide does not provide a complete roster of human story characters.",
+    "points": [
+      [
+        "Understand the list’s scope",
+        "Aniimo.games retains 90 site entries: 85 matched official Wiki records and five unresolved legacy names. This is the site’s reviewed subset, not the full official roster. Use the database status labels and official Wiki link for each record."
+      ],
+      [
+        "Compare forms, not only names",
+        "The same creature’s forms can have different elements and skills. A Wiki-local number does not identify an evolution chain. Match the form name and its source before choosing upgrades or comparing roles."
+      ],
+      [
+        "Choose for the task",
+        "For healing, distinguish HP recovery from Energy/EP recovery and check recipient restrictions. For combat, read BREAK, control and damage conditions rather than treating a role label as a measured strength rank."
+      ],
+      [
+        "Find a habitat after choosing",
+        "Open the exact creature page for its listed habitats and source, then use the map hub for route tools. A habitat name does not guarantee the creature is present at every time, weather or variant condition."
+      ],
+      [
+        "Build a shortlist",
+        "Use the party tool to collect candidate forms and the comparison tool to read skills side by side. These are planning tools; they do not simulate damage or establish active party limits across every mode."
+      ]
+    ],
+    "faq": [
+      [
+        "Is this the complete official Aniimo roster?",
+        "No. The site retains 90 entries, with 85 matched Wiki records and five unresolved legacy names. New announcements and the official Wiki may cover creatures beyond this reviewed subset."
+      ],
+      [
+        "Are forms and evolutions interchangeable?",
+        "No. Read the exact form and its source. Do not infer an evolution chain or shared typing from similar names or Wiki-local numbers."
+      ]
+    ],
+    "source": "https://wiki.aniimo.com/",
+    "links": [
+      [
+        "Open creature database",
+        "/aniimo/",
+        "Search names and inspect reviewed forms."
+      ],
+      [
+        "Official Wiki",
+        "https://wiki.aniimo.com/",
+        "Check the full current official source."
+      ],
+      [
+        "Compare forms",
+        "/compare/aniimo/",
+        "Read exact skills side by side."
+      ],
+      [
+        "Build a shortlist",
+        "/team-builder/",
+        "Collect candidate forms."
+      ],
+      [
+        "Habitat and map hub",
+        "/map/",
+        "Plan a route after choosing a target."
+      ],
+      [
+        "Healing versus REGEN",
+        "/guides/aniimo-healing-vs-regen/",
+        "Separate HP healing and energy recovery."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official published notices, Wiki and storefront; reviewed November 29"
+  },
+  "aniimo-news": {
+    "title": "Aniimo News: November Updates and Season 2 Reservation",
+    "description": "Reviewed November 29, 2026: start with the November 26 update for current changes, the November 12 rules for ongoing activities, or the Season 2 announcement and reservation page for the upcoming December 10 version. Open the full source for eligibility and deadlines.",
+    "intro": "Reviewed November 29, 2026: start with the November 26 update for current changes, the November 12 rules for ongoing activities, or the Season 2 announcement and reservation page for the upcoming December 10 version. Open the full source for eligibility and deadlines.",
+    "points": [
+      [
+        "November 26 update: exploration and home changes",
+        "The notice covers Whisperwake Isles entry requirements, RV Level 16 additions and rain watering crops. It also lists dated Carnival and Home Shop windows. Use the event calendar for the separately published Europe, Americas and Asia-Pacific clock labels."
+      ],
+      [
+        "November 12 activity rules",
+        "Prismana Snapshots Phase 3 runs November 23 at 04:00 to November 30 at 03:59 on each published server clock. Five distinct regular Sparkling types progress the regular set; duplicates and a sixth type do not add progress. Dazzling/Shadow rewards are separate."
+      ],
+      [
+        "Season 2: preview and reservation",
+        "The official campaign announces Echoes of the Singing Sea for December 10. Reservation ends December 10 at 14:00 (UTC+8); reward distribution starts at 19:00 (UTC+8). Mail expires after seven days. The distribution time is not a universal server unlock hour."
+      ],
+      [
+        "Need an answer instead of a news feed?",
+        "For a missing reward, use reservation troubleshooting. For maintenance or a login failure, use server status and known issues. For a timed activity, read its eligibility and server window before spending items or planning a session."
+      ]
+    ],
+    "faq": [
+      [
+        "What should returning players read first?",
+        "Start with the November 26 notice and the event calendar, then check the Season 2 preview and reservation rules if planning for December 10. This page was reviewed November 29, 2026."
+      ],
+      [
+        "Is Season 2 already available?",
+        "The reviewed official campaign announces December 10. Its preview and reservation content does not establish that Season 2 gameplay is already live on November 29."
+      ]
+    ],
+    "source": "https://www.aniimo.com/newslist/detail/100312",
+    "links": [
+      [
+        "November 26 update",
+        "https://www.aniimo.com/newslist/detail/100312",
+        "Exploration, RV and timed activities."
+      ],
+      [
+        "November 12 update",
+        "https://aniimo.com/newslist/detail/100298",
+        "Snapshots and other activity rules."
+      ],
+      [
+        "Season 2 announcement",
+        "https://www.aniimo.com/newslist/detail/100342",
+        "Upcoming version preview."
+      ],
+      [
+        "Season 2 reservation",
+        "https://www.aniimo.com/en/version-reservation?activity_entry_source=official",
+        "Campaign rules and reservation."
+      ],
+      [
+        "Event calendar",
+        "/events/",
+        "Read per-server published windows."
+      ],
+      [
+        "Server status",
+        "/troubleshooting/aniimo-server-status/",
+        "Maintenance records and login help."
+      ],
+      [
+        "Reservation help",
+        "/troubleshooting/aniimo-pre-registration-not-working/",
+        "Account and mail checks."
+      ]
+    ],
+    "playerWorkflow": true,
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official published notices, Wiki and storefront; reviewed November 29"
+  }
+});
+
+for (const slug of ["aniimo-screenshots", "aniimo-region-art"]) entryReviews[slug].sourceType = "Site media archive; original image provenance unverified";
+
 export function applyEntryReview(topic) {
   const review = entryReviews[topic.slug];
   if (review) Object.assign(topic, review);

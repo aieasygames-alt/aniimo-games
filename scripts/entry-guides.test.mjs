@@ -7,7 +7,7 @@ test("reviewed entry pages resolve with shared visible and schema FAQs and valid
   const found = new Set();
   for (const path of prerenderRoutes()) {
     const route = resolveRoute(path);
-    const topic = route.socialIntentTopic || route.glossaryTopic || route.conversionTopic || route.searchSuggestionTopic;
+    const topic = route.socialIntentTopic || route.glossaryTopic || route.conversionTopic || route.searchSuggestionTopic || route.troubleshootingTopic || route.mechanicDeepDiveTopic || route.mediaDetailTopic || route.officialPitchTopic;
     if (!topic || !entryReviews[topic.slug]) continue;
     found.add(topic.slug);
     assert.deepEqual(topic.faq, entryReviews[topic.slug].faq, path);
@@ -15,5 +15,5 @@ test("reviewed entry pages resolve with shared visible and schema FAQs and valid
     for (const [,href] of topic.links) if (href.startsWith("/")) assert.notEqual(resolveRoute(href).type, "not-found", href);
     assert.doesNotMatch(JSON.stringify([topic.intro,topic.points,topic.faq]), /before launch|launch verification|Update workflow|commercial-intent/);
   }
-  assert.equal(found.size, 14);
+  assert.equal(found.size, Object.keys(entryReviews).length);
 });

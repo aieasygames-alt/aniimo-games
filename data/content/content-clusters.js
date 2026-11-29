@@ -1821,4 +1821,4 @@ for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTo
 for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics]) topics.forEach(applyExplorationGuideReview);
 
 // Dated player-facing entries replace remaining prelaunch templates.
-for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, searchSuggestionTopics]) topics.forEach(applyEntryReview);
+for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, searchSuggestionTopics, troubleshootingTopics, mechanicDeepDiveTopics, mediaDetailTopics, officialPitchTopics]) topics.forEach(applyEntryReview);

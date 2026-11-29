@@ -450,3 +450,10 @@ dd {
   color: #52615b;
   font-size: 14px;
 }
+
+.topic-gallery { margin-block: 24px; }
+.topic-gallery > h2 { margin-bottom: 16px; }
+.topic-gallery figure { margin: 0; min-width: 0; }
+.topic-gallery figcaption { padding: 16px; }
+.topic-gallery h3 { font-size: 20px; margin-bottom: 8px; }
+.topic-gallery .media-card img { height: auto; object-fit: contain; background: #eef2ef; }

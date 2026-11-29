@@ -1809,8 +1809,8 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         <LiveIssueTable />
       </>}
       {!isSupport && !playerWorkflow && <EvidenceCard conclusion={topic.title} status={topic.status || "Watchlist"} source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />}
-      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>{playerWorkflow ? "Dated rules and practical advice are labeled in the guide." : "Facts and community leads are kept separate."}</span></div>
-      {playerWorkflow && <p className="small">Source review: {topic.checked}. This guide interprets the linked published rules; gameplay has not been independently tested.</p>}
+      <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>{topic.gallery ? "Captions identify archive and source limitations." : playerWorkflow ? "Dated rules and practical advice are labeled in the guide." : "Facts and community leads are kept separate."}</span></div>
+      {playerWorkflow && <p className="small">Source review: {topic.checked}. {topic.gallery ? "Images reviewed from the existing site archive; original capture dates and individual source URLs are unverified." : "This guide interprets the linked published rules; gameplay has not been independently tested."}</p>}
       {!isSupport && !playerWorkflow && statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
       {!isSupport && !playerWorkflow && intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "is-aniimo-on-switch" && <InfoPanel title="Nintendo Switch Status" rows={[["Current answer", "Aniimo.games does not treat Nintendo Switch or Switch 2 as confirmed without an official store listing or platform announcement."], ["Confirmed paths", "Current tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."], ["Next check", `Review official Aniimo news and the source archive. Last site review: ${sourceLastChecked}.`], ["Avoid confusion", "A search result, community post or compatibility question is not evidence of a confirmed Switch release."]]}/>}
@@ -1843,6 +1843,13 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {(["is-aniimo-pay-to-win", "aniimo-price", "aniimo-vs-genshin"].includes(topic.slug)) && <InfoPanel title={postLaunchEvidence.monetization.title} rows={postLaunchEvidence.monetization.rows} />}
       {!playerWorkflow && (["aniimo-beginner-tips", "aniimo-first-hour-guide", "aniimo-beginner-mistakes"].includes(topic.slug)) && <InfoPanel title="First Week: Evidence-First Priorities" rows={postLaunchEvidence.firstWeek} />}
       {(["aniimo-download-not-available", "aniimo-region-availability"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
+      {topic.gallery?.length > 0 && <section aria-label="Image gallery" className="topic-gallery">
+        <h2>Browse images</h2>
+        <div className="media-grid">{topic.gallery.map(item => <figure className="media-card" key={item.image}>
+          <a href={item.image} aria-label={`Open full-size image: ${item.title}`}><img src={item.image} alt={item.alt} width="1600" height="900" loading="lazy" decoding="async" /></a>
+          <figcaption><h3>{item.title}</h3><p>{item.caption}</p><p><a className="text-link" href={item.image}>Open full-size image</a></p><a className="text-link" href={item.href}>{item.linkLabel}</a></figcaption>
+        </figure>)}</div>
+      </section>}
       <EditorialBlock title="Key Points" items={topic.points} />
       {topic.links?.length > 0 && <LinkGroup title="Sources and related guides" items={topic.links} navigate={navigate} />}
       {!isSupport && !playerWorkflow && evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
