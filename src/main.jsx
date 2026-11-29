@@ -267,7 +267,7 @@ function App() {
         ) : routeInfo.type === "refresh-planning-topic" ? (
           <TopicGuidePage topic={routeInfo.refreshPlanningTopic} kicker="Growth" icon={<Search />} navigate={navigate} />
         ) : routeInfo.type === "freshness-page" ? (
-          <FreshnessPage topic={routeInfo.freshnessPage} />
+          <FreshnessPage topic={routeInfo.freshnessPage} navigate={navigate} />
         ) : routeInfo.type === "localized-topic" ? (
           <TopicGuidePage topic={routeInfo.localizedTopic} kicker={routeInfo.localizedTopic.locale.toUpperCase()} icon={<Search />} navigate={navigate} />
         ) : routeInfo.type === "aniimo-compare" ? (

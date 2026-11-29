@@ -29,39 +29,185 @@ export const freshnessPages = [
     ],
   },
   {
-    slug: "platform-changes",
-    title: "Aniimo Platform Change Tracker",
-    description: "Track Aniimo Steam, Epic Games Store, Xbox, PlayStation, iOS and Android page changes before and after launch.",
-    intro: "Platform pages can change quietly before launch. This tracker keeps storefront visibility, wishlist wording, pre-registration actions and unlock timing separate from broader news posts.",
-    sourceType: "Storefront changes",
-    source: officialLinks.website,
-    points: [
-      ["PC storefronts", "Steam and Epic Games Store pages should be checked for wishlist wording, install buttons, regional availability and launch notices."],
-      ["Console storefronts", "Xbox and PlayStation pages should be checked for release-date labels, download state and preorder or wishlist changes."],
-      ["Mobile storefronts", "App Store and Google Play pages should be checked for pre-order, pre-registration, device notes and region visibility."],
+    "slug": "platform-changes",
+    "title": "Aniimo Platform Updates: PC, Console and Mobile Timeline",
+    "description": "Read Aniimo’s dated platform support and November fix history: PS5 and Xbox issues, Android downloads, iOS storage and same-server account rules.",
+    "intro": "Use this timeline to match a platform symptom to a published update. Announcement dates and scheduled update dates are separate; a published fix is not an independent test of your current device or client.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Official platform FAQ and dated patch notices",
+    "source": "https://www.aniimo.com/newslist/detail/100312",
+    "points": [
+      [
+        "November 26 update — notice published November 23",
+        "The notice lists faster Android downloads and a fix for unexpected restarts during background downloads on some Android devices. Console fixes include a prolonged RV-interface black screen on PS5 and Xbox, PS5 video freezing after returning to login, and stuttering in several Home and Aniimo Management actions. These are published fix claims, not results from our own device testing."
+      ],
+      [
+        "November 12 update — notice published November 9",
+        "Mobile changes include repositionable control areas, improved iOS storage checks and Catch Mode camera behavior. Console fixes address friends or mail not displaying for some players, PS5 retry-login and rejoin-party problems, and occasional PS5 crashes. A similar symptom in a newer build still needs a new report."
+      ],
+      [
+        "September 14 support FAQ — historical launch baseline",
+        "The FAQ names Windows PC, PS5 and Xbox, gives September 16 launch timing and describes Xbox Cloud Gaming. It states that PS4 play is unsupported. Its pre-download packs and storage figures are historical instructions; use current store and client requirements when installing today."
+      ],
+      [
+        "Cross-platform progress has a server boundary",
+        "The support FAQ says progress is fully shared across platforms within the same server, with independent data on different servers. On PS5, server assignment follows the PSN account’s registered region. Check server compatibility and the first-login linking instructions before creating a new console account connection."
+      ],
+      [
+        "Current store visibility is a separate check",
+        "Open the official store for your account’s country and device. A missing install button can involve region, device, account or store rollout; it does not by itself show a game-wide outage. This timeline does not certify a current build number, availability in every country or Steam Deck performance."
+      ],
+      [
+        "If a listed fix did not resolve your issue",
+        "Update and restart, then record platform, device, client build, server, time and exact symptom. Compare the current known-issue and maintenance notices before contacting official support. Do not reinstall repeatedly without checking whether the failure is account- or server-specific."
+      ]
     ],
-    faq: [
-      ["Why track platform changes separately?", "Storefront pages often update download buttons, availability and release wording without a full official news post."],
-      ["When should platform pages be refreshed?", "Refresh platform pages whenever a store listing changes action text, date wording, region availability or download status."],
+    "faq": [
+      [
+        "Does a listed console fix mean my issue is resolved?",
+        "It means the official notice lists that fix for the scheduled update. Aniimo.games has not independently retested every device and build; a continuing symptom needs a current report."
+      ],
+      [
+        "Is the platform timeline a live outage monitor?",
+        "No. It records published support rules and update history. Use the dated server-status page and current official notices for an incident check."
+      ],
+      [
+        "Can a mobile patch fix establish Steam Deck compatibility?",
+        "No. Android, iOS and console fixes do not establish Steam Deck compatibility, performance or controller behavior."
+      ]
     ],
+    "links": [
+      [
+        "November 26 patch — published November 23",
+        "https://www.aniimo.com/newslist/detail/100312",
+        "Android and console changes."
+      ],
+      [
+        "November 12 patch — published November 9",
+        "https://aniimo.com/newslist/detail/100298",
+        "Mobile controls, iOS storage and console fixes."
+      ],
+      [
+        "Platform support FAQ — September 14",
+        "https://aniimo.com/newslist/detail/100089",
+        "Account, console and server rules."
+      ],
+      [
+        "Download guide",
+        "/download/",
+        "Choose an official storefront for your platform."
+      ],
+      [
+        "Known issues",
+        "/troubleshooting/aniimo-known-issues/",
+        "Match your symptom to a support path."
+      ],
+      [
+        "Server status",
+        "/troubleshooting/aniimo-server-status/",
+        "Check dated maintenance information."
+      ]
+    ]
   },
   {
-    slug: "site-changelog",
-    title: "Aniimo.games Changelog",
-    description: "Review Aniimo.games content updates, source checks, SEO page additions, image improvements and launch verification workflow changes.",
-    intro: "The changelog explains what changed on Aniimo.games, why the change matters for players and which source or verification rule drove the update.",
-    sourceType: "Site updates",
-    source: officialLinks.website,
-    points: [
-      ["November 28 content catch-up", "Added 11 source-reviewed guides for Affinity, Dash, Snapshots, island entry, return rewards, Jaguaraun, Carnival, pigment, Gracewing reset, Season 2 and the Co-Dev Contest. Updated seven existing guides and regional event schedules. Community discussion supplied questions; official notices supplied game facts."],
-      ["Content updates", "New guide pages should explain the search intent they serve and link back to related database, map or launch pages."],
-      ["Asset updates", "New images should be compressed, referenced from structured data and checked by the asset audit before release."],
-      ["Verification updates", "Launch-only facts such as spawn coordinates, code strings and unlock hours should be added with a verified date and source."],
+    "slug": "site-changelog",
+    "title": "Aniimo.games Changelog: Published Guide and Site Updates",
+    "description": "See the November 28–29 Aniimo.games releases: source-linked creature guides, event schedules, comparison tools, galleries, language fixes and deferred article loading.",
+    "intro": "These entries record changes published on Aniimo.games. They describe this independent guide site, not updates released by the game developer. Follow the links to read the affected guides.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "sourceType": "Aniimo.games published releases and guide revisions",
+    "source": "https://github.com/aieasygames-alt/aniimo-games/commits/main/",
+    "points": [
+      [
+        "November 29 — platform timeline and AI source review",
+        "Replaced the platform watchlist with dated console and mobile update history. Rewrote the AI guide to separate gameplay AI, contest submission rules and the unanswered production-disclosure question. Expanded the MMO guide with published activity and server boundaries. The Steam disclosure could not be verified during this review."
+      ],
+      [
+        "November 29 — language labels and article loading",
+        "Corrected French, German, Spanish and Brazilian Portuguese article language tags and corresponding-language links. Deferred 144 article bodies until needed. Build measurements show initial JavaScript gzip size down about 22%; this is not a measured page-speed or search-ranking gain. Release fca7a88."
+      ],
+      [
+        "November 29 — five game-comparison guides",
+        "Rewrote comparisons with Pokémon Legends: Z-A, Palworld, Genshin Impact and the original Temtem, plus the similar-games guide. Added sourced feature tables and practical selection advice. These are published-feature comparisons, not independent performance tests or review scores. Release 1adafa1."
+      ],
+      [
+        "November 29 — downloads, reservation and media",
+        "Replaced old download and review placeholders, added official video destinations, clarified logo-use boundaries and updated Portuguese Season 2 reservation guidance. Added browsable screenshot and region galleries; archive captions explicitly retain unresolved original image provenance. Releases 22022b7 and 3c6d369."
+      ],
+      [
+        "November 29 — multiplayer, terms and regional event windows",
+        "Reworked multiplayer and PvP guidance, eight terminology entries and download-safety information. Event labels now use published Europe, Americas and APAC clock windows; personal windows still need a client check. Release 15acb64."
+      ],
+      [
+        "November 29 — element, role and creature guides",
+        "Expanded eight element and five role collections using source-matched forms and conditional skills, with five additional creature guide reviews. Classification and form counts are not competitive strength rankings. Release 4fa3ead."
+      ],
+      [
+        "November 28 — selection tools and combat guidance",
+        "Expanded recommended-creature and team-selection advice, added healing/REGEN and BREAK/control guides, and repaired the team-to-comparison flow so selected forms stay in the URL. Added exploration and combat workflows. Releases d354009 and 598f1c7."
+      ],
+      [
+        "November 28 — November activity catch-up",
+        "Added eleven source-reviewed guides covering Affinity, Dash, Snapshots, island entry, returning-player rewards, Jaguaraun, Carnival, pigment, Gracewing reset, Season 2 and the Co-Dev Contest. Published notices supply game facts; community questions help identify useful topics."
+      ],
+      [
+        "November 28 — Home and core systems",
+        "Expanded Home and Egg Heist guides, source-linked creature explanations and core system pages including forms, Sparkling Hue and Carried Items. The database retains explicit uncertainty where a name, form or acquisition condition could not be verified."
+      ]
     ],
-    faq: [
-      ["Is the changelog for players or maintainers?", "Both. Players can see what changed, while maintainers can trace which pages need follow-up after official updates."],
-      ["Should minor text edits be logged?", "Minor copy fixes do not need a full changelog entry, but source, route, reward, code and platform changes should be logged."],
+    "faq": [
+      [
+        "Are these official Aniimo patch notes?",
+        "No. This is the changelog for the independent Aniimo.games guide site. The official-news and platform-update pages link the developer’s announcements separately."
+      ],
+      [
+        "Were the new guides tested in the game?",
+        "The listed guide revisions are source reviews unless explicitly labeled otherwise. Site rendering, links and automated checks do not substitute for gameplay or device testing."
+      ],
+      [
+        "Where can I find the release history?",
+        "The public repository commit history records the site releases; the guide links below show the player-facing results."
+      ]
     ],
+    "links": [
+      [
+        "Published site releases",
+        "https://github.com/aieasygames-alt/aniimo-games/commits/main/",
+        "Review the site’s commit history."
+      ],
+      [
+        "Database",
+        "/aniimo/",
+        "Browse source-linked creatures and forms."
+      ],
+      [
+        "Selection and comparison tool",
+        "/compare/aniimo/",
+        "Compare form data."
+      ],
+      [
+        "Guide hub",
+        "/guides/",
+        "Find activity and progression guides."
+      ],
+      [
+        "Game comparison: Legends: Z-A",
+        "/compare/aniimo-vs-pokemon/",
+        "Read the revised comparison."
+      ],
+      [
+        "Platform update history",
+        "/updates/platform-changes/",
+        "Read dated developer platform changes."
+      ],
+      [
+        "Official news",
+        "/updates/official-news/",
+        "Keep game announcements separate from site releases."
+      ]
+    ]
   },
 ];
 

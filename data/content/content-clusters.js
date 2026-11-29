@@ -766,23 +766,77 @@ export const socialIntentTopics = [
     ],
   },
   {
-    slug: "aniimo-ai",
-    title: "Does Aniimo Use AI? Official Disclosure Check",
-    description: "Does Aniimo use AI? Check official developer and platform disclosures, separate facts from AI-art rumors, and see when this page was last verified.",
-    intro: "Search Console now shows Aniimo AI-use queries near page one. This page answers that trust intent carefully: it records what official sources say, keeps art and development claims separate, and avoids repeating unsupported AI rumors.",
-    points: [
-      ["Current source position", "Aniimo.games does not claim Aniimo is AI-made unless Pawprint Studio or an official platform listing states that directly."],
-      ["What is confirmed", "Official public sources identify Aniimo as a free-to-play creature-catching open-world RPG from Pawprint Studio, with Pawprint Interactive Entertainment Pte. Ltd. listed as publisher."],
-      ["What not to infer", "Do not turn trailer style, localization wording or store metadata into a claim that Aniimo uses generative AI."],
-      ["How to update this page", "If official art, development, trailer, store or community policy pages add AI-related disclosures, update this page, the source archive and trust pages with the exact source and date checked."],
+    "slug": "aniimo-ai",
+    "title": "Does Aniimo Use AI? Gameplay AI and Generative AI Explained",
+    "description": "What Aniimo’s developer letter and contest FAQ actually say about AI: gameplay behavior, AI teammates, original submissions and the limits of generative-AI evidence.",
+    "intro": "The official developer letter mentions AI behaviors and AI teammates. Those are gameplay features, not a disclosure that artwork, voices or other assets were generated with AI. The sources reviewed here do not establish whether generative AI was used in production.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "playerWorkflow": true,
+    "sourceType": "Official developer letter and contest FAQ; limited production-disclosure evidence",
+    "source": "https://aniimo.com/newslist/detail/100064",
+    "points": [
+      [
+        "What the developer actually says",
+        "The September 3 developer letter describes new idle AI behaviors and improved work logic for Home Aniimo, plus AI teammate support for Holo-Battle Interlink. These statements concern how game characters behave or assist the player; they do not describe an asset-generation pipeline."
+      ],
+      [
+        "What the contest rule covers",
+        "The November 26 Co-Dev Contest FAQ says submissions must be original and created entirely by the entrant, and that AI-generated content will not be accepted. This is a rule for contest submissions. It is not a statement about how the studio produced the released game."
+      ],
+      [
+        "What remains unanswered",
+        "We have not verified a direct production disclosure establishing the use or absence of generative AI in the game’s art, voices, text or code. The developer letter and contest FAQ do not settle that question. An absent disclosure in this limited source set is not proof that generative AI was never used."
+      ],
+      [
+        "Storefront check limitation",
+        "The Steam listing could not be read during this November 29 review because access timed out. This page therefore makes no claim about the current presence, absence or wording of a Steam AI Content Disclosure. Check the live listing if that disclosure affects your decision."
+      ],
+      [
+        "How to assess a claim",
+        "Look for a dated developer statement or platform disclosure that names the asset or workflow and its scope. Trailer appearance, a translated sentence, a social post or the word AI by itself does not establish generative-AI use."
+      ]
     ],
-    faq: [
-      ["Is Aniimo made with AI?", "Aniimo.games does not confirm that Aniimo is made with AI without an official statement or platform disclosure."],
-      ["Does Aniimo use generative AI art?", "Aniimo.games does not publish AI-art claims unless official Aniimo, Pawprint Studio or platform disclosures support them directly."],
-      ["Why are people searching Aniimo AI?", "They want a trust check before installing, wishlisting or sharing the game, so this page should answer the question without amplifying rumors."],
-      ["Should trailer polish be treated as AI proof?", "No. Visual style, upscaling, edits or localization should not be treated as proof of generative AI use."],
-      ["Why does this page exist?", "Players are searching AI-related trust questions, so this page gives a source-aware answer instead of letting rumors define the topic."],
+    "faq": [
+      [
+        "Does Aniimo use AI?",
+        "Its developer letter explicitly describes gameplay AI behaviors and AI teammate support. That does not answer whether generative AI was used to produce assets."
+      ],
+      [
+        "Is Aniimo made with generative AI?",
+        "This review has not verified a direct production disclosure establishing either use or non-use. The reviewed developer letter and contest FAQ are insufficient for that verdict."
+      ],
+      [
+        "Does the no-AI contest rule prove the game is AI-free?",
+        "No. The rule applies to player submissions for the Co-Dev Contest, not the studio’s production workflow."
+      ],
+      [
+        "Was the Steam AI disclosure checked?",
+        "The listing timed out during the November 29 review, so its current disclosure wording was not verified. Open the live Steam listing for a current check."
+      ]
     ],
+    "links": [
+      [
+        "Developer letter — September 3",
+        "https://aniimo.com/newslist/detail/100064",
+        "Read the Home behavior and Interlink teammate passages."
+      ],
+      [
+        "Co-Dev Contest FAQ — November 26",
+        "https://www.aniimo.com/newslist/detail/100322",
+        "Read the original-submission and no-AI requirement."
+      ],
+      [
+        "Steam listing — current disclosure not verified",
+        "https://store.steampowered.com/app/4126040/Aniimo/",
+        "Open the live platform listing."
+      ],
+      [
+        "Co-Dev Contest guide",
+        "/guides/aniimo-codev-contest/",
+        "Check the campaign’s entry requirements."
+      ]
+    ]
   },
   {
     slug: "aniimo-developer",
@@ -1262,20 +1316,91 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-mmo",
-    title: "Is Aniimo an MMO or Online RPG?",
-    description: "Track whether Aniimo is an MMO, online RPG, multiplayer, co-op or open-world creature game while keeping final online-system claims verified.",
-    intro: "MMO searches show genre confusion and now appear in early GSC data. This page clarifies Aniimo's confirmed open-world RPG positioning and separates it from unverified MMO-scale claims.",
-    points: [
-      ["Confirmed genre", "Official storefront language describes Aniimo as a free-to-play creature-catching open-world RPG."],
-      ["Online systems", "Real-time challenges and Egg Heist are tracked, while server scale, shared-world rules and MMO-style features need verification."],
-      ["Related pages", "Use multiplayer, co-op, PVP, crossplay and server-status pages for specific online-system questions."],
+    "slug": "aniimo-mmo",
+    "title": "Is Aniimo an MMO? Online Modes, Solo Options and Server Rules",
+    "description": "Aniimo is described as a creature-catching open-world RPG. Compare its published Spar, Egg Heist and Interlink modes, solo options and same-server progress rules.",
+    "intro": "Aniimo has online multiplayer, but online play alone does not establish MMO-scale shared worlds. The official description calls it a free-to-play creature-catching open-world RPG; the published modes below explain what playing with others actually involves.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "playerWorkflow": true,
+    "sourceType": "Official developer letter, October update and platform support FAQ",
+    "source": "https://aniimo.com/newslist/detail/100244",
+    "points": [
+      [
+        "Start with the published description",
+        "The developer letter presents exploration, catching, Twine abilities and Home activities as core experiences. The reviewed sources do not specify a persistent shared-world population cap, a raid size or a universal MMO server structure."
+      ],
+      [
+        "Spar: players duel with Aniimo lineups",
+        "The October 27 notice allows players to send duel invitations for 4V4 real-time PvP in Twine state, initially opening Fair Mode. The four-versus-four lineup should not be read as four human players per side."
+      ],
+      [
+        "Egg Heist is a separate mode",
+        "The fair PvP test described in the October notice has three teams competing for one Legendary Giga-Egg. This match objective does not establish the number of players sharing the open world or a global MMO-scale battle. Read the mode-specific entry rules before queuing."
+      ],
+      [
+        "Interlink offers a solo option",
+        "The same notice makes the left, middle and right paths independent gameplay instances. Each can be matched, played with a team or played solo, with its own highest star rating. That is a mode-specific solo option, not a promise that every activity works offline."
+      ],
+      [
+        "Pick the same server before planning together",
+        "The September 14 support FAQ says progress is shared across platforms within one server, while different servers keep independent data. PS5 server assignment follows the PSN account’s registered region. Shared progress does not by itself prove every cross-platform matchmaking combination."
+      ],
+      [
+        "Choose by the activity you want",
+        "For invited battles, start with Spar. For a team objective, read Egg Heist rules. For a published solo-or-team activity, check Interlink. If your priority is large persistent crowds, guild systems or raids, these sources do not establish those features."
+      ]
     ],
-    faq: [
-      ["Is Aniimo an MMO?", "Aniimo.games tracks Aniimo as a free-to-play creature-catching open-world RPG, not as a confirmed MMO unless official sources say so."],
-      ["Is Aniimo a shared-world game?", "Aniimo.games does not confirm shared-world scale, server population or MMO structure until official or live-game verification exists."],
-      ["Is Aniimo online multiplayer?", "Multiplayer-adjacent systems are tracked, but final online rules need official or live-game verification."],
+    "faq": [
+      [
+        "Is Aniimo an MMO?",
+        "The reviewed official sources describe an open-world creature-catching RPG and several online modes, but do not establish MMO-scale shared-world architecture."
+      ],
+      [
+        "Is Aniimo online multiplayer?",
+        "Yes. Published activities include invited Spar duels, Egg Heist team competition and Interlink matching or team play. Their rules differ."
+      ],
+      [
+        "Can I play Aniimo solo?",
+        "The October notice explicitly permits solo play on each independent Interlink path. This does not establish offline support or solo access to every mode."
+      ],
+      [
+        "Can I move my progress between servers?",
+        "The reviewed support FAQ says different servers keep independent data; shared cross-platform progress applies within the same server."
+      ]
     ],
+    "links": [
+      [
+        "October 27 mode rules",
+        "https://aniimo.com/newslist/detail/100244",
+        "Spar, fair Egg Heist and independent Interlink paths."
+      ],
+      [
+        "Official account and console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Same-server progress and PSN region rules."
+      ],
+      [
+        "Developer letter",
+        "https://aniimo.com/newslist/detail/100064",
+        "The core exploration and creature experience."
+      ],
+      [
+        "Multiplayer guide",
+        "/compare/aniimo-multiplayer/",
+        "Compare activity formats."
+      ],
+      [
+        "Solo guide",
+        "/topics/aniimo-solo/",
+        "Review mode-specific solo boundaries."
+      ],
+      [
+        "Egg Heist rules",
+        "/mechanics/egg-heist-rules/",
+        "Check eligibility and victory conditions."
+      ]
+    ]
   },
   {
     slug: "aniimo-evolution-list",

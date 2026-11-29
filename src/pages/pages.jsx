@@ -1015,42 +1015,21 @@ function IrisalisJourneyPanel({ navigate }) {
   );
 }
 
-export function FreshnessPage({ topic }) {
+export function FreshnessPage({ topic, navigate }) {
+  const siteLog = topic.slug === "site-changelog";
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Freshness" title={topic.title} />
-          <p className="section-copy">{topic.intro}</p>
-      {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <AnswerStatus status="Watchlist" checked={sourceLastChecked} sourceType="Official Aniimo channels and community research" next="Open an official channel for announcements; treat invites, screenshots and player claims as leads until verified." />}
-      {(topic.slug === "aniimo-logo") && <InfoPanel title="Logo Search Answer" rows={[["Asset", "Use the Aniimo logo preview and source notes on this page."], ["Format", "The production asset is served as WebP for faster loading."], ["Source rule", "Use official or site-prepared brand assets rather than reposted files."]]}/>}
-      {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <InfoPanel title="Community Search Answer" rows={[["Official status", "Use only links verified by Aniimo or Pawprint Studio."], ["What this page provides", "A source-safe path for launch, codes, server and player-report questions."], ["What is not confirmed", "Third-party invites, screenshots and rumors are not official facts."]]}/>}
-      {topic.slug === "aniimo-controller-support" && <InfoPanel title="Controller Support Status" rows={[["Steam PC", "Disable Steam Input in Aniimo's Steam Controller properties, restart, then retest native controller input."], ["Latest update", "The November 12 update added mobile control-area adjustment, camera and storage improvements, plus console and Egg Heist fixes; verify the current client before treating a dated fix as unresolved."], ["Console", "Xbox and PS5 controls should be treated separately from the Steam Input path."], ["Mobile and Steam Deck", "Bluetooth/mobile and handheld compatibility still need separate verification."]]}/>}
-      {topic.slug === "aniimo-controller-support" && <ControllerTroubleshootingFlow navigate={navigate} />}
-      {topic.slug === "aniimo-server-status" && <InfoPanel title="Server availability: what is known" rows={[["Aniimo-wide outage", "No active outage is marked confirmed here."], ["Check first", "Official Aniimo news, platform store notices and the launch-day hub."], ["If only you are affected", "Check account, platform, region and known issues before retrying."], ["Evidence standard", "Official notice or repeatable live evidence with platform and time."]]}/>}
-      {topic.slug === "aniimo-ai" && <InfoPanel title="AI Search Answer" rows={[["Current answer", "No official source reviewed here confirms that Aniimo is made with generative AI."], ["Evidence rule", "Trailer style, upscaling or visual polish is not proof of AI use."], ["Next check", "Update this answer only when the developer, publisher or platform publishes a direct disclosure."]]}/>}
-      {topic.slug === "aniimo-tier-list" && <InfoPanel title="Tier List Search Answer" rows={[["Current answer", "This is a source-labeled watchlist, not a final competitive ranking."], ["How to compare", "Use role, element, stage and source status until live balance evidence exists."], ["Next update", "Add dated PvE, PvP and early-game testing from the current client."]]}/>}
-      <div className="detail-panels">
-        <InfoPanel title="Tracking Scope" rows={[["Source type", topic.sourceType], ["Primary source", topic.source], ["Status", "Maintained as a source-aware update page"]]} />
-        <InfoPanel title="Related Actions" rows={freshnessWatchlist.slice(0, 3).map(([label, check]) => [label, check])} />
-      </div>
+      <SectionTitle icon={<CalendarDays />} kicker={siteLog ? "Site releases" : "Published game updates"} title={topic.title} as="h1" />
+      <p className="section-copy">{topic.intro}</p>
+      <p className="small">Reviewed {topic.checked || sourceLastChecked}. {siteLog ? "These entries describe published Aniimo.games changes." : "Published notices are linked below; device behavior and live availability have not been independently tested."}</p>
       <div className="guide-list">
-        {topic.points.map(([title, text]) => (
-          <GuideItem key={title} title={title} text={text} />
-        ))}
+        {topic.points.map(([title, text]) => <GuideItem key={title} title={title} text={text} />)}
       </div>
-      <SeoGuideBlock items={socialDiscussionResearch.slice(0, 4).map((item) => ({
-        title: item.topic,
-        body: `${item.signals} Next content action: ${item.contentOpportunity} Source policy: ${item.sourcePolicy}`,
-      }))} />
+      {topic.links?.length > 0 && <LinkGroup title={siteLog ? "Published releases and updated guides" : "Sources and related guides"} items={topic.links} navigate={navigate} />}
       <FaqBlock items={topic.faq} />
       <div className="hero-actions section-actions">
-        <a className="primary-action" href="/updates/">
-          <CalendarDays size={18} />
-          Back to Update Log
-        </a>
-        <a className="secondary-action" href={topic.source} target="_blank" rel="noreferrer">
-          <Search size={18} />
-          Check Source
-        </a>
+        <a className="primary-action" href="/updates/" onClick={(event) => navigate(event, "/updates/")}><CalendarDays size={18} />Back to Update Log</a>
+        <a className="secondary-action" href={topic.source} target="_blank" rel="noreferrer"><Search size={18} />{siteLog ? "Published Release History" : "Read Official Notice"}</a>
       </div>
     </section>
   );
