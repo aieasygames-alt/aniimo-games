@@ -2,8 +2,14 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
-  "/": "2026-11-29",
-  "/aniimo/": "2026-11-29",
+  "/": "2026-11-30",
+  "/aniimo/": "2026-11-30",
+  "/topics/aniimo-characters/": "2026-11-30",
+  "/topics/aniimo-wiki-dex/": "2026-11-30",
+  "/guides/aniimo-season-2/": "2026-11-30",
+  "/compare/aniimo/": "2026-11-30",
+  "/team-builder/": "2026-11-30",
+  "/aniimo-elements/": "2026-11-30",
   "/map/": "2026-11-28",
   "/beginner-guide/": "2026-11-28",
   "/guides/": "2026-11-28",
@@ -11,8 +17,6 @@ export const pageRevisions = {
   "/events/": "2026-11-29",
   "/weekly-plan/": "2026-11-29",
   "/best-aniimo/": "2026-11-28",
-  "/compare/aniimo/": "2026-11-28",
-  "/team-builder/": "2026-11-28",
 };
 
 // Published supplement revisions, kept separate from source check timestamps.
@@ -44,9 +48,13 @@ export function contentModifiedForRoute(routeInfo) {
   if (routeInfo.detail?.review?.matched) {
     // The initial 85 records were materially rewritten on November 27.
     // Player supplements were published November 28, with five dated November 29.
+    if (validRevisionDate(routeInfo.detail.updated)) return routeInfo.detail.updated;
     return detailContentRevisions[routeInfo.detail.id] || "2026-11-27";
   }
-  if (routeInfo.regionDetail) return "2026-11-28";
-  if (["element", "role", "stage", "status"].includes(routeInfo.type)) return "2026-11-29";
+  if (routeInfo.regionDetail) return ["blitzwood", "mistwoods"].includes(routeInfo.regionDetail.id) ? "2026-11-30" : "2026-11-28";
+  if (["element", "role", "stage", "status"].includes(routeInfo.type)) {
+    // New entries affect all these collections except Heal and the unresolved watchlist.
+    return (routeInfo.type === "role" && routeInfo.role === "heal") || (routeInfo.type === "status" && routeInfo.status === "watchlist") ? "2026-11-29" : "2026-11-30";
+  }
   return undefined;
 }

@@ -1,3 +1,4 @@
+import { rosterExpansion } from "./roster-expansion.js";
 import { enrichPlayerDetail } from "./player-guides.js";
 import { applyReviewedAniimo } from "./reviewed-aniimo.js";
 
@@ -96,6 +97,8 @@ const identities = [
   ["squashel", "Squashel", "/images/aniimo/aniimo-squashel.webp", "048"],
 ];
 
-export const aniimo = identities.map(([id, name, image, no]) =>
+const expandedIdentities = Object.entries(rosterExpansion).map(([id, record]) => [id, record.name, null, record.no]);
+
+export const aniimo = [...identities, ...expandedIdentities].map(([id, name, image, no]) =>
   enrichPlayerDetail(applyReviewedAniimo({ id, name, image, no })),
 );

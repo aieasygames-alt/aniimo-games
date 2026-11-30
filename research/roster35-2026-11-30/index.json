@@ -1,0 +1,525 @@
+{
+  "observed": "2026-11-30",
+  "entries": [
+    {
+      "text": "NO.001\nEmberpup",
+      "url": "https://wiki.aniimo.com/item/001/basic-form"
+    },
+    {
+      "text": "NO.001\nReefish",
+      "url": "https://wiki.aniimo.com/item/001/basic-form/300301"
+    },
+    {
+      "text": "NO.002\nFlameruff",
+      "url": "https://wiki.aniimo.com/item/002/basic-form"
+    },
+    {
+      "text": "NO.002\nCoraliz",
+      "url": "https://wiki.aniimo.com/item/002/basic-form/300301"
+    },
+    {
+      "text": "NO.003\nScorchhowl",
+      "url": "https://wiki.aniimo.com/item/003/basic-form"
+    },
+    {
+      "text": "NO.003\nHypnowl",
+      "url": "https://wiki.aniimo.com/item/003/basic-form/300301"
+    },
+    {
+      "text": "NO.004\nInferlupa",
+      "url": "https://wiki.aniimo.com/item/004/prismana-form/1000"
+    },
+    {
+      "text": "NO.004\nInferlupa",
+      "url": "https://wiki.aniimo.com/item/004/basic-form"
+    },
+    {
+      "text": "NO.004\nMesmerowl",
+      "url": "https://wiki.aniimo.com/item/004/basic-form/300301"
+    },
+    {
+      "text": "NO.005\nCelestis",
+      "url": "https://wiki.aniimo.com/item/005/basic-form"
+    },
+    {
+      "text": "NO.005\nDewlop",
+      "url": "https://wiki.aniimo.com/item/005/basic-form/300301"
+    },
+    {
+      "text": "NO.006\nStellarys",
+      "url": "https://wiki.aniimo.com/item/006/basic-form"
+    },
+    {
+      "text": "NO.006\nDewple",
+      "url": "https://wiki.aniimo.com/item/006/basic-form/300301"
+    },
+    {
+      "text": "NO.007\nChirpi",
+      "url": "https://wiki.aniimo.com/item/007/basic-form"
+    },
+    {
+      "text": "NO.007\nCoinwisp",
+      "url": "https://wiki.aniimo.com/item/007/basic-form/300301"
+    },
+    {
+      "text": "NO.008\nPouchwisp",
+      "url": "https://wiki.aniimo.com/item/008/prismana-form/1000"
+    },
+    {
+      "text": "NO.008\nTromber",
+      "url": "https://wiki.aniimo.com/item/008/basic-form"
+    },
+    {
+      "text": "NO.008\nPouchwisp",
+      "url": "https://wiki.aniimo.com/item/008/basic-form/300301"
+    },
+    {
+      "text": "NO.009\nCornet",
+      "url": "https://wiki.aniimo.com/item/009/basic-form"
+    },
+    {
+      "text": "NO.009\nBubbeep",
+      "url": "https://wiki.aniimo.com/item/009/basic-form/300301"
+    },
+    {
+      "text": "NO.010\nGlameep",
+      "url": "https://wiki.aniimo.com/item/010/prismana-form/1000"
+    },
+    {
+      "text": "NO.010\nTubster",
+      "url": "https://wiki.aniimo.com/item/010/basic-form"
+    },
+    {
+      "text": "NO.010\nGlameep",
+      "url": "https://wiki.aniimo.com/item/010/basic-form/300301"
+    },
+    {
+      "text": "NO.011\nIris",
+      "url": "https://wiki.aniimo.com/item/011/basic-form"
+    },
+    {
+      "text": "NO.011\nPopapus",
+      "url": "https://wiki.aniimo.com/item/011/basic-form/300301"
+    },
+    {
+      "text": "NO.012\nIrisal",
+      "url": "https://wiki.aniimo.com/item/012/basic-form"
+    },
+    {
+      "text": "NO.012\nGachapus",
+      "url": "https://wiki.aniimo.com/item/012/basic-form/300301"
+    },
+    {
+      "text": "NO.013\nSkippy",
+      "url": "https://wiki.aniimo.com/item/013/basic-form"
+    },
+    {
+      "text": "NO.013\nSugarfish",
+      "url": "https://wiki.aniimo.com/item/013/basic-form/300301"
+    },
+    {
+      "text": "NO.014\nPranky",
+      "url": "https://wiki.aniimo.com/item/014/basic-form"
+    },
+    {
+      "text": "NO.014\nSugarslime",
+      "url": "https://wiki.aniimo.com/item/014/basic-form/300301"
+    },
+    {
+      "text": "NO.015\nGlacy",
+      "url": "https://wiki.aniimo.com/item/015/basic-form"
+    },
+    {
+      "text": "NO.015\nSugartini",
+      "url": "https://wiki.aniimo.com/item/015/basic-form/300301"
+    },
+    {
+      "text": "NO.016\nLeafy",
+      "url": "https://wiki.aniimo.com/item/016/basic-form"
+    },
+    {
+      "text": "NO.016\nLilipole",
+      "url": "https://wiki.aniimo.com/item/016/basic-form/300301"
+    },
+    {
+      "text": "NO.017\nNimbi",
+      "url": "https://wiki.aniimo.com/item/017/basic-form"
+    },
+    {
+      "text": "NO.017\nScrubbit",
+      "url": "https://wiki.aniimo.com/item/017/basic-form/300301"
+    },
+    {
+      "text": "NO.018\nTurbo",
+      "url": "https://wiki.aniimo.com/item/018/basic-form"
+    },
+    {
+      "text": "NO.018\nSalabask",
+      "url": "https://wiki.aniimo.com/item/018/basic-form/300301"
+    },
+    {
+      "text": "NO.019\nDreaple",
+      "url": "https://wiki.aniimo.com/item/019/basic-form"
+    },
+    {
+      "text": "NO.019\nCrocobask",
+      "url": "https://wiki.aniimo.com/item/019/basic-form/300301"
+    },
+    {
+      "text": "NO.020\nHummin",
+      "url": "https://wiki.aniimo.com/item/020/basic-form"
+    },
+    {
+      "text": "NO.020\nPuffby",
+      "url": "https://wiki.aniimo.com/item/020/basic-form/300301"
+    },
+    {
+      "text": "NO.021\nHexxin",
+      "url": "https://wiki.aniimo.com/item/021/basic-form"
+    },
+    {
+      "text": "NO.021\nBuffby",
+      "url": "https://wiki.aniimo.com/item/021/basic-form/300301"
+    },
+    {
+      "text": "NO.022\nRoyalby",
+      "url": "https://wiki.aniimo.com/item/022/prismana-form/1000"
+    },
+    {
+      "text": "NO.022\nTuckin",
+      "url": "https://wiki.aniimo.com/item/022/basic-form"
+    },
+    {
+      "text": "NO.022\nRoyalby",
+      "url": "https://wiki.aniimo.com/item/022/basic-form/300301"
+    },
+    {
+      "text": "NO.023\nBudclaw",
+      "url": "https://wiki.aniimo.com/item/023/basic-form"
+    },
+    {
+      "text": "NO.023\nSaws",
+      "url": "https://wiki.aniimo.com/item/023/basic-form/300301"
+    },
+    {
+      "text": "NO.024\nShrubclaw",
+      "url": "https://wiki.aniimo.com/item/024/basic-form"
+    },
+    {
+      "text": "NO.024\nWhirlbite",
+      "url": "https://wiki.aniimo.com/item/024/basic-form/300301"
+    },
+    {
+      "text": "NO.025\nGeoclaw",
+      "url": "https://wiki.aniimo.com/item/025/basic-form"
+    },
+    {
+      "text": "NO.025\nPrawnch",
+      "url": "https://wiki.aniimo.com/item/025/basic-form/300301"
+    },
+    {
+      "text": "NO.026\nSparki",
+      "url": "https://wiki.aniimo.com/item/026/basic-form"
+    },
+    {
+      "text": "NO.026\nJabster",
+      "url": "https://wiki.aniimo.com/item/026/basic-form/300301"
+    },
+    {
+      "text": "NO.027\nFlamerion",
+      "url": "https://wiki.aniimo.com/item/027/basic-form"
+    },
+    {
+      "text": "NO.027\nJeglid",
+      "url": "https://wiki.aniimo.com/item/027/basic-form/300301"
+    },
+    {
+      "text": "NO.028\nJeburst",
+      "url": "https://wiki.aniimo.com/item/028/prismana-form/1000"
+    },
+    {
+      "text": "NO.028\nFlutternym",
+      "url": "https://wiki.aniimo.com/item/028/basic-form"
+    },
+    {
+      "text": "NO.028\nJeburst",
+      "url": "https://wiki.aniimo.com/item/028/basic-form/300301"
+    },
+    {
+      "text": "NO.029\nEkrim",
+      "url": "https://wiki.aniimo.com/item/029/prismana-form/1000"
+    },
+    {
+      "text": "NO.029\nGracewing",
+      "url": "https://wiki.aniimo.com/item/029/basic-form"
+    },
+    {
+      "text": "NO.029\nEkrim",
+      "url": "https://wiki.aniimo.com/item/029/basic-form/300301"
+    },
+    {
+      "text": "NO.030\nSomniwing",
+      "url": "https://wiki.aniimo.com/item/030/prismana-form"
+    },
+    {
+      "text": "NO.031\nEko",
+      "url": "https://wiki.aniimo.com/item/031/basic-form"
+    },
+    {
+      "text": "NO.032\nEklue",
+      "url": "https://wiki.aniimo.com/item/032/basic-form"
+    },
+    {
+      "text": "NO.033\nBudsquire",
+      "url": "https://wiki.aniimo.com/item/033/basic-form"
+    },
+    {
+      "text": "NO.034\nThornblade",
+      "url": "https://wiki.aniimo.com/item/034/basic-form"
+    },
+    {
+      "text": "NO.035\nMelloblum",
+      "url": "https://wiki.aniimo.com/item/035/prismana-form/1000"
+    },
+    {
+      "text": "NO.035\nMelloblum",
+      "url": "https://wiki.aniimo.com/item/035/basic-form"
+    },
+    {
+      "text": "NO.036\nPomegg",
+      "url": "https://wiki.aniimo.com/item/036/basic-form"
+    },
+    {
+      "text": "NO.037\nPomawk",
+      "url": "https://wiki.aniimo.com/item/037/basic-form"
+    },
+    {
+      "text": "NO.038\nDewy",
+      "url": "https://wiki.aniimo.com/item/038/basic-form"
+    },
+    {
+      "text": "NO.039\nFragrancier",
+      "url": "https://wiki.aniimo.com/item/039/basic-form"
+    },
+    {
+      "text": "NO.040\nWisptis",
+      "url": "https://wiki.aniimo.com/item/040/basic-form"
+    },
+    {
+      "text": "NO.041\nIgnitis",
+      "url": "https://wiki.aniimo.com/item/041/basic-form"
+    },
+    {
+      "text": "NO.042\nBonesky",
+      "url": "https://wiki.aniimo.com/item/042/basic-form"
+    },
+    {
+      "text": "NO.043\nFenrier",
+      "url": "https://wiki.aniimo.com/item/043/basic-form"
+    },
+    {
+      "text": "NO.044\nGlynsera",
+      "url": "https://wiki.aniimo.com/item/044/prismana-form/1000"
+    },
+    {
+      "text": "NO.044\nGlynsera",
+      "url": "https://wiki.aniimo.com/item/044/basic-form"
+    },
+    {
+      "text": "NO.045\nBolty",
+      "url": "https://wiki.aniimo.com/item/045/basic-form"
+    },
+    {
+      "text": "NO.046\nBlazen",
+      "url": "https://wiki.aniimo.com/item/046/basic-form"
+    },
+    {
+      "text": "NO.047\nSquarrel",
+      "url": "https://wiki.aniimo.com/item/047/basic-form"
+    },
+    {
+      "text": "NO.048\nSquashel",
+      "url": "https://wiki.aniimo.com/item/048/basic-form"
+    },
+    {
+      "text": "NO.049\nSusuta",
+      "url": "https://wiki.aniimo.com/item/049/basic-form"
+    },
+    {
+      "text": "NO.050\nPopota",
+      "url": "https://wiki.aniimo.com/item/050/basic-form"
+    },
+    {
+      "text": "NO.051\nPiopiota",
+      "url": "https://wiki.aniimo.com/item/051/basic-form"
+    },
+    {
+      "text": "NO.052\nPanpanta",
+      "url": "https://wiki.aniimo.com/item/052/basic-form"
+    },
+    {
+      "text": "NO.053\nShelly",
+      "url": "https://wiki.aniimo.com/item/053/basic-form"
+    },
+    {
+      "text": "NO.054\nSheldon",
+      "url": "https://wiki.aniimo.com/item/054/basic-form"
+    },
+    {
+      "text": "NO.055\nSherro",
+      "url": "https://wiki.aniimo.com/item/055/basic-form"
+    },
+    {
+      "text": "NO.056\nBaleetle",
+      "url": "https://wiki.aniimo.com/item/056/basic-form"
+    },
+    {
+      "text": "NO.057\nWaleetle",
+      "url": "https://wiki.aniimo.com/item/057/prismana-form/1000"
+    },
+    {
+      "text": "NO.057\nWaleetle",
+      "url": "https://wiki.aniimo.com/item/057/basic-form"
+    },
+    {
+      "text": "NO.058\nBouldus",
+      "url": "https://wiki.aniimo.com/item/058/basic-form"
+    },
+    {
+      "text": "NO.059\nFentuft",
+      "url": "https://wiki.aniimo.com/item/059/basic-form"
+    },
+    {
+      "text": "NO.060\nFenmane",
+      "url": "https://wiki.aniimo.com/item/060/basic-form"
+    },
+    {
+      "text": "NO.061\nHelmut",
+      "url": "https://wiki.aniimo.com/item/061/basic-form"
+    },
+    {
+      "text": "NO.062\nPawney",
+      "url": "https://wiki.aniimo.com/item/062/basic-form"
+    },
+    {
+      "text": "NO.063\nRookey",
+      "url": "https://wiki.aniimo.com/item/063/basic-form"
+    },
+    {
+      "text": "NO.064\nJawling",
+      "url": "https://wiki.aniimo.com/item/064/basic-form"
+    },
+    {
+      "text": "NO.065\nHelmwhelp",
+      "url": "https://wiki.aniimo.com/item/065/basic-form"
+    },
+    {
+      "text": "NO.066\nHelgon",
+      "url": "https://wiki.aniimo.com/item/066/basic-form"
+    },
+    {
+      "text": "NO.067\nInfergon",
+      "url": "https://wiki.aniimo.com/item/067/prismana-form/1000"
+    },
+    {
+      "text": "NO.067\nInfergon",
+      "url": "https://wiki.aniimo.com/item/067/basic-form"
+    },
+    {
+      "text": "NO.068\nCubbo",
+      "url": "https://wiki.aniimo.com/item/068/basic-form"
+    },
+    {
+      "text": "NO.069\nGrizbo",
+      "url": "https://wiki.aniimo.com/item/069/basic-form"
+    },
+    {
+      "text": "NO.070\nPebbling",
+      "url": "https://wiki.aniimo.com/item/070/basic-form"
+    },
+    {
+      "text": "NO.071\nLavazar",
+      "url": "https://wiki.aniimo.com/item/071/basic-form"
+    },
+    {
+      "text": "NO.072\nMagmarex",
+      "url": "https://wiki.aniimo.com/item/072/basic-form"
+    },
+    {
+      "text": "NO.073\nGeodeback",
+      "url": "https://wiki.aniimo.com/item/073/basic-form"
+    },
+    {
+      "text": "NO.074\nMinespine",
+      "url": "https://wiki.aniimo.com/item/074/basic-form"
+    },
+    {
+      "text": "NO.075\nCozite",
+      "url": "https://wiki.aniimo.com/item/075/basic-form"
+    },
+    {
+      "text": "NO.076\nBailite",
+      "url": "https://wiki.aniimo.com/item/076/basic-form"
+    },
+    {
+      "text": "NO.077\nBulbly",
+      "url": "https://wiki.aniimo.com/item/077/basic-form"
+    },
+    {
+      "text": "NO.078\nVeilfloat",
+      "url": "https://wiki.aniimo.com/item/078/basic-form"
+    },
+    {
+      "text": "NO.079\nLuminelle",
+      "url": "https://wiki.aniimo.com/item/079/basic-form"
+    },
+    {
+      "text": "NO.080\nFahloo",
+      "url": "https://wiki.aniimo.com/item/080/basic-form"
+    },
+    {
+      "text": "NO.081\nErlath",
+      "url": "https://wiki.aniimo.com/item/081/basic-form"
+    },
+    {
+      "text": "NO.082\nBesauce",
+      "url": "https://wiki.aniimo.com/item/082/basic-form"
+    },
+    {
+      "text": "NO.10001\nIrisalis",
+      "url": "https://wiki.aniimo.com/item/10001/prismana-form/1000"
+    },
+    {
+      "text": "NO.10002\nDazmand",
+      "url": "https://wiki.aniimo.com/item/10002/basic-form"
+    },
+    {
+      "text": "NO.10003\nFulmintis",
+      "url": "https://wiki.aniimo.com/item/10003/basic-form"
+    },
+    {
+      "text": "NO.10004\nHoptail",
+      "url": "https://wiki.aniimo.com/item/10004/basic-form/1000"
+    },
+    {
+      "text": "NO.10006\nHypnyto",
+      "url": "https://wiki.aniimo.com/item/10006/basic-form/1000"
+    },
+    {
+      "text": "NO.10007\nJaguaraun",
+      "url": "https://wiki.aniimo.com/item/10007/basic-form/1000"
+    },
+    {
+      "text": "NO.11001\nSparkelf",
+      "url": "https://wiki.aniimo.com/item/11001/basic-form"
+    },
+    {
+      "text": "NO.99996\nLunara",
+      "url": "https://wiki.aniimo.com/item/99996/basic-form"
+    },
+    {
+      "text": "NO.99998\nHelion",
+      "url": "https://wiki.aniimo.com/item/99998/basic-form"
+    }
+  ]
+}

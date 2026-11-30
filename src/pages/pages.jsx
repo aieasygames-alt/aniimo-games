@@ -99,8 +99,8 @@ export function HomePage(props) {
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">Independent Aniimo game guide</p>
-            <h1>Aniimo status, updates &amp; 90-creature guide.</h1>
-            <p>Check server status, November 26 patch notes, downloads and our 85-source-matched Aniimo database without sorting through rumor fixes.</p>
+            <h1>Aniimo status, updates &amp; 125-entry guide.</h1>
+            <p>Check server status, November 26 patch notes, downloads and our 120-source-matched Aniimo database without sorting through rumor fixes.</p>
             <div className="hero-actions">
               <a className="primary-action" href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>
                 <CheckCircle2 size={18} />
@@ -205,8 +205,8 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
         <section id="database" className="section">
           <SectionTitle icon={<Search />} kicker="Index" title="Aniimo Database" as={compact ? "h2" : "h1"} />
           <p className="section-copy">
-            Browse {aniimo.length} tracked site entries: 85 matched official Wiki records and five unresolved legacy names.
-            Numbers are local to regions and records. This is a reviewed subset of the official roster;
+            Browse {aniimo.length} tracked site entries: 120 matched official Wiki records and five unresolved legacy names.
+            Numbers are local to regions and records. The matched names cover the official index observed November 30, 2026;
             stages, capture conditions and individual variant data remain unverified.
           </p>
           {!compact && <InfoPanel title="Start with high-signal Aniimo searches" rows={priorityAniimoPages().slice(0, 5).map((item) => [item.name, `${item.habitats?.length ? `${item.habitats.join(", ")} habitat` : "No habitat listed"}, ${item.role} role. Open the detail page for reviewed facts and verification boundaries.`])} />}
@@ -215,7 +215,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
             <div><strong>Search</strong><span>name, element, role or region</span></div>
             <div><strong>Status</strong><span>confirmed, watchlist or verified</span></div>
           </div>
-          {!compact && <EvidenceCard conclusion="85 official Wiki records matched; five legacy identities unresolved" status="Watchlist" source={officialLinks.officialWiki} checked="2026-11-27" next="Use the reviewed detail pages; five legacy names still need an exact official source match." />}
+          {!compact && <EvidenceCard conclusion="120 official Wiki records matched; five legacy identities unresolved" status="Watchlist" source={officialLinks.officialWiki} checked="2026-11-30" next="Use the reviewed detail pages; five legacy names still need an exact official source match." />}
           {!compact && <LinkGroup title="Location and Map Shortcuts" items={regions.filter((item) => item.map).map((item) => [item.name, regionPath(item), `Open the ${item.name} guide, community map and route-planning checklist.`])} navigate={navigate} />}
           <details className="filter-drawer" open>
             <summary>Filter the creature list</summary>
@@ -2618,7 +2618,7 @@ export function AniimoDetail({ item, navigate, localized = false }) {
       {!item.playerGuide && item.id === "somniwing" && <InfoPanel title="Somniwing reviewed form" rows={[["Source form", "Only the Prismana-form record was matched in the current official index. Its Wind / Grass and REGEN classification must not be applied to an unverified Basic form."], ["Habitat", item.locationNote], ["Acquisition", "An Elite Training requirement, evolution path or wild spawn was not established by this review."]]} />}
       {pt && <InfoPanel title="Resumo em português" rows={[["Identidade", `${item.name} é o Aniimo nº ${item.no}.`], ["Classificação", `${item.element}, função ${item.role}, estágio ${item.stage}.`], ["Região", `${item.region}. Esta é uma associação de fonte, não uma coordenada exata.`], ["Verificação", `Localização, evolução e requisitos exatos devem ser conferidos com fonte oficial ou evidência reproduzível. Revisado em ${item.review?.checked || sourceLastChecked}.`]]} />}
       <div className="detail-panels">
-        {item.review && <><InfoPanel title="Official Wiki review" rows={[["Checked", item.review.checked], ["Scope", item.review.scope], ["Still unverified", item.review.unverified], ["Numbering", "Wiki-local record number; promotional and regional numbers can differ."]]} /><InfoPanel title="Skills and mobility" rows={[...(item.pathfinding ? [[`Pathfinding · checked ${item.playerGuide?.checked || playerGuideDate}`, item.pathfinding]] : []), ["Mobility", item.mobility], ...item.skills]} /></>}
+        {item.review && <><InfoPanel title="Official Wiki review" rows={[["Checked", item.review.checked], ["Scope", item.review.scope], ["Still unverified", item.review.unverified], ["Numbering", "Wiki-local record number; promotional and regional numbers can differ."]]} /><InfoPanel title="Skills and mobility" rows={[...(item.pathfinding ? [[`Pathfinding · checked ${item.playerGuide?.checked || item.review?.checked || playerGuideDate}`, item.pathfinding]] : []), ["Mobility", item.mobility], ...item.skills]} />{item.innateSkills && <InfoPanel title="Innate Skills tab" rows={item.innateSkills} />}{item.sourceCaveat && <p className="small">{item.sourceCaveat}</p>}{item.attributes && <InfoPanel title={`Displayed ${item.sourceForm} attributes · Wiki values`} rows={Object.entries(item.attributes).map(([label, value]) => [label, String(value)])} />}</>}
         {!pt && <EvidenceCard conclusion={item.habitats.length ? `${item.name}: Wiki-listed habitats` : `${item.name}: habitat not verified`} status={item.habitats.length ? "Confirmed" : "Watchlist"} source={item.source} checked={item.review?.checked || sourceLastChecked} next={itemRegion ? `Open the ${item.region} region guide or compare ${item.name}.` : item.habitats.length ? "Check the listed habitats in your client and compare this Aniimo." : "Read the official source; no current capture location is established."} />}
         {!pt && eventAvailability && <InfoPanel title={eventAvailability.title} rows={[["Official event detail", eventAvailability.detail], ["Event status", linkedEvent ? eventStatus(linkedEvent) : "Watchlist"], ["Schedule", linkedEvent ? eventSchedule(linkedEvent) : "Check official update"], ["Source rule", "This is event availability, not a permanent spawn route or exact coordinate."]]} />}
         <InfoPanel title="Location" rows={[["Region", item.region], ["Habitat", item.habitat], ["Spawn condition", item.condition], ["Acquisition", item.acquisition]]} />

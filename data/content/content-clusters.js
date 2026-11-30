@@ -945,7 +945,7 @@ export const searchSuggestionTopics = [
       ["After launch", "Add exact routes, screenshots and tested ability notes once live verification exists."],
     ],
     faq: [
-      ["How many Aniimo characters are listed?", "Aniimo.games retains 90 site entries: 85 matched official Wiki records and five unresolved legacy names, reviewed November 27, 2026. This is not the complete official index."],
+      ["How many Aniimo characters are listed?", "Aniimo.games retains 125 site entries: 120 matched official Wiki records and five unresolved legacy names, reviewed November 30, 2026. The matched names cover the 120 unique English names observed in the official index on November 30, 2026; individual variants are not fully audited."],
       ["Are all characters playable?", "The site should avoid final playable claims unless official or in-game sources confirm the exact status."],
     ],
   },
@@ -996,18 +996,18 @@ export const searchSuggestionTopics = [
   },
   {
     slug: "aniimo-wiki-dex",
-    title: "Aniimo Wiki Dex: 90 Tracked Entries, Habitats & Forms",
-    description: "Browse 90 tracked site entries with form-specific sources, roles, elements, habitats and listed variants. Five legacy identities remain unresolved; the official index includes additional names.",
+    title: "Aniimo Wiki Dex: 125 Tracked Entries, Habitats & Forms",
+    description: "Browse 125 tracked site entries with form-specific sources, roles, elements, habitats and listed variants. Five legacy identities remain unresolved; 120 names match the official index observed November 30, 2026.",
     intro: "Wiki, dex, all Aniimo and list searches usually mean users want a complete creature index. This page connects that intent to the Aniimo.games database while keeping official Wiki facts and launch-only route claims separate.",
     points: [
       ["Database path", "Use the Aniimo database for tracked names, official numbers, elements, roles, stages, images and source status."],
       ["Dex meaning", "Dex-style searches map to creature-list, all Aniimo, element, role, stage and individual Aniimo detail pages."],
-      ["Watchlist names", "Names such as Helion, Lunara or Otti should only become detail pages when official data or the local database confirms them."],
+      ["Watchlist names", "Helion and Lunara now have source-linked Light-form detail pages. Witchin, Cheekie, Wavwal, Malangel and Malevsera remain unresolved legacy names."],
     ],
     faq: [
       ["Does Aniimo.games have an Aniimo dex?", "The database acts as a dex-style index for currently tracked public Aniimo entries."],
       ["Where is the full Aniimo list?", "Use the Aniimo database for the full tracked list, then open individual detail pages for location, evolution, forms and source notes."],
-      ["Are all Aniimo names confirmed?", "No. The November 27 review matched 85 site entries to official Wiki pages. Witchin, Cheekie, Wavwal, Malangel and Malevsera were not found in the current official index and remain unresolved."],
+      ["Are all Aniimo names confirmed?", "No. The November 30 roster review matched 120 site entries to official Wiki pages. Witchin, Cheekie, Wavwal, Malangel and Malevsera were not found in the current official index and remain unresolved."],
     ],
   },
   {

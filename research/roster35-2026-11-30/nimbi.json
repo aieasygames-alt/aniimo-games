@@ -1,0 +1,42 @@
+{
+  "name": "Nimbi",
+  "text": "NO.017\nNimbi",
+  "url": "https://wiki.aniimo.com/item/017/basic-form",
+  "observed": "2026-11-30",
+  "combat": "This website uses cookies\nWe use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.\nCookie Setting\nAllow all\nAllow necessary cookies only\nOfficial Aniimo Wiki - Complete Aniimo Index\nNO.017\nBasic Info\nAniimo Ability\nAniimo Training\nNO.017\nNimbi\nWind\nSupport\nOverview\nDon’t be surprised to see them floating in the clouds in small groups above the grasslands.\nAttributes：451\nHP：\n80\nBREAK：\n43\nATK：\n84\nM.DEF：\n82\nP.DEF：\n69\nREGEN：\n93\nView Illustration\nBasic Form\nRainfall Form\nCloudmist Form\nPlateau Form\nEvolution\n]\nLumin Stage\n]\nNova Stage\n]\nNova Stage\nHabitats\nCrescent Bay\nNimbus Fields\nThe Argent Strait\nHome Abilities\n1\n1\nPathfinding\nFly Lv.1\nMobility\nPuff Up\nPuffs up, allowing it to jump higher and perform one dash while airborne.\nAniimo Traits\nShrouded in Mist\nGains 1 stack after being off the field for 5s or casting a basic attack. At 4 stacks, enters [Shrouded in Mist] state. Casting a skill consumes this state to enhance the skill’s effects.\nSkill Details\nCombat Skills\nInnate Skills\nCloud Orb\nThrows a missile condensed from clouds at the target. If the user is [Shrouded in Mist], the missile creates a larger explosion on hit, dealing damage equal to 180% Might.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nThunder Bolt\nTosses projectiles formed from thunderclouds to attack the targets. When in the [Shrouded in Mist] state, the projectiles will explode after hitting targets, dealing damage equal to 120% Might and inflicting [Paralysis] on the targets for 5s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nCloud Shield\nCreates a cloud shield to protect itself, absorbing damage up to 15% max HP and reducing stamina consumption by 15% for 20s. While affected by [Shrouded in Mist], the shield absorbs damage up to 18% max HP instead, and stamina consumption is reduced by 18% for 30s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "innate": "This website uses cookies\nWe use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.\nCookie Setting\nAllow all\nAllow necessary cookies only\nOfficial Aniimo Wiki - Complete Aniimo Index\nNO.017\nBasic Info\nAniimo Ability\nAniimo Training\nNO.017\nNimbi\nWind\nSupport\nOverview\nDon’t be surprised to see them floating in the clouds in small groups above the grasslands.\nAttributes：451\nHP：\n80\nBREAK：\n43\nATK：\n84\nM.DEF：\n82\nP.DEF：\n69\nREGEN：\n93\nView Illustration\nBasic Form\nRainfall Form\nCloudmist Form\nPlateau Form\nEvolution\n]\nLumin Stage\n]\nNova Stage\n]\nNova Stage\nHabitats\nCrescent Bay\nNimbus Fields\nThe Argent Strait\nHome Abilities\n1\n1\nPathfinding\nFly Lv.1\nMobility\nPuff Up\nPuffs up, allowing it to jump higher and perform one dash while airborne.\nAniimo Traits\nShrouded in Mist\nGains 1 stack after being off the field for 5s or casting a basic attack. At 4 stacks, enters [Shrouded in Mist] state. Casting a skill consumes this state to enhance the skill’s effects.\nSkill Details\nCombat Skills\nInnate Skills\nATK\nWields the power of wind to attack targets from a distance.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n6\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "forms": [
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/017/basic-form"
+    },
+    {
+      "name": "Rainfall Form",
+      "url": "https://wiki.aniimo.com/item/017/rainfall-form"
+    },
+    {
+      "name": "Cloudmist Form",
+      "url": "https://wiki.aniimo.com/item/017/cloudmist-form"
+    },
+    {
+      "name": "Plateau Form",
+      "url": "https://wiki.aniimo.com/item/017/plateau-form"
+    },
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/017/basic-form"
+    },
+    {
+      "name": "Rainfall Form",
+      "url": "https://wiki.aniimo.com/item/017/rainfall-form"
+    },
+    {
+      "name": "Cloudmist Form",
+      "url": "https://wiki.aniimo.com/item/017/cloudmist-form"
+    },
+    {
+      "name": "Plateau Form",
+      "url": "https://wiki.aniimo.com/item/017/plateau-form"
+    }
+  ]
+}

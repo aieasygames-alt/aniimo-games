@@ -1244,7 +1244,7 @@ Object.assign(entryReviews, {
     "points": [
       [
         "Understand the list’s scope",
-        "Aniimo.games retains 90 site entries: 85 matched official Wiki records and five unresolved legacy names. This is the site’s reviewed subset, not the full official roster. Use the database status labels and official Wiki link for each record."
+        "Aniimo.games retains 125 site entries: 120 matched official Wiki records and five unresolved legacy names. The matched names cover the 120 unique English names observed in the official index on November 30, 2026; individual variants are not fully audited. Use the database status labels and official Wiki link for each record."
       ],
       [
         "Compare forms, not only names",
@@ -1266,7 +1266,7 @@ Object.assign(entryReviews, {
     "faq": [
       [
         "Is this the complete official Aniimo roster?",
-        "No. The site retains 90 entries, with 85 matched Wiki records and five unresolved legacy names. New announcements and the official Wiki may cover creatures beyond this reviewed subset."
+        "The 120 matched names cover all unique English names observed in the official index on November 30, 2026. Five additional legacy names remain unresolved. Individual variants, evolution requirements and acquisition routes are not fully audited."
       ],
       [
         "Are forms and evolutions interchangeable?",

@@ -83,6 +83,13 @@ const reviewed = [
    ['Choose the next session’s goal', 'Editorial suggestion: choose story progress, a source-listed habitat check or one eligible activity. Check its title, level, phase and server clock before traveling. Use Function Menu network status for multiplayer connection symptoms; on mobile, adjust control margins if button reach is uncomfortable. These useful setup checks do not promise an optimal build or a specific first-hour level.'],
   ], [['Can I visit Whisperwake Isles immediately?', 'The November 26 notice requires Level 50, Wayfarer III and completion of A New Journey. Check all three requirements.'], ['Where should I claim Aniilog research rewards?', 'Open the Aniilog Index and use its research-reward claim function. The October 27 update adds one-tap claiming there.']], [...notices, ['Official downloads', '/download/'], ['Account and server guidance', '/topics/aniimo-cross-save/'], ['Settings', '/aniimo-best-settings/'], ['Beginner mistakes', '/aniimo-beginner-mistakes/']], november),
 ];
+// November 30 roster expansion adds source-matched Light records; preserve the
+// previously verified skill thresholds and Ascension conditions above.
+const elementsReview = reviewed.find(topic => topic.slug === 'aniimo-elements');
+Object.assign(elementsReview, { checked: '2026-11-30', updated: '2026-11-30' });
+elementsReview.points.unshift(['Nine reviewed element collections', 'The 120 matched names observed on November 30 span Fire, Water, Wind, Grass, Rock, Ice, Lightning, Dark and Light. Collections include either slot of a dual-element reviewed form. Irisalis was reviewed only in Prismana form; its record does not establish Basic typing.']);
+elementsReview.points.push(['Light: compare the actual skill trigger', 'Lunara and Helion now have source-linked Light records. Compare their Lunar and Solar skill conditions on the individual pages. Combat transformations do not establish permanent evolution unlocks, and the reviewed records do not prove a complete elemental weakness chart.']);
+elementsReview.links.push(['Light collection', '/elements/light/'], ['Lunara reviewed form', '/aniimo/lunara/'], ['Helion reviewed form', '/aniimo/helion/'], ['Irisalis Prismana', '/aniimo/irisalis/']);
 export const explorationGuideReviews = Object.fromEntries(reviewed.map(topic => [topic.slug, topic]));
 export function applyExplorationGuideReview(topic) {
  if (explorationGuideReviews[topic.slug]) Object.assign(topic, explorationGuideReviews[topic.slug]);

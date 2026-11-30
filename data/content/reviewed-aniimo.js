@@ -1,9 +1,11 @@
+import { rosterExpansion } from "./roster-expansion.js";
 import { reviewedRecords } from "./reviewed-records.js";
 
 // Official basic-form pages observed 2026-11-27. Numbers belong to these
 // Wiki records, not a universal cross-region ID or the promotional carousel.
 export const reviewedAniimo = {
   ...reviewedRecords,
+  ...rosterExpansion,
   celestis: {
     no: "005", elements: ["Dark"], role: "DPS",
     habitats: ["Nimbus Fields", "The Argent Strait", "Echoback Landing", "Forest of Falling Stars"],
@@ -65,12 +67,13 @@ export function applyReviewedAniimo(item) {
       review: { checked: "2026-11-27", matched: false, scope: "Exact-name comparison with the current official Wiki index; no matching identity found", unverified: "Identity and all gameplay fields", source: "https://wiki.aniimo.com/" },
     };
   }
+  const checked = record.checked || "2026-11-27";
   const sourceForm = record.sourceForm || "Basic";
   const habitat = record.habitats.length ? record.habitats.join(", ") : "No habitat listed on the reviewed page";
   const locationNote = record.habitats.length
     ? `Official Wiki habitats: ${habitat}. These are habitat listings, not verified map coordinates.`
-    : "The reviewed official page does not list a habitat. The previous region assignment has been withdrawn. No wild-spawn location or acquisition route is established by this absence.";
-  const scope = `${sourceForm}-form classification, description, listed habitats and variants, trait, visible skill details and mobility`;
+    : `The reviewed official page does not list a habitat.${record.updated ? "" : " The previous region assignment has been withdrawn."} No wild-spawn location or acquisition route is established by this absence.`;
+  const scope = `${sourceForm}-form classification, description, listed habitats and variants, trait, visible skill details and mobility${record.innateSkills ? ", Innate Skills tab, displayed attributes and pathfinding" : ""}`;
   return {
     ...item, ...record, aliases: [], sourceForm, imageFallback: "initial", status: "Confirmed", element: record.elements.join(" / "),
     // The previous Nimbi/Turbo/Dreaple images belonged to different identities.
@@ -82,12 +85,12 @@ export function applyReviewedAniimo(item) {
     use: `The reviewed ${sourceForm} form lists the ${record.role} role. Skills below are those displayed on this Wiki page; variant-specific availability and current-client performance have not been tested.`,
     locationNote,
     relatedRegionReason: record.habitats.length ? "Use the habitat list to choose a region; confirm encounters in the current client." : "No region recommendation is supported by the reviewed habitat field.",
-    sourceNote: `${scope} checked against this exact official Wiki page on 2026-11-27. Numbers are local to Wiki records and regions, not universal IDs. Listed variants were read from the page and official index; their individual combat data was not audited. Evolution, capture conditions and asset identity remain unverified.`,
+    sourceNote: `${scope} checked against this exact official Wiki page on ${checked}. Numbers are local to Wiki records and regions, not universal IDs. Listed variants were read from the page and official index; their individual combat data was not audited. Evolution, capture conditions and asset identity remain unverified.`,
     faq: [
       [`Where can I find ${item.name}?`, locationNote],
       [`What forms does ${item.name} have?`, `The reviewed page and official index list ${record.forms.join(", ")}. ${evolution}`],
-      [`What role is ${item.name}?`, `The reviewed ${sourceForm} form is ${record.elements.join(" / ")} with the ${record.role} role. Checked against the official Wiki on 2026-11-27; other variants and current-client balance have not been tested.`],
+      [`What role is ${item.name}?`, `The reviewed ${sourceForm} form is ${record.elements.join(" / ")} with the ${record.role} role. Checked against the official Wiki on ${checked}; other variants and current-client balance have not been tested.`],
     ],
-    review: { checked: "2026-11-27", matched: true, scope, unverified: "Evolution, capture conditions, individual variant data, asset identity and current-client balance", source: record.source },
+    review: { checked, matched: true, scope, unverified: "Evolution, capture conditions, individual variant data, asset identity and current-client balance", source: record.source },
   };
 }

@@ -11,7 +11,7 @@ test("all remaining 87 identities have a recorded audit outcome and exact source
   const pages = JSON.parse(readFileSync(new URL("../research/aniimo-2026-11-27/pages.json", import.meta.url)));
   assert.equal(pages.length, 82);
   const unresolved = ["witchin", "cheekie", "wavwal", "malangel", "malevsera"];
-  assert.equal(aniimo.filter((item) => item.review.matched).length, 85);
+  assert.equal(aniimo.filter((item) => item.review.matched && item.review.checked === "2026-11-27").length, 85);
   for (const page of pages) {
     const item = aniimo.find((entry) => entry.id === page.name.toLowerCase());
     assert.equal(item.source, page.source);
@@ -46,8 +46,8 @@ test("regional number collisions and Prismana-only identity do not overwrite oth
   assert.equal(get("fulmintis").no, "10003");
   for (const [id, alias] of [["bolty", "nimbi"], ["blazen", "turbo"], ["fentuft", "dreaple"]]) {
     assert.ok(!get(id).aliases.includes(alias));
-    assert.equal(resolveRoute(`/aniimo/${alias}/`).type, "not-found");
-    assert.ok(!readFileSync("public/_redirects", "utf8").includes(`/aniimo/${alias}`));
+    assert.equal(resolveRoute(`/aniimo/${alias}/`).detail.id, alias);
+    assert.ok(!readFileSync("public/_redirects", "utf8").includes(`/aniimo/${alias}/ /aniimo/${id}/`));
   }
 });
 

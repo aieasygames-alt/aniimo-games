@@ -152,7 +152,7 @@ export const editorialGuides = {
     ["Verification rule", "A code should only be marked active after it appears on an official channel or can be redeemed in-game."],
   ],
   wiki: [
-    ["Aniimo index", "The database retains 90 site entries: 85 matched official Wiki records and five unresolved legacy identities, reviewed November 27, 2026. It is a subset of the current official index; stages and capture requirements remain unverified."],
+    ["Aniimo index", "The database retains 125 site entries: 120 matched official Wiki records and five unresolved legacy identities, reviewed November 30, 2026. The 120 matched names cover the official index observed November 30, 2026; stages and capture requirements remain unverified."],
     ["Map index", "Six regional tools link reviewed creature habitats with community maps. Whisperwake Isles entry requirements and four area names are covered in the linked island guide; exact catch coordinates remain unverified."],
     ["Choose the right record", "Open the exact form and source before planning a catch. A region association is useful evidence, but it does not establish a guaranteed spawn or a form unlock."],
   ],
@@ -165,8 +165,8 @@ export const faqs = {
     ["What is Twine in Aniimo?", "Twine lets players become collected Aniimo and use their skills for puzzles, battles, traversal and exploration."],
   ],
   database: [
-    ["Where can I find Aniimo characters?", "Search the 90 tracked site entries by name, element, role and Wiki-listed habitat. Source-linked detail pages distinguish listed variants from unverified evolution and acquisition requirements."],
-    ["How many Aniimo names are listed?", "This site retains 90 entries: 85 matched official Wiki records and five unresolved legacy names. The official index has additional names not yet included here."],
+    ["Where can I find Aniimo characters?", "Search the 125 tracked site entries by name, element, role and Wiki-listed habitat. Source-linked detail pages distinguish listed variants from unverified evolution and acquisition requirements."],
+    ["How many Aniimo names are listed?", "This site retains 125 entries: 120 matched official Wiki records and five unresolved legacy names. The matched names cover all 120 unique English names in the official index observed November 30, 2026; individual variants are not fully audited."],
     ["Are elements and roles official?", "Matched entries use the element and role on a specific official Wiki form page. Stages remain unverified. Five unmatched legacy names retain Unknown classification."],
   ],
   map: [
@@ -185,7 +185,7 @@ export const faqs = {
     ["Is Aniimo out yet?", "Yes. Aniimo is live on PC, consoles, iOS and Android. Availability can still vary by country, storefront and device."],
     ["Is Aniimo on Steam?", "Yes. Aniimo is live through its official Steam listing for PC."],
     ["Are there Aniimo codes?", "No public redeem code is confirmed on Aniimo.games yet. Confirmed pre-registration and milestone rewards are tracked separately from redeem codes."],
-    ["How many Aniimo are confirmed?", "The November 27 review matched 85 of the 90 tracked site entries to official Wiki records. Five legacy identities remain unresolved; 90 is not the total game roster."],
+    ["How many Aniimo are confirmed?", "The November 30 roster review matched 120 of the 125 tracked site entries to official Wiki records. Five legacy identities remain unresolved; 125 is not the total game roster."],
     ["Is Aniimo free to play?", "Official storefront language describes Aniimo as a free-to-play creature-catching open-world RPG."],
     ["Is Aniimo on mobile?", "Yes. Aniimo is live on iOS and Android. Check the official App Store or Google Play listing for your country and device."],
   ],

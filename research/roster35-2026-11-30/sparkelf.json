@@ -1,0 +1,26 @@
+{
+  "name": "Sparkelf",
+  "text": "NO.11001\nSparkelf",
+  "url": "https://wiki.aniimo.com/item/11001/basic-form",
+  "observed": "2026-11-30",
+  "combat": "Official Aniimo Wiki - Complete Aniimo Index\nNO.11001\nBasic Info\nAniimo Ability\nAniimo Training\nNO.11001\nSparkelf\nFire\nSupport\nOverview\nSparkelves from the SylphIsle can draw energy from interactions with humans and Aniimo. The livelier and more joyful the gathering, the more energized they become.\nAttributes：517\nHP：\n107\nBREAK：\n50\nATK：\n113\nM.DEF：\n88\nP.DEF：\n60\nREGEN：\n99\nView Illustration\nBasic Form\nPrismana Form\nEvolution\n]\nNova Stage\nHome Abilities\n3\nAniimo Traits\nReliable Fire Companion\nWhen in a party, increases party 15% Fire Elemental Boost. When Energy is above 40, the effect increases to 20%.\nSkill Details\nCombat Skills\nInnate Skills\nInspiration\nIgnites flames to inspire the whole team, increasing team Fire Damage by 15% for 12s.\nElement:\nType:\nSupport\nCost:\n0\nPower:\n0\nTreat Feed\nPulls out food to heal the team for 8% of the Sparkelf’s HP. If the unit’s HP is below 50%/25%, instead heals them for 12%/16% of the Sparkelf’s HP.\nElement:\nType:\nSupport\nCost:\n30\nPower:\n0\nLeaping Sparks\nHurls an empowered fireball that explodes on impact, dealing area damage and causing affected targets to take 100% increased damage while shielded for 20s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n55\nSpark Energy\nHurls an empowered fireball that explodes on impact, dealing area damage and inflicting 2 stacks of [Fire Debuff].\nElement:\nType:\nMagic\nCost:\n20\nPower:\n50\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "innate": "This website uses cookies\nWe use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.\nCookie Setting\nAllow all\nAllow necessary cookies only\nOfficial Aniimo Wiki - Complete Aniimo Index\nNO.11001\nBasic Info\nAniimo Ability\nAniimo Training\nNO.11001\nSparkelf\nFire\nSupport\nOverview\nSparkelves from the SylphIsle can draw energy from interactions with humans and Aniimo. The livelier and more joyful the gathering, the more energized they become.\nAttributes：517\nHP：\n107\nBREAK：\n50\nATK：\n113\nM.DEF：\n88\nP.DEF：\n60\nREGEN：\n99\nView Illustration\nBasic Form\nPrismana Form\nEvolution\n]\nNova Stage\nHome Abilities\n3\nAniimo Traits\nReliable Fire Companion\nWhen in a party, increases party 15% Fire Elemental Boost. When Energy is above 40, the effect increases to 20%.\nSkill Details\nCombat Skills\nInnate Skills\nATK\nWields the power of fire to attack targets from a distance.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n6\nKeep the Fire Bolt Going!\nPassion Heats Up, dealing AoE Damage and increasing nearby allied units' Fire Elemental Boost by 25%% for 30 seconds\nElement:\nType:\nMagic\nCost:\n0\nPower:\n90\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "forms": [
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/11001/basic-form"
+    },
+    {
+      "name": "Prismana Form",
+      "url": "https://wiki.aniimo.com/item/11001/prismana-form"
+    },
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/11001/basic-form"
+    },
+    {
+      "name": "Prismana Form",
+      "url": "https://wiki.aniimo.com/item/11001/prismana-form"
+    }
+  ]
+}
