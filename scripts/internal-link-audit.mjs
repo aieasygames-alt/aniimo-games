@@ -96,7 +96,7 @@ for (const route of [
   "/topics/aniimo-system-requirements/",
   "/topics/aniimo-vs-temtem/",
   "/topics/games-like-aniimo/",
-  "/codes/aniimo-codes-not-working/",
+  "/codes/",
 ]) {
   if (!contentLinks.has(route)) {
     issues.push(`Expanded intent route needs a source-link signal: ${route}`);

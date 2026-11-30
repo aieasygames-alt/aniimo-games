@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { renderCorePage } from '../.prerender/render.mjs';
+import { resolveRoute, fullSitemapRoutes } from '../src/lib/routes.js';
+import { consolidatedRoutes } from '../src/lib/consolidated-routes.js';
+const core = ['/evolution/','/codes/','/rewards/','/download/','/release-date/','/beginner-guide/','/updates/','/events/','/weekly-plan/','/launch-day/','/sources/','/site-index/','/compare/','/mechanics/','/launch/','/glossary/','/media/','/troubleshooting/','/source-archive/','/collection-tracker/','/about/','/editorial-policy/','/contact/','/privacy-policy/','/terms/', ...['steam','mobile','ps5','xbox','epic-games','ios','android'].map(x=>`/platforms/${x}/`)];
+const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g,' ').trim();
+for (const path of core) {
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ const expected = text(renderCorePage(resolveRoute(path)));
+ assert.ok(text(html).includes(expected), `Initial HTML missing actual React body: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Heading count: ${path}`);
+ assert.ok(!html.includes('How this guide is maintained'), `Generic fallback: ${path}`);
+}
+for (const path of fullSitemapRoutes()) {
+ const html = readFileSync(path === '/' ? 'dist/index.html' : `dist${path}index.html`, 'utf8');
+ for (const [,href] of html.matchAll(/href="([^"?#]*)/g)) assert.ok(!consolidatedRoutes[href], `Retired inlink on ${path}: ${href}`);
+ assert.ok(!html.includes('Open full-size image'), `Asset distribution link on ${path}`);
+}
+for (const [old, target] of Object.entries(consolidatedRoutes)) {
+ const html = readFileSync(`dist${old}index.html`, 'utf8');
+ assert.ok(html.includes(`content="0;url=${target}"`), `Static redirect missing: ${old}`);
+ assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${target}"`), `Redirect canonical: ${old}`);
+ assert.ok(!html.includes('adsbygoogle.js'), `Advertising loader on redirect: ${old}`);
+}
+assert.match(readFileSync('dist/privacy-policy/index.html','utf8'), /fallback does not change or revoke consent/);
+assert.match(readFileSync('dist/contact/index.html','utf8'), /mailto:gachiawiki@gmail.com/);
+console.log(`Publication audit passed: ${core.length} shared React bodies, single headings, canonical inlinks and privacy fallback.`);

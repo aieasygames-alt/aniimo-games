@@ -1,3 +1,4 @@
+import { applySkillDecisions } from "./skill-decisions.js";
 import { rosterExpansion } from "./roster-expansion.js";
 import { enrichPlayerDetail } from "./player-guides.js";
 import { applyReviewedAniimo } from "./reviewed-aniimo.js";
@@ -100,5 +101,5 @@ const identities = [
 const expandedIdentities = Object.entries(rosterExpansion).map(([id, record]) => [id, record.name, null, record.no]);
 
 export const aniimo = [...identities, ...expandedIdentities].map(([id, name, image, no]) =>
-  enrichPlayerDetail(applyReviewedAniimo({ id, name, image, no })),
+  applySkillDecisions(enrichPlayerDetail(applyReviewedAniimo({ id, name, image, no }))),
 );

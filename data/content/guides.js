@@ -174,8 +174,9 @@ export const faqs = {
     ["Where can I find Aniimo locations?", "Search by region or creature name, then open the linked region guide and community map for current source-labeled location notes. Exact spawn coordinates, weather and time conditions need verification in the live game."],
   ],
   codes: [
-    ["Are there official Aniimo codes?", "No public redeem code is confirmed here yet. This page separates redeem codes from official milestone rewards."],
-    ["What are the official pre-registration rewards?", "Official rewards include Glimmer, Aniipod Ultra, Companion Promise avatar frame, Sunlit Meadow outfit, a Prismana Aniimo choice and a Susuta egg."],
+    ["Are any Aniimo codes verified here?", "No redeem string is currently verified for publication in our reviewed records. This describes this guide's evidence and does not establish that no codes exist."],
+    ["Where should I redeem a code?", "Follow the original campaign's instructions and the option available in your current client. We have not independently verified a universal redemption menu path."],
+    ["Are reservation and purchase rewards redeem codes?", "These are separate reward types. Check the campaign's eligibility, account, server and delivery rules; an old announcement does not prove that a reward is still claimable."],
   ],
   download: [
     ["Where can I download Aniimo?", "Use the official Steam, Epic Games Store, Xbox or PlayStation listing for PC and console. Check the official App Store or Google Play listing for mobile availability in your region."],

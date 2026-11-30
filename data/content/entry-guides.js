@@ -985,8 +985,8 @@ Object.assign(entryReviews, {
   },
   "aniimo-screenshots": {
     "title": "Aniimo Screenshots: Traversal, Combat and Team Previews",
-    "description": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image links to a practical guide and can be opened at full size. These older previews do not document the current game build.",
-    "intro": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image links to a practical guide and can be opened at full size. These older previews do not document the current game build.",
+    "description": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image accompanies a practical guide; this gallery does not offer original asset downloads. These older previews do not document the current game build.",
+    "intro": "Browse three archived visuals showing woodland traversal, Twine combat and a team challenge promotion. Each image accompanies a practical guide; this gallery does not offer original asset downloads. These older previews do not document the current game build.",
     "points": [
       [
         "Choose what to inspect",
@@ -1007,8 +1007,8 @@ Object.assign(entryReviews, {
         "They are archived previews with unverified capture dates and builds; one explicitly says Work in Progress and another is promotional artwork. Use current notices and guides for rules."
       ],
       [
-        "Can I view the pictures at full size?",
-        "Yes. Select Open full-size image below each caption. The related guide link takes you to the relevant gameplay explanation."
+        "Can I reuse these pictures?",
+        "This gallery does not establish reuse permission or distribute original asset downloads. Consult the official media center and derivative-work guidelines, and obtain any permission required for your intended use."
       ]
     ],
     "source": "https://www.aniimo.com/main",

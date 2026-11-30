@@ -2,6 +2,25 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/sources/": "2026-11-30",
+  "/media/": "2026-11-30",
+  "/media/aniimo-screenshots/": "2026-11-30",
+  "/codes/": "2026-11-30",
+  "/rewards/": "2026-11-30",
+  "/download/": "2026-11-30",
+  "/about/": "2026-11-30",
+  "/editorial-policy/": "2026-11-30",
+  "/privacy-policy/": "2026-11-30",
+  "/contact/": "2026-11-30",
+  "/terms/": "2026-11-30",
+  "/platforms/steam/": "2026-11-30",
+  "/platforms/epic-games/": "2026-11-30",
+  "/platforms/ps5/": "2026-11-30",
+  "/platforms/xbox/": "2026-11-30",
+  "/platforms/mobile/": "2026-11-30",
+  "/platforms/ios/": "2026-11-30",
+  "/platforms/android/": "2026-11-30",
+
   "/": "2026-11-30",
   "/aniimo/": "2026-11-30",
   "/topics/aniimo-characters/": "2026-11-30",

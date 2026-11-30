@@ -183,14 +183,12 @@ export const wikiProbeGaps = {
 
 export const launchPriorityPages = [
   ["/aniimo-tier-list/", "Tier list", "aniimo tier list", "Refresh with dated PVE/PVP evidence after live testing."],
-  ["/rewards/junior-wayfarer/", "Junior Wayfarer rewards", "aniimo junior wayfarer", "Verify eligibility and delivery after launch."],
   ["/troubleshooting/aniimo-server-status/", "Server status", "aniimo servers", "Update online, maintenance, degraded, or outage state."],
   ["/aniimo/", "Aniimo database", "aniimo wiki", "Improve character snippets and verified fields."],
   ["/rewards/", "Rewards hub", "aniimo pre register rewards", "Keep claim status and official reward details current."],
   ["/compare/aniimo-ai/", "AI source check", "does aniimo use ai", "Keep developer and official-source wording current."],
   ["/topics/aniimo-discord/", "Official Discord", "aniimo discord", "Verify invite and announcement freshness."],
   ["/download/", "Download hub", "aniimo download", "Update platform availability and safe-download paths."],
-  ["/rewards/milestones/", "Milestone rewards", "aniimo milestone rewards", "Confirm reward delivery and campaign status."],
 ];
 
 export const verificationTemplates = {

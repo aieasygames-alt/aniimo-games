@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BookOpen, Download, Search } from "lucide-react";
 import { aniimo, officialLinks, siteLastUpdated } from "../data/content.js";
 import { localeForPath, messagesForPath } from "../data/locales/index.js";
 import {
@@ -13,57 +12,7 @@ import {
   resolveRoute,
 } from "./lib/routes.js";
 import { applySeo } from "./seo/runtime.js";
-import {
-  AniimoDetail,
-  AboutPage,
-  BeginnerPage,
-  BeginnerTopicPage,
-  BestAniimoPage,
-  ChoiceTopicPage,
-  CodeRewardTopicPage,
-  CodesPage,
-  CollectionPage,
-  CompareHubPage,
-  ContactPage,
-  DatabasePage,
-  DownloadPage,
-  DownloadTopicPage,
-  EditorialPolicyPage,
-  EvolutionPage,
-  EventsPage,
-  WeeklyPlanPage,
-  FreshnessPage,
-  GuideSummary,
-  GlossaryPage,
-  GuideHubPage,
-  HomePage,
-  LaunchDayPage,
-  LaunchHubPage,
-  LaunchTrackerPage,
-  MediaPage,
-  LocationTopicPage,
-  MapPage,
-  MechanicsHubPage,
-  NewsTopicPage,
-  NotFoundPage,
-  PlatformPage,
-  PreRegistrationRewardsPage,
-  PrivacyPolicyPage,
-  TermsPage,
-  RegionDetail,
-  ReleaseDatePage,
-  RewardsPage,
-  SiteIndexPage,
-  SourcesPage,
-  StatusGuide,
-  SourceArchivePage,
-  TopicGuidePage,
-  TroubleshootingPage,
-  UpdatesPage,
-  AniimoComparePage,
-  TeamBuilderPage,
-  CollectionTrackerPage,
-} from "./pages/pages.jsx";
+import { RouteContent } from "./pages/route-content.jsx";
 import { localizedAniimoPath } from "./lib/routes.js";
 import "./styles.css";
 
@@ -75,7 +24,7 @@ async function loadRouteTopic(path) {
 let navigationRequest = 0;
 
 function App() {
-  const [path, setPath] = useState(normalizePath(window.location.pathname));
+  const [path, setPath] = useState(navigationTarget(window.location.href).path);
   const [query, setQuery] = useState(new URLSearchParams(window.location.search).get("q") || "");
   const [element, setElement] = useState("All");
   const [region, setRegion] = useState("All");
@@ -149,7 +98,7 @@ function App() {
   React.useEffect(() => {
     const onPopState = async () => {
       const request = ++navigationRequest;
-      const next = normalizePath(window.location.pathname);
+      const next = navigationTarget(window.location.href).path;
       try {
         await loadRouteTopic(next);
         if (request === navigationRequest) setPath(next);
@@ -201,7 +150,7 @@ function App() {
     if (typeof window.googlefc?.showRevocationMessage === "function") {
       window.googlefc.showRevocationMessage();
     } else {
-      window.location.href = "/privacy-policy/";
+      window.location.href = "/privacy-policy/#advertising-choices";
     }
   }
 
@@ -222,143 +171,7 @@ function App() {
       </header>
 
       <main>
-        {routeInfo.type === "localized-aniimo" ? (
-          <AniimoDetail item={routeInfo.detail} navigate={navigate} localized />
-        ) : detail ? (
-          <AniimoDetail item={detail} navigate={navigate} />
-        ) : regionDetail ? (
-          <RegionDetail region={regionDetail} navigate={navigate} />
-        ) : routeInfo.type === "element" ? (
-          <CollectionPage type="element" value={routeInfo.element} navigate={navigate} />
-        ) : routeInfo.type === "role" ? (
-          <CollectionPage type="role" value={routeInfo.role} navigate={navigate} />
-        ) : routeInfo.type === "stage" ? (
-          <CollectionPage type="stage" value={routeInfo.stage} navigate={navigate} />
-        ) : routeInfo.type === "status" ? (
-          <CollectionPage type="status" value={routeInfo.status} navigate={navigate} />
-        ) : routeInfo.type === "beginner-topic" ? (
-          <BeginnerTopicPage topic={routeInfo.beginnerTopic} navigate={navigate} />
-        ) : routeInfo.type === "download-topic" ? (
-          <DownloadTopicPage topic={routeInfo.downloadTopic} />
-        ) : routeInfo.type === "code-reward-topic" ? (
-          <CodeRewardTopicPage topic={routeInfo.codeRewardTopic} />
-        ) : routeInfo.type === "news-topic" ? (
-          <NewsTopicPage topic={routeInfo.newsTopic} />
-        ) : routeInfo.type === "location-topic" ? (
-          <LocationTopicPage region={routeInfo.locationRegion} navigate={navigate} />
-        ) : routeInfo.type === "choice-topic" ? (
-          <ChoiceTopicPage topic={routeInfo.choiceTopic} navigate={navigate} />
-        ) : routeInfo.type === "official-pitch-topic" ? (
-          <TopicGuidePage topic={routeInfo.officialPitchTopic} kicker="Official Guide" icon={<BookOpen />} navigate={navigate} />
-        ) : routeInfo.type === "social-intent-topic" ? (
-          <TopicGuidePage topic={routeInfo.socialIntentTopic} kicker="Comparison" icon={<Search />} navigate={navigate} />
-        ) : routeInfo.type === "search-suggestion-topic" ? (
-          <TopicGuidePage topic={routeInfo.searchSuggestionTopic} kicker="Search Topic" icon={<Search />} navigate={navigate} />
-        ) : routeInfo.type === "glossary-topic" ? (
-          <TopicGuidePage topic={routeInfo.glossaryTopic} kicker="Glossary" icon={<BookOpen />} navigate={navigate} />
-        ) : routeInfo.type === "troubleshooting-topic" ? (
-          <TopicGuidePage topic={routeInfo.troubleshootingTopic} kicker="Troubleshooting" icon={<Download />} navigate={navigate} />
-        ) : routeInfo.type === "mechanic-deep-dive-topic" ? (
-          <TopicGuidePage topic={routeInfo.mechanicDeepDiveTopic} kicker="Mechanics" icon={<BookOpen />} navigate={navigate} />
-        ) : routeInfo.type === "media-detail-topic" ? (
-          <TopicGuidePage topic={routeInfo.mediaDetailTopic} kicker="Media" icon={<Search />} navigate={navigate} />
-        ) : routeInfo.type === "conversion-topic" ? (
-          <TopicGuidePage topic={routeInfo.conversionTopic} kicker="Launch" icon={<Download />} navigate={navigate} />
-        ) : routeInfo.type === "refresh-planning-topic" ? (
-          <TopicGuidePage topic={routeInfo.refreshPlanningTopic} kicker="Growth" icon={<Search />} navigate={navigate} />
-        ) : routeInfo.type === "freshness-page" ? (
-          <FreshnessPage topic={routeInfo.freshnessPage} navigate={navigate} />
-        ) : routeInfo.type === "localized-topic" ? (
-          <TopicGuidePage topic={routeInfo.localizedTopic} kicker={routeInfo.localizedTopic.locale.toUpperCase()} icon={<Search />} navigate={navigate} />
-        ) : routeInfo.type === "aniimo-compare" ? (
-          <AniimoComparePage navigate={navigate} />
-        ) : routeInfo.type === "team-builder" ? (
-          <TeamBuilderPage navigate={navigate} />
-        ) : routeInfo.type === "collection-tracker" ? (
-          <CollectionTrackerPage navigate={navigate} />
-        ) : routeInfo.type === "weekly-plan" ? (
-          <WeeklyPlanPage navigate={navigate} />
-        ) : routeInfo.path === "/aniimo/" ? (
-          <DatabasePage {...sharedProps} />
-        ) : routeInfo.path === "/map/" ? (
-          <MapPage navigate={navigate} />
-        ) : routeInfo.path === "/evolution/" ? (
-          <EvolutionPage />
-        ) : routeInfo.path === "/codes/" ? (
-          <CodesPage navigate={navigate} />
-        ) : routeInfo.path === "/rewards/" ? (
-          <RewardsPage navigate={navigate} />
-        ) : routeInfo.path === "/download/" ? (
-          <DownloadPage navigate={navigate} />
-        ) : routeInfo.path === "/release-date/" ? (
-          <ReleaseDatePage />
-        ) : routeInfo.path === "/beginner-guide/" ? (
-          <BeginnerPage navigate={navigate} />
-        ) : routeInfo.path === "/updates/" ? (
-          <UpdatesPage />
-        ) : routeInfo.path === "/events/" ? (
-          <EventsPage navigate={navigate} />
-        ) : routeInfo.path === "/launch-day/" ? (
-          <LaunchDayPage navigate={navigate} />
-        ) : routeInfo.path === "/launch-tracker/" ? (
-          <LaunchTrackerPage navigate={navigate} />
-        ) : routeInfo.path === "/sources/" ? (
-          <SourcesPage />
-        ) : routeInfo.path === "/site-index/" ? (
-          <SiteIndexPage navigate={navigate} />
-        ) : routeInfo.path === "/guides/" ? (
-          <GuideHubPage navigate={navigate} />
-        ) : routeInfo.path === "/compare/" ? (
-          <CompareHubPage navigate={navigate} />
-        ) : routeInfo.path === "/mechanics/" ? (
-          <MechanicsHubPage navigate={navigate} />
-        ) : routeInfo.path === "/launch/" ? (
-          <LaunchHubPage navigate={navigate} />
-        ) : routeInfo.path === "/glossary/" ? (
-          <GlossaryPage navigate={navigate} />
-        ) : routeInfo.path === "/media/" ? (
-          <MediaPage navigate={navigate} />
-        ) : routeInfo.path === "/troubleshooting/" ? (
-          <TroubleshootingPage navigate={navigate} />
-        ) : routeInfo.path === "/source-archive/" ? (
-          <SourceArchivePage />
-        ) : routeInfo.path === "/best-aniimo/" ? (
-          <BestAniimoPage navigate={navigate} />
-        ) : routeInfo.path === "/platforms/steam/" ? (
-          <PlatformPage type="steam" />
-        ) : routeInfo.path === "/platforms/mobile/" ? (
-          <PlatformPage type="mobile" />
-        ) : routeInfo.path === "/platforms/ps5/" ? (
-          <PlatformPage type="ps5" />
-        ) : routeInfo.path === "/platforms/xbox/" ? (
-          <PlatformPage type="xbox" />
-        ) : routeInfo.path === "/platforms/epic-games/" ? (
-          <PlatformPage type="epic-games" />
-        ) : routeInfo.path === "/platforms/ios/" ? (
-          <PlatformPage type="ios" />
-        ) : routeInfo.path === "/platforms/android/" ? (
-          <PlatformPage type="android" />
-        ) : routeInfo.path === "/rewards/pre-registration/" ? (
-          <PreRegistrationRewardsPage />
-        ) : routeInfo.path === "/about/" ? (
-          <AboutPage />
-        ) : routeInfo.path === "/editorial-policy/" ? (
-          <EditorialPolicyPage />
-        ) : routeInfo.path === "/contact/" ? (
-          <ContactPage />
-        ) : routeInfo.path === "/privacy-policy/" ? (
-          <PrivacyPolicyPage />
-        ) : routeInfo.path === "/terms/" ? (
-          <TermsPage />
-        ) : routeInfo.path === "/" && path === "/" ? (
-          <>
-            <HomePage {...sharedProps} />
-            <GuideSummary />
-            <StatusGuide />
-          </>
-        ) : (
-          <NotFoundPage navigate={navigate} />
-        )}
+        <RouteContent routeInfo={routeInfo} path={path} detail={detail} regionDetail={regionDetail} sharedProps={sharedProps} navigate={navigate} />
       </main>
       <footer className="site-footer" lang="en">
         <div>
@@ -372,7 +185,7 @@ function App() {
           <a href="/contact/" onClick={(event) => navigate(event, "/contact/")}>Contact</a>
           <a href="/privacy-policy/" onClick={(event) => navigate(event, "/privacy-policy/")}>Privacy</a>
           <a href="/terms/" onClick={(event) => navigate(event, "/terms/")}>Terms</a>
-          <a href="/privacy-policy/" onClick={showPrivacyChoices}>Privacy choices</a>
+          <a href="/privacy-policy/#advertising-choices" onClick={showPrivacyChoices}>Privacy choices</a>
         </nav>
         <p className="site-footer-meta">Last updated {siteLastUpdated}</p>
       </footer>
@@ -380,6 +193,10 @@ function App() {
   );
 }
 
-loadRouteTopic(normalizePath(window.location.pathname))
+const initialTarget = navigationTarget(window.location.href);
+if (initialTarget.href !== window.location.pathname + window.location.search + window.location.hash) {
+  window.history.replaceState({}, "", initialTarget.href);
+}
+loadRouteTopic(initialTarget.path)
   .then(() => createRoot(document.getElementById("root")).render(<App />))
   .catch(error => console.error("Interactive guide could not load; the published HTML remains available.", error));

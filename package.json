@@ -10,7 +10,7 @@
     "test": "node --test scripts/*.test.mjs",
     "dev": "vite --host 0.0.0.0",
     "prebuild": "node scripts/generate-sitemap.mjs",
-    "build": "rm -rf dist && vite build && node scripts/prerender.mjs && node scripts/build-artifact-audit.mjs",
+    "build": "rm -rf dist && vite build && node scripts/build/server-render.mjs && node scripts/prerender.mjs && node scripts/build-artifact-audit.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "sync:aniimo": "node scripts/sync-official-aniimo.mjs",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
@@ -36,7 +36,8 @@
     "indexing:candidates": "node scripts/indexing-candidates.mjs",
     "gsc:report": "node scripts/gsc-report.mjs",
     "gsc:auth": "node scripts/gsc-api.mjs auth",
-    "gsc:api": "node scripts/gsc-api.mjs report"
+    "gsc:api": "node scripts/gsc-api.mjs report",
+    "check:publication": "node scripts/publication-audit.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

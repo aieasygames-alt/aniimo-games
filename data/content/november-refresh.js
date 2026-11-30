@@ -71,7 +71,7 @@ export const novemberGuideTopics = [
     ], [
       ["Can two returners double the party bonus?", "No. The notice explicitly says the bonuses do not stack, including with the equivalent new-player benefit."],
       ["How many Reunion Tokens award the egg?", "The notice specifies 1,350 for one Prismana Egg of Choice. Check the client for the available selection."],
-    ], [["Island entry changes", "/guides/whisperwake-isles-unlock/"], ["Rewards hub", "/rewards/pre-registration/"]]),
+    ], [["Island entry changes", "/guides/whisperwake-isles-unlock/"], ["Rewards hub", "/rewards/"]]),
   guide("jaguaraun-fantasy-resonance", "Jaguaraun Fantasy Resonance: Tasks, Tokens and Offering Recipe",
     "Check Jaguaraun Fantasy Resonance entry, daily 04:00 appearance, Companion Mode progress and past Offering Recipes before December 17.",
     "Fantasy Resonance features Jaguaraun after the November 26 update. Reach Student I and complete Fantasy Investigation tasks; the published event ends December 17 at 03:59 in each server's time zone.", patch, [

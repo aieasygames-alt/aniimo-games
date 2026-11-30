@@ -1,3 +1,5 @@
+import { renderCorePage } from "../.prerender/render.mjs";
+import { canonicalContentPath } from "../src/lib/consolidated-routes.js";
 import { contentModifiedForRoute } from "../data/content/page-revisions.js";
 import { localeAlternatesForRoute } from "../data/locales/alternates.js";
 import { collectionGuide, collectionAuditDate } from "../data/content/collection-guides.js";
@@ -37,6 +39,17 @@ function supportFallback(path) {
 
 function injectMeta(html, route) {
   const routeInfo = resolveRoute(route);
+  // Do not request advertising on explanatory unpublished or redirect documents.
+  if (routeInfo.redirectTo || routeInfo.type === "not-found" || isNoindexRoute(route) || (routeInfo.detail && !isIndexableAniimo(routeInfo.detail))) {
+    html = html.replace(/<script\b[^>]*src="https:\/\/pagead2\.googlesyndication\.com[^\"]*"[^>]*><\/script>/g, "");
+  }
+  if (routeInfo.type === "consolidated-redirect") {
+    return html
+      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(routeInfo.title)}</title>`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]+"\s*\/>/, `<link rel="canonical" href="${canonicalUrl(routeInfo.redirectTo)}" />`)
+      .replace("</head>", `<script>location.replace(${JSON.stringify(routeInfo.redirectTo)}+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=${routeInfo.redirectTo}"></head>`)
+      .replace('<div id="root"></div>', `<div id="root"><main><h1>Page moved</h1><p><a href="${routeInfo.redirectTo}">Continue to ${escapeHtml(routeInfo.title)}</a></p></main></div>`);
+  }
   const lang = localeForPath(route);
   const modified = contentModifiedForRoute(routeInfo);
   html = html.replace(/<meta\s+name="dateModified"[^>]*>\s*/g, "");
@@ -83,7 +96,7 @@ function injectMeta(html, route) {
     .replace(/<meta\s+property="og:title"\s+content="[^"]+"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
     .replace(/<meta\s+property="og:url"\s+content="[^"]+"\s*\/>/, `<meta property="og:url" content="${url}" />`)
     .replace(/<meta\s+property="og:description"\s+content="[^"]+"\s*\/>/, `<meta property="og:description" content="${escapeHtml(desc)}" />`)
-    .replace('<div id="root"></div>', `<div id="root">${fallback}</div>`)
+    .replace('<div id="root"></div>', `<div id="root">${fallback.replace(/href="(\/[^"?#]*)"/g, (_, path) => `href="${canonicalContentPath(path)}"`)}</div>`)
     .replace("</head>", `${alternateHtml}<script type="application/ld+json" id="route-jsonld">${structuredData}</script></head>`);
 }
 
@@ -92,6 +105,7 @@ function escapeHtml(value) {
 }
 
 function fallbackHtml(routeInfo) {
+  if (routeInfo.type === "localized-topic") return renderCorePage(routeInfo);
   const links = fallbackLinks(routeInfo)
     .map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
     .join("");
@@ -143,7 +157,7 @@ function fallbackBody(routeInfo) {
     const points = topic.points?.map(([title, text]) => `<article><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`).join("") || "";
     const faq = topic.faq?.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("") || "";
     const comparison = topic.comparison ? `<div class="table-shell topic-comparison" role="region" aria-label="${escapeHtml(topic.comparison.caption)}" tabindex="0"><table><caption>${escapeHtml(topic.comparison.caption)}</caption><thead><tr>${topic.comparison.headers.map(header => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${topic.comparison.rows.map(([label, ...cells]) => `<tr><th scope="row">${escapeHtml(label)}</th>${cells.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
-    const gallery = topic.gallery?.length ? `<section class="topic-gallery" aria-label="Image gallery"><h2>Browse images</h2><div class="media-grid">${topic.gallery.map(item => `<figure class="media-card"><a href="${escapeHtml(item.image)}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.caption)}</p><p><a href="${escapeHtml(item.image)}">Open full-size image</a></p><a href="${escapeHtml(item.href)}">${escapeHtml(item.linkLabel)}</a></figcaption></figure>`).join("")}</div></section>` : "";
+    const gallery = topic.gallery?.length ? `<section class="topic-gallery" aria-label="Image gallery"><h2>Browse images</h2><div class="media-grid">${topic.gallery.map(item => `<figure class="media-card"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" width="1600" height="900" loading="lazy" decoding="async"><figcaption><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.caption)}</p><a href="${escapeHtml(item.href)}">${escapeHtml(item.linkLabel)}</a></figcaption></figure>`).join("")}</div></section>` : "";
     return `<section><h2>${escapeHtml(topic.title)}</h2><p>${escapeHtml(topic.intro || topic.description || topic.summary || "")}</p>${supportFallback(routeInfo.path)}${gallery}${comparison}${points}${faq}${topic.links?.length ? `<nav aria-label="Sources and related guides"><ul>${topic.links.map(([label, href]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav>` : ""}${topic.slug === "site-changelog" ? `<section><h2>About these site releases</h2><p>These entries describe published changes to the independent Aniimo.games guide site. They are not official game patch notes.</p><p>Reviewed ${escapeHtml(topic.checked)}. <a href="${escapeHtml(topic.source)}">Published site release history</a></p></section>` : `<section><h2>Source and update standard</h2><p>Aniimo.games links readers to official Aniimo, publisher and storefront information where available. Claims about availability, rewards, codes, routes and live gameplay are updated only when the current source supports them.</p><p>Last source review: ${escapeHtml(topic.checked || sourceLastChecked)}. ${topic.source ? `<a href="${escapeHtml(topic.source)}">Primary source</a>` : ""} Check the linked source before acting on time-sensitive information.</p></section>`}</section>`;
   }
 
@@ -183,23 +197,7 @@ function fallbackBody(routeInfo) {
 }
 
 function staticFallback(routeInfo) {
-  const route = routeInfo.path;
-  const related = fallbackLinks(routeInfo).slice(0, 7).map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("");
-  const body = {
-    "/about/": "Aniimo.games is maintained as an independent player guide. It organizes public official sources, separates known information from verification-pending details, and updates material when a source changes.",
-    "/editorial-policy/": "The editorial policy prioritizes official Aniimo, publisher, storefront and Wiki material. Community reports are research leads only; an entry is not treated as confirmed until its supporting evidence is reviewed.",
-    "/contact/": "Use the contact route for corrections, missing source links, factual errors and feedback. Include the affected page and a source where possible so the editorial review can reproduce the issue.",
-    "/privacy-policy/": "Aniimo.games explains its use of advertising services, cookies and third-party links in the privacy policy. The site does not require player accounts to browse its guides.",
-    "/sources/": "Every guide should point readers toward the official Aniimo website, official Wiki, publisher announcements or verified storefronts. Source labels identify what a claim supports and when it was last checked.",
-    "/guides/": "Use the guide hub to move from beginner systems to verified mechanics, maps and troubleshooting. Each guide is organized around a player task and identifies where live-game confirmation remains necessary.",
-    "/mechanics/": "Mechanics pages explain public Aniimo systems such as catching, Twine, Homeland and Egg Heist while separating confirmed descriptions from unverified performance or route claims.",
-    "/launch/": "The launch hub collects practical platform, download, rewards, codes and support paths. It directs users to official storefronts and avoids unsafe mirrors, modified clients and unverified account offers.",
-    "/download/": "Download guidance links to official PC, console and mobile storefronts. Availability can vary by region and device, so players should confirm the publisher and current store listing before installation.",
-    "/codes/": "Redeem-code guidance distinguishes official campaign rewards from live code strings. A code is published only when an official source or current in-game redemption flow confirms it.",
-    "/troubleshooting/": "Troubleshooting starts with official store availability, account, region and server checks. It does not recommend unofficial files, account purchases or modified clients as fixes.",
-    "/site-index/": "The site index groups database, map, guide, platform and source pages so players can find a relevant task without searching through duplicate or speculative landing pages.",
-  }[route] || routeInfo.description;
-  return `<section><h2>${escapeHtml(routeInfo.title.replace(" | Aniimo Wiki", ""))}</h2><p>${escapeHtml(body)}</p><p>${escapeHtml(routeInfo.description)}</p><section><h2>How this guide is maintained</h2><p>Aniimo.games reviews official sources and records a verification boundary when current evidence does not support a specific gameplay, route or balance claim. Last source review: ${escapeHtml(sourceLastChecked)}.</p></section><section><h2>Related player guides</h2><ul>${related}</ul></section></section>`;
+  return renderCorePage(routeInfo).replace(/^<main>/, "").replace(/<\/main>$/, "").replace(/<h1(\s[^>]*)?>/g, "<h2$1>").replaceAll("</h1>", "</h2>");
 }
 
 function priorityAniimo() {

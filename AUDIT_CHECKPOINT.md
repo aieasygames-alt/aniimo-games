@@ -35,3 +35,13 @@ Git 状态：分支 codex/content-quality-foundation，首批提交 c8f5d8e；�
 已新增11篇攻略（约3960英文词正文/FAQ）、更新7篇现有攻略及入口/日历。16项测试、12项check:release和低价值检查在独立发布目录再次全部通过；316预渲染路由、300可发现路由。已抽查Season 2、回归、颜料、共创、日历页面，来源/日期/预告边界及交叉链接正确。研究及实施说明：research/content-refresh-2026-11-28/README.md。运行Node24.18.0，未声称验证过指定Node22。
 
 本轮进行期间检测到并行的首页布局、数据库摘要、src/main.jsx及CSS修改。保留原目录所有改动，发布目录仅应用本轮内容差异；未把其他工作打包发布，也未重置或暂存其他人的改动。待发布分支为既有codex/deploy-content-audit-20261128，基于真实main 43ae7b0，不推送原ZIP导入历史。
+
+## 2026-11-30 AdSense 低价值内容整改
+
+用户授权批量修复、提交部署；不代提交 AdSense 复审。工作基于真实上游 b89fc9a，在 /private/tmp/aniimo-deploy-20261128 实施；原存档保留其他修改，禁止推送其快照历史。
+
+本批：17个重复下载／兑换码／奖励入口合并及301规则；32个核心页初始HTML改用共享React正文；11篇法德语文章重写；兑换码、奖励资格、平台账号／服务器、地区和Steam Deck文案纠错；隐私fallback准确披露；移除图库原图分发入口但不宣称版权溯源完成；Nimbi/Helion/Lunara/Prismana Irisalis加入条件技能分析；FAQ结构化数据不再向无关政策页套首页问答。静态未发布／跳转文档不加载广告，未宣称SPA广告或地区CMP已经全面验证。
+
+验证：50/50测试、14项check:release、check:low-value、git diff --check通过；357预渲染路由、141主sitemap URL、324可发现路由、120已核实图鉴；441来源内链。Node24.18.0，指定Node22未实跑。移动端390px抽样无横向溢出；旧地址兼容跳转保留query/hash；隐私入口fallback、SPA前后退核验。没有游戏实测。官方支持证据：2026-09-14 FAQ https://aniimo.com/newslist/detail/100089，观察2026-11-30；研究记录保存在原存档research/adsense-remediation-2026-11-30。
+
+剩余：AdSense后台认证CMP及地区实际同意行为需验证；存档图片逐图来源／许可仍未闭环。测试通过不等于广告审核通过，不能以更新3天或固定等待天数推断可批准。发布状态以本地研究报告后续线上验收记录为准。

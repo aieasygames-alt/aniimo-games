@@ -92,7 +92,7 @@ function routeForPage(page) {
   const manualRoutes = {
     "Aniimo server status": "/troubleshooting/aniimo-server-status/",
     "Aniimo known issues": "/troubleshooting/aniimo-known-issues/",
-    "Aniimo codes not working": "/codes/aniimo-codes-not-working/",
+    "Aniimo codes not working": "/codes/",
     "Aniimo APK safety": "/topics/aniimo-apk/",
     "Aniimo torrent safety": "/topics/aniimo-torrent/",
     "Aniimo beta key safety": "/topics/aniimo-beta-key/",

@@ -2,19 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aniimo.games/beginner-guide/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://aniimo.games/updates/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://aniimo.games/sources/</loc></url>
+  <url><loc>https://aniimo.games/sources/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/compare/</loc></url>
   <url><loc>https://aniimo.games/glossary/</loc></url>
   <url><loc>https://aniimo.games/source-archive/</loc></url>
   <url><loc>https://aniimo.games/compare/aniimo/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/team-builder/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/collection-tracker/</loc></url>
-  <url><loc>https://aniimo.games/rewards/pre-registration/</loc></url>
-  <url><loc>https://aniimo.games/about/</loc></url>
-  <url><loc>https://aniimo.games/editorial-policy/</loc></url>
-  <url><loc>https://aniimo.games/contact/</loc></url>
-  <url><loc>https://aniimo.games/privacy-policy/</loc></url>
-  <url><loc>https://aniimo.games/terms/</loc></url>
+  <url><loc>https://aniimo.games/about/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aniimo.games/editorial-policy/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aniimo.games/contact/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aniimo.games/privacy-policy/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aniimo.games/terms/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/elements/fire/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/elements/dark/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/elements/wind/</loc><lastmod>2026-11-30</lastmod></url>
@@ -45,10 +44,10 @@
   <url><loc>https://aniimo.games/compare/aniimo-ai/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/compare/aniimo-multiplayer/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/topics/aniimo-characters/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://aniimo.games/topics/aniimo-platforms/</loc></url>
+  <url><loc>https://aniimo.games/topics/aniimo-platforms/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/topics/aniimo-beta/</loc></url>
   <url><loc>https://aniimo.games/topics/aniimo-news/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://aniimo.games/topics/aniimo-steam-deck/</loc></url>
+  <url><loc>https://aniimo.games/topics/aniimo-steam-deck/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/topics/aniimo-game-pass/</loc></url>
   <url><loc>https://aniimo.games/topics/aniimo-ps4/</loc></url>
   <url><loc>https://aniimo.games/topics/aniimo-discord/</loc></url>
@@ -66,10 +65,9 @@
   <url><loc>https://aniimo.games/glossary/rv/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/glossary/prismana/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/glossary/egg-heist/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://aniimo.games/media/aniimo-screenshots/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://aniimo.games/media/aniimo-screenshots/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aniimo.games/media/aniimo-region-art/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/launch/aniimo-launch-countdown/</loc></url>
-  <url><loc>https://aniimo.games/launch/aniimo-wishlist-guide/</loc></url>
   <url><loc>https://aniimo.games/launch/aniimo-pre-register-guide/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://aniimo.games/launch/aniimo-safe-download-checklist/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://aniimo.games/updates/official-news/</loc></url>

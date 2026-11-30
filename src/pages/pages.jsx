@@ -72,8 +72,8 @@ function gscWatchlistPath(query) {
   if (value.includes("celestis")) return "/aniimo/celestis/";
   if (value.includes("inferlupa")) return "/aniimo/inferlupa/";
   if (value.includes("glacy")) return "/aniimo/glacy/";
-  if (value.includes("junior")) return "/rewards/junior-wayfarer/";
-  if (value.includes("milestone")) return "/rewards/milestones/";
+  if (value.includes("junior")) return "/rewards/";
+  if (value.includes("milestone")) return "/rewards/";
   if (value.includes("server")) return "/troubleshooting/aniimo-server-status/";
   if (value.includes("logo")) return "/media/aniimo-logo/";
   if (value.includes("demo")) return "/topics/aniimo-demo/";
@@ -331,7 +331,7 @@ export function CollectionPage({ type, value, navigate }) {
 }
 
 export function MapPage({ compact, navigate }) {
-  const mapParams = new URLSearchParams(window.location.search);
+  const mapParams = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const [query, setQuery] = useState(mapParams.get("q") || "");
   const [regionFilter, setRegionFilter] = useState(mapParams.get("region") || "All");
   const mappedRegions = regions.filter((item) => item.map);
@@ -427,122 +427,77 @@ export function EvolutionPage() {
 }
 
 export function CodesPage({ navigate }) {
-  return (
-        <section id="codes" className="section">
-          <SectionTitle icon={<Gift />} kicker="Rewards" title="Codes & Rewards" />
-          <p className="section-copy">
-            The official Aniimo code list has not been published here yet. This page separates
-            official codes from community reports, pre-registration rewards and launch milestones.
-          </p>
-          <section className="action-priority" aria-label="Code and reward starting points">
-            <div>
-              <span className="eyebrow">Have a code?</span>
-              <h2>Verify it before entering it.</h2>
-              <p>Use the current-client redemption flow and keep official code status separate from community lists.</p>
-              <a className="primary-action" href="/codes/how-to-redeem/" onClick={(event) => navigate(event, "/codes/how-to-redeem/")}><Gift size={18} /> Redeem a code</a>
-            </div>
-            <div>
-              <span className="eyebrow">Missing a reward?</span>
-              <h2>Check account, campaign and mail first.</h2>
-              <p>Campaign rewards, milestones and redeem codes can follow different delivery paths.</p>
-              <a className="secondary-action" href="/rewards/" onClick={(event) => navigate(event, "/rewards/")}><CheckCircle2 size={18} /> Check reward status</a>
-            </div>
-          </section>
-          <PlayerActionStatus navigate={navigate} />
-          <LinkGroup title="What do you need help with?" items={[
-            ["I have a code", "/codes/how-to-redeem/", "Check the official code status and redemption evidence before entering it."],
-            ["A reward is missing", "/rewards/", "Check account, server, platform and campaign delivery guidance."],
-            ["A code does not work", "/codes/aniimo-codes-not-working/", "Check spelling, expiry, platform and region without trusting reposted lists."],
-            ["I need current launch help", "/launch-day/", "Check official status before changing accounts or reinstalling."],
-          ]} navigate={navigate} />
-          <AnswerStatus status="Watchlist" checked={sourceLastChecked} sourceType="Official Aniimo channels and direct in-game verification" next="Use only an official announcement or the in-game redemption flow before entering a code." />
-          <FreshnessNotice subject="Redeem code status" checked={sourceLastChecked} sourceType="official channels and current-client verification" message="No code is published here as active unless its string, reward and restrictions can be verified." />
-          <InfoPanel title="Page Status" rows={[
-            ["Last reviewed", sourceLastChecked],
-            ["Current status", codeVerificationTemplate.currentStatus],
-            ["How it is checked", "Official channels or direct in-game verification are required."],
-          ]} />
-          <InfoPanel title="Current Client Guidance" rows={[
-            ["Redeem flow", "Open the main menu, then Settings, Account and Gift Code Redemption. Enter the exact code and check in-game mail."],
-            ["If it fails", "Check spelling, expiry, account eligibility, platform and region before trying again."],
-            ["Reward boundary", "Pre-registration, milestone and event rewards may not use a redeem string."],
-          ]} />
-          <InfoPanel title="Code Answer" rows={[["Official code status", "No code is marked official here until Aniimo publishes it or a direct in-game redemption test confirms it."], ["Community reports", "Community-reported strings are leads, not confirmed rewards. Do not enter credentials or download files to claim them."], ["If a code fails", "Check exact spelling, expiration, platform and region before trying again."], ["Not a code", "Pre-registration, milestone and launch-event rewards may be delivered without a redeem string."]]} />
-          <LaunchStatusPanel title="Codes And Rewards Status" entries={launchStatusEntries.filter((entry) => ["codes", "pc-console", "mobile"].includes(entry.id))} />
-          <SeoGuideBlock items={seoGuides.codes} />
-          <div className="code-grid">
-            {codes.map((item) => (
-              <article className="code-card" key={item.code}>
-                <div>
-                  <h3>{item.code}</h3>
-                  <p>{item.reward}</p>
-                  {item.checklist && (
-                    <ul className="inline-list">
-                      {item.checklist.map((task) => <li key={task}>{task}</li>)}
-                    </ul>
-                  )}
-                </div>
-                <div>
-                  <StatusBadge status={item.status} />
-                  <p className="small">Last updated: {item.updated}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <RewardGrid />
-          <InfoPanel title="Claim Before You Start" rows={[["Account", "Use the same account used for pre-registration or the official platform listing."], ["Reward type", "Campaign rewards and redeem codes are separate; do not expect every reward to have a code."], ["Availability", "Check platform, region and launch status before reporting a missing reward."], ["Evidence", "Keep the announcement, account, platform and timestamp if a claim fails."]]} />
-          <EvidenceQueue queue={launchEvidenceQueues.codes} />
-          <LinkGroup title="Code Search Safety" items={[
-            ["Beta Key Safety", "/topics/aniimo-beta-key/", "Avoid key buying, fake access pages and unofficial invite claims."],
-            ["Launch Day Codes", "/launch-day/", "Check the launch-day command center before treating a code as active."],
-            ["Known Issues", "/troubleshooting/aniimo-known-issues/", "Separate redeem-code issues from login or platform outages."],
-            ["Pre-Registration Rewards", "/rewards/pre-registration/", "Compare code searches with confirmed official reward milestones."],
-          ]} navigate={navigate} />
-          <EditorialBlock title="Code Verification Rules" items={editorialGuides.codes} />
-          <FaqBlock items={faqs.codes} />
-        </section>
-  );
+  return <section id="codes" className="section sources-band">
+    <SectionTitle as="h1" icon={<Gift />} kicker="Rewards" title="Aniimo Codes: Verification and Redemption Help" />
+    <p className="section-copy">No redeem string is currently verified for publication in our reviewed records. This is a statement about this guide's evidence, not a claim that no codes exist. Last editorial review: November 30, 2026.</p>
+    <InfoPanel title="Published code list" rows={[
+      ["Verified active strings", "None available to publish from the sources reviewed."],
+      ["Verified expired strings", "No historical string with a supported expiry is archived here. We do not fill an expired list with invented examples."],
+      ["Campaign rewards", "Season reservations, pre-registration milestones and purchase items are separate from redeem codes. Follow the campaign's own eligibility and delivery rules."],
+    ]} />
+    <section id="how-to-redeem"><h2>Have a code? Check its origin first</h2>
+      <ol><li>Open the original announcement from Aniimo's official website or an account linked by that website. A repost without the original terms is insufficient.</li>
+      <li>Check the exact string, expiry and timezone, eligible server, platform and account restrictions. A key for an old beta is not a reward code for the live game.</li>
+      <li>Follow the redemption instructions published for that campaign and the option visible in your current client. We have not independently verified a universal menu path and do not ask you to use a third-party redemption form.</li>
+      <li>If the instructions specify in-game mail, check the same character and server used to redeem. Preserve the result message before retrying.</li></ol>
+    </section>
+    <section id="not-working"><h2>If redemption fails</h2>
+      <InfoPanel title="Match the error to the next step" rows={[
+        ["Invalid string", "Copy from the original announcement; check spaces and similar-looking characters. If no original source can be found, stop rather than trying lists of guesses."],
+        ["Expired or ineligible", "Compare the published deadline and timezone, account history, server and platform. Changing device does not establish campaign eligibility."],
+        ["Already used", "Check the original account and character. Do not assume a one-time reward can be repeated on another platform."],
+        ["Accepted but no item", "Check the campaign's stated delivery period and mail. Save the acceptance message, campaign URL, platform, server and time for official support."],
+      ]} />
+      <p>For account or delivery problems, contact <a href="mailto:support_en@aniimo.com">support_en@aniimo.com</a>, published in the official PC/console FAQ. Never include passwords, recovery codes or payment-card details.</p>
+    </section>
+    <h2>What we require before adding a code</h2>
+    <p>A published entry needs the exact string, original source, reward description and stated restrictions. An official announcement confirms what was offered; a successful redemption would only confirm that specific account, client and time. Neither proves that every player remains eligible.</p>
+    <p>Do not install files, buy access keys or sign into unofficial sites to claim a code. A video title or community comment alone does not establish that a string works.</p>
+    <FaqBlock items={faqs.codes} />
+    <LinkGroup title="Sources and next steps" items={[
+      ["Official Aniimo website", officialLinks.website, "Find announcements and campaign links at their original source."],
+      ["Official PC and console support FAQ", officialLinks.pcConsoleSupport, "September 14 account, server and purchase-delivery rules; reviewed November 30."],
+      ["Campaign rewards and missing items", "/rewards/", "Distinguish codes from reservation, mail and store purchases."],
+      ["Report a supported correction", "/contact/", "Send the original announcement URL and the exact field that needs changing."],
+    ]} navigate={navigate} />
+  </section>;
 }
 
 export function RewardsPage({ navigate }) {
-  return (
-    <section id="rewards" className="section">
-      <SectionTitle icon={<Gift />} kicker="Rewards" title="Aniimo Rewards: Current Campaigns & Claim Status" />
-      <CurrentGuides navigate={navigate} rewards />
-          <img className="page-banner" src="/images/banners/banner-susuta-hunt.webp" alt="Aniimo Susuta Hunt event" width="1600" height="900" loading="lazy" decoding="async" />
-      <p className="section-copy">
-        Current campaigns include Annual Carnival, Return to Idyll and Season 2 reservation. The older launch rewards below include milestone items, a Junior Wayfarer choice and a Susuta egg; they belong to their original campaign rules. Claim delivery
-        needs to be checked on the same account, server and platform used for the campaign.
-      </p>
-      <section className="action-priority" aria-label="Reward claim starting points">
-        <div>
-          <span className="eyebrow">Claiming a campaign reward?</span>
-          <h2>Confirm eligibility before waiting for delivery.</h2>
-          <p>Use the campaign path, account, server and platform that were used for registration or purchase.</p>
-          <a className="primary-action" href="/rewards/junior-wayfarer/" onClick={(event) => navigate(event, "/rewards/junior-wayfarer/")}><Gift size={18} /> Check eligibility</a>
-        </div>
-        <div>
-          <span className="eyebrow">Nothing arrived?</span>
-          <h2>Record the account and store context.</h2>
-          <p>Check delivery timing and in-game mail before reporting a missing reward or changing accounts.</p>
-          <a className="secondary-action" href="/troubleshooting/aniimo-pre-registration-not-working/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-pre-registration-not-working/")}><BookOpen size={18} /> Resolve a missing reward</a>
-        </div>
-      </section>
-      <PlayerActionStatus navigate={navigate} focus="reward" />
-      <LinkGroup title="Claim a Reward" items={[
-        ["Check campaign eligibility", "/rewards/junior-wayfarer/", "Confirm the official Junior Wayfarer campaign details."],
-        ["Check milestone rewards", "/rewards/milestones/", "Review official milestone items separately from codes."],
-        ["A reward is missing", "/troubleshooting/aniimo-pre-registration-not-working/", "Check account, region, store and campaign availability."],
-        ["Looking for codes?", "/codes/", "Redeem codes are separate from campaign rewards."],
-      ]} navigate={navigate} />
-      <EvidenceCard conclusion="Official campaign rewards are tracked separately from redeem codes" status="Confirmed" source={officialLinks.website} checked={sourceLastChecked} next="Confirm your account, server, region and platform before reporting a missing campaign reward." />
-      <LaunchStatusPanel title="Reward Delivery Status" entries={launchStatusEntries.filter((entry) => ["codes", "pc-console", "mobile"].includes(entry.id))} />
-      <RewardGrid />
-      <InfoPanel title="Reward Categories" rows={[["Pre-registration", "Rewards tied to official registration or store actions."], ["Milestones", "Campaign items unlocked by published community thresholds."], ["Launch events", "Free items associated with official global launch events."], ["Redeem codes", "Separate code strings that require an official redemption flow."]]} />
-      <InfoPanel title="Claim Checklist" rows={[["1. Account", "Sign in with the account used for registration or platform access."], ["2. Store", "Confirm the official store listing and the correct country/region."], ["3. Timing", "Check the launch status and delivery window before retrying."], ["4. Report", "Record platform, region, time and screenshot if the reward is missing."]]} />
-      <FaqBlock items={faqs.codes} />
+  return <section id="rewards" className="section sources-band">
+    <SectionTitle as="h1" icon={<Gift />} kicker="Rewards" title="Aniimo Rewards: Eligibility, Accounts and Missing Items" />
+    <p className="section-copy">Identify the campaign before troubleshooting a missing item. Reservation rewards, event claims, console purchases and redeem codes have different conditions. An old reward announcement does not prove that new players can claim it today.</p>
+    <CurrentGuides navigate={navigate} rewards />
+    <section id="claim-checklist"><h2>Check these details before changing accounts</h2>
+      <ol><li>Save the original campaign URL and confirm its eligibility, participation period, claim deadline and server timezone.</li>
+      <li>Check which Aniimo Pass, platform account, server and character participated. Different servers have independent progress even when the account is the same.</li>
+      <li>Use the delivery method specified in the rules: a reservation webpage, in-game event, mail or purchasing console. Do not assume there is a redeem string.</li>
+      <li>Record the result, relevant mail and time. If the published delivery period has passed, send the evidence to official support.</li></ol>
     </section>
-  );
+    <section id="console-purchases"><h2>Console purchase rewards have an extra claim step</h2>
+      <p>The official PC/console FAQ, published September 14 and reviewed November 30, says console pre-order pack items are sent by mail to the first character created with the purchasing console account. The player must first log in on that console to claim them. Linking accounts alone does not perform this claim.</p>
+      <p>After linking, items can be used across platforms on the same server. This explains the historical purchase-delivery rule; it does not establish that a pre-order pack is still sold or that a new purchase qualifies.</p>
+      <InfoPanel title="Account-linking distinction" rows={[
+        ["Console first login", "The FAQ allows linking an existing Aniimo Pass only through the first-login popup. Skipping creates a new Pass that cannot later be linked to the existing one under the documented rule."],
+        ["Steam beta account", "The FAQ describes a later in-game Email Link option if the initial Steam beta-account prompt was skipped. Do not apply this Steam exception to console accounts."],
+        ["PSN server", "PSN region determines server assignment. Check that it matches the server containing your existing character before linking."],
+      ]} />
+    </section>
+    <section id="historical-rewards"><h2>Historical launch rewards: Junior Wayfarer, Susuta egg and milestones</h2>
+      <p>These names belong to the original registration and launch campaigns. They are retained here to help identify an older claim, rather than presented as current offers. A listed milestone or pictured egg does not establish your eligibility, a remaining claim window or a universal redemption code.</p>
+      <p>If you participated, locate the original rules and use the participating account and server. If the original claim period is unclear, ask support with the campaign name and participation evidence before creating another account or expecting a replacement item.</p>
+    </section>
+    <section id="missing-reward"><h2>What to send when an item is missing</h2>
+      <p>Send the campaign URL, item name, platform, server, character identifier requested by support, participation or purchase time, exact error and a redacted screenshot to <a href="mailto:support_en@aniimo.com">support_en@aniimo.com</a>. Include a purchase receipt only through the official support process and conceal unrelated personal information.</p>
+      <p>For a website correction, use our <a href="/contact/">editorial contact</a>. Aniimo.games cannot access game accounts or issue rewards.</p>
+    </section>
+    <LinkGroup title="Original rules and related help" items={[
+      ["Official PC and console FAQ", officialLinks.pcConsoleSupport, "Dated source for account linking, server boundaries and console purchase delivery."],
+      ["Season 2 reservation", "/guides/aniimo-season-2/", "Read the recorded reservation rules and distinguish the upcoming season from current-client content."],
+      ["Official announcements", officialLinks.website, "Check the campaign's own participation and claim terms."],
+      ["Redeem-code help", "/codes/", "Code verification and error checks, separate from campaign rewards."],
+    ]} navigate={navigate} />
+  </section>;
 }
 
 export function DownloadPage({ navigate }) {
@@ -569,7 +524,7 @@ export function DownloadPage({ navigate }) {
   return (
         <section id="download" className="section split-section download-band">
           <div>
-            <SectionTitle icon={<Download />} kicker="Platforms" title="Choose Your Official Download" />
+            <SectionTitle as="h1" icon={<Download />} kicker="Platforms" title="Choose Your Official Download" />
             <p className="section-copy">
               Pick your device first. This page shows the official path, current status and the
               next check for that platform.
@@ -610,8 +565,8 @@ export function DownloadPage({ navigate }) {
               <div><strong>Console</strong><span>PS5 and Xbox listings</span></div>
               <div><strong>Mobile</strong><span>App Store and Google Play</span></div>
             </div>
-            <div className="device-picker" role="group" aria-label="Choose download device">{["All devices", "PC", "Console", "Mobile"].map((item) => <button key={item} type="button" className={device === item ? "active" : ""} onClick={() => setDevice(item)}>{item}</button>)}</div>
-            <LinkGroup title="High-Intent Download Paths" items={[["Aniimo Mobile Download", "/platforms/mobile/", "Check iOS and Android store availability."], ["Aniimo Steam Download", "/platforms/steam/", "Open the official PC storefront path."], ["Aniimo Android Download", "/platforms/android/", "Check Google Play and APK safety guidance."], ["Aniimo Release Date", "/release-date/", "Compare PC, console and mobile dates."]]} navigate={navigate} />
+
+            <LinkGroup title="Official download guides" items={[["Aniimo Mobile Download", "/platforms/mobile/", "Check iOS and Android store availability."], ["Aniimo Steam Download", "/platforms/steam/", "Open the official PC storefront path."], ["Aniimo Android Download", "/platforms/android/", "Check Google Play and APK safety guidance."], ["Aniimo Release Date", "/release-date/", "Compare PC, console and mobile dates."]]} navigate={navigate} />
             <div className="hero-actions section-actions mobile-store-actions">
               <a className="primary-action" href="/platforms/mobile/" onClick={(event) => navigate(event, "/platforms/mobile/")}><Download size={18} /> Open mobile store guide</a>
               <a className="secondary-action" href="/platforms/android/" onClick={(event) => navigate(event, "/platforms/android/")}><Search size={18} /> Android status</a>
@@ -651,7 +606,7 @@ export function ReleaseDatePage() {
   return (
     <section id="release-date" className="section split-section download-band">
       <div>
-        <SectionTitle icon={<CalendarDays />} kicker="Launch" title="Aniimo Release Date" />
+        <SectionTitle as="h1" icon={<CalendarDays />} kicker="Launch" title="Aniimo Release Date" />
         <p className="section-copy">{releaseInfo.note}</p>
         <SeoGuideBlock items={seoGuides.release} compact />
         <InfoPanel title="Official Timeline" rows={[["PC and consoles", releaseInfo.pcConsole], ["Mobile", releaseInfo.mobile], ["Closed beta", releaseInfo.closedBeta], ["Beta signup deadline", releaseInfo.betaSignupDeadline], ["Timezone note", releaseInfo.timezoneNote], ["Source", releaseInfo.source]]} />
@@ -770,7 +725,7 @@ function PlayerActionStatus({ navigate, focus = "code" }) {
     title: "I have a redeem code",
     status: "Watchlist",
     answer: "Enter a string only after the official announcement or the current client confirms it. The current site does not mark a public code as official.",
-    href: "/codes/how-to-redeem/",
+    href: "/codes/",
     action: "Open redemption steps",
   };
   const rewardAction = {
@@ -1089,12 +1044,12 @@ export function LaunchDayPage({ navigate }) {
         <LinkGroup title="Launch Day Actions" items={launchDayCommandCenter.quickActions} navigate={navigate} />
         <LinkGroup title="Current Update" items={[["Season 1 Part 2 Events", "/events/", "Check Whisperwake Isles, PvP activities, eligibility and official source links."], ["Latest Client Update", "/events/", "Restart after the October 29 season update before reporting a repeatable issue."]]} navigate={navigate} />
         <LinkGroup title="Quick Help for Launch Day" items={[
-          ["Active Aniimo Codes", "/codes/active/", "Check active code status and verification notes."],
+          ["Active Aniimo Codes", "/codes/", "Check active code status and verification notes."],
           ["Server Status", "/troubleshooting/aniimo-server-status/", "Track maintenance, outage and launch availability checks."],
           ["Known Issues", "/troubleshooting/aniimo-known-issues/", "Track login, black screen, stuck loading and platform-specific launch errors."],
           ["Download Unavailable", "/troubleshooting/aniimo-download-not-available/", "Fix missing download buttons, platform rollout and region issues."],
           ["Region Availability", "/troubleshooting/aniimo-region-availability/", "Track country, account and platform-region availability issues."],
-          ["How to Redeem", "/codes/how-to-redeem/", "Follow the current code-redeem steps and official status guidance."],
+          ["How to Redeem", "/codes/", "Follow the current code-redeem steps and official status guidance."],
         ]} navigate={navigate} />
         <LinkGroup title="First Session Guides" items={[
           ["First Hour Guide", "/aniimo-first-hour-guide/", "Plan account setup, rewards, catching, Twine and route verification."],
@@ -1310,11 +1265,15 @@ export function SourcesPage() {
 
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<CheckCircle2 />} kicker="Trust" title="Official Sources" />
+      <SectionTitle as="h1" icon={<CheckCircle2 />} kicker="Trust" title="Official Sources" />
       <p className="section-copy">
         Aniimo.games prioritizes official sources for launch dates, platform links, public
         Aniimo names, regions, rewards and gameplay mechanics.
       </p>
+      <h2>Choose the source that answers the question</h2>
+      <p>Use the official Wiki for a named form's published skills and habitats; use dated announcements for campaign eligibility and deadlines. Store listings answer device availability and installation requirements. None of these alone proves a tested combat ranking or an exact capture route.</p>
+      <p>A source review date records when we read a page. It is separate from the date an announcement was published and the date this guide changed. Older campaign rules remain historical unless the original source establishes a current claim window.</p>
+      <p>For a disputed passage, send its URL and the original supporting source through our <a href="/contact/">contact page</a>. The <a href="/source-archive/">source archive</a> lists additional dated notices and their scope.</p>
       <div className="source-list">
         {links.map(([label, href]) => (
           <a className="source-row" key={label} href={href} target="_blank" rel="noreferrer">
@@ -1357,10 +1316,10 @@ export function SiteIndexPage({ navigate }) {
   const portuguesePages = localizedTopics.filter((item) => item.locale === "pt").map((item) => [item.title, localizedTopicPath(item), item.description]);
   const portugueseAniimoPages = ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"].map((id) => aniimo.find((item) => item.id === id)).filter(isIndexableAniimo).map((item) => [item.name, `/pt-br/aniimo/${item.id}/`, `Guia em português sobre ${item.name}, nº ${item.no}, região, função e status da fonte.`]);
   const trustPages = staticRoutes.filter((route) => ["/about/", "/editorial-policy/", "/contact/"].includes(route.path));
-  const elementNames = [...new Set(aniimo.flatMap((item) => item.elements))];
-  const roleNames = [...new Set(aniimo.map((item) => item.role))];
-  const stageNames = [...new Set(aniimo.map((item) => item.stage))];
-  const statusNames = [...new Set(aniimo.map((item) => item.status))];
+  const elementNames = [...new Set(aniimo.filter(isIndexableAniimo).flatMap((item) => item.elements))];
+  const roleNames = [...new Set(aniimo.filter(isIndexableAniimo).map((item) => item.role))];
+  const stageNames = [...new Set(aniimo.filter(isIndexableAniimo).map((item) => item.stage))];
+  const statusNames = [...new Set(aniimo.filter(isIndexableAniimo).map((item) => item.status))];
   const featuredAniimo = [
     ...priorityAniimoPages(),
     ...aniimo.filter((item) => item.status === "Confirmed" && item.element !== "Unknown"),
@@ -1473,7 +1432,7 @@ function AniimoPicker({ selected, onToggle, limit = 4 }) {
 }
 
 export function AniimoComparePage({ navigate }) {
-  const initial = selectedAniimo(window.location.search, aniimo, 4);
+  const initial = selectedAniimo(typeof window === "undefined" ? "" : window.location.search, aniimo, 4);
   const [selected, setSelected] = useState(initial.length ? initial : aniimo.filter(item => item.status === "Confirmed" && item.review).slice(0, 2));
   const toggle = (item) => setSelected((current) => current.some((entry) => entry.id === item.id) ? current.filter((entry) => entry.id !== item.id) : current.length < 4 ? [...current, item] : current);
   return <ToolShell kicker="Aniimo Tool" title="Compare Aniimo" intro="Compare up to four reviewed forms by elements, role, habitats, mobility, trait and displayed skills. Official local numbers do not identify an evolution chain.">
@@ -1486,7 +1445,7 @@ export function AniimoComparePage({ navigate }) {
 }
 
 export function TeamBuilderPage({ navigate }) {
-  const initial = selectedAniimo(window.location.search, aniimo, 6);
+  const initial = selectedAniimo(typeof window === "undefined" ? "" : window.location.search, aniimo, 6);
   const [team, setTeam] = useState(initial?.length ? initial.slice(0, 6) : []);
   const [copied, setCopied] = useState(false);
   const toggle = (item) => setTeam((current) => current.some((entry) => entry.id === item.id) ? current.filter((entry) => entry.id !== item.id) : current.length < 6 ? [...current, item] : current);
@@ -1646,12 +1605,12 @@ export function GlossaryPage({ navigate }) {
 export function MediaPage({ navigate }) {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<Map />} kicker="Media" title="Aniimo Images, Screenshots & Media Gallery" />
+      <SectionTitle as="h1" icon={<Map />} kicker="Media" title="Aniimo Images, Screenshots & Media Gallery" />
       <p className="section-copy">
-        Browse the compressed visual assets used by Aniimo.games. Images are selected for
-        guide context, region discovery, social previews and source-safe SEO pages. Site-
-        prepared graphics are identified as such; official or storefront imagery remains
-        tied to its source context. For image rights questions, email gachiawiki@gmail.com.
+        These compressed images illustrate the guides and regional index. Some files are retained
+        from the older site archive; their individual original URLs, capture dates and reuse
+        permissions have not all been recovered. They are not offered here as a licensed asset pack.
+        For image rights questions, email gachiawiki@gmail.com.
       </p>
       <div className="media-grid">
         {mediaGalleryItems.map((item) => (
@@ -1679,20 +1638,20 @@ export function MediaPage({ navigate }) {
         </div>
       </section>
       <LinkGroup title="Brand & Community Searches" items={[
-        ["Aniimo Logo", "/media/aniimo-logo/", "Track logo search intent, brand assets and image-source notes."],
+        ["Aniimo Logo", "/media/aniimo-logo/", "Read brand identification, file-format and source limitations."],
         ["Aniimo Trailers", "/media/aniimo-trailers/", "Track official trailers, gameplay footage and platform clips."],
         ["Aniimo Official Website", "/topics/aniimo-official-website/", "Find official site, Wiki and storefront paths."],
         ["Aniimo Reddit", "/topics/aniimo-reddit/", "Use community discussion as research signal, not final proof."],
       ]} navigate={navigate} />
       <LinkGroup title="Event & Reveal Searches" items={[
         ["PAX East Watchlist", "/topics/aniimo-pax-east/", "Track event footage and announcements only when sources verify them."],
-        ["TGS Watchlist", "/topics/aniimo-tgs/", "Route Tokyo Game Show intent into source-safe media checks."],
+        ["TGS Watchlist", "/topics/aniimo-tgs/", "Check whether an event claim has original supporting evidence."],
         ["Gameplay", "/topics/aniimo-gameplay/", "Connect footage searches to confirmed gameplay systems."],
         ["Demo Status", "/topics/aniimo-demo/", "Separate demo, playtest and closed beta searches."],
       ]} navigate={navigate} />
       <FaqBlock items={[
         ["Why does Aniimo.games compress media?", "Compressed WebP assets improve page speed while preserving useful screenshots, banners and region context."],
-        ["Can media pages include unofficial images?", "Only when rights, source and page purpose are clear. Official or site-prepared assets are preferred. Third-party media is not republished as a substitute for the original source."],
+        ["Can media pages include unofficial images?", "Archive inclusion does not establish permission to reuse an image. Consult the original rights holder and the official media center for permitted uses; this site does not grant rights to third-party art."],
       ]} />
     </section>
   );
@@ -1725,7 +1684,7 @@ export function TroubleshootingPage({ navigate }) {
         ["Cannot log in or load", "/troubleshooting/aniimo-server-status/", "Check official status and known launch issues before resetting anything."],
         ["Store page or install button missing", "/troubleshooting/aniimo-download-not-available/", "Check device, country, storefront account and official listing status."],
         ["Reward or pre-registration issue", "/troubleshooting/aniimo-pre-registration-not-working/", "Check campaign account, region and store details."],
-        ["Code does not work", "/codes/aniimo-codes-not-working/", "Check official status, expiry, platform and region."],
+        ["Code does not work", "/codes/", "Check official status, expiry, platform and region."],
         ["Controller or button prompts", "/topics/aniimo-controller-support/", "Use the official Steam Input path on PC; keep console and mobile checks separate."],
       ]} navigate={navigate} />
       <LaunchStatusPanel title="Live Issue Status" entries={launchStatusEntries.filter((entry) => ["server", "known-issues", "pc-console", "mobile"].includes(entry.id))} />
@@ -1764,7 +1723,26 @@ export function SourceArchivePage() {
   );
 }
 
+function LocalizedArticle({ topic }) {
+  const labels = {
+    fr: ['Sources et liens', 'Questions fréquentes', 'Sources consultées', 'Nous distinguons les annonces publiées des tests de jeu. Les pages officielles liées ci-dessous peuvent être dans une autre langue.'],
+    de: ['Quellen und Links', 'Häufige Fragen', 'Quellen geprüft', 'Veröffentlichte Angaben sind von eigenen Spieltests zu unterscheiden. Die verlinkten Originalquellen können eine andere Sprache verwenden.'],
+    es: ['Fuentes y enlaces', 'Preguntas frecuentes', 'Fuentes consultadas', 'Las reglas publicadas se distinguen de las pruebas del juego. Las fuentes originales pueden estar en otro idioma.'],
+    pt: ['Fontes e links', 'Perguntas frequentes', 'Fontes consultadas', 'Regras publicadas são diferentes de testes no jogo. As fontes originais podem estar em outro idioma.'],
+  }[topic.locale];
+  return <article className="section sources-band" lang={topic.locale}>
+    <SectionTitle as="h1" icon={<BookOpen />} kicker={topic.locale.toUpperCase()} title={topic.title} />
+    <p className="section-copy">{topic.intro}</p>
+    {topic.points?.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
+    {topic.faq?.length > 0 && <section><h2>{labels[1]}</h2>{topic.faq.map(([q,a]) => <section key={q}><h3>{q}</h3><p>{a}</p></section>)}</section>}
+    <section><h2>{labels[0]}</h2><p>{labels[2]}: {topic.checked || sourceLastChecked}. {labels[3]}</p>
+      <ul>{(topic.links?.length ? topic.links : [[topic.sourceType || labels[0], topic.source, '']]).map(([title, href, text]) => <li key={href + title}><a href={href}>{title}</a>{text ? ` — ${text}` : ''}</li>)}</ul>
+    </section>
+  </article>;
+}
+
 export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
+  if (["fr", "de", "es", "pt"].includes(topic.locale)) return <LocalizedArticle topic={topic} />;
   const isSupport = ["aniimo-server-status", "aniimo-known-issues"].includes(topic.slug);
   const playerWorkflow = Boolean(topic.playerWorkflow);
   const relatedLinks = topicRelatedLinks(topic);
@@ -1825,8 +1803,8 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {topic.gallery?.length > 0 && <section aria-label="Image gallery" className="topic-gallery">
         <h2>Browse images</h2>
         <div className="media-grid">{topic.gallery.map(item => <figure className="media-card" key={item.image}>
-          <a href={item.image} aria-label={`Open full-size image: ${item.title}`}><img src={item.image} alt={item.alt} width="1600" height="900" loading="lazy" decoding="async" /></a>
-          <figcaption><h3>{item.title}</h3><p>{item.caption}</p><p><a className="text-link" href={item.image}>Open full-size image</a></p><a className="text-link" href={item.href}>{item.linkLabel}</a></figcaption>
+          <img src={item.image} alt={item.alt} width="1600" height="900" loading="lazy" decoding="async" />
+          <figcaption><h3>{item.title}</h3><p>{item.caption}</p><p><a className="text-link" href="https://www.aniimo.com/media-center">Official media center and usage terms</a></p><a className="text-link" href={item.href}>{item.linkLabel}</a></figcaption>
         </figure>)}</div>
       </section>}
       {topic.comparison && <div className="table-shell topic-comparison" role="region" aria-label={topic.comparison.caption} tabIndex={0}>
@@ -2097,8 +2075,8 @@ function topicExactRelatedLinks(slug) {
       ["Gameplay", "/topics/aniimo-gameplay/", "Return to confirmed Aniimo features"],
     ],
     "aniimo-codes-not-working": [
-      ["Active Codes", "/codes/active/", "Check whether a code is confirmed active"],
-      ["How to Redeem", "/codes/how-to-redeem/", "Prepare redeem-flow checks"],
+      ["Active Codes", "/codes/", "Check whether a code is confirmed active"],
+      ["How to Redeem", "/codes/", "Prepare redeem-flow checks"],
       ["Known Issues", "/troubleshooting/aniimo-known-issues/", "Track launch error reports"],
     ],
   };
@@ -2177,7 +2155,7 @@ export function DownloadTopicPage({ topic }) {
                 Official source <ChevronRight size={16} />
               </a>
             </div>
-            <StatusBadge status={item.status} />
+            <StatusBadge status={platformStatusByName[item.name]?.status || item.status} />
           </article>
         ))}
       </div>
@@ -2386,10 +2364,18 @@ export function PlatformPage({ type }) {
     <section className="section split-section download-band">
       <a className="text-link" href="/download/">Back to all download options <ChevronRight size={16} /></a>
       <div>
-        <SectionTitle icon={<Download />} kicker="Platforms" title={platformConfig.title} />
+        <SectionTitle as="h1" icon={<Download />} kicker="Platforms" title={platformConfig.title} />
         {platformConfig.image && <img className="page-banner" src={platformConfig.image} alt={`${platformConfig.names.join(" and ")} Aniimo store listing`} width="1600" height="900" loading="lazy" decoding="async" />}
         <p className="section-copy">{platformConfig.intro}</p>
         <SeoGuideBlock compact items={platformConfig.notes} />
+        <section><h2>Keep your existing character when installing</h2>
+          {['ps5', 'xbox'].includes(type) ? <><p>The official September 14 FAQ permits linking an existing Aniimo Pass only in the console's first-login popup. Skipping creates a new Pass; the FAQ says that new Pass cannot subsequently be linked to your existing one. Check the account before confirming.</p><p>{type === 'ps5' ? 'PSN region automatically determines server assignment. Confirm that this server matches the one containing your existing character. The dated FAQ supports PS5 and PS5 Pro, not PS4.' : 'Confirm the Xbox account, intended Aniimo Pass and server before accepting the first-login prompt. A store purchase and a game-account link are separate actions.'}</p></> : type === 'steam' ? <p>For a Steam beta account, the FAQ describes linking Aniimo Pass at the initial prompt, or later through the in-game Email Link option if skipped. This later-link exception should not be applied to consoles.</p> : <p>Confirm the Aniimo account and server containing your existing character before starting a new save. A different server has independent progress; reinstalling the client does not merge servers.</p>}
+          <p>The documented cross-platform rule is shared progress with the same account on the same server. Different servers remain independent. If your character appears missing, record the account, server and platform before creating another character or making a purchase.</p>
+        </section>
+        <section><h2>When the install or update does not work</h2>
+          {['steam', 'epic-games'].includes(type) ? <p>Use the official client or store repair tools. The PC FAQ describes launcher Quick Repair and resource verification; a verification counter at 94% is not by itself proof of a freeze. Check available storage and disk activity, preserve the error and avoid deleting account data or disabling security protections.</p> : ['ios', 'android', 'mobile'].includes(type) ? <p>Check the listing using the store account and device you will play on. Record country, operating-system version, available storage and the exact install error. A missing listing or incompatibility message needs different handling from an in-game login error. Use the official stores rather than APKs, profiles or modified clients.</p> : <p>Check the official console store with the purchasing account, update the game and record the error. For a historical pre-order pack, the FAQ requires logging in on the purchasing console first to claim mail on the first character; cross-platform linking alone does not claim it.</p>}
+          <p><a href={officialLinks.pcConsoleSupport}>Official PC/console FAQ</a>: published September 14, 2026; source reviewed November 30. These are dated rules, not a live outage test. If the current client differs, send the exact symptom, platform, server and time to <a href="mailto:support_en@aniimo.com">support_en@aniimo.com</a>.</p>
+        </section>
       </div>
       <div className="platform-list">
         {pagePlatforms.map((item) => (
@@ -2402,7 +2388,7 @@ export function PlatformPage({ type }) {
                 Official source <ChevronRight size={16} />
               </a>
             </div>
-            <StatusBadge status={item.status} />
+            <StatusBadge status={platformStatusByName[item.name]?.status || item.status} />
           </article>
         ))}
       </div>
@@ -2432,7 +2418,7 @@ export function PreRegistrationRewardsPage() {
 export function AboutPage() {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<CheckCircle2 />} kicker="Trust" title="About Aniimo.games" />
+      <SectionTitle as="h1" icon={<CheckCircle2 />} kicker="Trust" title="About Aniimo.games" />
       <p className="section-copy">
         Aniimo.games is an independent guide site built to organize public Aniimo
         information for players. It is not the official Aniimo website. The site focuses
@@ -2463,16 +2449,16 @@ export function AboutPage() {
 export function EditorialPolicyPage() {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<BookOpen />} kicker="Trust" title="Editorial Policy" />
+      <SectionTitle as="h1" icon={<BookOpen />} kicker="Trust" title="Editorial Policy" />
       <p className="section-copy">
         Aniimo.games prioritizes official public sources, clear verification labels and
-        conservative wording. Preview information is useful, but it should not be written
-        as final route, spawn or balance data until launch verification is available.
+        conservative wording. Published skill descriptions, campaign rules and tested gameplay answer different questions.
+        We distinguish a source review from a live-client test and preserve that distinction in each guide.
       </p>
       <SeoGuideBlock items={[
         { title: "Source hierarchy", body: "Official Aniimo pages, official Wiki entries, platform storefronts and in-game verification are preferred. Reposted summaries and community screenshots are treated as leads, not final sources." },
-        { title: "Update workflow", body: "New official entries are checked with scripts, added to the database, linked into sitemap routes and reviewed for missing images, duplicate meta tags and broken internal links." },
-        { title: "Correction standard", body: "When a correction is needed, the page should preserve source status, update the changelog and avoid overstating unverified mechanics." },
+        { title: "Update workflow", body: "We match official names and form pages, record what the source supports, and compare related entries before writing a guide. Automated checks catch routing and data errors; they do not establish a catch location, build ranking or live reward eligibility." },
+        { title: "Correction standard", body: "Send the affected URL, disputed claim and original source to our contact address. We review the evidence, correct the affected passage and record a page revision when its meaning changes. A source observation date is kept separate from a content revision date." },
       ]} />
       <LinkGroup title="Policy In Action" items={[
         ["Reddit Discussions", "/topics/aniimo-reddit/", "Treat community posts as research leads, not confirmed facts."],
@@ -2487,7 +2473,7 @@ export function EditorialPolicyPage() {
 export function ContactPage() {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<CheckCircle2 />} kicker="Trust" title="Contact Aniimo.games" />
+      <SectionTitle as="h1" icon={<CheckCircle2 />} kicker="Trust" title="Contact Aniimo.games" />
       <p className="section-copy">
         For corrections, missing official entries, broken links, image issues or source
         updates, email <a href="mailto:gachiawiki@gmail.com">gachiawiki@gmail.com</a>.
@@ -2518,7 +2504,7 @@ export function ContactPage() {
 export function PrivacyPolicyPage() {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<CheckCircle2 />} kicker="Trust" title="Privacy Policy" />
+      <SectionTitle as="h1" icon={<CheckCircle2 />} kicker="Trust" title="Privacy Policy" />
       <p className="section-copy">
         This policy explains how Aniimo.games handles limited visitor information and
         third-party services. Aniimo.games is an independent guide site and is not
@@ -2526,17 +2512,18 @@ export function PrivacyPolicyPage() {
       </p>
       <InfoPanel title="Policy Details" rows={[
         ["Site", "Aniimo.games"],
-        ["Effective date", "2026-09-24"],
+        ["Effective date", "2026-11-30"],
         ["Contact", "gachiawiki@gmail.com or the Contact page for a privacy concern or request."],
       ]} />
       <SeoGuideBlock items={[
-        { title: "Information collected", body: "Aniimo.games does not require an account or collect names, email addresses or payment information through the site. Our hosting provider may process technical information such as IP address, browser type, device information, referring URL and request logs to deliver and secure the site." },
+        { title: "Information collected", body: "Aniimo.games does not require an account or collect names, email addresses or payment information through the site. Our Cloudflare hosting and technical analytics services may process technical information such as IP address, browser type, device information, referring URL and request logs to deliver and secure the site." },
         { title: "Cookies and Google advertising", body: "Aniimo.games uses Google AdSense services. Google and its advertising partners may use cookies, web beacons, IP addresses or similar technologies to show, measure and protect advertising based on visits to this and other sites, subject to applicable law and consent requirements. Google may use advertising cookies to serve personalized ads where permitted." },
-        { title: "Your choices", body: "Use the Privacy choices link in the site footer to review or change the site's advertising consent setting. You can also control or delete cookies in your browser settings, manage Google ad personalization at Google Ads Settings (https://www.google.com/settings/ads), or review broader advertising choices at aboutads.info (https://aboutads.info/choices/). Where required, advertising technologies are held until you make a choice." },
+        { title: "Your choices", body: "When Google's consent-message service is available, the footer Privacy choices link opens its settings. If the service is unavailable, the link opens the advertising choices section of this policy instead; that fallback does not change or revoke consent. You can control or delete cookies in browser settings, manage Google ad personalization at https://www.google.com/settings/ads, and review https://aboutads.info/choices/. The policy link itself is not a consent dialog." },
         { title: "External links", body: "Guide pages link to official Aniimo websites, storefronts and other external services. Their privacy practices are governed by their own policies, not this policy." },
         { title: "Data retention and sharing", body: "Aniimo.games does not sell personal information. Technical data retained by hosting, security, analytics or advertising providers is subject to those providers' retention practices and legal obligations." },
         { title: "Updates and contact", body: "This policy may change when site services or legal requirements change. The effective date above will be updated with material revisions. For privacy questions, email gachiawiki@gmail.com or use the site's Contact page and include the relevant page URL." },
       ]} />
+      <section id="advertising-choices"><h2>Advertising choices when the dialog is unavailable</h2><p>If this link brought you here without a dialog, no consent preference has been changed. Use your browser cookie controls or the Google advertising settings below. For a privacy request, email gachiawiki@gmail.com. Consent options can depend on location and the services available in your browser.</p></section>
       <LinkGroup title="Related Policies" items={[
         ["Contact", "/contact/", "Reach the site maintainer about privacy questions or correction requests."],
         ["Editorial Policy", "/editorial-policy/", "Review the source and correction standards used by Aniimo.games."],
@@ -2551,7 +2538,7 @@ export function PrivacyPolicyPage() {
 export function TermsPage() {
   return (
     <section className="section sources-band">
-      <SectionTitle icon={<BookOpen />} kicker="Trust" title="Terms of Use" />
+      <SectionTitle as="h1" icon={<BookOpen />} kicker="Trust" title="Terms of Use" />
       <p className="section-copy">Aniimo.games is an independent, informational guide site. By using it, you agree to use the site lawfully and to verify time-sensitive game information before acting on it.</p>
       <SeoGuideBlock items={[
         { title: "Independent site", body: "Aniimo.games is not affiliated with or endorsed by Aniimo, Pawprint Studio, Google or any platform owner. Names, logos and trademarks belong to their respective owners." },

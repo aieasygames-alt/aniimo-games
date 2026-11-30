@@ -1,3 +1,5 @@
+import { applyPublicationReview } from "./publication-review.js";
+import { applyLocalizedPublicationReview } from "./localized-publication-review.js";
 import { applyEntryReview } from "./entry-guides.js";
 import { reviewedChoiceTopics, decisionGuideTopics } from "./choice-guides.js";
 import { explorationGuideTopics, applyExplorationGuideReview } from "./exploration-guides.js";
@@ -1947,3 +1949,7 @@ for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopic
 
 // Dated player-facing entries replace remaining prelaunch templates.
 for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, searchSuggestionTopics, troubleshootingTopics, mechanicDeepDiveTopics, mediaDetailTopics, officialPitchTopics, localizedTopics]) topics.forEach(applyEntryReview);
+
+// Publication quality pass: supersedes old launch/search planning copy.
+for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applyPublicationReview);
+localizedTopics.forEach(applyLocalizedPublicationReview);

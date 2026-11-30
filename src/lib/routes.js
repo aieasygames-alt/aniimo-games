@@ -1,3 +1,4 @@
+import { consolidatedRoutes, canonicalContentPath } from "./consolidated-routes.js";
 import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
 import { collectionGuide } from "../../data/content/collection-guides.js";
 import { choiceHub } from "../../data/content/choice-guides.js";
@@ -23,7 +24,7 @@ export const staticRoutes = [
   { path: "/aniimo/", label: "Database", title: "125 Tracked Aniimo: Names, Habitats & Forms", description: "Search 125 tracked site entries with form-specific Wiki sources, habitats, elements, roles and clearly marked unresolved identities. The 120 matched names cover the index observed November 30, 2026; individual variants are not fully audited." },
   { path: "/map/", label: "Map", title: "Aniimo Map & Locations: 6 Region Route Guides", description: "Open route-planning maps for six Aniimo regions, find creature location guides and check source-labeled weather, time and spawn notes." },
   { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
-  { path: "/codes/", label: "Codes", title: "Aniimo Codes: Active Redeem Codes & Rewards", description: "Check active Aniimo redeem codes, launch rewards, pre-registration bonuses and code verification status. Avoid expired or fake codes." },
+  { path: "/codes/", label: "Codes", title: "Aniimo Codes: Verification & Redemption Help", description: "Check the verified-code publication status, campaign restrictions and redemption errors. Keep rewards separate from unsupported code claims." },
   { path: "/rewards/", label: "Rewards", title: "Aniimo Rewards & Claim Status", description: "Check confirmed Aniimo campaign rewards, milestone items, Susuta egg rewards and current claim-status guidance." },
   { path: "/download/", label: "Download", title: "Aniimo Download: Official PC, Console & Mobile Stores", description: "Find official Aniimo game download links for Steam, Epic, PS5, Xbox, iOS and Android, plus release dates and safe install guidance. Avoid APK mirrors." },
   { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Track Aniimo global release dates for PC, console and mobile with official timeline notes and launch status." },
@@ -114,7 +115,7 @@ export function normalizePath(path) {
 // Keep route lookup separate from the query that carries a saved tool selection.
 export function navigationTarget(href) {
   const url = new URL(href, siteUrl);
-  const path = normalizePath(url.pathname);
+  const path = canonicalContentPath(normalizePath(url.pathname));
   return { path, href: `${path}${url.search}${url.hash}` };
 }
 
@@ -151,12 +152,12 @@ export function beginnerTopicPath(topic) {
 }
 
 export function downloadTopicPath(topic) {
-  return normalizePath(`/download/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/download/${topic.slug}`));
 }
 
 export function codeRewardTopicPath(topic) {
   const rewardSlugs = ["junior-wayfarer", "susuta-egg", "milestones"];
-  return normalizePath(`/${rewardSlugs.includes(topic.slug) ? "rewards" : "codes"}/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/${rewardSlugs.includes(topic.slug) ? "rewards" : "codes"}/${topic.slug}`));
 }
 
 export function newsTopicPath(topic) {
@@ -200,7 +201,7 @@ export function mediaDetailTopicPath(topic) {
 }
 
 export function conversionTopicPath(topic) {
-  return normalizePath(`/launch/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/launch/${topic.slug}`));
 }
 
 export function refreshPlanningTopicPath(topic) {
@@ -229,6 +230,10 @@ export function findRegionBySlug(slug) {
 
 export function resolveRoute(path) {
   const normalized = normalizePath(path);
+  if (consolidatedRoutes[normalized]) {
+    const target = resolveRoute(consolidatedRoutes[normalized]);
+    return { type: "consolidated-redirect", path: normalized, redirectTo: target.path, title: target.title, description: target.description };
+  }
   // The launch tracker is a real player-facing status hub. Keep it noindex
   // while preserving a 200 response so old crawled links do not become 404s.
   if (isMaintenanceNoindexRoute(normalized) && normalized !== "/launch-tracker/") {
@@ -350,10 +355,10 @@ export function resolveRoute(path) {
   const beginnerTopic = beginnerTopics.find((item) => beginnerTopicPath(item) === normalized);
   if (beginnerTopic) return { type: "beginner-topic", path: beginnerTopicPath(beginnerTopic), title: beginnerTopic.title, description: beginnerTopic.description, beginnerTopic };
 
-  const downloadTopic = downloadTopics.find((item) => downloadTopicPath(item) === normalized);
+  const downloadTopic = downloadTopics.find((item) => normalizePath(`/download/${item.slug}`) === normalized);
   if (downloadTopic) return { type: "download-topic", path: downloadTopicPath(downloadTopic), title: downloadTopic.title, description: downloadTopic.description, downloadTopic };
 
-  const codeRewardTopic = codeRewardTopics.find((item) => codeRewardTopicPath(item) === normalized);
+  const codeRewardTopic = undefined; // All former code/reward subtopics are consolidated above.
   if (codeRewardTopic) return { type: "code-reward-topic", path: codeRewardTopicPath(codeRewardTopic), title: codeRewardTopic.title, description: codeRewardTopic.description, codeRewardTopic };
 
   const newsTopic = newsTopics.find((item) => newsTopicPath(item) === normalized);
@@ -401,7 +406,7 @@ export function resolveRoute(path) {
   const mediaDetailTopic = mediaDetailTopics.find((item) => mediaDetailTopicPath(item) === normalized);
   if (mediaDetailTopic) return { type: "media-detail-topic", path: mediaDetailTopicPath(mediaDetailTopic), title: mediaDetailTopic.title, description: mediaDetailTopic.description, mediaDetailTopic };
 
-  const conversionTopic = conversionTopics.find((item) => conversionTopicPath(item) === normalized);
+  const conversionTopic = conversionTopics.find((item) => normalizePath(`/launch/${item.slug}`) === normalized);
   if (conversionTopic) return { type: "conversion-topic", path: conversionTopicPath(conversionTopic), title: conversionTopic.title, description: conversionTopic.description, conversionTopic };
 
   const refreshPlanningTopic = refreshPlanningTopics.find((item) => refreshPlanningTopicPath(item) === normalized);
@@ -431,7 +436,7 @@ export function sitemapRoutes() {
 export function fullSitemapRoutes() {
   const indexableAniimo = aniimo.filter(isIndexableAniimo);
   return uniqueRoutes([
-    ...staticRoutes.filter((item) => !noindexRoutes.includes(item.path)).map((item) => item.path),
+    ...staticRoutes.filter((item) => !noindexRoutes.includes(item.path) && !consolidatedRoutes[item.path]).map((item) => item.path),
     ...[...new Set(indexableAniimo.flatMap((item) => item.elements))].map(elementPath),
     ...[...new Set(indexableAniimo.map((item) => item.role))].map(rolePath),
     ...[...new Set(indexableAniimo.map((item) => item.stage))].map(stagePath),
@@ -454,7 +459,7 @@ export function fullSitemapRoutes() {
     ...indexableAniimo.map(aniimoPath),
     ...indexableAniimo.filter((item) => ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"].includes(item.id)).map((item) => localizedAniimoPath(item)),
     ...regions.map(regionPath),
-  ]);
+  ]).filter(path => !consolidatedRoutes[path]);
 }
 
 export function primarySitemapRoutes() {
@@ -521,6 +526,7 @@ export function primarySitemapRoutes() {
 export function prerenderRoutes() {
   return uniqueRoutes([
     ...fullSitemapRoutes(),
+    ...Object.keys(consolidatedRoutes),
     // Preserve unresolved legacy entries as explanatory noindex pages.
     ...aniimo.filter((item) => !isIndexableAniimo(item)).map(aniimoPath),
     // Keep this noindex support hub crawlable as a real 200 page.
@@ -549,7 +555,7 @@ export function pageFaqsForRoute(routeInfo) {
   if (routeInfo.path === "/aniimo/") return faqs.database;
   if (routeInfo.path === "/codes/") return faqs.codes;
   if (routeInfo.path === "/download/") return faqs.download;
-  return faqs.home;
+  return routeInfo.path === "/" ? faqs.home : [];
 }
 
 export function structuredDataForRoute(routeInfo, pageFaqs) {
