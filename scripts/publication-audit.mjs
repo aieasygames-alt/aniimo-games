@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { renderCorePage } from '../.prerender/render.mjs';
 import { resolveRoute, fullSitemapRoutes } from '../src/lib/routes.js';
 import { consolidatedRoutes } from '../src/lib/consolidated-routes.js';
+import { localizedTopics } from '../data/content.js';
+import { localizedTopicPath } from '../src/lib/routes.js';
 const core = ['/evolution/','/codes/','/rewards/','/download/','/release-date/','/beginner-guide/','/updates/','/events/','/weekly-plan/','/launch-day/','/sources/','/site-index/','/compare/','/mechanics/','/launch/','/glossary/','/media/','/troubleshooting/','/source-archive/','/collection-tracker/','/about/','/editorial-policy/','/contact/','/privacy-policy/','/terms/', ...['steam','mobile','ps5','xbox','epic-games','ios','android'].map(x=>`/platforms/${x}/`)];
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g,' ').trim();
 for (const path of core) {
@@ -25,4 +27,13 @@ for (const [old, target] of Object.entries(consolidatedRoutes)) {
 }
 assert.match(readFileSync('dist/privacy-policy/index.html','utf8'), /fallback does not change or revoke consent/);
 assert.match(readFileSync('dist/contact/index.html','utf8'), /mailto:gachiawiki@gmail.com/);
+const localized = localizedTopics.filter(topic => topic.relatedGuides?.length);
+for (const topic of localized) {
+ const path = localizedTopicPath(topic);
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ assert.ok(text(html).includes(text(renderCorePage(resolveRoute(path)))), `Localized initial body: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Localized heading count: ${path}`);
+ for (const [question] of topic.faq) assert.ok(text(html).includes(question), `Localized FAQ: ${path}`);
+}
+console.log(`Localized publication audit passed: ${localized.length} complete player guides and matching FAQs.`);
 console.log(`Publication audit passed: ${core.length} shared React bodies, single headings, canonical inlinks and privacy fallback.`);

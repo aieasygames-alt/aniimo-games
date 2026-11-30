@@ -4,6 +4,7 @@
 export const pageRevisions = {
   "/sources/": "2026-11-30",
   "/media/": "2026-11-30",
+  "/media/aniimo-logo/": "2026-11-30",
   "/media/aniimo-screenshots/": "2026-11-30",
   "/codes/": "2026-11-30",
   "/rewards/": "2026-11-30",

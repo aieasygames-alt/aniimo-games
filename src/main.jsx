@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { aniimo, officialLinks, siteLastUpdated } from "../data/content.js";
 import { localeForPath, messagesForPath } from "../data/locales/index.js";
+import { siteChromeForLocale } from "../data/locales/site-chrome.js";
 import {
   findAniimoBySlug,
   isIndexableAniimo,
@@ -117,6 +118,7 @@ function App() {
   const routeInfo = resolveRoute(path);
   const portugueseHref = path.startsWith("/pt-br/") ? "/" : (path.startsWith("/aniimo/") && routeInfo.detail ? `/pt-br/aniimo/${routeInfo.detail.id}/` : "/pt-br/aniimo-download/");
   const ui = messagesForPath(path);
+  const chrome = siteChromeForLocale(localeForPath(path));
   const aniimoMatch = path.match(/^\/aniimo\/([^/]+)\//);
   const regionMatch = path.match(/^\/regions\/([^/]+)\//);
   const detail = aniimoMatch ? findAniimoBySlug(aniimoMatch[1]) : null;
@@ -156,14 +158,14 @@ function App() {
 
   return (
     <>
-      <header className="topbar" lang={ui.code}>
+      <header className="topbar" lang={chrome.code}>
         <a className="brand" href="/" onClick={(event) => navigate(event, "/")}>
-          <img src="/images/brand/aniimo-logo.webp" alt="Aniimo Wiki" width="180" height="78" />
+          <span className="brand-wordmark"><strong>Aniimo.games</strong><small>{chrome.brand}</small></span>
         </a>
         <nav>
           {navRoutes.map(({ label, path: navPath }) => (
             <a key={label} href={navPath} aria-current={path === navPath ? "page" : undefined} onClick={(event) => navigate(event, navPath)}>
-              {localeForPath(path) === "pt-BR" ? ({ Database: ui.nav.database, Map: ui.nav.map, Guides: ui.nav.guides, Launch: ui.nav.launch, Codes: ui.nav.codes }[label] || label) : label}
+              {chrome.nav[label] || label}
             </a>
           ))}
         </nav>
@@ -173,21 +175,23 @@ function App() {
       <main>
         <RouteContent routeInfo={routeInfo} path={path} detail={detail} regionDetail={regionDetail} sharedProps={sharedProps} navigate={navigate} />
       </main>
-      <footer className="site-footer" lang="en">
+      <footer className="site-footer" lang={chrome.code}>
         <div>
           <strong>Aniimo.games</strong>
-          <p>Independent Aniimo wiki and launch guide using official public sources and clearly labeled verification notes.</p>
+          <p>{chrome.description}</p>
+          {chrome.destinationNote && <p>{chrome.destinationNote}</p>}
+          <p lang="en">©Pawprint Interactive Entertainment Pte. Ltd., fan-made, not official. <a href="https://www.aniimo.com/aniimo-derivative-works-guidelines">Content guidelines</a></p>
         </div>
-        <nav aria-label="Site information">
-          <a href="/about/" onClick={(event) => navigate(event, "/about/")}>About</a>
-          <a href="/editorial-policy/" onClick={(event) => navigate(event, "/editorial-policy/")}>Editorial Policy</a>
-          <a href="/sources/" onClick={(event) => navigate(event, "/sources/")}>Sources</a>
-          <a href="/contact/" onClick={(event) => navigate(event, "/contact/")}>Contact</a>
-          <a href="/privacy-policy/" onClick={(event) => navigate(event, "/privacy-policy/")}>Privacy</a>
-          <a href="/terms/" onClick={(event) => navigate(event, "/terms/")}>Terms</a>
-          <a href="/privacy-policy/#advertising-choices" onClick={showPrivacyChoices}>Privacy choices</a>
+        <nav aria-label={chrome.information}>
+          <a href="/about/" onClick={(event) => navigate(event, "/about/")}>{chrome.footer[0]}</a>
+          <a href="/editorial-policy/" onClick={(event) => navigate(event, "/editorial-policy/")}>{chrome.footer[1]}</a>
+          <a href="/sources/" onClick={(event) => navigate(event, "/sources/")}>{chrome.footer[2]}</a>
+          <a href="/contact/" onClick={(event) => navigate(event, "/contact/")}>{chrome.footer[3]}</a>
+          <a href="/privacy-policy/" onClick={(event) => navigate(event, "/privacy-policy/")}>{chrome.footer[4]}</a>
+          <a href="/terms/" onClick={(event) => navigate(event, "/terms/")}>{chrome.footer[5]}</a>
+          <a href="/privacy-policy/#advertising-choices" onClick={showPrivacyChoices}>{chrome.footer[6]}</a>
         </nav>
-        <p className="site-footer-meta">Last updated {siteLastUpdated}</p>
+        <p className="site-footer-meta">{chrome.updated} {siteLastUpdated}</p>
       </footer>
     </>
   );

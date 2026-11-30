@@ -1735,6 +1735,7 @@ function LocalizedArticle({ topic }) {
     <p className="section-copy">{topic.intro}</p>
     {topic.points?.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
     {topic.faq?.length > 0 && <section><h2>{labels[1]}</h2>{topic.faq.map(([q,a]) => <section key={q}><h3>{q}</h3><p>{a}</p></section>)}</section>}
+    {topic.relatedGuides?.length > 0 && <section><h2>{topic.locale === 'pt' ? 'Próximos passos' : 'Próximos pasos'}</h2><ul>{topic.relatedGuides.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></section>}
     <section><h2>{labels[0]}</h2><p>{labels[2]}: {topic.checked || sourceLastChecked}. {labels[3]}</p>
       <ul>{(topic.links?.length ? topic.links : [[topic.sourceType || labels[0], topic.source, '']]).map(([title, href, text]) => <li key={href + title}><a href={href}>{title}</a>{text ? ` — ${text}` : ''}</li>)}</ul>
     </section>

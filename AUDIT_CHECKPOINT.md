@@ -45,3 +45,13 @@ Git 状态：分支 codex/content-quality-foundation，首批提交 c8f5d8e；�
 验证：50/50测试、14项check:release、check:low-value、git diff --check通过；357预渲染路由、141主sitemap URL、324可发现路由、120已核实图鉴；441来源内链。Node24.18.0，指定Node22未实跑。移动端390px抽样无横向溢出；旧地址兼容跳转保留query/hash；隐私入口fallback、SPA前后退核验。没有游戏实测。官方支持证据：2026-09-14 FAQ https://aniimo.com/newslist/detail/100089，观察2026-11-30；研究记录保存在原存档research/adsense-remediation-2026-11-30。
 
 剩余：AdSense后台认证CMP及地区实际同意行为需验证；存档图片逐图来源／许可仍未闭环。测试通过不等于广告审核通过，不能以更新3天或固定等待天数推断可批准。发布状态以本地研究报告后续线上验收记录为准。
+
+## 2026-11-30 葡语／西语内容及品牌整改
+
+基于真实上游2e87493，重写10篇葡语和4篇西语页面：每篇5个问题处理部分、匹配FAQ、明确语言的后续链接及原始来源。保留正常收录，不按字数noindex。葡西语导航与页脚翻译并标明英文目的页；页头移除官方Logo品牌图，改独立指南文字标识，Organization schema不再用官方Logo；页脚添加官方版权署名。Logo指南同步解释域名和商业变现条款。
+
+53测试、14项check:release、check:low-value通过；补充check:publication确认14篇初始HTML真实正文和FAQ，32核心正文校验仍通过。357预渲染路由、324可发现路由；本地14页逐一浏览，均单H1；390px移动端下载／控制器／西语代码页无整页横向溢出，同语种链接及后退通过。Node24.18.0，Node22未实跑。
+
+重要复审核查：官方 https://www.aniimo.com/aniimo-derivative-works-guidelines 于2026-11-30重新读取，网页未显示独立发布日期。第2条含Aniimo域名／官方Logo作品牌要求书面许可，第5条其他变现另需许可；第4条版权署名，第9条保留法定例外。不能把移除Logo或署名解释为已有域名／网站广告授权，未作法律裁定。已询问用户是否持有覆盖这些用途的书面许可，待答。
+
+AdSense已登录Chrome只读后台核查被自动审批拒绝：缺少对Google AdSense账户的明确访问授权；已解释并单独询问只读许可。没有绕过拒绝，没有修改后台或提交复审。此项不得标记已通过。123个生产图片文件及上下文来源已整理本地溯源队列；上下文Wiki链接并非图片原始URL或许可证明。证据在原存档research/iberian-remediation-2026-11-30/。发布提交及生产验收见该报告后续记录。

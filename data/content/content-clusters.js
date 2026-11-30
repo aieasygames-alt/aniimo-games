@@ -1,4 +1,5 @@
 import { applyPublicationReview } from "./publication-review.js";
+import { applyIberianPlayerReview } from "./iberian-player-review.js";
 import { applyLocalizedPublicationReview } from "./localized-publication-review.js";
 import { applyEntryReview } from "./entry-guides.js";
 import { reviewedChoiceTopics, decisionGuideTopics } from "./choice-guides.js";
@@ -1953,3 +1954,4 @@ for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, sear
 // Publication quality pass: supersedes old launch/search planning copy.
 for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applyPublicationReview);
 localizedTopics.forEach(applyLocalizedPublicationReview);
+localizedTopics.forEach(applyIberianPlayerReview);

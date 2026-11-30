@@ -1589,11 +1589,11 @@ Object.assign(entryReviews, {
       ],
       [
         "PNG, WebP and vector files",
-        "The existing Aniimo.games navigation image is a WebP file, not a PNG or vector master. Its original asset download URL and license have not been recovered. Renaming a file extension or converting an image would not establish official provenance, trademark rights or a new reuse permission."
+        "A WebP copy remains in the local archive, with no recovered original asset download URL or license. It is no longer used as this site's navigation branding. Renaming an extension or converting an image would not establish official provenance, trademark rights or reuse permission; this guide does not offer a PNG or vector master."
       ],
       [
         "What the published logo rule says",
-        "Section 2 of the official Derivative Works Guidelines permits referring to the game by name in guide titles and descriptions, but prohibits implying official endorsement. It also says using the logos or trademarks as your own branding, or combining them with other brands, needs written permission. Read the full current rules for your intended use."
+        "Section 2 of the official Derivative Works Guidelines permits referring to the game by name in guide titles and descriptions, but prohibits implying official endorsement. It requires written permission for official logos or trademarks used as your own branding and for Aniimo in a domain name. This guide cannot establish that a particular domain or brand has that permission."
       ],
       [
         "Screenshots and downloadable assets differ",
@@ -1601,7 +1601,7 @@ Object.assign(entryReviews, {
       ],
       [
         "For a brand or commercial project",
-        "Check the published guidelines before production. Their permission section identifies support@aniimo.com for requests requiring separate written permission. This guide cannot grant permission or confirm that your project qualifies. Aniimo.games is an independent fan guide and does not represent Pawprint."
+        "Section 5 permits platform-partner video advertising revenue and customary livestream tips; it requires separate written permission for other monetization. A website advertising plan is not covered merely because video ads are mentioned. The guidelines identify support@aniimo.com for written-permission requests. This guide cannot grant permission or confirm that a project qualifies."
       ]
     ],
     "faq": [
@@ -1610,8 +1610,8 @@ Object.assign(entryReviews, {
         "No verified public PNG or vector press kit is provided here. Use the official website for the brand reference and consult the current published guidelines for reuse."
       ],
       [
-        "Is the Aniimo.games logo image an official press-kit file?",
-        "No such provenance has been established. The existing navigation copy is WebP; an image format does not establish a license or official press-kit status."
+        "Is the archived logo copy an official press-kit file?",
+        "No such provenance has been established. It is not used as the current navigation brand or offered here as a download. An image format does not establish a license or official press-kit status."
       ],
       [
         "Can I use the Aniimo logo as my own brand?",

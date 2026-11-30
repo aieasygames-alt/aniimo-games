@@ -567,7 +567,6 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       name: "Aniimo.games",
       url: siteUrl,
       description: "Independent Aniimo wiki and guide site using official public sources and clearly labeled launch verification notes.",
-      logo: canonicalAssetUrl("/images/brand/aniimo-logo.webp"),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "editorial support",
