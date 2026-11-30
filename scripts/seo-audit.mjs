@@ -1,3 +1,4 @@
+import { contentModifiedForRoute, validRevisionDate } from "../data/content/page-revisions.js";
 import { existsSync, readFileSync } from "node:fs";
 import { aniimo, regions, siteLastUpdated, sourceArchiveItems } from "../data/content.js";
 import { canonicalUrl, fullSitemapRoutes, pageFaqsForRoute, resolveRoute, sitemapRoutes, siteUrl, structuredDataForRoute } from "../src/lib/routes.js";
@@ -9,8 +10,6 @@ const seoRuntime = readFileSync("src/seo/runtime.js", "utf8");
 
 const routes = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 const supplementalRoutes = [...supplementalSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-const sitemapLastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((match) => match[1]);
-const supplementalLastmods = [...supplementalSitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((match) => match[1]);
 const discoverableRoutes = [...routes, ...supplementalRoutes];
 const issues = [];
 const currentDate = new Date().toISOString().slice(0, 10);
@@ -43,9 +42,14 @@ for (const route of discoverableRoutes) {
   }
 }
 
-for (const lastmod of [...sitemapLastmods, ...supplementalLastmods]) {
-  if (lastmod !== siteLastUpdated) {
-    issues.push(`Sitemap lastmod ${lastmod} does not match siteLastUpdated ${siteLastUpdated}.`);
+for (const xml of [sitemap, supplementalSitemap]) {
+  for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const url = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+    const actual = entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
+    const expected = contentModifiedForRoute(resolveRoute(new URL(url).pathname));
+    if (actual !== expected || (actual && (!validRevisionDate(actual) || actual > currentDate))) {
+      issues.push(`Sitemap revision mismatch for ${url}: ${actual}, expected ${expected}`);
+    }
   }
 }
 
@@ -111,10 +115,14 @@ for (const route of expectedDiscoverableRoutes) {
   if ((route === `${siteUrl}/aniimo/` || route === `${siteUrl}/map/`) && !collectionPage) {
     issues.push(`Missing CollectionPage schema for ${route}`);
   }
-  // An unchanged article retains its own review date when another page is updated.
-  if (article && (!/^\d{4}-\d{2}-\d{2}$/.test(article.dateModified || "") || !Number.isFinite(Date.parse(article.dateModified)) || article.dateModified > siteLastUpdated)) {
-    issues.push(`Article schema dateModified must be a valid date no later than siteLastUpdated for ${route}: ${article.dateModified}`);
+  const expectedModified = contentModifiedForRoute(routeInfo);
+  const metaDates = [...html.matchAll(/<meta\s+name="dateModified"\s+content="([^"]+)"/g)].map(m => m[1]);
+  if (JSON.stringify(metaDates) !== JSON.stringify(expectedModified ? [expectedModified] : [])) issues.push(`Modified meta mismatch in ${htmlPath}`);
+  const renderedGraph = JSON.parse(html.match(/<script[^>]*id="route-jsonld"[^>]*>([\s\S]*?)<\/script>/)?.[1] || "[]");
+  for (const entity of renderedGraph) {
+    if (entity.dateModified !== undefined && (entity.dateModified !== expectedModified || !validRevisionDate(entity.dateModified) || entity.dateModified > currentDate)) issues.push(`Rendered schema revision mismatch in ${htmlPath}`);
   }
+  if (article && article.dateModified !== expectedModified) issues.push(`Article revision mismatch for ${route}`);
 
   if (title) titleCounts.set(title, [...(titleCounts.get(title) || []), htmlPath]);
   if (description) descriptionCounts.set(description, [...(descriptionCounts.get(description) || []), htmlPath]);
@@ -150,7 +158,7 @@ const indexChecks = [
   ["server-rendered Aniimo content", /What is Aniimo\?/],
   ["Organization JSON-LD", /"@type":"Organization"/],
   ["WebPage JSON-LD", /"@type":"WebPage"/],
-  ["machine-readable modified date", new RegExp(`"dateModified":"${siteLastUpdated}"`)],
+  ["machine-readable modified date", new RegExp(`"dateModified":"${contentModifiedForRoute(resolveRoute("/"))}"`)],
 ];
 
 for (const [label, pattern] of indexChecks) {

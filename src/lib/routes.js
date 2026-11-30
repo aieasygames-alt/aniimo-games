@@ -1,6 +1,7 @@
+import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
 import { collectionGuide } from "../../data/content/collection-guides.js";
 import { choiceHub } from "../../data/content/choice-guides.js";
-import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, siteLastUpdated, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
+import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
 
 export const siteUrl = "https://aniimo.games";
 
@@ -624,7 +625,7 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       name: routeInfo.title,
       description: routeInfo.description,
       url,
-      dateModified: siteLastUpdated,
+      dateModified: contentModifiedForRoute(routeInfo),
       datePublished: "2026-08-27",
       author: {
         ...editorialEntity,
@@ -685,7 +686,7 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       headline: routeInfo.title,
       description: routeInfo.detail ? routeInfo.detail.description : routeInfo.regionDetail.theme,
       image: canonicalAssetUrl(entity.image),
-      dateModified: siteLastUpdated,
+      dateModified: contentModifiedForRoute(routeInfo),
       datePublished: "2026-08-27",
       author: {
         ...editorialEntity,
@@ -720,7 +721,7 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       headline: routeInfo.title,
       description: routeInfo.description,
       image: canonicalAssetUrl(topic.image || gameInfo.ogImage),
-      dateModified: topic.updated || topic.checked || siteLastUpdated,
+      dateModified: contentModifiedForRoute(routeInfo),
       datePublished: topic.published || topic.date || "2026-08-27",
       author: {
         ...editorialEntity,

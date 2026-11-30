@@ -1,7 +1,8 @@
+import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
 import { localeAlternatesForRoute } from "../../data/locales/alternates.js";
 import { canonicalUrl, isIndexableAniimo, isNoindexRoute, resolveRoute, pageFaqsForRoute, structuredDataForRoute } from "../lib/routes.js";
 import { localeForPath } from "../../data/locales/index.js";
-import { gameInfo, siteLastUpdated } from "../../data/content.js";
+import { gameInfo } from "../../data/content.js";
 
 export function applySeo(path) {
   const routeInfo = resolveRoute(path);
@@ -18,7 +19,14 @@ export function applySeo(path) {
   setMeta("meta[property='og:url']", "content", canonicalUrl(routeInfo.path));
   setMeta("meta[property='og:description']", "content", routeInfo.description);
   setMeta("meta[property='og:image']", "content", gameInfo.ogImage?.startsWith("http") ? gameInfo.ogImage : `https://aniimo.games${gameInfo.ogImage}`);
-  setMeta("meta[name='dateModified']", "content", siteLastUpdated);
+  const modified = contentModifiedForRoute(routeInfo);
+  document.querySelectorAll("meta[name='dateModified']").forEach(node => node.remove());
+  if (modified) {
+    const node = document.createElement("meta");
+    node.name = "dateModified";
+    node.content = modified;
+    document.head.appendChild(node);
+  }
   syncHreflang(routeInfo.path, locale);
   // Refresh the one prerendered graph; do not append duplicate schema scripts.
   const schema = document.getElementById("route-jsonld");

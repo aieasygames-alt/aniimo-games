@@ -1,15 +1,17 @@
 import { writeFileSync } from "node:fs";
-import { siteLastUpdated } from "../data/content.js";
-import { fullSitemapRoutes, sitemapRoutes, siteUrl } from "../src/lib/routes.js";
+import { contentModifiedForRoute } from "../data/content/page-revisions.js";
+import { fullSitemapRoutes, sitemapRoutes, siteUrl, resolveRoute } from "../src/lib/routes.js";
 
-const lastmod = siteLastUpdated;
 const routes = sitemapRoutes();
 const supplementalRoutes = fullSitemapRoutes().filter((route) => !routes.includes(route));
 
 function sitemapXml(routeList) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routeList.map((route) => `  <url><loc>${siteUrl}${route}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}
+${routeList.map((route) => {
+  const modified = contentModifiedForRoute(resolveRoute(route));
+  return `  <url><loc>${siteUrl}${route}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`;
+}).join("\n")}
 </urlset>
 `;
 }

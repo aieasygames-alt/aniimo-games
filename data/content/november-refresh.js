@@ -41,6 +41,7 @@ export const novemberGuideTopics = [
       ["Check the phase target first", "Each phase designates a Prismana Form Aniimo. Read the current event target before searching and use the in-game camera to photograph its different Sparkling types. A normal screenshot is not the capture method specified by the notice. Target names and exact reward quantities are not supplied in the text used for this guide."],
       ["Regular Snapshot progress", "The first five different regular Sparkling types each grant their photo reward. Photograph all five different types for the additional completion reward. A sixth regular type does not add further progress or rewards. Five photos of one type are not equivalent to five different types."],
       ["Special Snapshot progress", "Your first Dazzling Sparkling photo and first Shadow Sparkling photo each have a type reward. Capturing either also unlocks the extra Special Snapshot reward once per phase. These special types do not count toward the five regular types. Keep the two progress tracks separate when checking a missing completion reward."],
+      ["Convert the final deadline before travelling", "Phase 3 ends November 30 at 03:59 in each named server zone. In UTC, those cutoffs are November 29 at 19:59 for APAC, November 30 at 03:59 for Europe, and November 30 at 07:59 for Americas. In China time (UTC+8), they are November 30 at 03:59, 11:59 and 15:59 respectively. A phase can therefore be over on one server while still open on another. Use the event calendar for the status calculated from your selected server; the notice does not announce an extension."],
       ["Published phase schedule", "Phase 1 ended November 16 at 03:59; Phase 2 ran November 16 at 04:00 through November 23 at 03:59; Phase 3 runs November 23 at 04:00 through November 30 at 03:59. These clock times are separately listed for Europe UTC+0, Americas UTC−4 and APAC UTC+8."],
       ["When a photo does not count", "Confirm the phase, designated target, Prismana Form, Sparkling type and whether that type has already been credited. Then compare the regular and special counters. Keep a screenshot of the event target and progress if reporting a repeatable issue; the announcement does not support a guaranteed encounter route or an extension after the deadline."],
     ], [
@@ -195,3 +196,8 @@ export function applyNovemberReview(topic) {
     topic.links.unshift(["Full Season 2 guide", "/guides/aniimo-season-2/"], ["Official reservation rules", reservation]);
   }
 }
+
+// Deadline conversion added after re-reading the regional schedule on November 30.
+const snapshots = novemberGuideTopics.find(topic => topic.slug === "prismana-snapshots");
+snapshots.updated = "2026-11-30";
+snapshots.checked = "2026-11-30";

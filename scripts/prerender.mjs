@@ -1,3 +1,4 @@
+import { contentModifiedForRoute } from "../data/content/page-revisions.js";
 import { localeAlternatesForRoute } from "../data/locales/alternates.js";
 import { collectionGuide, collectionAuditDate } from "../data/content/collection-guides.js";
 import { choiceHub, reviewedChoiceTopics, choiceCandidates, choiceReviewDate, comparisonFields, compareSelectionPath } from "../data/content/choice-guides.js";
@@ -37,6 +38,9 @@ function supportFallback(path) {
 function injectMeta(html, route) {
   const routeInfo = resolveRoute(route);
   const lang = localeForPath(route);
+  const modified = contentModifiedForRoute(routeInfo);
+  html = html.replace(/<meta\s+name="dateModified"[^>]*>\s*/g, "");
+  if (modified) html = html.replace("</head>", `<meta name="dateModified" content="${modified}" /></head>`);
   if (routeInfo.type === "freshness-page-redirect" || routeInfo.type === "localized-legacy") {
     return html
       .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(routeInfo.title)}</title>`)

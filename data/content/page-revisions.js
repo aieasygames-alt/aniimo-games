@@ -1,0 +1,52 @@
+// Content revision dates, not build times or source observation dates.
+// Seeded from the November 27–29 published content audits. Unknown dates
+// stay absent. Update a route override only when its content changes materially.
+export const pageRevisions = {
+  "/": "2026-11-29",
+  "/aniimo/": "2026-11-29",
+  "/map/": "2026-11-28",
+  "/beginner-guide/": "2026-11-28",
+  "/guides/": "2026-11-28",
+  "/updates/": "2026-11-28",
+  "/events/": "2026-11-29",
+  "/weekly-plan/": "2026-11-29",
+  "/best-aniimo/": "2026-11-28",
+  "/compare/aniimo/": "2026-11-28",
+  "/team-builder/": "2026-11-28",
+};
+
+// Published supplement revisions, kept separate from source check timestamps.
+const detailContentRevisions = {
+  "emberpup": "2026-11-29",
+  "chirpi": "2026-11-29",
+  "budclaw": "2026-11-29",
+  "celestis": "2026-11-29",
+  "susuta": "2026-11-29",
+  "bubbeep": "2026-11-28",
+  "coraliz": "2026-11-28",
+  "geoclaw": "2026-11-28",
+  "somniwing": "2026-11-28"
+};
+
+export function validRevisionDate(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+}
+
+export function contentModifiedForRoute(routeInfo) {
+  if (routeInfo.type === "not-found" || routeInfo.redirectTo) return undefined;
+  const override = pageRevisions[routeInfo.path];
+  if (validRevisionDate(override)) return override;
+  // `checked` means a source was read; it must not refresh the page's lastmod.
+  const topic = Object.entries(routeInfo).find(([key, value]) =>
+    (key.endsWith("Topic") || key === "freshnessPage") && value && typeof value === "object")?.[1];
+  if (validRevisionDate(topic?.updated)) return topic.updated;
+  if (routeInfo.detail?.review?.matched) {
+    // The initial 85 records were materially rewritten on November 27.
+    // Player supplements were published November 28, with five dated November 29.
+    return detailContentRevisions[routeInfo.detail.id] || "2026-11-27";
+  }
+  if (routeInfo.regionDetail) return "2026-11-28";
+  if (["element", "role", "stage", "status"].includes(routeInfo.type)) return "2026-11-29";
+  return undefined;
+}
