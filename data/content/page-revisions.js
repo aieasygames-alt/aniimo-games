@@ -29,6 +29,7 @@ export const pageRevisions = {
   "/guides/aniimo-season-2/": "2026-11-30",
   "/compare/aniimo/": "2026-11-30",
   "/team-builder/": "2026-11-30",
+  "/collection-tracker/": "2026-11-30",
   "/aniimo-elements/": "2026-11-30",
   "/map/": "2026-11-28",
   "/beginner-guide/": "2026-11-28",

@@ -1,3 +1,5 @@
+import { useCollectionTracker } from "../hooks/use-collection-tracker.js";
+import { parseCollectionBackup } from "../lib/collection-state.js";
 import { eventServerStates } from "../../data/content/freshness.js";
 import { collectionGuide, collectionAuditDate } from "../../data/content/collection-guides.js";
 import { choiceHub, choiceCandidates, choiceReviewDate, comparisonFields, selectedAniimo, compareSelectionPath } from "../../data/content/choice-guides.js";
@@ -199,8 +201,8 @@ export function HomePage(props) {
 
 export function DatabasePage({ query, setQuery, element, setElement, region, setRegion, role, setRole, stage, setStage, statusFilter, setStatusFilter, sortBy, setSortBy, elements, regionNames, roles, stages, filteredAniimo, navigate, compact }) {
   const statusFilteredAniimo = (statusFilter === "All" ? filteredAniimo : filteredAniimo.filter((item) => item.status === statusFilter)).slice().sort((a, b) => sortBy === "Name" ? a.name.localeCompare(b.name) : (Number(a.no) || Infinity) - (Number(b.no) || Infinity));
-  const [tracked, setTracked] = useState(() => { try { return JSON.parse(localStorage.getItem("aniimo-tracker") || "{}"); } catch { return {}; } });
-  const setTracking = (item, value) => setTracked((current) => { const next = { ...current, [item.id]: value }; localStorage.setItem("aniimo-tracker", JSON.stringify(next)); return next; });
+  const { state: tracked, update: track, storageMessage } = useCollectionTracker();
+  const setTracking = (item, value) => track(item.id, value);
   return (
         <section id="database" className="section">
           <SectionTitle icon={<Search />} kicker="Index" title="Aniimo Database" as={compact ? "h2" : "h1"} />
@@ -209,7 +211,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
             Numbers are local to regions and records. The matched names cover the official index observed November 30, 2026;
             stages, capture conditions and individual variant data remain unverified.
           </p>
-          {!compact && <InfoPanel title="Start with high-signal Aniimo searches" rows={priorityAniimoPages().slice(0, 5).map((item) => [item.name, `${item.habitats?.length ? `${item.habitats.join(", ")} habitat` : "No habitat listed"}, ${item.role} role. Open the detail page for reviewed facts and verification boundaries.`])} />}
+          {!compact && <InfoPanel title="Featured reviewed forms" rows={priorityAniimoPages().slice(0, 5).map((item) => [item.name, `${item.habitats?.length ? `${item.habitats.join(", ")} habitat` : "No habitat listed"}, ${item.role} role. Open the detail page for reviewed facts and verification boundaries.`])} />}
           <div className="answer-strip database-answer-strip" aria-label="Database quick answers">
             <div><strong>{aniimo.length}</strong><span>tracked site entries</span></div>
             <div><strong>Search</strong><span>name, element, role or region</span></div>
@@ -222,7 +224,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
           <div className="filters">
             <label className="search-field">
               <Search size={18} />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, region, element or ability" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search Aniimo database" placeholder="Name, number, role or skill" />
             </label>
             <Select label="Element" value={element} onChange={setElement} options={elements} />
             <Select label="Region" value={region} onChange={setRegion} options={regionNames} />
@@ -233,17 +235,19 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
           </div>
           </details>
           <div className="filter-summary-row"><p className="filter-summary" aria-live="polite">{compact && statusFilteredAniimo.length > 6 ? `Previewing 6 of ${statusFilteredAniimo.length} matching Aniimo (${aniimo.length} total)` : `Showing ${statusFilteredAniimo.length} of ${aniimo.length} Aniimo`}</p><button type="button" className="mini-action" onClick={() => { setQuery(""); setElement("All"); setRegion("All"); setRole("All"); setStage("All"); setStatusFilter("All"); setSortBy("Number"); }}>Clear filters</button></div>
+          {storageMessage && <p role="status">{storageMessage}</p>}
           {!statusFilteredAniimo.length && <InfoPanel title="No matching creatures" rows={[["Try this", "Clear a filter or search by name, region, element, role or stage."], ["Browse instead", "Open the full creature list or use the popular search shortcuts below."]]} />}
           {!compact && <div className="query-shortcuts" aria-label="Popular database searches">
             <span>Popular searches</span>
-            {["Somniwing", "Infergon", "Celestis", "Eko", "all Aniimo", "Aniimo locations"].map((term) => <button key={term} type="button" onClick={() => setQuery(term === "all Aniimo" ? "" : term)}>{term}</button>)}
+            {["Somniwing", "Infergon", "Celestis", "Eko", "all Aniimo"].map((term) => <button key={term} type="button" onClick={() => setQuery(term === "all Aniimo" ? "" : term)}>{term}</button>)}
+            <a href="/topics/aniimo-locations/" onClick={event => navigate(event, "/topics/aniimo-locations/")}>Aniimo locations</a>
           </div>}
           <TaxonomyLinks navigate={navigate} />
           {!compact && <LinkGroup title="Popular Search Paths" items={[["Aniimo Tier List", "/aniimo-tier-list/", "Compare provisional roles and evidence."], ["Aniimo Elements", "/aniimo-elements/", "Browse element-based entries."], ["Aniimo Roles", "/aniimo-roles/", "Find DPS, support and healer roles."], ["Aniimo Discord", "/topics/aniimo-discord/", "Check official community-source guidance."], ["Aniimo AI Use", "/compare/aniimo-ai/", "Review official AI disclosure checks."]]} navigate={navigate} />}
           {!compact && (
-            <InfoPanel title="Character Search Shortcuts" rows={[
-              ["Best matching queries", "Search all Aniimo by name, Wiki number, element, role, region, ability or form family."],
-              ["Useful snippets", "Each detail page exposes location, evolution, forms, abilities, source status and launch-verification notes."],
+            <InfoPanel title="How to use the database" rows={[
+              ["Search fields", "Search by name, local Wiki number, element, role, region, listed form or skill. Combine words to narrow the results."],
+              ["Read the form scope", "Detail pages identify the reviewed form and separate sourced traits and skills from unknown capture and evolution conditions."],
               ["Verification rule", "Exact spawn points stay pending until official or in-game evidence confirms them."],
             ]} />
           )}
@@ -293,7 +297,7 @@ export function DatabasePage({ query, setQuery, element, setElement, region, set
                       View Aniimo guide <ChevronRight size={16} />
                     </a>
                   ) : <p className="small">Legacy identity unresolved: no matching entry found in the current official index.</p>}
-                  <div className="card-actions"><a className="text-link" href={`/team-builder/?ids=${item.id}`} onClick={(event) => navigate(event, `/team-builder/?ids=${item.id}`)}><Plus size={15} /> Add to team</a><button type="button" className="mini-action" onClick={() => setTracking(item, tracked[item.id] === "wanted" ? "none" : "wanted")}><CheckCircle2 size={15} /> {tracked[item.id] === "wanted" ? "Wanted" : "Track"}</button></div>
+                  <div className="card-actions">{isIndexableAniimo(item) && <a className="text-link" href={`/team-builder/?ids=${item.id}`} onClick={(event) => navigate(event, `/team-builder/?ids=${item.id}`)}><Plus size={15} /> Add to team</a>}{["captured", "verified"].includes(tracked[item.id]) ? <a className="text-link" href="/collection-tracker/" onClick={event => navigate(event, "/collection-tracker/")}>{tracked[item.id] === "captured" ? "Captured" : "Verified"} · edit tracker</a> : <button type="button" className="mini-action" aria-pressed={tracked[item.id] === "wanted"} onClick={() => setTracking(item, tracked[item.id] === "wanted" ? "none" : "wanted")}><CheckCircle2 size={15} /> {tracked[item.id] === "wanted" ? "Wanted" : "Track"}</button>}</div>
                 </div>
               </article>
             ))}
@@ -1452,7 +1456,7 @@ export function TeamBuilderPage({ navigate }) {
   const comparisonPath = compareSelectionPath(team);
   const elements = [...new Set(team.flatMap((item) => item.elements))]; const roles = [...new Set(team.map((item) => item.role))];
   const copy = () => { navigator.clipboard?.writeText(`${window.location.origin}/team-builder/?ids=${team.map((item) => item.id).join(",")}`); setCopied(true); setTimeout(() => setCopied(false), 1800); };
-  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Save up to six reviewed forms as a party shortlist. These are planning slots, not a claim about the active party limit of every mode. Element and role counts describe the shortlist; they do not simulate damage or guarantee synergy.">
+  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Choose up to six reviewed forms as a party shortlist, then copy the link to save or share it. These are planning slots, not a claim about the active party limit of every mode. Element and role counts describe the shortlist; they do not simulate damage or guarantee synergy.">
     <div className="team-slots">{Array.from({ length: 6 }, (_, index) => { const item = team[index]; return <div className="team-slot" key={item?.id || index}>{item ? <><CreatureImage item={item} /><strong>{item.name}</strong><button type="button" aria-label={`Remove ${item.name}`} onClick={() => toggle(item)}><X size={14} /></button></> : <span>Slot {index + 1}</span>}</div>; })}</div>
     <AniimoPicker selected={team} onToggle={toggle} limit={6} />
     <div className="coverage-grid"><InfoPanel title="Element coverage" rows={elements.length ? elements.map((value) => [value, `${team.filter((item) => item.elements.includes(value)).length} selected`]) : [["Elements", "Choose Aniimo to see coverage"]]} /><InfoPanel title="Role coverage" rows={roles.length ? roles.map((value) => [value, `${team.filter((item) => item.role === value).length} selected`]) : [["Roles", "Choose Aniimo to see coverage"]]} /></div>
@@ -1463,16 +1467,26 @@ export function TeamBuilderPage({ navigate }) {
 }
 
 export function CollectionTrackerPage({ navigate }) {
-  const [state, setState] = useState(() => { try { return JSON.parse(localStorage.getItem("aniimo-tracker") || "{}"); } catch { return {}; } });
+  const { state, setState, update, storageMessage } = useCollectionTracker();
   const [filter, setFilter] = useState("All");
-  useEffect(() => localStorage.setItem("aniimo-tracker", JSON.stringify(state)), [state]);
+  const [message, setMessage] = useState("");
+  const [undo, setUndo] = useState(null);
   const counts = Object.values(state).reduce((acc, value) => { acc[value] = (acc[value] || 0) + 1; return acc; }, {});
-  const update = (id, value) => setState((current) => { const next = { ...current }; if (value === "none") delete next[id]; else next[id] = value; return next; });
   const exportData = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "aniimo-collection.json"; link.click(); URL.revokeObjectURL(url); };
-  const importData = (event) => { const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) setState(parsed); } catch { /* Ignore invalid backups. */ } }; reader.readAsText(file); event.target.value = ""; };
-  return <ToolShell kicker="Aniimo Tool" title="Aniimo Collection Tracker" intro="Track wanted, captured and verified entries in this browser. No account is required; export a backup before changing devices.">
+  const importData = async (event) => {
+    const file = event.target.files?.[0]; event.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 131072) throw new Error("Backup is too large. Choose a file under 128 KB.");
+      const parsed = parseCollectionBackup(await file.text(), aniimo.map(item => item.id));
+      setUndo(state); setState(parsed); setMessage("Backup imported. It replaced the current list; Undo restores the previous list.");
+    } catch (error) { setMessage(error.message || "Could not read this backup. Your collection has not changed."); }
+  };
+  return <ToolShell kicker="Aniimo Tool" title="Aniimo Collection Tracker" intro="Track wanted, captured and verified entries in this browser. No account is required; export a backup before changing devices. These are your personal notes, separate from the site’s source-verification status.">
     <div className="tracker-summary"><strong>{Object.keys(state).length} / {aniimo.length}</strong><span>tracked entries</span><span>Wanted {counts.wanted || 0}</span><span>Captured {counts.captured || 0}</span><span>Verified {counts.verified || 0}</span><div className="progress-track"><span style={{ width: `${Math.min(100, (Object.keys(state).length / aniimo.length) * 100)}%` }} /></div></div>
-    <div className="tracker-toolbar"><Select label="Show" value={filter} onChange={setFilter} options={["All", "wanted", "captured", "verified", "none"]} /><button type="button" className="secondary-action" onClick={() => setState({})}>Clear tracker</button></div>
+    <div className="tracker-toolbar"><Select label="Show" value={filter} onChange={setFilter} options={["All", "wanted", "captured", "verified", "none"]} /><button type="button" className="secondary-action" onClick={() => { setUndo(state); setState({}); setMessage("Tracker cleared. You can undo this change."); }}>Clear tracker</button></div>
+    {(message || storageMessage) && <p role="status">{message} {storageMessage}</p>}
+    {undo !== null && <button type="button" className="mini-action" onClick={() => { setState(undo); setUndo(null); setMessage("Previous collection restored."); }}>Undo last clear or import</button>}
     <div className="tracker-list">{aniimo.filter((item) => filter === "All" || (state[item.id] || "none") === filter).map((item) => <article className="tracker-row" key={item.id}><CreatureImage item={item} /><div><strong>{item.name}</strong><small>{item.element} · {item.region}</small></div><select value={state[item.id] || "none"} onChange={(e) => update(item.id, e.target.value)} aria-label={`Tracking status for ${item.name}`}><option value="none">Not tracked</option><option value="wanted">Wanted</option><option value="captured">Captured</option><option value="verified">Verified</option></select></article>)}</div>
     <div className="tool-actions"><button type="button" className="secondary-action" onClick={exportData}><DownloadIcon size={16} /> Export tracker</button><label className="secondary-action file-action"><DownloadIcon size={16} /> Import backup<input type="file" accept="application/json" onChange={importData} /></label><a className="text-link" href="/aniimo/" onClick={(e) => navigate(e, "/aniimo/")}>Open database <ChevronRight size={16} /></a></div>
   </ToolShell>;

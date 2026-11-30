@@ -12,6 +12,7 @@ import {
   navigationTarget,
   resolveRoute,
 } from "./lib/routes.js";
+import { matchesAniimoSearch, databaseFiltersFromSearch } from "./lib/database-search.js";
 import { applySeo } from "./seo/runtime.js";
 import { RouteContent } from "./pages/route-content.jsx";
 import { localizedAniimoPath } from "./lib/routes.js";
@@ -26,26 +27,21 @@ let navigationRequest = 0;
 
 function App() {
   const [path, setPath] = useState(navigationTarget(window.location.href).path);
-  const [query, setQuery] = useState(new URLSearchParams(window.location.search).get("q") || "");
-  const [element, setElement] = useState("All");
-  const [region, setRegion] = useState("All");
-  const [role, setRole] = useState("All");
-  const [stage, setStage] = useState("All");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [sortBy, setSortBy] = useState("Number");
+  const [routeKey, setRouteKey] = useState(window.location.pathname + window.location.search);
+  const initialFilters = databaseFiltersFromSearch(window.location.search);
+  const [query, setQuery] = useState(initialFilters.q);
+  const [element, setElement] = useState(initialFilters.element);
+  const [region, setRegion] = useState(initialFilters.region);
+  const [role, setRole] = useState(initialFilters.role);
+  const [stage, setStage] = useState(initialFilters.stage);
+  const [statusFilter, setStatusFilter] = useState(initialFilters.status);
+  const [sortBy, setSortBy] = useState(initialFilters.sort);
 
-  React.useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (path === "/aniimo/") {
-      setQuery(params.get("q") || "");
-      setElement(params.get("element") || "All");
-      setRegion(params.get("region") || "All");
-      setRole(params.get("role") || "All");
-      setStage(params.get("stage") || "All");
-      setStatusFilter(params.get("status") || "All");
-      setSortBy(params.get("sort") || "Number");
-    }
-  }, [path]);
+  function restoreDatabaseFilters(search) {
+    const filters = databaseFiltersFromSearch(search);
+    setQuery(filters.q); setElement(filters.element); setRegion(filters.region);
+    setRole(filters.role); setStage(filters.stage); setStatusFilter(filters.status); setSortBy(filters.sort);
+  }
 
   const elements = ["All", ...new Set(aniimo.flatMap((item) => item.elements))];
   const regionNames = ["All", ...new Set(aniimo.flatMap((item) => item.habitats || [item.region]))];
@@ -54,9 +50,8 @@ function App() {
 
   const filteredAniimo = useMemo(() => {
     return aniimo.filter((item) => {
-      const text = `${item.name} ${item.element} ${item.region} ${item.ability} ${item.description}`.toLowerCase();
       return (
-        text.includes(query.toLowerCase()) &&
+        matchesAniimoSearch(item, query) &&
         (element === "All" || item.elements.includes(element)) &&
         (region === "All" || (item.habitats || [item.region]).includes(region)) &&
         (role === "All" || item.role === role) &&
@@ -78,6 +73,8 @@ function App() {
     }
     if (request !== navigationRequest) return;
     window.history.pushState({}, "", target.href);
+    if (target.path === "/aniimo/") restoreDatabaseFilters(new URL(target.href, window.location.origin).search);
+    setRouteKey(target.href);
     setPath(target.path);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -102,7 +99,11 @@ function App() {
       const next = navigationTarget(window.location.href).path;
       try {
         await loadRouteTopic(next);
-        if (request === navigationRequest) setPath(next);
+        if (request === navigationRequest) {
+          if (next === "/aniimo/") restoreDatabaseFilters(window.location.search);
+          setRouteKey(window.location.pathname + window.location.search + window.location.hash);
+          setPath(next);
+        }
       } catch {
         if (request === navigationRequest) window.location.reload();
       }
@@ -173,7 +174,7 @@ function App() {
       </header>
 
       <main>
-        <RouteContent routeInfo={routeInfo} path={path} detail={detail} regionDetail={regionDetail} sharedProps={sharedProps} navigate={navigate} />
+        <RouteContent key={routeKey} routeInfo={routeInfo} path={path} detail={detail} regionDetail={regionDetail} sharedProps={sharedProps} navigate={navigate} />
       </main>
       <footer className="site-footer" lang={chrome.code}>
         <div>
