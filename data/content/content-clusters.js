@@ -1,3 +1,4 @@
+import { applyTaskExpansionReview } from "./task-expansion-review.js";
 import { applyRankingTaskReview } from "./ranking-task-review.js";
 import { applySearchIntentReview } from "./search-intent-review.js";
 import { applyPublicationReview } from "./publication-review.js";
@@ -2393,3 +2394,6 @@ localizedTopics.forEach(applyIberianPlayerReview);
 for (const topics of [searchSuggestionTopics, officialPitchTopics]) topics.forEach(applySearchIntentReview);
 
 for (const topics of [searchSuggestionTopics, officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics]) topics.forEach(applyRankingTaskReview);
+
+// Additional existing task pages; retain original source review timestamps.
+for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics, troubleshootingTopics]) topics.forEach(applyTaskExpansionReview);

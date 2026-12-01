@@ -34,7 +34,7 @@ export function collectionGuide(entries, type, value) {
     points.splice(0, 0, ...intent.points);
     faq.push(...intent.faq);
   }
-  return { items, label, points, faq, headline: intent?.headline, seoTitle: intent?.seoTitle, seoDescription: intent?.seoDescription, candidates: intent?.candidates, intro: intent?.intro || `Browse ${items.length} reviewed ${label} records by exact form, elements, role and source-listed habitats. Open a card for its skills and verification scope.` };
+  return { items, label, points, faq, headline: intent?.headline, seoTitle: intent?.seoTitle, seoDescription: intent?.seoDescription, candidates: intent?.candidates, decision: intent?.decision, intro: intent?.intro || `Browse ${items.length} reviewed ${label} records by exact form, elements, role and source-listed habitats. Open a card for its skills and verification scope.` };
 }
 
 // Specific decision checks for four existing collections. No strength ranking inferred.
@@ -92,3 +92,61 @@ const collectionIntent = {
     candidates: ['tubster', 'budclaw', 'bolty', 'blazen'],
   },
 };
+
+// Three additional role collections: select by recipient, resource and trigger.
+Object.assign(collectionIntent, {
+ 'role:heal': {
+  headline: 'Heal Aniimo: Compare Direct Healing, Cleanses and Shields',
+  seoTitle: 'Heal Aniimo: Skippy, Flutternym and Bubbeep Compared',
+  seoDescription: 'Choose a healer by recipient, area and trigger. Compare Skippy direct healing, Flutternym cleanse and Bubbeep enhanced Grass healing without a tier ranking.',
+  intro: 'Start with the failure: missing HP, harmful debuffs or damage that a shield could absorb. These reviewed Heal forms offer different tools and conditions; they are not interchangeable just because the role label matches.',
+  candidates: ['skippy','flutternym','bubbeep'],
+  points: [['Check the caster and recipient separately', 'Caster max HP scaling describes the amount; the skill text identifies who receives it. Bubbeep’s enhanced Grass condition is a recipient restriction, while Skippy’s Water Spirit is a terrain-based EP-cost rule. Neither is an unconditional party-wide multiplier.']],
+  decision: {
+   title: 'Which healing job is actually missing?', headers: ['Need','Reviewed example','Condition to keep'],
+   rows: [
+    ['Direct ally healing plus self recovery','Skippy Basic · Healing Water','20 EP; ally heal is 8% caster max HP. The caster separately restores 10% max HP over five seconds. Do not add both percentages as one ally heal.'],
+    ['Remove debuffs, then improve EP recovery','Flutternym Basic · Purifying Dance','20 EP; removes nearby teammate debuffs, then increases their EP recovery rate by 20% for ten seconds. This is not an instant EP grant.'],
+    ['Healing area with BREAK protection','Flutternym Basic · Healing Dance','20 EP; 9% caster max HP over eight seconds. Aniimo in the area gain 40% BREAK damage reduction, not a 40% reduction to every damage type.'],
+    ['Enhanced healing for Grass recipients','Bubbeep Basic · Ripples of Floating Duckweed','15 EP; movable area heal. Energy Full increases the listed heal from 12% to 24% for Grass-type recipients; the source timing wording is incomplete, so no HPS ranking is calculated.'],
+   ], note: 'Skippy and Flutternym exact Basic pages re-read December 1; Bubbeep uses the separately reviewed Basic record. These are published descriptions, not measured survival or healing rankings.',
+  },
+  faq: [['Does a Heal label mean every skill restores HP?', 'No. Flutternym includes cleanse and shield actions; Bubbeep includes damage and shielding. Read the selected action and recipients.']],
+ },
+ 'role:regen': {
+  headline: 'REGEN Aniimo: Choose Grass EP, Self Energy or Team Recovery',
+  seoTitle: 'REGEN Aniimo: Leafy, Coraliz and Somniwing Compared',
+  seoDescription: 'Compare Leafy Grass EP fields, Coraliz self Energy and Somniwing Prismana team EP recovery. Keep resource type, recipient and form separate.',
+  intro: 'Choose REGEN by the resource and recipient that are failing. A caster Energy refund, Grass-only EP field and team recovery-rate increase solve different problems.',
+  candidates: ['leafy','coraliz','somniwing'],
+  points: [['Do not rank different resources by the largest number', 'An instant EP grant, EP per second, a recovery-rate percentage and Coraliz’s named Energy return are not interchangeable units. Keep costs, recipients and timing with each value before comparing two candidates.']],
+  decision: {
+   title: 'Who needs which resource?', headers: ['Resource problem','Reviewed example','Trigger and limit'],
+   rows: [
+    ['Grass teammates need EP while staying in a field','Leafy Basic · Vitality Blooms','10 EP; restores 2.4 EP per second to Grass-type teammates within range for twelve seconds. Nearby Turf becomes Vitality Blooms for the separate Grass HP-recovery effect.'],
+    ['Coraliz needs its own Energy returned','Coraliz Basic · Coral Spike Growth','Six-second mark; each recorded Earth-damage instance adds 0.8 Energy on removal, capped at 24. It is not an unconditional team EP refill.'],
+    ['Allies can line up for sustained EP support','Somniwing Prismana · Ethereal Light Wave','0 EP; teammates along the wave path gain 24% increased EP recovery rate for twenty seconds. This is a rate modifier, not 24 EP or HP healing.'],
+    ['The team is losing HP rather than running out of EP','Read the Heal collection','Some REGEN kits also have conditional healing, but the role itself does not guarantee it. Choose the actual skill and recipient.'],
+   ], note: 'Exact-form descriptions from the site’s matched records; original source dates remain on detail pages. No rotation, uptime or infinite-energy loop has been tested.',
+  },
+  faq: [['Can I use Leafy’s EP field for any element?', 'The reviewed Vitality Blooms text names Grass-type teammates within range. Do not extend that effect to every element.']],
+ },
+ 'role:support': {
+  headline: 'Support Aniimo: Match Wind Buffs, Resistance Cuts and Switch EP',
+  seoTitle: 'Support Aniimo: Eko, Dewy, Chirpi and Piopiota Compared',
+  seoDescription: 'Select Aniimo support by its target and trigger: Eko Wind damage, Dewy Dark resistance, Chirpi family switch EP or Piopiota opposite-sex Water damage.',
+  intro: 'Support is a broad role. First choose the missing effect—an elemental buff, enemy resistance reduction or a switch resource—then check whether the intended party actually qualifies.',
+  candidates: ['eko','dewy','chirpi','piopiota'],
+  points: [['Match the condition to your actual party', 'A Dark-resistance reduction benefits the corresponding damage type. A Wind-damage bonus is not a universal damage buff. Chirpi’s family-scoped switch effect and Piopiota’s opposite-sex condition must be checked on the intended recipients.']],
+  decision: {
+   title: 'Choose a support effect you can activate', headers: ['Desired effect','Reviewed example','Required check'],
+   rows: [
+    ['Team Wind damage','Eko Basic · Judgment Storm','Applying a debuff grants 16% Wind damage for twenty seconds. Sonar Attack applies Weakness Mark on the final hit; Arc Strike requires that mark for its stun.'],
+    ['Reduce enemy Dark Resistance','Dewy Basic · Dangerous Fragrance','Dealing damage reduces the target’s Dark Resistance by 12% for twenty seconds. It is not a resistance cut to every element.'],
+    ['EP on a qualifying switch','Chirpi Basic · Band Member','20 EP goes to the next Chirpi family member switched in, at most once every twenty seconds. Do not apply it to any party replacement.'],
+    ['Party Water damage with a recipient condition','Piopiota Basic · Radiant Charm','16% Water damage for opposite-sex Aniimo in the party. Confirm the recipient; the Support label does not remove the condition.'],
+   ], note: 'Eko and Dewy exact Basic pages re-read December 1; Chirpi and Piopiota retain their existing reviewed records. Candidate order is not a tier list or proof of shared multiplayer stacking.',
+  },
+  faq: [['Does the Support role always mean healing?', 'No. It includes damage buffs, resistance reductions and switch resources. Dewy and Piopiota also have healing skills, which must be read separately from their traits.']],
+ },
+});

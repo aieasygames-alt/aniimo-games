@@ -1,3 +1,4 @@
+import { applyTaskExpansionReview } from "../data/content/task-expansion-review.js";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applySearchIntentReview } from '../data/content/search-intent-review.js';
@@ -11,6 +12,7 @@ test('exploration guides have real routes, matching FAQ/schema and discoverable 
  for (const original of [...explorationGuideTopics, ...Object.values(explorationGuideReviews)]) {
   const expected = structuredClone(original);
   applySearchIntentReview(expected);
+  applyTaskExpansionReview(expected);
   const path = pathFor(expected.slug), route = resolveRoute(path);
   assert.equal(route.title, expected.title, path);
   assert.ok(prerendered.has(path), path);

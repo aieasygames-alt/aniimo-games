@@ -1,3 +1,4 @@
+import { regionTaskGuides } from "./region-task-guides.js";
 import { aniimo as reviewedAniimoData } from "./aniimo.js";
 import { officialLinks } from "./sources.js";
 
@@ -97,4 +98,19 @@ for (const region of regions) {
     `Use the source-linked habitat records for ${region.aniimo.join(", ")}.`,
     "Habitat listings do not establish exact coordinates, weather, time or variant availability.",
   ];
+}
+
+// Purpose-specific regional entries; original habitat audit dates are retained.
+for (const region of regions) {
+  if (!regionTaskGuides[region.id]) continue;
+  region.taskGuide = regionTaskGuides[region.id];
+  region.routeReviewed = "2026-12-01";
+  // Unsupported atmospheric hints must not read as encounter requirements.
+  if (region.map) {
+    region.map.practicalNotes = [
+      "Choose one reviewed creature and match its form before opening a marker layer.",
+      "A habitat listing does not establish weather, time-of-day, rarity or exact coordinates.",
+      "Check the selected encounter in your live client before spending a limited catching item.",
+    ];
+  }
 }

@@ -2,6 +2,16 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  // Additional target-first regions and role comparisons.
+  "/regions/mistwoods/": "2026-12-01",
+  "/regions/echoback-landing/": "2026-12-01",
+  "/regions/sea-of-flowers/": "2026-12-01",
+  "/regions/blitzwood/": "2026-12-01",
+  "/regions/forest-of-falling-stars/": "2026-12-01",
+  "/roles/heal/": "2026-12-01",
+  "/roles/regen/": "2026-12-01",
+  "/roles/support/": "2026-12-01",
+
   // Substantive twenty-page decision aids, published December 1.
   "/aniimo/bubbeep/": "2026-12-01",
   "/aniimo/coraliz/": "2026-12-01",

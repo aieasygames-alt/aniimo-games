@@ -341,6 +341,7 @@ export function CollectionPage({ type, value, navigate }) {
     <p className="small">Collection membership audited {collectionAuditDate}. Individual source review dates are shown on the cards.</p>
     <div className="field-note"><h2>How to use this collection</h2><dl>{guide.points.map(([title,text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl></div>
     <div className="hero-actions"><a className="primary-action" href={compareSelectionPath(guide.candidates ? guide.candidates.map(id => items.find(item => item.id === id)).filter(Boolean) : items)} onClick={event => navigate(event, compareSelectionPath(guide.candidates ? guide.candidates.map(id => items.find(item => item.id === id)).filter(Boolean) : items))}>Compare {guide.candidates ? "these examples" : `first ${Math.min(4,items.length)} forms`}</a><a className="secondary-action" href="/team-builder/" onClick={event => navigate(event, "/team-builder/")}>Build a party shortlist</a></div>
+    <DecisionTable data={guide.decision} />
     <TaxonomyLinks navigate={navigate} />
     <div className="aniimo-grid">{items.map(item => <article className="aniimo-card" key={item.id}>
       <CreatureImage item={item} /><div><div className="card-heading"><h3>{item.name}</h3><StatusBadge status={item.status} /></div>
@@ -1862,6 +1863,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
         </figure>)}</div>
       </section>}
       <DecisionTable data={topic.decision} />
+      {topic.slug === "aniimo-locations" && <HabitatDirectory navigate={navigate} />}
       {topic.comparison && <div className="table-shell topic-comparison" role="region" aria-label={topic.comparison.caption} tabIndex={0}>
         <table>
           <caption>{topic.comparison.caption}</caption>
@@ -2693,6 +2695,22 @@ export function AniimoDetail({ item, navigate, localized = false }) {
   );
 }
 
+// Only matched form records contribute; this is a habitat directory, not a pin map.
+function HabitatDirectory({ navigate }) {
+  const matched = aniimo.filter(item => item.review?.matched);
+  const habitats = [...new Set(matched.flatMap(item => item.habitats))].sort();
+  return <section aria-label="Reviewed habitat directory">
+    <h2>Browse every source-listed habitat</h2>
+    <p>These {habitats.length} habitat names come from {matched.length} matched form records. A creature can occur under several names, so adding row counts overstates the unique roster. Records without a habitat stay searchable by name in the full database.</p>
+    <div className="related-grid">{habitats.map(name => {
+      const matches = matched.filter(item => item.habitats.includes(name));
+      const href = `/aniimo/?region=${encodeURIComponent(name)}`;
+      return <article className="related-card" key={name}><h3>{name}</h3><p>{matches.length} matching reviewed {matches.length === 1 ? "record" : "records"}</p><p>{matches.slice(0, 3).map(item => item.name).join(", ")}{matches.length > 3 ? ", …" : ""}</p><a href={href} onClick={event => navigate(event, href)}>Browse all {name} records</a></article>;
+    })}</div>
+    <p><a href="/map/" onClick={event => navigate(event, "/map/")}>Use map search for a named target</a>. Missing habitat data does not establish that a creature is unavailable or belongs to a cave, sky or event location.</p>
+  </section>;
+}
+
 export function RegionDetail({ region, navigate }) {
   const regionAniimo = aniimo.filter((item) => (item.habitats || [item.region]).includes(region.wikiHabitat || region.name));
 
@@ -2705,10 +2723,22 @@ export function RegionDetail({ region, navigate }) {
         <div>
           <p className="eyebrow">Region guide</p>
           <h1>{region.name} Aniimo Locations & Route Guide</h1>
-          <p>{focusedRoute ? region.map.searchIntent : region.theme}</p>
+          <p>{region.taskGuide?.intro || (focusedRoute ? region.map.searchIntent : region.theme)}</p>
           <StatusBadge status={region.status} />
         </div>
       </div>
+      {region.taskGuide && <section aria-label={`${region.name} target choices`}>
+        <h2>{region.taskGuide.title}</h2>
+        <p>Purpose-based examples from the listed habitat records. These are not capture coordinates, evolution chains or a tier ranking.</p>
+        <div className="related-grid">{region.taskGuide.targets.map(([id, job, reason]) => {
+          const item = regionAniimo.find(candidate => candidate.id === id && candidate.review?.matched);
+          return item ? <article className="related-card" key={id}><h3>{item.name}: {job}</h3><p>{item.sourceForm} · {item.element} · {item.role}</p><p>{reason}</p><a href={aniimoPath(item)} onClick={event => navigate(event, aniimoPath(item))}>Read {item.name} skills and source</a></article> : null;
+        })}</div>
+        <h2>Plan this visit</h2><ol>{region.taskGuide.steps.map(step => <li key={step}>{step}</li>)}</ol>
+        {region.taskGuide.eventNote && <p>{region.taskGuide.eventNote} <a href="https://aniimo.com/newslist/detail/100244" target="_blank" rel="noreferrer">October 27 event source</a></p>}
+        <p className="small">Target-choice guide revised December 1, 2026. Original habitat source review dates are retained on the linked detail pages; no new live spawn survey is claimed.</p>
+        <a className="primary-action" href={`/aniimo/?region=${encodeURIComponent(region.wikiHabitat)}`} onClick={event => navigate(event, `/aniimo/?region=${encodeURIComponent(region.wikiHabitat)}`)}>Browse all {regionAniimo.length} reviewed habitat matches</a>
+      </section>}
       {focusedRoute && <section aria-label="Nimbus Fields travel shortlist"><h2>Choose a Nimbus Fields partner by the job you need</h2><p>These are reviewed Basic-form habitat associations, not a shortest capture loop. Open the exact record before using a map pin; the source review does not supply guaranteed coordinates.</p><div className="related-grid">{[
         ["emberpup", "Fire damage and stamina travel", "Hustle spends stamina continuously; successful-dodge skill effects have their own trigger."],
         ["chirpi", "Flight and conditional EP support", "Fly Lv.1; Band Member restores EP to the next Chirpi-family member, not every teammate."],
@@ -2718,9 +2748,9 @@ export function RegionDetail({ region, navigate }) {
       {focusedRoute && <section className="action-priority" aria-label="Choose a Nimbus Fields target"><div><span className="eyebrow">Start with a target</span><h2>Choose a creature before opening map layers</h2><ol>{region.map.startHere.map((step) => <li key={step}>{step}</li>)}</ol><p className="small">Habitat records were checked {region.checked}; this route explanation was revised December 1, 2026. This is not a new spawn survey.</p></div><div className="hero-actions">{["emberpup", "chirpi", "budclaw"].map((id) => { const item = regionAniimo.find((candidate) => candidate.id === id); return item ? <a className="secondary-action" key={id} href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}>{item.name}: form and source</a> : null; })}<a className="primary-action" href={region.map.mapUrl} target="_blank" rel="noreferrer">Open Nimbus Fields map</a></div></section>}
       <div className="detail-panels">
         <InfoPanel title="Choose the next check" rows={[["Habitat", "Match the creature and exact form before using a map pin."], ["Timed target", "Check the event phase and server clock separately."], ["Source review", region.checked]]} />
-        {!focusedRoute && <InfoPanel title="Known Aniimo" rows={region.aniimo.map((name) => ["Encounter", name])} />}
+        {!focusedRoute && !region.taskGuide && <InfoPanel title="Known Aniimo" rows={region.aniimo.map((name) => ["Encounter", name])} />}
         <EvidenceCard conclusion={`${region.name} has ${region.aniimo.length} listed Aniimo associations`} status={region.status} source={region.source} checked={region.checked || sourceLastChecked} next="Open an Aniimo detail page; exact coordinates and encounter conditions remain unconfirmed." />
-        {!focusedRoute && <InfoPanel title="Location Answer" rows={[["Current region association", `${region.aniimo.join(", ")} are currently listed for ${region.name}.`], ["What this means", "This is a source-labeled region association, not an exact coordinate or guaranteed encounter condition."], ["Next step", "Open an Aniimo detail page for its role, forms and current location notes."]]} />}
+        {!focusedRoute && !region.taskGuide && <InfoPanel title="Location Answer" rows={[["Current region association", `${region.aniimo.join(", ")} are currently listed for ${region.name}.`], ["What this means", "This is a source-labeled region association, not an exact coordinate or guaranteed encounter condition."], ["Next step", "Open an Aniimo detail page for its role, forms and current location notes."]]} />}
         <InfoPanel title="Route Notes" rows={[["Exploration", region.theme], ["Mechanics", region.mechanics.join(", ")], ["Data status", statuses[region.status]], ["Last source review", region.checked]]} />
         <InfoPanel title="Before travelling" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
       </div>

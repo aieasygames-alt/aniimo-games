@@ -118,3 +118,19 @@ AdSense已登录Chrome只读后台核查被自动审批拒绝：缺少对Google 
 验证：66/66测试、14项check:release、check:low-value、git diff --check通过；358预渲染路由、141主sitemap、442来源链接。20页初始HTML单H1、自引用canonical、JSON-LD可解析、实质修改dateModified为12月1日；20页桌面1280px与手机390px无整页横向溢出。Nimbus空搜索12匹配／6预览→图鉴保留区域12条；空白包围Grizbo查到Rosetower Woods，SPA往返正文正常。Node24.18.0，指定Node22未实跑。
 
 证据：官方9月14账号FAQ、10月27规则、11月23发布的26日补丁、11月27赛季公告及预约弹窗、主站配置图片实际视觉核对、各精确Wiki形态，均观察12月1日；旧字段核验日期保留。原存档research/ranking-20-delivery-2026-12-01记录逐页交付和QA。本批未完成全部20页查询过滤、SERP和索引诊断，不把内容交付称为所有研究闭环；同日连续发布不能归因CTR／排名改善。未操作AdSense、未实测游戏。提交和生产验收以该本地报告后续记录为准。
+
+
+## 2026-12-01: Second batch, 20 existing pages
+
+Base: upstream main 02466f1d40848a9b64bc7b2b03ab3ab0f564f0d2. No new indexed URLs and no overlap with the previous 20-page batch.
+
+- Five regions: source-matched targets, purposes and route steps; Echoback separates permanent habitat from server-specific limited events.
+- Twelve task topics: eligibility, entry, manual rewards, equipment and troubleshooting decision tables. Persistent 94-percent download stall now follows official Quick Repair and restart instructions.
+- Heal, REGEN and Support: candidate effects, recipients and trigger limitations. Locations maps 120 matched entries to 18 habitat directories with full filtered-result links.
+- All 20 pages: real prerendered body, single H1, canonical and sitemap lastmod verified. Article dates verified for 17 article pages; 3 role collections correctly have no Article schema. Desktop and 390px mobile: 20/20 without document horizontal overflow. Habitat-directory to region-filter interaction passed.
+- Tests: 69/69. Release: 14 checks passed. Low-value audit: 120 verified / 324 discoverable. 358 prerendered routes. Content chunk: 499.38kB, gzip 128.56kB, no Vite over-500kB warning. Node24.18 verified; Node22 not exercised.
+- Browser sources rechecked December 1: official November26, November12 and October27 updates, support FAQ, Skippy/Flutternym/Dewy/Eko Wiki. Existing record verification dates preserved. No invented coordinates, drop rates, performance benchmarks or optimal-team claims.
+- No fresh GSC/Bing or per-page SERP review this batch. Priorities come from content gaps; publication is not evidence of increased rankings or CTR. Evaluate over a subsequent full observation window.
+- Evidence and all 20 paths: original archive research/broader-update-delivery-2026-12-01/. Browser state and private dashboard data excluded from Git.
+
+Publication: local implementation and checks complete; commit and production results recorded in delivery report.

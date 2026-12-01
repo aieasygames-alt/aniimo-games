@@ -52,3 +52,24 @@ for (const path of rankingPages) {
  assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Player-aid heading count: ${path}`);
 }
 console.log(`Player-aid publication audit passed: ${rankingPages.length} complete initial bodies.`);
+
+// Additional task pages must publish the real answer, not the old summary body.
+const expandedPaths = [
+ ...['mistwoods','echoback-landing','sea-of-flowers','blitzwood','forest-of-falling-stars'].map(id=>`/regions/${id}/`),
+ ...['heal','regen','support'].map(role=>`/roles/${role}/`),
+ ...['whisperwake-isles-unlock','return-to-idyll','aniimo-affinity','aniimo-homeland-guide','aniimo-holo-battle','aniimo-pathfinder-challenge','aniimo-prismatic-energy'].map(slug=>`/guides/${slug}/`),
+ ...['aniimo-aniilog','aniimo-carried-items','aniimo-locations'].map(slug=>`/topics/${slug}/`),
+ '/aniimo-best-settings/', '/troubleshooting/aniimo-download-not-available/',
+];
+for (const path of expandedPaths) {
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ const route = resolveRoute(path);
+ assert.ok(text(html).includes(text(renderCorePage(route))), `Expanded initial body missing: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Expanded heading count: ${path}`);
+ assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${path}"`), `Expanded canonical: ${path}`);
+ if (route.regionDetail?.taskGuide) {
+  for (const [id] of route.regionDetail.taskGuide.targets) assert.ok(html.includes(`href="/aniimo/${id}/"`), `Target missing: ${path}/${id}`);
+ }
+}
+assert.match(readFileSync('dist/topics/aniimo-locations/index.html','utf8'), /Browse every source-listed habitat/);
+console.log(`Expanded task publication audit passed: ${expandedPaths.length} complete initial bodies.`);
