@@ -39,6 +39,8 @@ const regionDetails = {
     startHere: ["Pick a Wiki-listed target such as Bolty, Blazen, Sparki or Squashel.", "Use the Blitzwood filter and hide unrelated marker layers.", "Compare the selected form’s source and current encounter display before spending a limited catching item."],
   },
   "nimbus-fields": {
+    searchIntent: "Nimbus Fields has 12 associations in the site's reviewed habitat records, including Emberpup, Chirpi and Budclaw. Select a named target below, then check its exact form before opening a community map. These are habitat records, not guaranteed spawn pins.",
+    startHere: ["Choose one target from the source-linked list below; the list uses reviewed habitats rather than promotional region artwork.", "Open that creature’s detail page and compare the exact form with your live Aniilog. A shared name does not confirm every variant in this region.", "Filter the external map to Nimbus Fields and that one creature. Set a return point and verify current encounter conditions in the client."],
     mapUrl: "https://aniimoguide.com/interactive-map?region=nimbus+fields",
     mapProvider: "Aniimo Guide community map",
     mapSummary: "Use the Nimbus Fields filter to view starter-area Aniimo, travel points, eggs, resources and exploration layers in one planning map.",

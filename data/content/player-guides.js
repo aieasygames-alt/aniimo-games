@@ -273,6 +273,411 @@ export const detailPlayerGuides = {
     faq: [["Can Somniwing fly?", "The reviewed Prismana page lists Fly Lv. 2. It does not establish the fastest flight speed or the data of a Basic form."], ["Why does Somniwing sleep end early?", "Hypnotic Spores sleep is removed on damage. Grass targets are immune to that sleep effect."], ["Where do I unlock Somniwing Prismana?", "The reviewed record gives skills and classification but no habitat or exact acquisition requirement. Elite Training and wild-spawn claims remain unverified."]],
   },
 };
+Object.assign(detailPlayerGuides, {
+  "leafy": {
+    "seoTitle": "Leafy Location: Mistwoods, Swim Lv. 2 & Turf | Aniimo",
+    "seoDescription": "Find Leafy’s listed Mistwoods habitat and Swim Lv. 2. Learn which Grass teammates receive EP, how Turf helps and when Vine Entanglement stuns.",
+    "headline": "Leafy Location: Mistwoods, Swim Lv. 2 & Turf",
+    "quickAnswer": "Leafy Basic lists The Mistwoods, Grass / Water, REGEN and Swim Lv. 2. Its support field restores EP to Grass-type teammates in range; Vine Entanglement only stuns targets that are on grass. No exact spawn pin or capture time is verified here.",
+    "pathfinding": "Swim Lv. 2",
+    "title": "Leafy: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Find Leafy in the correct region",
+        "Start with The Mistwoods in your live Aniilog. The official Basic-form habitat supports that region; the lotus-flower description does not identify a particular pond, weather window or guaranteed encounter."
+      ],
+      [
+        "Build around Grass teammates and field position",
+        "Vitality Blooms costs 10 EP and restores 2.4 EP each second for 12 seconds to Grass-type teammates in its circular field. Nearby Turf becomes Vitality Blooms, restoring 1% HP each second to Grass teammates in range. Keep the recipient type and area restriction when comparing supports."
+      ],
+      [
+        "Create Turf before relying on it",
+        "While Leafy is off field, Power of Nature creates Turf under a teammate after that teammate casts three skills. Cyclone of Leaves also creates Turf around Leafy and along the cyclone path for 20 seconds. These are two published ways to prepare terrain, rather than a tested optimal rotation."
+      ],
+      [
+        "Check the stun condition",
+        "Vine Entanglement costs 10 EP and displays 16 Power. The three-second stun applies if the affected target is on grass. Hitting a target alone does not establish that the stun condition was met."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before traveling",
+        "Select Basic in the Aniilog, inspect The Mistwoods habitat and check the live encounter display. Swim Lv. 2 is a traversal field, separate from any independently listed Mobility skill."
+      ],
+      [
+        "Before choosing a support",
+        "Use Leafy for the listed Grass-specific recovery mechanics if they match your party. Compare a general healer if your active teammates cannot benefit from those restrictions."
+      ]
+    ],
+    "faq": [
+      [
+        "Can Leafy swim?",
+        "The reviewed Basic-form Wiki lists Swim Lv. 2. This is not a measured speed ranking."
+      ],
+      [
+        "Why is Leafy not restoring my teammate’s EP?",
+        "Vitality Blooms specifies Grass-type teammates within the field. Check typing and position; the published text does not promise recovery to all types anywhere."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Mistwoods habitat guide",
+        "/regions/mistwoods/"
+      ],
+      [
+        "Glameep healing and shields",
+        "/aniimo/glameep/"
+      ],
+      [
+        "Compare Leafy and Glameep",
+        "/compare/aniimo/?ids=leafy,glameep"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Leafy Basic form",
+        "https://wiki.aniimo.com/item/016/basic-form"
+      ]
+    ]
+  },
+  "eklue": {
+    "seoTitle": "Eklue Location: Habitats, Fly Lv. 2 & Weakness Mark",
+    "seoDescription": "Find Eklue’s Cloudreach Falls and Forest of Falling Stars habitat records. Read Fly Lv. 2, Weakness Mark timing and the conditional Arc Strike stun.",
+    "headline": "Eklue Location: Habitats, Fly Lv. 2 & Weakness Mark",
+    "quickAnswer": "Eklue Basic lists Cloudreach Falls and Forest of Falling Stars, with Fly Lv. 2 and the Wind Support role. Detect Weakness requires keeping the target’s weakness centered for 0.8 seconds; Arc Strike stuns only a target already affected by Weakness Mark.",
+    "pathfinding": "Fly Lv. 2",
+    "title": "Eklue: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Choose a listed habitat",
+        "The Basic record lists two habitats: Cloudreach Falls and Forest of Falling Stars. Choose the region available to you, then check the client encounter record. A habitat entry does not identify a precise coordinate or guarantee a spawn."
+      ],
+      [
+        "Apply the mark deliberately",
+        "Detect Weakness costs 0 EP and shows 0 Power. Center the target’s weakness for 0.8 seconds to apply Weakness Mark, reducing CRIT resistance by 12% for 20 seconds. The description is a targeting requirement, not an automatic debuff on every nearby enemy."
+      ],
+      [
+        "Separate the mark from the stun",
+        "Arc Strike costs 10 EP and displays 20 Power. Its 2.5-second stun requires Weakness Mark on enemies hit. Tactical Kick instead costs 20 EP, displays 45 Power and slows the target by 30% for 10 seconds before returning Eklue to its initial position."
+      ],
+      [
+        "Use the Wind support window",
+        "Judgment Storm increases the whole team’s Wind damage by 16% for 20 seconds when Eklue applies a debuff. This is a Wind-damage bonus, not a promise of increased damage for every element or permanently stacked buffs."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before investing",
+        "Check whether your team actually uses Wind damage and whether you can reliably center the weakness. These notes interpret the Wiki; no best-build or damage benchmark was tested."
+      ],
+      [
+        "Before planning travel",
+        "Fly Lv. 2 is listed under Pathfinding. No independent Mobility entry or flight-speed ranking is established by this review."
+      ]
+    ],
+    "faq": [
+      [
+        "Why does Eklue’s Arc Strike not stun?",
+        "The published stun requires the enemy hit to have Weakness Mark. Detect Weakness applies that mark after the weakness remains centered for 0.8 seconds."
+      ],
+      [
+        "Is Eklue listed in Blitzwood?",
+        "The reviewed Basic habitat field lists Cloudreach Falls and Forest of Falling Stars. The earlier Blitzwood association is not supported by that field."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Forest of Falling Stars route guide",
+        "/regions/forest-of-falling-stars/"
+      ],
+      [
+        "Gracewing Wind support",
+        "/aniimo/gracewing/"
+      ],
+      [
+        "Compare Eklue and Gracewing",
+        "/compare/aniimo/?ids=eklue,gracewing"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Eklue Basic form",
+        "https://wiki.aniimo.com/item/032/basic-form"
+      ]
+    ]
+  },
+  "gracewing": {
+    "seoTitle": "Gracewing Skills: Healing, Cleanse & Fly Lv. 1 | Aniimo",
+    "seoDescription": "Compare Gracewing’s healing, cleanse, shields and delayed Phantomfly EP. Check Fly Lv. 1, Cloak mobility and the limits of current location evidence.",
+    "headline": "Gracewing Skills: Healing, Cleanse & Fly Lv. 1",
+    "quickAnswer": "Gracewing Basic is a Wind healer with Fly Lv. 1 and Luminous Prowl Cloak mobility. Its kit offers different healing, debuff-removal, shielding and EP tools. The reviewed Basic page lists no habitat, so a precise capture route is not established.",
+    "pathfinding": "Fly Lv. 1",
+    "title": "Gracewing: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Choose healing or BREAK protection",
+        "Healing Dance costs 20 EP and heals the entire team for 9% of caster max HP over eight seconds. Aniimo within its warm-wind area also gain 40% BREAK damage reduction. That reduction is not described as 40% protection from all HP damage."
+      ],
+      [
+        "Choose the appropriate cleanse",
+        "Purifying Dance removes all debuffs on surrounding teammates, then increases their EP recovery rate by 20% for 10 seconds once debuffs are removed. Phantom Dance describes removing caster debuffs and an off-field appearance that removes debuffs from the active teammate. These descriptions have different recipients."
+      ],
+      [
+        "Wait for Phantomfly and touch it",
+        "Phantomfly costs 20 EP and restores 20 EP to teammates that touch it after a three-second delay. At most two Phantomflies can exist simultaneously. Simply placing one does not promise an immediate team-wide refill."
+      ],
+      [
+        "Distinguish shields, Cloak and flight",
+        "Wind of Regeneration gives allies in the target area a 12%-of-caster-max-HP shield for 20 seconds. Luminous Prowl enters Cloak; Fly Lv. 1 is a separate Pathfinding entry. Neither establishes the location or unlock requirements of Flowerfield, Nighttime or Timberline forms."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before building",
+        "Decide whether your problem is debuffs, HP recovery, BREAK pressure or EP. Compare the exact skill recipient and positioning requirement instead of treating all support skills as interchangeable."
+      ],
+      [
+        "Before following a location claim",
+        "Ask for the exact form and reproducible encounter evidence. The Basic page’s missing habitat does not prove Gracewing is unobtainable, nor does a variant name identify its spawn."
+      ]
+    ],
+    "faq": [
+      [
+        "Can Gracewing fly?",
+        "The Basic record lists Fly Lv. 1. Luminous Prowl is separately listed as Cloak mobility."
+      ],
+      [
+        "Why did Phantomfly not restore EP immediately?",
+        "The description requires a three-second delay and teammates touching the Phantomfly. There can be at most two at once."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Glacy healing comparison",
+        "/aniimo/glacy/"
+      ],
+      [
+        "Eklue Wind support",
+        "/aniimo/eklue/"
+      ],
+      [
+        "Compare Gracewing and Glacy",
+        "/compare/aniimo/?ids=gracewing,glacy"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Gracewing Basic form",
+        "https://wiki.aniimo.com/item/029/basic-form"
+      ]
+    ]
+  },
+  "glacy": {
+    "seoTitle": "Glacy Skills: Healing, Freeze & Swim Lv. 2 | Aniimo",
+    "seoDescription": "Read Glacy Basic’s Water / Ice healer kit: water-terrain EP savings, team healing, freeze and Glimmer Shot. Swim Lv. 2 is confirmed; location is not.",
+    "headline": "Glacy Skills: Healing, Freeze & Swim Lv. 2",
+    "quickAnswer": "Glacy Basic is a Water / Ice healer with Swim Lv. 2. Water Spirit reduces skill EP costs by 16% while in water terrain; Healing Water and Glimmer Shot provide different team benefits. No habitat is listed on the reviewed Basic page.",
+    "pathfinding": "Swim Lv. 2",
+    "title": "Glacy: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Check terrain before expecting cheaper skills",
+        "Water Spirit reduces the EP cost of all skills by 16% while Glacy is in water terrain. It is conditional, rather than a permanent discount or a statement that all Water teammates receive the discount."
+      ],
+      [
+        "Separate ally healing from self-healing",
+        "Healing Water costs 20 EP. The description restores allies’ HP equal to 8% of caster max HP, and restores the caster’s own HP equal to 10% of max HP over five seconds. Do not combine them into an 18% heal for every teammate."
+      ],
+      [
+        "Choose control or team damage support",
+        "Ice Orb costs 10 EP and applies Frozen for 2.5 seconds. Glimmer Shot also costs 10 EP; on hit it increases the whole team’s damage by 15% for 20 seconds. Hold to aim either skill. These descriptions do not establish a tested uptime or optimal rotation."
+      ],
+      [
+        "Budget held attacks separately",
+        "Bubble Rush displays a 10 EP cost and says holding it continuously consumes EP while spitting. The displayed cost does not make the entire held channel a fixed-price attack. Swim Lv. 2 is Pathfinding and does not imply a separate listed Mobility skill."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before searching for a spawn",
+        "Match Basic, Flowerfield, Snowfield or Prismana first. Only Basic combat data is interpreted here; a form name is not evidence for a weather trigger or evolution route."
+      ],
+      [
+        "Before choosing your healer",
+        "Compare Glacy’s terrain discount and Glimmer Shot with Gracewing’s cleanse and Phantomfly. Choose the mechanic your party needs rather than an unsupported universal tier placement."
+      ]
+    ],
+    "faq": [
+      [
+        "Does Glacy always get reduced EP costs?",
+        "No. Water Spirit specifies being in water terrain; the reduction is 16%."
+      ],
+      [
+        "Can Glacy swim and where is it found?",
+        "Swim Lv. 2 is displayed on the Basic page. That page has no habitat field, so no exact wild location is established here."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Gracewing healing and cleanse",
+        "/aniimo/gracewing/"
+      ],
+      [
+        "Piopiota puddle support",
+        "/aniimo/piopiota/"
+      ],
+      [
+        "Compare Glacy and Gracewing",
+        "/compare/aniimo/?ids=glacy,gracewing"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Glacy Basic form",
+        "https://wiki.aniimo.com/item/015/basic-form"
+      ]
+    ]
+  },
+  "piopiota": {
+    "seoTitle": "Piopiota: Swim Lv. 3, Puddles & Water Support | Aniimo",
+    "seoDescription": "Check Piopiota Basic’s Swim Lv. 3, opposite-sex Water bonus and puddle conditions for Surge and Dark Tide. Exact location and Nighttime unlock are unverified.",
+    "headline": "Piopiota: Swim Lv. 3, Puddles & Water Support",
+    "quickAnswer": "Piopiota Basic lists Swim Lv. 3 and the Water Support role. Radiant Charm boosts Water damage for opposite-sex party members. Surge and Dark Tide have water-environment conditions; the reviewed Basic page lists no habitat or Nighttime unlock route.",
+    "pathfinding": "Swim Lv. 3",
+    "title": "Piopiota: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Check who receives Radiant Charm",
+        "The trait increases Water damage by 16% for opposite-sex Aniimo in the party. It does not state an unconditional buff for every party member or every damage element. Check party members individually before investing around it."
+      ],
+      [
+        "Prepare puddles with the listed skills",
+        "Water Cannon costs 10 EP, displays 39 Power and creates a puddle. Surf costs 20 EP, displays 50 Power and creates four puddles. Surf is listed as a combat skill; Swim Lv. 3 is the separate Pathfinding field. Neither is a measured fastest-swimmer ranking."
+      ],
+      [
+        "Read Surge’s water condition",
+        "Surge costs 20 EP and describes team healing based on 4% of Piopiota’s max HP. Within 10m of a water environment it absorbs water to boost healing, with wording that each puddle absorbed doubles healing, up to four puddles. The stacking calculation has not been tested here, so no derived maximum heal is claimed."
+      ],
+      [
+        "Keep BREAK protection separate",
+        "Dark Tide costs 20 EP and grants 15% BREAK damage reduction for 20 seconds. Within 10m of a water environment, absorbed puddles add stacks, up to four puddles. This is not evidence for the same percentage of all incoming HP damage being prevented."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before planning a water team",
+        "Check the opposite-sex restriction, water environment and available puddles. The guide interprets published effects rather than promising a tested rotation or maximum healing multiplier."
+      ],
+      [
+        "Before following a Nighttime route",
+        "The listed Nighttime form does not establish a night-only encounter, evolution requirement or exact spawn. Request form-specific evidence before spending capture resources."
+      ]
+    ],
+    "faq": [
+      [
+        "Can Piopiota swim?",
+        "Yes. The Basic-form Pathfinding entry displays Swim Lv. 3. No swimming speed benchmark was performed."
+      ],
+      [
+        "Does Piopiota buff every teammate?",
+        "Radiant Charm specifies Water damage for opposite-sex Aniimo in the party. Other teammates are not covered by that wording."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Glacy Water / Ice healing",
+        "/aniimo/glacy/"
+      ],
+      [
+        "Bubbeep healing and swimming",
+        "/aniimo/bubbeep/"
+      ],
+      [
+        "Compare Piopiota and Glacy",
+        "/compare/aniimo/?ids=piopiota,glacy"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Piopiota Basic form",
+        "https://wiki.aniimo.com/item/051/basic-form"
+      ]
+    ]
+  },
+  "glameep": {
+    "seoTitle": "Glameep Location: Crescent Bay, Swim Lv. 2 & Healing",
+    "seoDescription": "Find Glameep Basic’s Crescent Bay habitat and Swim Lv. 2. Compare Energy Full healing, shields and Grass support without confusing Basic with event Prismana.",
+    "headline": "Glameep Location: Crescent Bay, Swim Lv. 2 & Healing",
+    "quickAnswer": "Glameep Basic lists Crescent Bay, Grass / Water, Heal and Swim Lv. 2. At 10 Bubble Energy its next skill is enhanced, so the result depends on the skill chosen. Basic habitat evidence is separate from limited Prismana event availability.",
+    "pathfinding": "Swim Lv. 2",
+    "title": "Glameep: practical skill and travel choices",
+    "checked": "2026-12-01",
+    "points": [
+      [
+        "Start with Basic-form habitat evidence",
+        "Crescent Bay is the habitat on the reviewed Basic page. Bubble Drift is separately listed as mobility, alongside Swim Lv. 2 Pathfinding. These fields do not establish a precise spawn point, time requirement or fastest-swimming claim."
+      ],
+      [
+        "Choose what to enhance at 10 Bubble Energy",
+        "After battle entry, Bubble Energy increases by one every four seconds and by three each time skills damage a target. At 10, Energy Full enhances the next skill. Read the chosen skill’s enhancement rather than assuming a universal damage multiplier."
+      ],
+      [
+        "Compare healing, ally shielding and shield siphoning",
+        "Ripples of Floating Duckweed costs 15 EP and heals allies in its movable area for 12% of caster max HP; in Energy Full, healing for Grass-type Aniimo becomes 24%. Baa Bubble Wave costs 20 EP and shields allies along its path for 7% max HP, rising to 14% in Energy Full for 10 seconds. Dark Tide Wave Assault instead siphons enemy shield value for Glameep’s shield: 50%, rising to 80% in Energy Full."
+      ],
+      [
+        "Choose the relevant debuff",
+        "Baa-Baa Leaf Shot reduces a hit target’s Grass Resistance by 8% for 20 seconds. Baa-Baa Wind Bomb instead reduces healing received by 44% for 20 seconds. Both describe 15% increased Grass damage for your team in Energy Full. The two target debuffs address different needs."
+      ]
+    ],
+    "routeChecklist": [
+      [
+        "Before capture planning",
+        "Select the exact form. A Basic Crescent Bay habitat does not establish Prismana availability or an unlock requirement; check the dated event schedule separately."
+      ],
+      [
+        "Before comparing with Bubbeep",
+        "Both reviewed Basic forms use Bubble Energy, but their typing, pathfinding and listed skill options differ. Compare those fields instead of inferring an evolution link from the shared trait."
+      ]
+    ],
+    "faq": [
+      [
+        "Where is Glameep Basic?",
+        "The reviewed official Basic page lists Crescent Bay. Exact coordinates and capture conditions remain unverified."
+      ],
+      [
+        "Is Glameep the same as Bubbeep?",
+        "They are separate official records: Glameep No.010 and Bubbeep No.009. A shared Bubble Energy trait does not establish an evolution relationship."
+      ]
+    ],
+    "relatedGuides": [
+      [
+        "Bubbeep Basic guide",
+        "/aniimo/bubbeep/"
+      ],
+      [
+        "Crescent Bay habitat and event notes",
+        "/map/#crescent-bay"
+      ],
+      [
+        "Compare Glameep and Bubbeep",
+        "/compare/aniimo/?ids=glameep,bubbeep"
+      ]
+    ],
+    "sources": [
+      [
+        "Official Glameep Basic form",
+        "https://wiki.aniimo.com/item/010/basic-form/300301"
+      ]
+    ]
+  }
+});
+
 export function enrichPlayerDetail(item) {
   const guide = detailPlayerGuides[item.id];
   if (!guide) return item;

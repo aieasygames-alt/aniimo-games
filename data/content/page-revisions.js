@@ -2,6 +2,13 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/aniimo/leafy/": "2026-12-01",
+  "/aniimo/eklue/": "2026-12-01",
+  "/aniimo/gracewing/": "2026-12-01",
+  "/aniimo/glacy/": "2026-12-01",
+  "/aniimo/piopiota/": "2026-12-01",
+  "/aniimo/glameep/": "2026-12-01",
+  "/regions/nimbus-fields/": "2026-12-01",
   "/troubleshooting/aniimo-known-issues/": "2026-12-01",
   "/compare/is-aniimo-on-switch/": "2026-12-01",
   "/topics/aniimo-discord/": "2026-12-01",

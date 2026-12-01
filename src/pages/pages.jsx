@@ -2661,6 +2661,7 @@ export function AniimoDetail({ item, navigate, localized = false }) {
 export function RegionDetail({ region, navigate }) {
   const regionAniimo = aniimo.filter((item) => (item.habitats || [item.region]).includes(region.wikiHabitat || region.name));
 
+  const focusedRoute = region.id === "nimbus-fields";
   return (
     <section className="section page-detail">
       <a className="text-link" href="/map/" onClick={(event) => navigate(event, "/map/")}>Back to map</a>
@@ -2669,15 +2670,16 @@ export function RegionDetail({ region, navigate }) {
         <div>
           <p className="eyebrow">Region guide</p>
           <h1>{region.name} Aniimo Locations & Route Guide</h1>
-          <p>{region.theme}</p>
+          <p>{focusedRoute ? region.map.searchIntent : region.theme}</p>
           <StatusBadge status={region.status} />
         </div>
       </div>
+      {focusedRoute && <section className="action-priority" aria-label="Choose a Nimbus Fields target"><div><span className="eyebrow">Start with a target</span><h2>Choose a creature before opening map layers</h2><ol>{region.map.startHere.map((step) => <li key={step}>{step}</li>)}</ol><p className="small">Habitat records were checked {region.checked}; this route explanation was revised December 1, 2026. This is not a new spawn survey.</p></div><div className="hero-actions">{["emberpup", "chirpi", "budclaw"].map((id) => { const item = regionAniimo.find((candidate) => candidate.id === id); return item ? <a className="secondary-action" key={id} href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}>{item.name}: form and source</a> : null; })}<a className="primary-action" href={region.map.mapUrl} target="_blank" rel="noreferrer">Open Nimbus Fields map</a></div></section>}
       <div className="detail-panels">
         <InfoPanel title="Choose the next check" rows={[["Habitat", "Match the creature and exact form before using a map pin."], ["Timed target", "Check the event phase and server clock separately."], ["Source review", region.checked]]} />
-        <InfoPanel title="Known Aniimo" rows={region.aniimo.map((name) => ["Encounter", name])} />
+        {!focusedRoute && <InfoPanel title="Known Aniimo" rows={region.aniimo.map((name) => ["Encounter", name])} />}
         <EvidenceCard conclusion={`${region.name} has ${region.aniimo.length} listed Aniimo associations`} status={region.status} source={region.source} checked={region.checked || sourceLastChecked} next="Open an Aniimo detail page; exact coordinates and encounter conditions remain unconfirmed." />
-        <InfoPanel title="Location Answer" rows={[["Current region association", `${region.aniimo.join(", ")} are currently listed for ${region.name}.`], ["What this means", "This is a source-labeled region association, not an exact coordinate or guaranteed encounter condition."], ["Next step", "Open an Aniimo detail page for its role, forms and current location notes."]]} />
+        {!focusedRoute && <InfoPanel title="Location Answer" rows={[["Current region association", `${region.aniimo.join(", ")} are currently listed for ${region.name}.`], ["What this means", "This is a source-labeled region association, not an exact coordinate or guaranteed encounter condition."], ["Next step", "Open an Aniimo detail page for its role, forms and current location notes."]]} />}
         <InfoPanel title="Route Notes" rows={[["Exploration", region.theme], ["Mechanics", region.mechanics.join(", ")], ["Data status", statuses[region.status]], ["Last source review", region.checked]]} />
         <InfoPanel title="Before travelling" rows={region.checklist.map((item, index) => [`Check ${index + 1}`, item])} />
       </div>
@@ -2701,7 +2703,7 @@ export function RegionDetail({ region, navigate }) {
       <div className="hero-actions section-actions">
         {regionAniimo.slice(0, 3).map((item) => <a className="secondary-action" key={item.id} href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}><Search size={16} /> {item.name} details</a>)}
       </div>
-      <RelatedAniimo title={`${region.name} Aniimo`} items={regionAniimo} navigate={navigate} />
+      <RelatedAniimo title={focusedRoute ? "12 source-listed Nimbus Fields Aniimo: choose a form" : `${region.name} Aniimo`} items={regionAniimo} navigate={navigate} />
       <FaqBlock items={[
         [`Which Aniimo appear in ${region.name}?`, `Current listed encounters include ${region.aniimo.join(", ")}.`],
         [`Where are ${region.aniimo[0]} in Aniimo?`, `${region.aniimo[0]} is currently associated with ${region.name}. Exact spawn points and conditions need official or reproducible in-game verification.`],

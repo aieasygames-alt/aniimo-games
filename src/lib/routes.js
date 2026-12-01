@@ -291,8 +291,8 @@ export function resolveRoute(path) {
       return {
         type: "region",
         path: regionPath(regionDetail),
-        title: highIntentRegions.has(regionDetail.id) ? `${regionDetail.name} Aniimo Map, Locations & Route Guide` : `${regionDetail.name} Aniimo Locations & Route Guide`,
-        description: highIntentRegions.has(regionDetail.id)
+        title: regionDetail.id === "nimbus-fields" ? "Nimbus Fields Map: 12 Listed Aniimo & Habitat Guide" : highIntentRegions.has(regionDetail.id) ? `${regionDetail.name} Aniimo Map, Locations & Route Guide` : `${regionDetail.name} Aniimo Locations & Route Guide`,
+        description: regionDetail.id === "nimbus-fields" ? "Find Nimbus Fields habitat records for Emberpup, Chirpi, Budclaw and more. Choose a creature, open its source and filter the community map before traveling." : highIntentRegions.has(regionDetail.id)
           ? `Plan a ${regionDetail.name} Aniimo route: choose a creature or resource, open the region map layer, use travel points, and verify live encounter conditions.`
           : `${regionDetail.name} route guide with official region art, representative Aniimo, mechanics and verification notes.`,
         regionDetail,
