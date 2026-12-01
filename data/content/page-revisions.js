@@ -2,6 +2,12 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/troubleshooting/aniimo-known-issues/": "2026-12-01",
+  "/compare/is-aniimo-on-switch/": "2026-12-01",
+  "/topics/aniimo-discord/": "2026-12-01",
+  "/topics/aniimo-ps4/": "2026-12-01",
+  "/topics/aniimo-controller-support/": "2026-12-01",
+  "/topics/aniimo-system-requirements/": "2026-12-01",
   "/sources/": "2026-11-30",
   "/media/": "2026-11-30",
   "/media/aniimo-logo/": "2026-11-30",

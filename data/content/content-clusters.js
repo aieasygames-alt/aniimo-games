@@ -795,19 +795,74 @@ export const socialIntentTopics = [
     ],
   },
   {
-    slug: "is-aniimo-on-switch",
-    title: "Is Aniimo on Nintendo Switch?",
-    description: "Is Aniimo on Switch or Switch 2? Check the direct availability answer, official listing status and currently confirmed platforms.",
-    intro: "Switch availability is a high-impression community question for creature-collecting games. Answer Switch and Switch 2 directly, then point players to the confirmed platforms without inventing an unconfirmed release.",
-    points: [
-      ["Current confirmed platforms", "Confirmed tracking covers official website, Steam, Epic Games Store, Xbox, PlayStation 5, App Store and Google Play."],
-      ["Switch status", "Do not list Nintendo Switch as confirmed unless Aniimo announces an official Nintendo store page or platform announcement."],
-      ["User action", "Players should use official Aniimo channels and this platform hub for updates instead of third-party rumors."],
+    "title": "Is Aniimo on Switch or Switch 2? Current Platform Status",
+    "description": "Check Aniimo Switch and Switch 2 status: no release is confirmed in the reviewed official sources. Learn why PC controller support does not confirm a console port.",
+    "intro": "No Nintendo Switch or Switch 2 release is confirmed in the official sources reviewed here. The official website links PC, PS5, Xbox and mobile destinations. A Nintendo controller appearing in the PC compatibility list does not mean Aniimo runs on a Nintendo console.",
+    "points": [
+      [
+        "What you can play on",
+        "Start with the official website’s platform links for PC, PS5, Xbox, iOS or Android. Check the live store on your device and in your region before downloading. The website destinations were observed December 1; account-region availability can differ."
+      ],
+      [
+        "Release date and port rumors",
+        "No Nintendo Switch or Switch 2 release date is verified in this source set. A community request, trailer comment or third-party download page is not a platform announcement. Watch official news for a named platform and its official store destination."
+      ],
+      [
+        "Controller names are not console versions",
+        "The official configuration chart lists Nintendo Switch Pro and Switch 2 Pro controllers for PC, alongside PS4 controllers. Those entries concern input devices connected to PC. They do not confirm a Nintendo or PS4 build."
+      ],
+      [
+        "Before switching to another platform",
+        "The official support FAQ says different servers have independent progress. Console linking to an existing Aniimo Pass is offered at first login; skipping it creates a new Pass and prevents later linking to the existing one under that FAQ. Read the account guide before starting on another device."
+      ]
     ],
-    faq: [
-      ["Is Aniimo confirmed for Nintendo Switch?", "No Nintendo Switch or Switch 2 listing is treated as confirmed on Aniimo.games right now."],
-      ["What platforms are confirmed?", "Official tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."],
+    "faq": [
+      [
+        "Is Aniimo on Nintendo Switch or Switch 2?",
+        "No Nintendo Switch or Switch 2 version is confirmed in the official sources reviewed. Use the official website’s platform destinations rather than third-party port claims."
+      ],
+      [
+        "Is there a Nintendo Switch or Switch 2 release date?",
+        "No verified Nintendo Switch or Switch 2 release date is available in the sources reviewed for this guide."
+      ],
+      [
+        "Does controller support confirm a console release?",
+        "No. The official PC list includes PS4 and Nintendo controllers, but that describes PC input compatibility rather than those consoles running the game."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official website platform destinations and September 14 console/account FAQ",
+    "links": [
+      [
+        "Official platform destinations",
+        "https://www.aniimo.com/main",
+        "Check the current platform buttons and news."
+      ],
+      [
+        "Official console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "PS5/PS5 Pro support and first-login linking rules."
+      ],
+      [
+        "Platform hub",
+        "/download/",
+        "Choose a supported device."
+      ],
+      [
+        "Account linking guide",
+        "/aniimo-reroll-guide/",
+        "Check the account and server before a fresh start."
+      ],
+      [
+        "Controller compatibility",
+        "/topics/aniimo-controller-support/",
+        "Separate input-device support from console availability."
+      ]
+    ],
+    "slug": "is-aniimo-on-switch",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
     slug: "is-aniimo-pay-to-win",
@@ -1134,53 +1189,235 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-controller-support",
-    title: "Aniimo Controller Support: PC, Console & Mobile Status",
-    description: "Does Aniimo have controller support? Check the current PC, console, Steam Deck and mobile controller status, plus what still needs verification.",
-    intro: "Controller support is one of the highest-demand Aniimo setup questions. Official Steam support directs PC players to disable Steam Input, restart the game and retest native controller input; platform-specific behavior remains separated below.",
-    points: [
-      ["Steam PC setup", "Open Steam Library > Aniimo > Properties > Controller, disable Steam Input, restart Aniimo and retest. This is the official Steam FAQ path for controller problems and button prompts."],
-      ["Console status", "Xbox and PlayStation 5 storefront paths are tracked. Native console control schemes should be verified by the live client or official platform documentation."],
-      ["Current post-update status", "The November 4 official fix notice includes controller mail reading, conflicting button assignments and PS5 team invitations. Check the current client before treating these dated fixes as unresolved."],
-      ["Mobile and Steam Deck", "Mobile touch controls are distinct from Bluetooth controller support; Steam Deck compatibility, text size and controller mapping still need separate testing."],
-      ["Device matrix", "Use the PC Steam Input path only for Steam PC. Console, mobile and Steam Deck reports need platform, controller model, connection type, client build and reproduction steps."],
-      ["How to report a problem", "Record platform, controller model, connection type, input issue, game version and timestamp. Route crashes or black screens to Known Issues."],
+    "title": "Aniimo Controller Support: PC & Mobile Compatibility",
+    "description": "Check Aniimo controller compatibility status: official PC and mobile models, Bluetooth requirements, Joy-Con limits and Steam Input troubleshooting.",
+    "intro": "Aniimo’s official configuration chart lists controller support for PC and mobile. Mobile support includes Bluetooth PS5 and Xbox controllers, with device-specific limits below. Nintendo Switch and Joy-Con controllers are explicitly unsupported on mobile; support for a controller on PC does not announce a Switch version.",
+    "points": [
+      [
+        "PC controller list",
+        "The official chart names PS4, PS5, DualSense Edge (PS5), Xbox, Xbox Elite, Xbox 360, Nintendo Switch Pro Controller, Nintendo Switch 2 Pro Controller, 8BitDo Pro 2, Betop Asura and Machenike G5 Pro. A listed family does not establish every wired/wireless adapter combination."
+      ],
+      [
+        "Mobile controller list",
+        "The chart lists PS5 controllers (Bluetooth), Xbox controllers (Bluetooth), EasySMX M20, GameSir G8+ Apple MFi-certified telescopic controller, and GameSir X4 Aileron (Android only). Match the exact model and phone operating system before buying or connecting."
+      ],
+      [
+        "Mobile limitations",
+        "The official chart says telescopic controllers for Android are not supported on iOS, Nintendo Switch and Joy-Con controllers are not supported on mobile, and controller vibration is not supported on mobile. Do not infer mobile compatibility from the PC list."
+      ],
+      [
+        "Steam input or prompts are wrong",
+        "The previously reviewed official Steam troubleshooting guidance says to open Library > Aniimo > Properties > Controller, disable Steam Input, restart Aniimo and retest native input. Apply that path to Steam PC only; it is not a mobile Bluetooth fix."
+      ],
+      [
+        "If a listed controller still fails",
+        "Confirm the model and platform, reconnect using the supported connection type, restart the client and retry the same action. Record whether movement, camera, menus or button prompts fail. Send the controller model, OS, connection, build and reproduction steps to official support."
+      ],
+      [
+        "Steam Deck is a separate question",
+        "A PC controller list does not establish Steam Deck certification, text readability or complete handheld compatibility. Use the Steam Deck guide for that separate status."
+      ]
     ],
-    faq: [
-      ["Does Aniimo have controller support?", "Official Steam support provides a native-input troubleshooting path: disable Steam Input, restart the game, then retest. Console, mobile and Steam Deck behavior should still be checked separately."],
-      ["Why are my button prompts wrong on Steam?", "Use the official Steam Input troubleshooting path first: disable Steam Input in Aniimo's Steam Controller properties, restart the game, then retest. Record controller model and game version if the problem remains."],
-      ["Will mobile controller support be tracked?", "Yes. Mobile controller support should be tested separately from touch controls after iOS and Android availability is live."],
+    "faq": [
+      [
+        "Does Aniimo support controllers on mobile?",
+        "Yes. The official configuration chart lists specific mobile controllers including Bluetooth PS5 and Xbox controllers. Model, operating system and the published limitations still apply."
+      ],
+      [
+        "Can I use Joy-Con with Aniimo on mobile?",
+        "The official chart explicitly says Nintendo Switch and Joy-Con controllers are not supported on mobile. The PC controller list is different."
+      ],
+      [
+        "Does Aniimo support controller vibration on mobile?",
+        "The official chart says controller vibration is not supported on mobile."
+      ],
+      [
+        "Why are Steam button prompts incorrect?",
+        "Try the previously reviewed official Steam path: disable Steam Input for Aniimo, restart the game and retest native input. If it persists, record the controller model and client build."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official configuration chart; previously reviewed official Steam input troubleshooting",
+    "links": [
+      [
+        "Official compatibility chart",
+        "https://www.aniimo.com/main",
+        "Open Recommended specs, then read Controller Support."
+      ],
+      [
+        "Steam Deck status",
+        "/topics/aniimo-steam-deck/",
+        "Check handheld compatibility separately."
+      ],
+      [
+        "Report a recurring issue",
+        "/troubleshooting/aniimo-known-issues/",
+        "Collect device and client details."
+      ]
+    ],
+    "slug": "aniimo-controller-support",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
-    slug: "aniimo-system-requirements",
-    title: "Aniimo System Requirements: PC Specs & Storage",
-    description: "Check official Aniimo PC minimum and recommended specs, 40GB storage guidance, and current performance verification for Steam and the official launcher.",
-    intro: "Aniimo is live on PC. Steam lists the requirements below; mobile device requirements should be checked in the App Store or Google Play after mobile launch because supported devices can vary by country and store version.",
-    points: [
-      ["Minimum PC specs", "Steam lists Windows 10, Intel Core i7-4770 or AMD Ryzen 7 2700, 8GB RAM, GTX 970 or RX 5600, DirectX 11 and 40GB storage."],
-      ["Recommended PC specs", "Steam lists Windows 10 or later, Intel Core i7-10700 or AMD Ryzen 5 5600, 16GB RAM, RTX 3060 or RX 6700, DirectX 11 and 40GB storage."],
-      ["Launch troubleshooting", "For a stalled official PC download, official support guidance recommends restarting the PC or reopening the launcher as administrator and selecting Update Game. Do not use modified clients or unofficial fixes."],
+    "title": "Aniimo System Requirements: PC, Android & iPhone Specs",
+    "description": "Check official Aniimo PC, Android and iPhone requirements: RAM, chipsets, 40GB PC and 18GB mobile storage, with performance verification limits.",
+    "intro": "The official configuration chart lists 8GB RAM and a GTX 970 or RX 5600 as the PC minimum, iPhone 11 as the iOS minimum, and Snapdragon 855 or Dimensity 1000 as the Android minimum. Compare your device below before downloading. These are published requirements, not measured frame-rate guarantees.",
+    "comparison": {
+      "caption": "Official Aniimo configuration chart — observed December 1, 2026",
+      "headers": [
+        "Platform",
+        "Minimum",
+        "Recommended",
+        "Listed storage"
+      ],
+      "rows": [
+        [
+          "PC",
+          "64-bit Windows 10; i7-4770 / Ryzen 7 2700; 8GB RAM; GTX 970 / RX 5600",
+          "64-bit Windows 10 or later; i7-10700 / Ryzen 5 5600 or better; 16GB RAM; RTX 3060 / RX 6700 or better",
+          "40GB; SSD recommended"
+        ],
+        [
+          "iOS",
+          "iPhone 11 (A13); iOS 16; 4GB RAM",
+          "iPhone 14 Pro (A16) or newer; iOS 16 or later; 6GB RAM or more",
+          "18GB"
+        ],
+        [
+          "Android",
+          "Snapdragon 855 / Dimensity 1000; Android 10; 6GB RAM; Vulkan 1.1",
+          "Snapdragon 8 Gen 2 / Dimensity 9200 or better; Android 10; 8GB RAM or more; Vulkan 1.1 or later",
+          "18GB"
+        ]
+      ]
+    },
+    "points": [
+      [
+        "Check the whole device, not only RAM",
+        "Compare the processor or chipset, graphics support, operating system and available space together. A phone with enough RAM can still fall below the chipset requirement. The chart lists PC DirectX 11/12; meeting minimum specifications does not promise a particular resolution or frame rate."
+      ],
+      [
+        "Storage and update headroom",
+        "The chart lists 40GB for PC and 18GB for each mobile platform. Free space needed for unpacking or an update can exceed the installed footprint. Follow the current installer message. Historical October iOS temporary-space notices are not a universal current requirement."
+      ],
+      [
+        "If the store says incompatible",
+        "Open the official store on the intended device and account. Store availability and supported-device checks remain separate from these hardware figures. Do not install a modified package to bypass the store decision."
+      ],
+      [
+        "If performance is poor on supported hardware",
+        "Update through the official client, restart and record the scene, settings, device and build where the issue repeats. Check the Known Issues guide for dated platform fixes. No FPS benchmarks or optimal settings have been independently tested for this guide."
+      ]
     ],
-    faq: [
-      ["What are the Aniimo system requirements?", "Steam lists 8GB RAM and 40GB storage as minimum, with 16GB RAM and an RTX 3060 or RX 6700 as recommended. Check the Steam listing for the current official wording."],
-      ["How much storage does Aniimo need?", "Steam lists 40GB available storage. Official pre-download guidance advised keeping 30-35GB free, so leave additional headroom for updates."],
+    "faq": [
+      [
+        "How much RAM does Aniimo need?",
+        "The official chart lists PC 8GB minimum / 16GB recommended, Android 6GB / 8GB or more, and iOS 4GB / 6GB or more. Check the chipset and OS requirements too."
+      ],
+      [
+        "How much storage does Aniimo need?",
+        "The official chart lists 40GB PC and 18GB iOS/Android. Leave room for updates and follow current installer prompts; these figures do not guarantee the maximum temporary space needed."
+      ],
+      [
+        "Can Aniimo run on iPhone 11?",
+        "The official chart lists iPhone 11 (A13), iOS 16 and 4GB RAM as the iOS minimum. Current App Store compatibility and available space still matter."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official configuration chart on the Aniimo website; no performance benchmarks",
+    "links": [
+      [
+        "Official configuration chart",
+        "https://www.aniimo.com/main",
+        "Open Recommended specs on the official homepage."
+      ],
+      [
+        "Official downloads",
+        "/download/",
+        "Choose your device store."
+      ],
+      [
+        "Performance and storage issues",
+        "/troubleshooting/aniimo-known-issues/",
+        "Separate dated fixes from device requirements."
+      ]
+    ],
+    "slug": "aniimo-system-requirements",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
-    slug: "aniimo-ps4",
-    title: "Is Aniimo on PS4?",
-    description: "Is Aniimo on PS4? Check the direct PS4 answer, confirmed PS5 listing status and safe PlayStation download guidance.",
-    intro: "PS4 searches are natural because Aniimo has PlayStation demand. Answer the PS4 status directly, separate confirmed PS5 tracking from older-console availability, and point players to current PlayStation paths.",
-    points: [
-      ["Confirmed PlayStation path", "Aniimo.games tracks PlayStation 5 through the official PlayStation listing."],
-      ["PS4 status", "Do not list PS4 as confirmed unless an official PlayStation or Aniimo source adds a PS4 listing."],
-      ["User action", "Use the PlayStation page, official website and launch tracker for final console availability updates."],
+    "title": "Is Aniimo on PS4? PS5 Support & Platform Alternatives",
+    "description": "Check Aniimo PS4 status: the official FAQ lists PS5 and PS5 Pro, with no confirmed PS4 version. Read console support and account-linking guidance.",
+    "intro": "No PS4 release is confirmed in the official sources reviewed here. The official website links PC, PS5, Xbox and mobile destinations. The official console FAQ names PS5 and PS5 Pro. A PlayStation listing or a PS4 controller in the PC support chart does not establish a PS4 game version.",
+    "points": [
+      [
+        "What you can play on",
+        "Start with the official website’s platform links for PC, PS5, Xbox, iOS or Android. Check the live store on your device and in your region before downloading. The website destinations were observed December 1; account-region availability can differ."
+      ],
+      [
+        "Release date and port rumors",
+        "No PS4 release date is verified in this source set. A community request, trailer comment or third-party download page is not a platform announcement. Watch official news for a named platform and its official store destination."
+      ],
+      [
+        "Controller names are not console versions",
+        "The official configuration chart lists Nintendo Switch Pro and Switch 2 Pro controllers for PC, alongside PS4 controllers. Those entries concern input devices connected to PC. They do not confirm a Nintendo or PS4 build."
+      ],
+      [
+        "Before switching to another platform",
+        "The official support FAQ says different servers have independent progress. Console linking to an existing Aniimo Pass is offered at first login; skipping it creates a new Pass and prevents later linking to the existing one under that FAQ. Read the account guide before starting on another device."
+      ]
     ],
-    faq: [
-      ["Is Aniimo on PS4?", "Aniimo.games does not treat PS4 as confirmed unless an official PlayStation or Aniimo source lists it."],
-      ["Is Aniimo on PS5?", "Yes. Aniimo.games tracks PlayStation 5 through the official PlayStation listing."],
+    "faq": [
+      [
+        "Is Aniimo on PS4?",
+        "No PS4 version is confirmed in the official sources reviewed. Use the official website’s platform destinations rather than third-party port claims."
+      ],
+      [
+        "Is there a PS4 release date?",
+        "No verified PS4 release date is available in the sources reviewed for this guide."
+      ],
+      [
+        "Does controller support confirm a console release?",
+        "No. The official PC list includes PS4 and Nintendo controllers, but that describes PC input compatibility rather than those consoles running the game."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official website platform destinations and September 14 console/account FAQ",
+    "links": [
+      [
+        "Official platform destinations",
+        "https://www.aniimo.com/main",
+        "Check the current platform buttons and news."
+      ],
+      [
+        "Official console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "PS5/PS5 Pro support and first-login linking rules."
+      ],
+      [
+        "Platform hub",
+        "/download/",
+        "Choose a supported device."
+      ],
+      [
+        "Account linking guide",
+        "/aniimo-reroll-guide/",
+        "Check the account and server before a fresh start."
+      ],
+      [
+        "Controller compatibility",
+        "/topics/aniimo-controller-support/",
+        "Separate input-device support from console availability."
+      ]
+    ],
+    "slug": "aniimo-ps4",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
     slug: "aniimo-vs-temtem",
@@ -1213,22 +1450,83 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-discord",
-    title: "Aniimo Discord: Official Server, Invite, Codes & Status",
-    description: "Looking for the Aniimo Discord server? Find the official invite path, verify code announcements and follow launch updates without trusting fake links.",
-    intro: "Looking for the Aniimo Discord server? Start with the verified official-community path below, then use official announcements for maintenance, codes and launch updates. Do not trust invite screenshots or reposted links as proof of an official server.",
-    points: [
-      ["Official invite check", "Use the official Aniimo website, official social profiles or verified storefront links before trusting any Discord invite shared by a third-party page."],
-      ["Launch-day value", "A verified Discord can be useful for server status notices, maintenance timing, code announcements, beta access updates and region-specific player reports."],
-      ["What to avoid", "Do not copy invite screenshots, reposted code claims or fan-server chatter into the official invite field."],
-      ["Evidence boundary", "Do not list private invites, scraped community messages, reposted screenshots or unverified code claims as confirmed Aniimo facts."],
+    "title": "Aniimo Discord: Official Server Link & Player Help",
+    "description": "Open the Aniimo Discord invite linked by the official website. Find announcement, maintenance, code and player-help paths without confusing fan servers.",
+    "intro": "The official Aniimo website links to discord.gg/aniimo. Use the official server button below to open that invite, or verify it from the website’s Follow Us section. This independent guide site does not operate the server or provide Discord account support.",
+    "quickLinks": [
+      [
+        "Open official Aniimo Discord",
+        "https://discord.gg/aniimo"
+      ],
+      [
+        "Verify on official website",
+        "https://www.aniimo.com/main"
+      ]
     ],
-    faq: [
-      ["Does Aniimo have an official Discord server?", "Aniimo.games only treats a Discord server as official when the invite is linked or verified by official Aniimo channels."],
-      ["Where should I check Aniimo Discord codes?", "Only verified official Discord announcements, official website posts or in-game notices should be used to confirm redeem codes."],
-      ["Can Discord help with Aniimo server status?", "Yes, if the server is official or verified. Community outage reports are useful signals, but server-status pages should still label them separately from official notices."],
-      ["How do I avoid fake Discord invites?", "Only trust invites that are linked from official Aniimo channels or verified storefront pages."],
+    "points": [
+      [
+        "Find announcements and maintenance",
+        "After joining, read the server rules and look for official announcement channels. Compare the date, server region and time zone with the website notice. Player reports can help identify a shared symptom, but a busy help channel alone does not establish a global outage."
+      ],
+      [
+        "Look up codes without mixing code types",
+        "Use the current codes guide and official announcements to check redemption requirements and expiry. RV Park sharing codes, friend invites and account-link codes are not interchangeable with item redeem codes. A repost does not prove a reward is still claimable."
+      ],
+      [
+        "Ask a question someone can answer",
+        "Include your platform, server, client build and exact symptom. For a creature question, include its official name and the quest or region involved. Search existing discussions first and check the date before following launch-week advice."
+      ],
+      [
+        "If the invite will not open",
+        "Open Discord normally and retry the invite linked from the official website. An expired link, moderation restriction or Discord login problem needs the relevant official channel; this site cannot restore access. Do not use a fan server as evidence that an official invitation changed."
+      ],
+      [
+        "Protect account access",
+        "Never post passwords, verification codes or account recovery information in a public help thread. For a missing character or account-link problem, use official support rather than a person offering to log in for you."
+      ]
     ],
+    "faq": [
+      [
+        "What is the official Aniimo Discord link?",
+        "The official Aniimo website links to https://discord.gg/aniimo in its Follow Us section, verified December 1, 2026."
+      ],
+      [
+        "Is this website the official Discord owner?",
+        "No. Aniimo.games is an independent guide site. The invite above leads to the community linked by the official game website."
+      ],
+      [
+        "Where can I find Aniimo Discord codes?",
+        "Check official announcements and the current codes guide. Verify the reward, expiry and eligibility before assuming a shared code works."
+      ]
+    ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Discord invite directly linked by the official Aniimo website",
+    "links": [
+      [
+        "Official website",
+        "https://www.aniimo.com/main",
+        "Verify the invitation through Follow Us."
+      ],
+      [
+        "Current codes",
+        "/codes/",
+        "Separate reward codes from sharing codes."
+      ],
+      [
+        "Server status help",
+        "/troubleshooting/aniimo-server-status/",
+        "Compare regional announcements."
+      ],
+      [
+        "Player discussions",
+        "/topics/aniimo-reddit/",
+        "Find the separate Reddit community."
+      ]
+    ],
+    "slug": "aniimo-discord",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
     "slug": "aniimo-reddit",
@@ -1930,17 +2228,20 @@ export const troubleshootingTopics = [
   },
   {
     slug: "aniimo-known-issues",
-    title: "Aniimo Known Issues: November Fixes & Platform Help",
-    description: "Track dated Aniimo November fixes for PS5/Xbox black screens, mobile stutter and login problems, plus steps for storage, controller and reward issues.",
-    intro: "Start with your symptom and platform below. Official November fix claims are listed separately from troubleshooting cases whose cause is still unconfirmed. Sources reviewed November 28, 2026; fixes have not been retested on every device.",
-    checked: "2026-11-28", updated: "2026-11-28", source: officialLinks.novemberTwentySixUpdate,
+    title: "Aniimo Known Issues: Black Screens, Crashes & Party Bugs",
+    description: "Check Aniimo bug and fix status by symptom: PS5/Xbox black screens, mobile crashes, missing progress and controller issues, with dated official records.",
+    intro: "Start with your symptom and platform below. Official November fix claims are listed separately from troubleshooting cases whose cause is still unconfirmed. The linked patch sources were reviewed November 28, 2026; fixes have not been retested on every device. This symptom workflow was expanded December 1.",
+    checked: "2026-11-28", updated: "2026-12-01", playerWorkflow: true, source: officialLinks.novemberTwentySixUpdate,
     sourceType: "Official November 12 / 26 patch notices and dated post-update fix entries",
     points: [
+      ["Aniimo missing from a battle party", "First distinguish a changed party slot from a creature missing from your collection. Note the creature name, form, team, mode and the action immediately before it disappeared. A missing character after login is a separate account/server case. This guide has not verified a cause or official fix for the reported party-disappearance symptom; avoid releasing creatures or resetting progress as a workaround."],
+      ["Character or progress missing after login", "Compare the Aniimo Pass and selected server with your previous session. The official support FAQ says progress on different servers is independent. Do not create a replacement character or unlink an account while diagnosing a mismatch. Use the account guide below."],
       ["Update before retesting", "Restart the updated client, reproduce the same action once and note whether the symptom persists. A patch listing a fix is not a guarantee that every similar failure has the same cause."],
       ["Keep platform paths separate", "PS5 invitation/login fixes, Xbox/PS5 menu performance and Android background downloads are different cases. Record the device and action instead of applying a workaround from another platform."],
       ["Send a useful support report", "Include the platform/device, OS, client build, server, time with time zone, exact error, reproduction steps and a screenshot. For network problems, include the Function Menu network status when accessible. Keep passwords and private account details out of public reports."],
       ["Read historical notices by date", "The October 29 issues page contains November 12, 13 and 17 updates. Its opening issue list alone does not establish whether a symptom is unresolved today."],
     ],
+    links: [["Account and server checks", "/aniimo-reroll-guide/", "Resolve a missing-character mismatch before starting over."], ["Official account FAQ", "https://aniimo.com/newslist/detail/100089", "Different servers keep independent progress."], ["Device requirements", "/topics/aniimo-system-requirements/", "Compare official PC and mobile minimums."], ["Controller compatibility", "/topics/aniimo-controller-support/", "Check the model and platform before diagnosing input."], ["Official November 26 fixes", "https://www.aniimo.com/newslist/detail/100312", "Read the dated patch record, not a live incident list."]],
     faq: [
       ["Which black-screen issues does the November 26 patch list?", "A prolonged RV interface black screen on PS5/Xbox and video freezing after returning to login on PS5. These are specific official fix claims; other black screens need separate diagnosis."],
       ["Were the Android problems fixed?", "November 26 lists Galaxy S25 Ultra stutter/frame-drop improvements and a fix for unexpected Android restarts during background downloads. That does not establish a fix for every Android device or crash."],

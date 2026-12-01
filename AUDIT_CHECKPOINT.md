@@ -79,3 +79,12 @@ AdSense已登录Chrome只读后台核查被自动审批拒绝：缺少对Google 
 优化 Bubbeep、Coraliz、Geoclaw、Somniwing 四篇图鉴：专属 title/description/H1、首屏答案、旅行/养成检查单和相关比较链接；合并重复的地点、索引、获取及用途模板。保留技能原文、形态、原始来源和FAQ，不编造 Alpha 坐标或 Prismana 解锁条件。重写 reroll 与 Reddit 页，去掉等待上线与编辑策划文案；前者按12/01重读的9/14官方FAQ解释分服独立、主机首次绑定及Steam beta例外，后者提供实际观察到的社区与置顶入口，区分RV Park分享码与道具兑换码。Genshin对比补充具体选择步骤和示例；服务器状态摘要明确非实时监控、历史维护不代表今天停服，补充账号/分服排查和快捷入口。
 
 8页内容修订日期12/01；保留未重新读取的游戏来源原观察日期。没有运行游戏或实时探测服务器。59项测试、14项发布检查通过；8页初始HTML单H1及自引用canonical，移动端抽验7页无整页横向溢出，桌面Bubbeep检查通过。Node24.18.0，Node22未实跑。完整基线、截图及部署验收保存在本地存档research/ranking-sprint-2026-12-01/；数据样本小，不能保证排名或CTR提升。部署后建议第7天看抓取/索引，第14/28天按相同查询、国家、设备和搜索类型比较，不为凑曝光新增重复页。
+
+## 2026-12-01 — second CTR sprint, six existing support/platform pages
+- Based on archived Bing Web Nov24–30 data observed Dec1: known issues 48 impressions/1 click, requirements31/0, Switch16/0, Discord8/0, PS4 8/0, controller6/0. Reused the saved baseline; no new performance result inferred.
+- Rewrote six existing English guides: PC/iOS/Android requirements, controller compatibility, official Discord, PS4, Switch/Switch2, known issues. Direct answers, practical checks, sources/FAQ/related paths and targeted metadata. No new indexable routes.
+- Official homepage Recommended specs image (footnote September14, observed Dec1) supports mobile hardware and exact controller restrictions. Follow Us directly links discord.gg/aniimo. PC controller compatibility does not confirm PS4/Switch game versions. Steam page navigation timed out; no current Steam disclosure claim made.
+- Kept November fix-source review dates rather than refreshing patch evidence. Party-disappearance reports have no verified cause/fix here; differentiated party slots from account/server character mismatch.
+- Removed redundant hardcoded platform/community panels for these reviewed workflows; per-page revisions/sitemaps change only these six routes.
+- Final npm test:59/59. check:release:all14 passed;357 prerendered routes. Targeted one-H1/schema and source/guide destination checks passed. Local desktop and390px mobile inspection passed (no document overflow); Discord→Codes SPA navigation verified. Node24.18.0; declared Node22 not exercised.
+- Research/evidence/logs: user archive research/ranking-sprint-2-2026-12-01/. No gameplay benchmarks, current outage measurement or CTR uplift claimed. Review equivalent query/device/country/search-type cohorts after14/28 days.
