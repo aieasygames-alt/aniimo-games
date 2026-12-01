@@ -1,6 +1,6 @@
 import { detailPlayerGuides } from '../../data/content/detail-player-guides.js';
 const prefix = 'virtual:creature-body/';
-export const creatureBodyFields = ['points', 'faq', 'routeChecklist', 'relatedGuides', 'sources'];
+export const creatureBodyFields = ['decision', 'points', 'faq', 'routeChecklist', 'relatedGuides', 'sources'];
 export function creatureContentPlugin() {
   const bodies = new Map();
   return {

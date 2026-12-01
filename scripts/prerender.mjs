@@ -105,7 +105,9 @@ function escapeHtml(value) {
 }
 
 function fallbackHtml(routeInfo) {
-  if (routeInfo.type === "localized-topic") return renderCorePage(routeInfo);
+  if (["/regions/nimbus-fields/", "/map/", "/beginner-guide/"].includes(routeInfo.path)
+    || routeInfo.type === "localized-topic" || (routeInfo.path.startsWith("/aniimo/") && routeInfo.detail?.playerGuide?.decision)
+    || Object.values(routeInfo).some(value => value?.decision)) return renderCorePage(routeInfo);
   const links = fallbackLinks(routeInfo)
     .map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
     .join("");

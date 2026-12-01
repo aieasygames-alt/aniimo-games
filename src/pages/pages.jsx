@@ -1,3 +1,4 @@
+import { mapCreatureMatches } from "../lib/map-habitat-search.js";
 import { beginnerChecklist, beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
 import { CopyButton } from "../components/copy-button.jsx";
 import { useCollectionTracker } from "../hooks/use-collection-tracker.js";
@@ -25,12 +26,26 @@ function HabitatGuide({ navigate }) {
   </section>;
 }
 
+function DecisionTable({ data }) {
+  if (!data) return null;
+  return <section className="decision-guide" aria-label={data.title}>
+    <h2>{data.title}</h2>
+    <div className="table-shell topic-comparison" role="region" aria-label={data.title} tabIndex={0}>
+      <table><caption>{data.title}</caption><thead><tr>{data.headers.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <tbody>{data.rows.map(([label, ...cells]) => <tr key={label}><th scope="row">{label}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p className="small">{data.note}</p>
+  </section>;
+}
+
 function DetailPlayerGuide({ item }) {
   const guide = item.playerGuide;
   if (!guide) return null;
   return <section className="field-note" aria-label={guide.title}>
     <p className="eyebrow">Focused official-source review · {guide.checked || playerGuideDate}</p>
     <h2>{guide.title}</h2>
+    <DecisionTable data={guide.decision} />
     <dl>{guide.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
     {guide.routeChecklist && <><h3>Before you travel or build</h3><dl>{guide.routeChecklist.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl></>}
     {guide.relatedGuides && <nav aria-label={`${item.name} next steps`}><ul>{guide.relatedGuides.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>}
@@ -345,19 +360,25 @@ export function MapPage({ compact, navigate }) {
   const mappedRegions = regions.filter((item) => item.map);
   const filteredRegions = regions.filter((item) => {
     const text = `${item.name} ${item.theme} ${item.aniimo.join(" ")} ${item.mechanics.join(" ")}`.toLowerCase();
-    return text.includes(query.toLowerCase()) && (regionFilter === "All" || item.name === regionFilter);
+    return text.includes(query.trim().toLowerCase()) && (regionFilter === "All" || item.name === regionFilter);
   });
   const selectedRegion = regions.find(item => item.name === regionFilter);
-  const creatureMatches = query.trim() ? aniimo.filter(item => isIndexableAniimo(item)
-    && item.name.toLowerCase().includes(query.trim().toLowerCase())
-    && (!selectedRegion || item.habitats.includes(selectedRegion.wikiHabitat || selectedRegion.name))) : [];
+  const creatureMatches = mapCreatureMatches(aniimo.filter(isIndexableAniimo), query, selectedRegion);
+  const habitatSearchActive = Boolean(query.trim() || selectedRegion);
+  const databasePath = `/aniimo/?q=${encodeURIComponent(query.trim())}&region=${encodeURIComponent(selectedRegion?.wikiHabitat || selectedRegion?.name || "All")}`;
   return (
         <section id="map" className="section">
           <SectionTitle icon={<Compass />} kicker="World" title="Aniimo Map: Find Creatures and Regional Guides" as={compact ? "h2" : "h1"} />
           {!compact && <p className="section-copy">Search an Aniimo name for its exact-form habitat record, or select one of the six regional guides. These tools cover part of the world; a listed habitat is a starting region, not a verified capture coordinate.</p>}
           {!compact && <div className="map-toolbar"><label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search map regions" placeholder="Search regions, Aniimo or mechanics" /></label><Select label="Region" value={regionFilter} onChange={setRegionFilter} options={["All", ...regions.map((item) => item.name)]} /><CopyButton label="Copy map link" getText={() => `${window.location.origin}/map/?q=${encodeURIComponent(query)}&region=${encodeURIComponent(regionFilter)}`} /></div>}
           {!compact && <p role="status" className="filter-summary">Showing {filteredRegions.length} of {regions.length} regional guides</p>}
-          {!compact && query.trim() && <section aria-label="Creature habitat matches"><h2>{creatureMatches.length} matching creature {creatureMatches.length === 1 ? "guide" : "guides"}</h2><div className="related-grid">{creatureMatches.slice(0, 6).map(item => <a className="related-card" key={item.id} href={aniimoPath(item)} onClick={event => navigate(event, aniimoPath(item))}><strong>{item.name} · {item.sourceForm}</strong><span>{item.habitats.join(", ") || "No habitat listed on the reviewed source"}</span></a>)}</div>{creatureMatches.length > 6 && <a href={`/aniimo/?q=${encodeURIComponent(query)}`}>See all matches in the database</a>}</section>}
+          {!compact && habitatSearchActive && <section aria-label="Creature habitat matches"><h2>{creatureMatches.length} matching creature {creatureMatches.length === 1 ? "guide" : "guides"}</h2><div className="related-grid">{creatureMatches.slice(0, 6).map(item => <a className="related-card" key={item.id} href={aniimoPath(item)} onClick={event => navigate(event, aniimoPath(item))}><strong>{item.name} · {item.sourceForm}</strong><span>{item.habitats.join(", ") || "No habitat listed on the reviewed source"}</span></a>)}</div>{creatureMatches.length > 6 && <a href={databasePath} onClick={event => navigate(event, databasePath)}>See all matches in the database</a>}</section>}
+          {!compact && <InfoPanel title="Choose the right location tool" rows={[
+            ["I know the creature name", "Search the name above. Creature cards show the reviewed exact form and source-listed habitats, including places outside the six regional guides."],
+            ["I want creatures in one region", "Select a region with the search box empty. Open a creature card or the full filtered database; add a name to narrow the same region."],
+            ["My search returns no regional guide", "A creature result can still be useful: Crescent Bay and Rosetower Woods are examples outside this six-guide coverage. Clear Region if it excludes your target."],
+            ["I need an exact pin", "Use the external community map where available, then verify its form, layer and current encounter in the client. This site’s habitat lookup does not supply surveyed coordinates."],
+          ]} />}
           <div className="region-grid">
             {filteredRegions.map((item) => (
               <article className="region-card" key={item.id}>
@@ -662,6 +683,15 @@ export function BeginnerPage({ navigate }) {
         <section id="guides" className="section guide-band">
           <SectionTitle icon={<BookOpen />} kicker="Guide" title="Aniimo Beginner Guide: Start, Build and Progress" as="h1" />
       <p className="section-copy">Start with the right account and server, learn catching and one useful Twine ability, then choose a party and activity for your current level. Use the steps below to avoid spending materials on a role or upgrade you cannot use yet.</p>
+      <InfoPanel title="New player or returning for Season 2?" rows={[
+        ["New account", "Confirm platform, account and server first. On a console’s first login, read the linking popup before continuing; a skipped existing-Pass link has a specific restriction."],
+        ["Returning character", "Verify the original server and character before creating another. Resume the story and title gate relevant to your level rather than assuming a version change removed it."],
+        ["Preparing for December 10", "Use the Season 2 campaign page before its December 10, 14:00 UTC+8 reservation deadline. The announcement does not establish an exact universal server-opening hour."],
+        ["Choosing an activity today", "Check current level, title and the mode screen. The Team Mode collectible bonus and the historical fair PvP test have different entry and reward rules."],
+        ["Deciding what to spend", "Read the recipient, terrain and resource conditions of your current party’s skills. A preview of new Aniimo does not establish which materials or items Season 2 requires."],
+      ]} />
+      <div className="hero-actions"><a className="secondary-action" href="/guides/aniimo-season-2/" onClick={event => navigate(event, "/guides/aniimo-season-2/")}>Season 2 deadlines and preparation</a><a className="secondary-action" href="/guides/aniimo-egg-heist-guide/" onClick={event => navigate(event, "/guides/aniimo-egg-heist-guide/")}>Choose an Egg Heist mode</a></div>
+      <p className="small">Returning-player decisions revised December 1, 2026 using the November 27 season announcement and September 14 account FAQ. New-season resets, carry-over rules and exact unlock gates are not inferred from the preview.</p>
       <InfoPanel title="Your next useful steps" rows={beginnerChecklist} />
       <div className="hero-actions"><a className="primary-action" href="/aniimo-first-hour-guide/" onClick={event => navigate(event, "/aniimo-first-hour-guide/")}>Starting today: first-hour steps</a><a className="secondary-action" href="/topics/aniimo-evolution-list/" onClick={event => navigate(event, "/topics/aniimo-evolution-list/")}>Stuck leveling: check the gate</a></div>
       <LinkGroup title="Start Playing" items={[
@@ -678,7 +708,7 @@ export function BeginnerPage({ navigate }) {
       </div>
       <EditorialBlock title="Wiki Workflow" items={editorialGuides.wiki} />
       <LinkGroup title="Choose your next problem" items={[["Travel ability", "/guides/aniimo-twine-guide/", "Compare flying, swimming, climbing and stamina limits."], ["Damage partner", "/roles/dps/", "Choose a trigger you can maintain."], ["BREAK partner", "/roles/break/", "Compare shields, Momentum and skill conditions."], ["Play alone", "/topics/aniimo-solo/", "Check level gates and manual claims."]]} navigate={navigate} />
-      <LinkGroup title="Published rules behind this checklist" items={[["September 14 account FAQ", "https://aniimo.com/newslist/detail/100089", "Same-server progress and first-login console linking; re-read December 1."], ["October 27 systems notice", "https://aniimo.com/newslist/detail/100244", "Ascension, title caps, solo modes and reward delivery; re-read December 1."]]} />
+      <LinkGroup title="Published rules behind this checklist" items={[["September 14 account FAQ", "https://aniimo.com/newslist/detail/100089", "Same-server progress and first-login console linking; re-read December 1."], ["October 27 systems notice", "https://aniimo.com/newslist/detail/100244", "Ascension, title caps, solo modes and reward delivery; re-read December 1."], ["November 27 Season 2 announcement", "https://www.aniimo.com/newslist/detail/100342", "Season date and reservation deadline; re-read December 1."]]} />
       <FaqBlock items={beginnerFaq} />
         </section>
   );
@@ -1831,6 +1861,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
           <figcaption><h3>{item.title}</h3><p>{item.caption}</p><p><a className="text-link" href="https://www.aniimo.com/media-center">Official media center and usage terms</a></p><a className="text-link" href={item.href}>{item.linkLabel}</a></figcaption>
         </figure>)}</div>
       </section>}
+      <DecisionTable data={topic.decision} />
       {topic.comparison && <div className="table-shell topic-comparison" role="region" aria-label={topic.comparison.caption} tabIndex={0}>
         <table>
           <caption>{topic.comparison.caption}</caption>
@@ -2678,6 +2709,12 @@ export function RegionDetail({ region, navigate }) {
           <StatusBadge status={region.status} />
         </div>
       </div>
+      {focusedRoute && <section aria-label="Nimbus Fields travel shortlist"><h2>Choose a Nimbus Fields partner by the job you need</h2><p>These are reviewed Basic-form habitat associations, not a shortest capture loop. Open the exact record before using a map pin; the source review does not supply guaranteed coordinates.</p><div className="related-grid">{[
+        ["emberpup", "Fire damage and stamina travel", "Hustle spends stamina continuously; successful-dodge skill effects have their own trigger."],
+        ["chirpi", "Flight and conditional EP support", "Fly Lv.1; Band Member restores EP to the next Chirpi-family member, not every teammate."],
+        ["budclaw", "Tunneling and BREAK", "Rock / Grass; build six Momentum stacks for the stated BREAK-efficiency window."],
+        ["celestis", "Flying, climbing and damage", "Fly Lv.1 and Climb Lv.1; Star Glide’s EP recovery requires three hits on the same target."],
+      ].map(([id, job, condition]) => { const item = regionAniimo.find(candidate => candidate.id === id); return item ? <article className="related-card" key={id}><h3>{item.name}: {job}</h3><p>{condition}</p><a href={aniimoPath(item)} onClick={event => navigate(event, aniimoPath(item))}>Read {item.name} form and source</a></article> : null; })}</div><p className="small">Practical shortlist assembled December 1 from the linked form records. It is not a tier list, a claim of early-game availability, or a survey of active spawns.</p><a className="text-link" href="/aniimo/?region=Nimbus%20Fields" onClick={event => navigate(event, "/aniimo/?region=Nimbus%20Fields")}>Browse every reviewed Nimbus Fields association</a></section>}
       {focusedRoute && <section className="action-priority" aria-label="Choose a Nimbus Fields target"><div><span className="eyebrow">Start with a target</span><h2>Choose a creature before opening map layers</h2><ol>{region.map.startHere.map((step) => <li key={step}>{step}</li>)}</ol><p className="small">Habitat records were checked {region.checked}; this route explanation was revised December 1, 2026. This is not a new spawn survey.</p></div><div className="hero-actions">{["emberpup", "chirpi", "budclaw"].map((id) => { const item = regionAniimo.find((candidate) => candidate.id === id); return item ? <a className="secondary-action" key={id} href={aniimoPath(item)} onClick={(event) => navigate(event, aniimoPath(item))}>{item.name}: form and source</a> : null; })}<a className="primary-action" href={region.map.mapUrl} target="_blank" rel="noreferrer">Open Nimbus Fields map</a></div></section>}
       <div className="detail-panels">
         <InfoPanel title="Choose the next check" rows={[["Habitat", "Match the creature and exact form before using a map pin."], ["Timed target", "Check the event phase and server clock separately."], ["Source review", region.checked]]} />

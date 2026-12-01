@@ -106,3 +106,15 @@ AdSense已登录Chrome只读后台核查被自动审批拒绝：缺少对Google 
 - Deferred21 creature supplement bodies, alongside144 topic bodies, with deep source/build comparisons and loader lifecycle regression. content chunk484.87kB, no500kB warning. Total eagerJSgzip251785bytes; no claim of overall first-load decrease. Fixed Article null-image URLs using existing share-image fallback, and synchronized Article description with page metadata.
 - Final64 tests, all14 release checks and low-value audit passed.358 prerender HTML (extra Electric compatibility route),141 primarysitemap URLs,120 verified details/324 discoverable pages,442 source links.20 initialHTML H1/canonical checks;20 mobile renders checked, Beginner client heading fixed; map→Grizbo→back and Electric redirect verified. Node24.18.0; declaredNode22 not exercised.
 - Research/logs/browser checks and deployment results in user archive research/ctr-20-pages-2026-12-01/. Compare matching query/device/country/search-type cohorts at14/28days; no same-day uplift or ranking guarantee. Publication follows true upstream history; never push snapshot archive branch.
+
+## 2026-12-01 20个既有页面任务深化
+
+用户授权按执行方案完成20页，延续提交部署授权。基于真实上游80f015c，在独立发布目录实施，不推送原本地快照历史。
+
+本批：Bubbeep、Glameep、Leafy、Eklue、Piopiota、Coraliz、Geoclaw、Somniwing八页新增有来源的技能／形态／触发条件决策表；另核Glameep Tempest与Piopiota Nighttime。已知问题、跨端存档、配置、手柄、第二赛季、夺蛋攻略／规则／奖励、Sparkling九页加入专属排障与流程矩阵，明确旧测试、各服时区和预约分发窗口；Nimbus Fields加入四种工作用途入口；地图修复空词仅区域搜索及完整图鉴跳转丢区域；新手页加入新账号／回归／赛季准备分流。共20个唯一既有URL，无新增索引页；不编坐标、捕获步骤、概率、兼容实测或开服小时。
+
+最终静态验收发现旧预渲染摘要漏掉新增决策表，改为这些页面复用真实React正文，并修复SSR向详情和区域组件传递实体参数；check:publication新增20页真实正文及决策表断言，防止客户端可见而初始HTML缺失。决策表正文继续按路由懒加载。
+
+验证：66/66测试、14项check:release、check:low-value、git diff --check通过；358预渲染路由、141主sitemap、442来源链接。20页初始HTML单H1、自引用canonical、JSON-LD可解析、实质修改dateModified为12月1日；20页桌面1280px与手机390px无整页横向溢出。Nimbus空搜索12匹配／6预览→图鉴保留区域12条；空白包围Grizbo查到Rosetower Woods，SPA往返正文正常。Node24.18.0，指定Node22未实跑。
+
+证据：官方9月14账号FAQ、10月27规则、11月23发布的26日补丁、11月27赛季公告及预约弹窗、主站配置图片实际视觉核对、各精确Wiki形态，均观察12月1日；旧字段核验日期保留。原存档research/ranking-20-delivery-2026-12-01记录逐页交付和QA。本批未完成全部20页查询过滤、SERP和索引诊断，不把内容交付称为所有研究闭环；同日连续发布不能归因CTR／排名改善。未操作AdSense、未实测游戏。提交和生产验收以该本地报告后续记录为准。

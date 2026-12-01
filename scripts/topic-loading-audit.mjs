@@ -15,14 +15,14 @@ function visit(key) {
 }
 visit('index.html');
 const bodyEntries = Object.entries(manifest).filter(([key]) => key.startsWith('virtual:topic-body/'));
-const expectedCount = Object.values(content).filter(Array.isArray).flat().filter(topic => topic.slug && ['points','faq','links','comparison','gallery'].some(field => field in topic)).length;
+const expectedCount = Object.values(content).filter(Array.isArray).flat().filter(topic => topic.slug && ['decision','points','faq','links','comparison','gallery'].some(field => field in topic)).length;
 assert.equal(bodyEntries.length, expectedCount, 'A deferred topic body is missing or shares another topic identity');
 for (const [key, entry] of bodyEntries) {
   assert.ok(!eager.has(key), `${key} is eagerly loaded`);
   const [collection, identity] = key.slice('virtual:topic-body/'.length).split('/');
   const topic = content[collection].find(topic => `${topic.locale || 'en'}--${topic.slug}` === identity);
   assert.ok(topic, `Unknown topic body ${key}`);
-  const expected = Object.fromEntries(Object.entries(topic).filter(([field]) => ['points', 'faq', 'links', 'comparison', 'gallery'].includes(field)));
+  const expected = Object.fromEntries(Object.entries(topic).filter(([field]) => ['decision', 'points', 'faq', 'links', 'comparison', 'gallery'].includes(field)));
   const actual = await import(pathToFileURL(resolve('dist', entry.file)).href);
   assert.deepEqual(actual.default, expected, `Deferred body differs from audited source: ${key}`);
 }

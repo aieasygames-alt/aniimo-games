@@ -1,3 +1,4 @@
+import { applyRankingTaskReview } from "./ranking-task-review.js";
 import { applySearchIntentReview } from "./search-intent-review.js";
 import { applyPublicationReview } from "./publication-review.js";
 import { applyIberianPlayerReview } from "./iberian-player-review.js";
@@ -2390,3 +2391,5 @@ localizedTopics.forEach(applyIberianPlayerReview);
 
 // Final resolved search-intent review; applies only to the six selected English guides.
 for (const topics of [searchSuggestionTopics, officialPitchTopics]) topics.forEach(applySearchIntentReview);
+
+for (const topics of [searchSuggestionTopics, officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics]) topics.forEach(applyRankingTaskReview);

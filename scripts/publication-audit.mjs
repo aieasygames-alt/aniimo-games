@@ -37,3 +37,18 @@ for (const topic of localized) {
 }
 console.log(`Localized publication audit passed: ${localized.length} complete player guides and matching FAQs.`);
 console.log(`Publication audit passed: ${core.length} shared React bodies, single headings, canonical inlinks and privacy fallback.`);
+
+// Verify the delivered player aids exist before client scripts execute.
+const rankingPages = ["/aniimo/bubbeep/", "/aniimo/glameep/", "/aniimo/leafy/", "/aniimo/eklue/", "/aniimo/piopiota/", "/aniimo/coraliz/", "/aniimo/geoclaw/", "/aniimo/somniwing/", "/troubleshooting/aniimo-known-issues/", "/topics/aniimo-cross-save/", "/topics/aniimo-system-requirements/", "/topics/aniimo-controller-support/", "/guides/aniimo-season-2/", "/guides/aniimo-egg-heist-guide/", "/mechanics/egg-heist-rules/", "/mechanics/egg-heist-rewards/", "/topics/aniimo-shiny/", "/regions/nimbus-fields/", "/map/", "/beginner-guide/"];
+for (const path of rankingPages) {
+ const html = readFileSync(`dist${path}index.html`, "utf8");
+ const route = resolveRoute(path);
+ assert.ok(text(html).includes(text(renderCorePage(route))), `Player aid missing from initial HTML: ${path}`);
+ const decision = route.detail?.playerGuide?.decision || Object.values(route).find(value => value?.decision)?.decision;
+ if (decision) {
+  assert.ok(html.includes("<table>"), `Decision table absent: ${path}`);
+  assert.ok(text(html).includes(decision.title), `Decision answer absent: ${path}`);
+ }
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Player-aid heading count: ${path}`);
+}
+console.log(`Player-aid publication audit passed: ${rankingPages.length} complete initial bodies.`);

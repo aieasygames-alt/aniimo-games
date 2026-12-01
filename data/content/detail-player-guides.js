@@ -1139,3 +1139,302 @@ Object.assign(detailPlayerGuides["budclaw"], {
     ]
   ]
 });
+
+// Exact-form decision aids from the December 1 source review.
+Object.assign(detailPlayerGuides["bubbeep"], {
+  "decision": {
+    "title": "Bubbeep support decision: heal or shield?",
+    "headers": [
+      "Need",
+      "Choose",
+      "Check before casting"
+    ],
+    "rows": [
+      [
+        "Recover ally HP",
+        "Ripples of Floating Duckweed · 15 EP",
+        "Keep allies inside the movable healing area. Base recovery uses 12% of the caster’s max HP; the 24% Energy Full clause specifies Grass-type Aniimo."
+      ],
+      [
+        "Protect allies before a hit",
+        "Baa Bubble Wave · 20 EP",
+        "Aim through allies. The shield lasts 10 seconds: 7% caster max HP, or 14% in Energy Full."
+      ],
+      [
+        "Enhance the next skill",
+        "Reach 10 Bubble Energy",
+        "Battle time adds 1 every 4 seconds; each skill damage trigger adds 3. Confirm Energy Full before spending it on the intended skill."
+      ],
+      [
+        "Compare a Crescent Bay alternative",
+        "Read Glameep Basic",
+        "Both are Grass / Water and have Bubble Drift. Bubbeep lists Swim Lv.1; Glameep lists Swim Lv.2 and additional debuff/shield-siphon skills."
+      ]
+    ],
+    "note": "Published skill conditions, re-read December 1, 2026. The Wiki healing sentence has an incomplete duration unit (“over 6”); no duration or optimal rotation is inferred."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["glameep"], {
+  "decision": {
+    "title": "Glameep Basic vs Tempest: select the form first",
+    "headers": [
+      "Field",
+      "Basic",
+      "Tempest"
+    ],
+    "rows": [
+      [
+        "Elements / role",
+        "Grass / Water · Heal",
+        "Wind / Grass · Heal"
+      ],
+      [
+        "Reviewed habitat",
+        "Crescent Bay",
+        "Crescent Bay"
+      ],
+      [
+        "Traversal",
+        "Swim Lv.2; Bubble Drift",
+        "Swim Lv.2; Bubble Drift"
+      ],
+      [
+        "Published support choices",
+        "Heal allies, shield allies, siphon enemy shields, reduce Grass resistance or healing received",
+        "The reviewed page displays the same five skill descriptions; typing differs"
+      ],
+      [
+        "Capture requirement",
+        "Exact coordinate and acquisition trigger not supplied",
+        "Storm-themed overview is not an unlock recipe; no exact weather trigger supplied"
+      ]
+    ],
+    "note": "Both exact-form Wiki pages were read December 1. Tempest is the Wiki form name; this does not establish that it is identical to a Prismana event encounter."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["leafy"], {
+  "decision": {
+    "title": "Leafy recovery checklist: diagnose the missing effect",
+    "headers": [
+      "Observed problem",
+      "Check",
+      "Useful next action"
+    ],
+    "rows": [
+      [
+        "No EP recovery",
+        "Vitality Blooms targets Grass-type teammates in range",
+        "Move the intended Grass recipient into the circular field; other elements are outside the stated recovery rule."
+      ],
+      [
+        "EP returns but no Turf healing",
+        "The field upgrades nearby Turf into Vitality Blooms",
+        "Check Turf placement. Cyclone of Leaves creates Turf around Leafy and along its path for 20 seconds."
+      ],
+      [
+        "No off-field Turf",
+        "Power of Nature requires Leafy off field and a teammate casting 3 skills",
+        "Check those two conditions separately; this is a trait trigger, not a promise that every attack creates Turf."
+      ],
+      [
+        "Vine hit without stun",
+        "Affected targets must be on grass",
+        "Check target terrain before relying on the 3-second stun. A hit alone does not satisfy the wording."
+      ]
+    ],
+    "note": "Source-based diagnosis for Basic, not a tested team rotation. EP recovery and HP recovery have different terrain requirements."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["eklue"], {
+  "decision": {
+    "title": "Eklue control sequence: mark, then choose a follow-up",
+    "headers": [
+      "Stage",
+      "Published condition",
+      "Decision"
+    ],
+    "rows": [
+      [
+        "Acquire Weakness Mark",
+        "Keep the target weakness centered for 0.8 seconds",
+        "Finish the targeting requirement before depending on the mark. Mark reduces CRIT resistance by 12% for 20 seconds."
+      ],
+      [
+        "Need a short stun",
+        "Arc Strike hits a marked enemy; 10 EP",
+        "Use the mark-dependent 2.5-second stun rather than assuming every sweep stuns."
+      ],
+      [
+        "Need movement control",
+        "Tactical Kick hits; 20 EP",
+        "The hit slows movement by 30% for 10 seconds and Eklue returns to its initial position."
+      ],
+      [
+        "Need party damage support",
+        "Judgment Storm triggers when Eklue applies a debuff",
+        "The whole-team bonus is 16% Wind damage for 20 seconds. Check the party’s damage element."
+      ]
+    ],
+    "note": "Basic-form descriptions reviewed December 1. This sequence explains conditions; it is not a measured best rotation or a claim that crowd control works on every boss."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["piopiota"], {
+  "decision": {
+    "title": "Piopiota Basic vs Nighttime and water setup",
+    "headers": [
+      "Question",
+      "Basic",
+      "Nighttime"
+    ],
+    "rows": [
+      [
+        "Which elements?",
+        "Water · Support",
+        "Dark / Water · Support"
+      ],
+      [
+        "Which traversal?",
+        "Swim Lv.3",
+        "Swim Lv.3"
+      ],
+      [
+        "Who gets Radiant Charm?",
+        "Opposite-sex party Aniimo: Water damage +16%",
+        "Same displayed trait and restriction"
+      ],
+      [
+        "How to prepare puddles?",
+        "Water Cannon creates a puddle; Surf creates four",
+        "Same displayed skills in the reviewed record"
+      ],
+      [
+        "What does Nighttime prove?",
+        "No habitat listed in this record",
+        "No habitat listed; nighttime dating flavor text is not a precise spawn hour or unlock route"
+      ]
+    ],
+    "note": "Both form pages reviewed December 1. For Surge and Dark Tide, check the 10m water-environment condition and available puddles; their healing and BREAK protection are separate effects. No maximum stacking calculation was tested."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["coraliz"], {
+  "decision": {
+    "title": "Coraliz Energy recovery: which trigger are you checking?",
+    "headers": [
+      "Trigger",
+      "Expected published effect",
+      "If it appears absent"
+    ],
+    "rows": [
+      [
+        "Entering battle",
+        "Coral Cluster Reef: 4 EP for each Earth-type team member; 15-second cooldown",
+        "Count eligible team members and elapsed cooldown. This is separate from the mark."
+      ],
+      [
+        "Mark active for up to 6 seconds",
+        "Coral Spike Growth records Earth-damage instances on the target",
+        "Check that the marked target actually took the relevant damage during the mark."
+      ],
+      [
+        "Coral Spike removed",
+        "0.8 Energy per recorded instance, up to 24, plus the listed extra damage",
+        "Record removal timing, form and client build. The November 26 notice claims a fix for this specific missing-recovery case."
+      ],
+      [
+        "Switching Basic to Rainfall",
+        "Basic lists Rock / Water; Rainfall Rock; both show Swim Lv.1",
+        "Do not copy Basic typing onto Rainfall or infer a weather unlock from the form name."
+      ]
+    ],
+    "note": "Both exact-form pages and the November 26 patch notice re-read December 1. The classification says Rock while the quoted trait/skills say Earth; the labels are retained rather than silently changing the rule."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["geoclaw"], {
+  "decision": {
+    "title": "Geoclaw BREAK and Tunnel: choose the next action",
+    "headers": [
+      "Situation",
+      "Published rule",
+      "Practical reading"
+    ],
+    "rows": [
+      [
+        "Target has 5 Ice Debuff stacks",
+        "Extra BREAK requires more than 5",
+        "Do not count the 35% bonus yet; recheck the stack indicator."
+      ],
+      [
+        "Target has at least 6 stacks",
+        "Frostbite Sunder grants 35% extra BREAK",
+        "This is the stated threshold, not a global damage increase."
+      ],
+      [
+        "Need freeze while tunneling",
+        "Ice Spikes can be used underground; 20 EP; 2.5-second freeze",
+        "The skill then dashes forward and emerges. Do not plan continuous underground protection after it."
+      ],
+      [
+        "Need a barrier",
+        "Frost Slam · 15 EP creates an ice wall for 5 seconds",
+        "Icy Gravel Dance moves until a wall or target; consider the terrain before using the moving storm."
+      ],
+      [
+        "Incoming pound attack",
+        "Tunnel protects against ranged attacks, consumes stamina, and can be knocked up by pound skills",
+        "Do not rely on Tunnel as universal invulnerability."
+      ]
+    ],
+    "note": "Basic Wiki re-read December 1. No habitat is listed, so an Alpha cave route cannot be responsibly supplied from this record."
+  },
+  "checked": "2026-12-01"
+});
+Object.assign(detailPlayerGuides["somniwing"], {
+  "decision": {
+    "title": "Somniwing Prismana: control, charging or EP support?",
+    "headers": [
+      "Goal",
+      "Skill / field",
+      "Condition to check"
+    ],
+    "rows": [
+      [
+        "Stop a target briefly",
+        "Hypnotic Spores · 20 EP",
+        "Sleep lasts up to 5 seconds, ends on damage, and is ineffective against Grass targets. Coordinate the next hit."
+      ],
+      [
+        "Deal a charged hit",
+        "Energy Orb · 10 initial cost",
+        "Each additional 0.6-second charge consumes 10 Energy, up to four times. Check the available budget before holding."
+      ],
+      [
+        "Help teammates recover EP",
+        "Ethereal Light Wave · 0 EP",
+        "Teammates must be along the path for the 24% recovery-rate increase lasting 20 seconds. This is a rate bonus, not an instant refill."
+      ],
+      [
+        "Increase own capacity",
+        "Energy Full trait",
+        "Maximum EP increases by 10. This is not the Bubble Energy / next-skill mechanic used by Bubbeep and Glameep."
+      ],
+      [
+        "Travel by flight",
+        "Fly Lv.2 under Pathfinding",
+        "Prismana is the reviewed form. The source supplies no habitat, acquisition gate or comparative flight speed."
+      ]
+    ],
+    "note": "Prismana Wiki re-read December 1. The identically named Energy Full traits do different things on different species; do not transfer one mechanic to another."
+  },
+  "checked": "2026-12-01"
+});
+detailPlayerGuides.glameep.sources.push(["Official Glameep Tempest form", "https://wiki.aniimo.com/item/010/tempest-form/300301"]);
+detailPlayerGuides.glameep.routeChecklist[1][1] = "Both reviewed Basic forms are Grass / Water and use Bubble Energy. Their pathfinding levels and listed skill options differ. Compare those fields instead of inferring an evolution link from the shared trait.";
+detailPlayerGuides.glameep.points.push(["Keep Tempest separate from Basic and event names", "The independently reviewed Tempest page lists Wind / Grass, Heal, Crescent Bay and Swim Lv.2. It displays the same five skill descriptions as Basic. No specific weather trigger or acquisition recipe is supplied; a Tempest Wiki link does not establish that it is the Prismana encounter named by an event."]);
+detailPlayerGuides.piopiota.sources.push(["Official Piopiota Nighttime form", "https://wiki.aniimo.com/item/051/nighttime-form"]);
+detailPlayerGuides.piopiota.points.push(["Nighttime adds Dark typing", "The separately reviewed Nighttime page lists Dark / Water, Support and Swim Lv.3, with the same displayed trait and four skills as Basic. Neither reviewed record lists a habitat. Its nighttime dating overview does not provide a capture hour, coordinate or transformation recipe."]);

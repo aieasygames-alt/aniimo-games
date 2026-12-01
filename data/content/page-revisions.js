@@ -2,6 +2,14 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  // Substantive twenty-page decision aids, published December 1.
+  "/aniimo/bubbeep/": "2026-12-01",
+  "/aniimo/coraliz/": "2026-12-01",
+  "/aniimo/geoclaw/": "2026-12-01",
+  "/aniimo/somniwing/": "2026-12-01",
+  "/guides/aniimo-egg-heist-guide/": "2026-12-01",
+  "/mechanics/egg-heist-rules/": "2026-12-01",
+  "/mechanics/egg-heist-rewards/": "2026-12-01",
   "/aniimo/bolty/": "2026-12-01",
   "/aniimo/blazen/": "2026-12-01",
   "/aniimo/bouldus/": "2026-12-01",
@@ -52,7 +60,7 @@ export const pageRevisions = {
   "/aniimo/": "2026-11-30",
   "/topics/aniimo-characters/": "2026-11-30",
   "/topics/aniimo-wiki-dex/": "2026-11-30",
-  "/guides/aniimo-season-2/": "2026-11-30",
+  "/guides/aniimo-season-2/": "2026-12-01",
   "/compare/aniimo/": "2026-11-30",
   "/team-builder/": "2026-11-30",
   "/collection-tracker/": "2026-11-30",
