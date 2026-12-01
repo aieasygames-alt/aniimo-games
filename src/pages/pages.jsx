@@ -31,6 +31,8 @@ function DetailPlayerGuide({ item }) {
     <p className="eyebrow">Focused official-source review · {guide.checked || playerGuideDate}</p>
     <h2>{guide.title}</h2>
     <dl>{guide.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+    {guide.routeChecklist && <><h3>Before you travel or build</h3><dl>{guide.routeChecklist.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl></>}
+    {guide.relatedGuides && <nav aria-label={`${item.name} next steps`}><ul>{guide.relatedGuides.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>}
     <p>Skill advice interprets published descriptions; performance and capture routes have not been tested.</p>
     <div className="hero-actions">{guide.sources.map(([label, href]) => <a className="secondary-action" href={href} key={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
     {item.habitats.includes("Crescent Bay") && <a className="text-link" href="/map/#crescent-bay">Crescent Bay habitat and event checklist</a>}
@@ -1772,6 +1774,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       <SectionTitle icon={icon} kicker={kicker} title={topic.title} as="h1" />
       {topic.image && <img className="page-banner" src={topic.image} alt={topic.title} width="1600" height="900" loading="lazy" decoding="async" />}
       <p className="section-copy">{topic.intro}</p>
+      {topic.quickLinks && <nav className="hero-actions section-actions" aria-label="Quick destinations">{topic.quickLinks.map(([label, href]) => <a className="secondary-action" key={href} href={href} onClick={href.startsWith("/") ? (event) => navigate?.(event, href) : undefined}>{label}</a>)}</nav>}
       {topic.slug === "aniimo-server-status" && <LiveSupportStatus />}
       {topic.slug === "aniimo-known-issues" && <>
         <InfoPanel title="Start with your symptom" rows={[
@@ -2575,6 +2578,7 @@ export function TermsPage() {
 
 export function AniimoDetail({ item, navigate, localized = false }) {
   const pt = localized;
+  const focusedGuide = !pt && Boolean(item.playerGuide?.quickAnswer);
   const habitatLabel = item.habitats.length ? item.habitats.join(", ") : item.review?.matched ? "No habitat listed on the reviewed page" : "Habitat unverified";
   const itemRegion = regions.find((region) => region.wikiHabitat === item.region);
   const eventAvailability = postLaunchEvidence.eventAniimo[item.id];
@@ -2591,8 +2595,9 @@ export function AniimoDetail({ item, navigate, localized = false }) {
         <CreatureImage item={item} large />
         <div>
           <p className="eyebrow">{pt ? "Detalhes do Aniimo" : "Aniimo detail page"}</p>
-          <h1>{pt ? `${item.name}: localização, evolução, formas e habilidades` : `${item.name} Location, Forms, Skills & Abilities`}</h1>
+          <h1>{pt ? `${item.name}: localização, evolução, formas e habilidades` : (item.playerGuide?.headline || `${item.name} Location, Forms, Skills & Abilities`)}</h1>
           <p>{pt ? `Confira ${item.name}, Aniimo nº ${item.no}, com região, função, estágio, formas e status da fonte oficial.` : `${item.name}: Wiki-local No. ${item.no}, ${item.element}, ${item.role}. Reviewed form: ${item.sourceForm || "Unverified"}. Check the source scope and habitat notes below.`}</p>
+          {!pt && item.playerGuide?.quickAnswer && <p className="section-copy">{item.playerGuide.quickAnswer}</p>}
           <p>{item.description}</p>
           <StatusBadge status={item.status} />
         </div>
@@ -2609,7 +2614,7 @@ export function AniimoDetail({ item, navigate, localized = false }) {
       {!pt && itemRegion?.map && <section className="creature-map-plan" aria-label={`Find ${item.name}`}><div><span className="eyebrow">Find this Aniimo</span><h2>Plan a {item.name} route in {item.region}</h2><p>{itemRegion.map.mapSummary}</p><a className="primary-action" href={`${itemRegion.map.mapUrl}${itemRegion.map.mapUrl.includes("?") ? "&" : "?"}aniimo=${encodeURIComponent(item.id)}`} target="_blank" rel="noreferrer"><Map size={18} /> Open {item.name} on map</a></div><ol><li>Open the region map and use the Aniimo search or region filter.</li><li>Check the weather and time conditions listed in the live client before traveling.</li><li>Confirm the encounter in-game; community markers can change with game updates.</li></ol></section>}
       {!pt && <DetailPlayerGuide item={item} />}
       {!pt && <div className="quick-facts" aria-label={`${item.name} quick facts`}><div><strong>{item.no}</strong><span>Wiki number</span></div><div><strong>{item.element}</strong><span>Element</span></div><div><strong>{item.role}</strong><span>Role</span></div><div><strong>{habitatLabel}</strong><span>Region</span></div></div>}
-      {!pt && <section className="player-answer" aria-label={`${item.name} player quick answer`}>
+      {!pt && !focusedGuide && <section className="player-answer" aria-label={`${item.name} player quick answer`}>
         <div><span className="eyebrow">Player quick answer</span><h2>What can I confirm about {item.name}?</h2></div>
         <dl>
           <div><dt>Where</dt><dd>{habitatLabel}</dd><small>{item.habitats.length ? "Habitats are source-listed; exact coordinates are not confirmed." : "No location has been established by the reviewed source."}</small></div>
@@ -2622,10 +2627,10 @@ export function AniimoDetail({ item, navigate, localized = false }) {
       {pt && <InfoPanel title="Resumo em português" rows={[["Identidade", `${item.name} é o Aniimo nº ${item.no}.`], ["Classificação", `${item.element}, função ${item.role}, estágio ${item.stage}.`], ["Região", `${item.region}. Esta é uma associação de fonte, não uma coordenada exata.`], ["Verificação", `Localização, evolução e requisitos exatos devem ser conferidos com fonte oficial ou evidência reproduzível. Revisado em ${item.review?.checked || sourceLastChecked}.`]]} />}
       <div className="detail-panels">
         {item.review && <><InfoPanel title="Official Wiki review" rows={[["Checked", item.review.checked], ["Scope", item.review.scope], ["Still unverified", item.review.unverified], ["Numbering", "Wiki-local record number; promotional and regional numbers can differ."]]} /><p className="small">Pathfinding and Mobility are separate Wiki fields. An unlisted Mobility skill does not rule out a displayed traversal action.</p><InfoPanel title="Skills and mobility" rows={[...(item.pathfinding ? [[`Pathfinding · checked ${item.playerGuide?.checked || item.review?.checked || playerGuideDate}`, item.pathfinding]] : []), ["Mobility skill", item.mobility], ...item.skills]} />{item.innateSkills && <InfoPanel title="Innate Skills tab" rows={item.innateSkills} />}{item.sourceCaveat && <p className="small">{item.sourceCaveat}</p>}{item.attributes && <InfoPanel title={`Displayed ${item.sourceForm} attributes · Wiki values`} rows={Object.entries(item.attributes).map(([label, value]) => [label, String(value)])} />}</>}
-        {!pt && <EvidenceCard conclusion={item.habitats.length ? `${item.name}: Wiki-listed habitats` : `${item.name}: habitat not verified`} status={item.habitats.length ? "Confirmed" : "Watchlist"} source={item.source} checked={item.review?.checked || sourceLastChecked} next={itemRegion ? `Open the ${item.region} region guide or compare ${item.name}.` : item.habitats.length ? "Check the listed habitats in your client and compare this Aniimo." : "Read the official source; no current capture location is established."} />}
+        {!pt && !focusedGuide && <EvidenceCard conclusion={item.habitats.length ? `${item.name}: Wiki-listed habitats` : `${item.name}: habitat not verified`} status={item.habitats.length ? "Confirmed" : "Watchlist"} source={item.source} checked={item.review?.checked || sourceLastChecked} next={itemRegion ? `Open the ${item.region} region guide or compare ${item.name}.` : item.habitats.length ? "Check the listed habitats in your client and compare this Aniimo." : "Read the official source; no current capture location is established."} />}
         {!pt && eventAvailability && <InfoPanel title={eventAvailability.title} rows={[["Official event detail", eventAvailability.detail], ["Event status", linkedEvent ? eventStatus(linkedEvent) : "Watchlist"], ["Schedule", linkedEvent ? eventSchedule(linkedEvent) : "Check official update"], ["Source rule", "This is event availability, not a permanent spawn route or exact coordinate."]]} />}
-        <InfoPanel title="Location" rows={[["Region", item.region], ["Habitat", item.habitat], ["Spawn condition", item.condition], ["Acquisition", item.acquisition]]} />
-        <InfoPanel title="Index Data" rows={[["No.", item.no], ["Element", item.element], ["Role", item.role], ["Stage", item.stage]]} />
+        {!focusedGuide && <InfoPanel title="Location" rows={[["Region", item.region], ["Habitat", item.habitat], ["Spawn condition", item.condition], ["Acquisition", item.acquisition]]} />}
+        {!focusedGuide && <InfoPanel title="Index Data" rows={[["No.", item.no], ["Element", item.element], ["Role", item.role], ["Stage", item.stage]]} />}
         {!item.review && <InfoPanel title="Search Match" rows={[
           ["Query pattern", `${item.name.toLowerCase()} aniimo, ${item.name} location, ${item.name} evolution`],
           ["Snippet focus", `${item.name} no. ${item.no}, ${item.element} element, ${item.role} role, ${item.stage}.`],
@@ -2633,13 +2638,13 @@ export function AniimoDetail({ item, navigate, localized = false }) {
         ]} />}
         <InfoPanel title="Forms and evolution evidence" rows={[["Listed form", item.forms.join(item.review ? ", " : " -> ")], ["Evolution note", item.evolution], ["Verification", item.evolutionDetail]]} />
         <InfoPanel title="Abilities" rows={[["Reviewed trait", item.ability], ["Recommended use", item.use], ["Use case", item.abilityUseCase]]} />
-        <InfoPanel title="How to Get" rows={[["Method", item.acquisition], ["Route", item.region], ["Verification", "Exact spawn points require current official or reproducible in-game evidence."]]} />
-        <InfoPanel title="Best Uses" rows={[["Role plan", item.use], ["Team note", item.review.matched ? "Compare verified roles and skill descriptions; team performance has not been tested." : "No team recommendation until the identity is verified."]]} />
+        {!focusedGuide && <InfoPanel title="How to Get" rows={[["Method", item.acquisition], ["Route", item.region], ["Verification", "Exact spawn points require current official or reproducible in-game evidence."]]} />}
+        {!focusedGuide && <InfoPanel title="Best Uses" rows={[["Role plan", item.use], ["Team note", item.review.matched ? "Compare verified roles and skill descriptions; team performance has not been tested." : "No team recommendation until the identity is verified."]]} />}
         <SourcePanel source={item.source} status={item.status} checked={item.review?.checked} scope={item.review?.scope} />
       </div>
       <div className="detail-editorial">
-        <GuideItem title={`${item.name} location notes`} text={item.locationNote} />
-        <GuideItem title="Related route logic" text={item.relatedRegionReason} />
+        {!focusedGuide && <GuideItem title={`${item.name} location notes`} text={item.locationNote} />}
+        {!focusedGuide && <GuideItem title="Related route logic" text={item.relatedRegionReason} />}
         <GuideItem title="Source note" text={item.sourceNote} />
       </div>
       <RelatedAniimo title={pt ? "Linha de evolução" : "Evolution Line"} items={aniimo.filter((candidate) => item.forms.includes(candidate.name))} navigate={navigate} localized={pt} />

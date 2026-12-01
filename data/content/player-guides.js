@@ -203,6 +203,12 @@ export const detailPlayerGuides = {
   },
 
   bubbeep: {
+    seoTitle: "Bubbeep Location in Aniimo: Crescent Bay & Swim Skills",
+    seoDescription: "Find Bubbeep in the source-listed Crescent Bay habitat. Check Basic-form Swim Lv. 1, Bubble Drift, healing and the limits of exact spawn information.",
+    headline: "Bubbeep Location: Crescent Bay, Swimming & Healing",
+    quickAnswer: "Bubbeep’s reviewed Basic form lists Crescent Bay as its habitat and Swim Lv. 1 for pathfinding. Start with Crescent Bay in the live Aniilog; an exact spawn coordinate, time or bait requirement has not been verified here.",
+    routeChecklist: [["Before traveling", "Select Bubbeep and the Basic form in the client record. Use Crescent Bay as the source-listed habitat, then confirm any current encounter conditions rather than assuming every shoreline marker is a spawn."], ["When comparing support choices", "Check whether you want the healing area or the shield. Bubble Energy enhances the next skill at 10; the result depends on the skill you use. The published descriptions do not establish an optimal rotation."]],
+    relatedGuides: [["Coraliz: another Crescent Bay form comparison", "/aniimo/coraliz/"], ["Compare Bubbeep and Coraliz", "/compare/aniimo/?ids=bubbeep,coraliz"], ["Crescent Bay habitat checklist", "/map/#crescent-bay"]],
     title: "Bubbeep: swimming, healing and Bubble Energy",
     points: [
       ["Find the right habitat", "The Basic-form Wiki lists Crescent Bay. Start there, then check the live Aniilog for encounter conditions; no exact coordinate, bait or time window was established."],
@@ -214,6 +220,12 @@ export const detailPlayerGuides = {
     faq: [["Can Bubbeep swim?", "Yes. Its reviewed Basic-form page lists Swim Lv. 1 and separately lists Bubble Drift mobility. No fastest-swimmer ranking is established."], ["How does Bubbeep Energy Full work?", "Bubble Energy reaches Energy Full at 10; the next skill is enhanced. The displayed heal changes from 12% to 24% caster max HP for Grass-type Aniimo in Energy Full, or the wave shield from 7% to 14% max HP, depending on the skill used."]],
   },
   coraliz: {
+    seoTitle: "Coraliz Location & Forms: Basic vs Rainfall | Aniimo",
+    seoDescription: "Coraliz Basic and Rainfall both list Crescent Bay and Swim Lv. 1. Compare Rock / Water vs Rock typing, Energy marks and the November 26 fix.",
+    headline: "Coraliz Location & Forms: Basic vs Rainfall",
+    quickAnswer: "Both reviewed Coraliz forms list Crescent Bay and Swim Lv. 1. Basic is Rock / Water, while Rainfall lists Rock only. Rainfall’s name does not establish a rain-triggered spawn or unlock method.",
+    routeChecklist: [["Before planning a capture", "Choose Basic or Rainfall first. Crescent Bay is listed for both, but their shared habitat does not establish an identical encounter trigger. No weather requirement or precise capture route is verified here."], ["If Energy recovery seems broken", "Check that your client includes the November 26 update, then record whether Coral Spike Growth’s mark was removed and which form you used. Compare the exact trigger with the official fix instead of treating every low-Energy state as the same bug."]],
+    relatedGuides: [["Bubbeep location and healing", "/aniimo/bubbeep/"], ["Compare Coraliz and Bubbeep", "/compare/aniimo/?ids=coraliz,bubbeep"], ["Dated fixes and support reporting", "/troubleshooting/aniimo-known-issues/"]],
     title: "Coraliz Basic vs Rainfall: typing and energy recovery",
     variants: [{ form: "Basic", elements: ["Rock", "Water"] }, { form: "Rainfall", elements: ["Rock"] }],
     points: [
@@ -226,6 +238,12 @@ export const detailPlayerGuides = {
     faq: [["Is Rainfall Coraliz Water type?", "The independently reviewed Rainfall page lists Rock only. The Basic page lists Rock / Water. Do not copy Basic-form typing onto Rainfall."], ["Where is Coraliz and can it swim?", "Both reviewed forms list Crescent Bay and Swim Lv. 1. Exact capture coordinates and Rainfall unlock conditions were not established."], ["Why is Coraliz not recovering Energy?", "The November 26 official patch records a fix for missing Energy when the Coral Spike Growth mark was removed. If it persists on the updated client, record the form and exact trigger for official support."]],
   },
   geoclaw: {
+    seoTitle: "Geoclaw Location Evidence, Ice Skills & BREAK | Aniimo",
+    seoDescription: "Check what is known about Geoclaw’s location: the Basic record has no habitat. Read six-stack Ice BREAK, tunneling limits and skill details.",
+    headline: "Geoclaw: Location Evidence, Ice Skills & BREAK",
+    quickAnswer: "A precise Geoclaw or Alpha Geoclaw location is not verified here. The reviewed Basic record describes cave-dwelling behavior but lists no habitat. Its Ice trait grants extra BREAK only above five Ice Debuff stacks, meaning at least six.",
+    routeChecklist: [["Before following an Alpha location claim", "Match the creature name and form shown in the client. This Basic-form review does not verify an Alpha spawn, named cave or coordinate; a cave-themed description alone is insufficient evidence for a route."], ["Before investing in BREAK", "Read the threshold literally: more than five stacks means six or more. Tunnel protects against ranged attacks while using stamina, but pound attacks can interrupt it. Plan around those conditions rather than assuming permanent extra BREAK or full immunity."]],
+    relatedGuides: [["Search form and habitat records", "/aniimo/"], ["Compare Geoclaw and Somniwing", "/compare/aniimo/?ids=geoclaw,somniwing"], ["Region and map guides", "/map/"]],
     title: "Geoclaw: Ice stacks, BREAK and tunnel limits",
     breakThreshold: 6,
     points: [
@@ -238,6 +256,12 @@ export const detailPlayerGuides = {
     faq: [["Where can I catch Geoclaw?", "The official Basic-form page describes caves but lists no habitat. A specific cave, Alpha route or coordinate has not been verified here."], ["Does Geoclaw need five or six Ice stacks?", "At least six. The trait requires more than five stacks for 35% extra BREAK."], ["Is Geoclaw invulnerable while tunneling?", "Its description grants ranged-attack immunity while consuming stamina; pound skills can knock it into the air. It does not promise immunity to every attack."]],
   },
   somniwing: {
+    seoTitle: "Somniwing Prismana: Fly Lv. 2, Sleep & Skills | Aniimo",
+    seoDescription: "Somniwing’s reviewed Prismana form has Fly Lv. 2, Wind / Grass and REGEN. Check sleep removal, EP support and which location claims remain unverified.",
+    headline: "Somniwing Prismana: Flight, Sleep & Location Evidence",
+    quickAnswer: "The reviewed Somniwing Prismana form lists Fly Lv. 2, Wind / Grass and REGEN. Its record does not list a habitat or verified unlock route. Hypnotic Spores sleep ends on damage and does not affect Grass targets.",
+    routeChecklist: [["Before following an unlock guide", "Confirm it refers to Prismana, the form reviewed here. A region roster, artwork or a flight entry does not establish a current wild spawn, Basic-form data or Elite Training unlock requirement."], ["Before using it for control or support", "For sleep, check the target’s Grass typing and coordinate the next damaging hit. For EP support, read Ethereal Light Wave’s path requirement. Fly Lv. 2 is pathfinding; it is separate from any independently listed Mobility skill or flight-speed claim."]],
+    relatedGuides: [["Compare Somniwing and Bubbeep support fields", "/compare/aniimo/?ids=somniwing,bubbeep"], ["Creature forms and source records", "/aniimo/"], ["Twine and traversal guide", "/what-is-twine/"]],
     title: "Somniwing Prismana: flight, sleep and EP support",
     points: [
       ["Keep the form scope", "This review matches the Prismana record only: Wind / Grass, REGEN and Fly Lv. 2. The page lists no habitat and does not establish a wild spawn or Elite Training requirement. Fly Lv. 2 is a pathfinding entry, not a flight-speed ranking."],

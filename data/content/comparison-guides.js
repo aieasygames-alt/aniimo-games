@@ -178,9 +178,9 @@ export const comparisonReviews = {
     "sourceType": "Official game pages and publisher storefront descriptions; reviewed November 29"
   },
   "aniimo-vs-genshin": {
-    "title": "Aniimo vs Genshin Impact: Creatures or Character Parties?",
-    "description": "Compare Aniimo and Genshin Impact by combat, exploration, party identity and co-op boundaries. Check whether creature merging or elemental characters fit your goals.",
-    "intro": "Both invite exploration, but their advertised party fantasies differ. Aniimo focuses on catching creatures and merging through Twine. Genshin Impact follows the Traveler through Teyvat with a party of characters whose elemental abilities drive combat and puzzles.",
+    "title": "Aniimo vs Genshin Impact: Combat, Exploration & Co-op",
+    "description": "Is Aniimo like Genshin Impact? Compare catching and Twine with character parties, elemental combat, traversal and activity-specific co-op before choosing.",
+    "intro": "Aniimo shares open-world exploration interests with Genshin Impact, but puts catching creatures and merging with them through Twine at the center. Choose Aniimo for creature collection and creature-based traversal; consider Genshin for the Traveler, character parties and elemental abilities. Co-op access depends on the activity in each game.",
     "comparison": {
       "caption": "Published features at a glance",
       "headers": [
@@ -212,6 +212,8 @@ export const comparisonReviews = {
       ]
     },
     "points": [
+      ["If you are coming from Genshin", "Compare three concrete actions: how you acquire a party member, how you control that party in combat, and how you cross the map. In Aniimo, read an exact creature form and its Twine skills rather than treating it as a Genshin character slot. The linked Bubbeep and Somniwing guides show why a swimming or flying field ability needs form-specific checks."],
+      ["If co-op is the deciding factor", "List what you want to do together: exploration, a story quest, an invited duel or a competitive activity. Aniimo lists different rules for Spar, Egg Heist and Interlink; Genshin’s general invitation feature does not establish unrestricted campaign co-op. Agree on an activity before choosing a game for your group."],
       [
         "Choose the party fantasy first",
         "Choose Aniimo if discovering creatures and using their forms is what you want to organize a team around. Consider Genshin if following named characters and combining elemental abilities is the main draw. A shared anime presentation says little about the daily gameplay you will prefer."
@@ -236,6 +238,9 @@ export const comparisonReviews = {
       ]
     ],
     "links": [
+      ["Bubbeep swimming and support", "/aniimo/bubbeep/", "A concrete example of creature-based traversal."],
+      ["Somniwing Prismana flight", "/aniimo/somniwing/", "Read the reviewed form and Fly Lv. 2 scope."],
+      ["Aniimo multiplayer activity rules", "/compare/aniimo-multiplayer/", "Choose an activity before planning a co-op session."],
       [
         "Genshin official game overview",
         "https://genshin.hoyoverse.com/en/game",
@@ -260,7 +265,7 @@ export const comparisonReviews = {
     "source": "https://www.aniimo.com/main",
     "playerWorkflow": true,
     "checked": "2026-11-29",
-    "updated": "2026-11-29",
+    "updated": "2026-12-01",
     "sourceType": "Official game pages and publisher storefront descriptions; reviewed November 29"
   },
   "aniimo-vs-temtem": {

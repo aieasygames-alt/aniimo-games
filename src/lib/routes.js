@@ -276,8 +276,8 @@ export function resolveRoute(path) {
       return {
         type: "aniimo",
         path: aniimoPath(detail),
-        title: `${detail.name}: Location, Forms & Skills | Aniimo`,
-        description: `Check ${detail.name} by reviewed form: elements, role, habitats, trait, skills and official-source scope. Evolution and capture requirements are labeled separately.`,
+        title: detail.playerGuide?.seoTitle || `${detail.name}: Location, Forms & Skills | Aniimo`,
+        description: detail.playerGuide?.seoDescription || `Check ${detail.name} by reviewed form: elements, role, habitats, trait, skills and official-source scope. Evolution and capture requirements are labeled separately.`,
         detail,
       };
     }

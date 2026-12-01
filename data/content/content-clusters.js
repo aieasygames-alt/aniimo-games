@@ -480,19 +480,77 @@ export const beginnerTopics = [
     ],
   },
   {
-    slug: "aniimo-reroll-guide",
-    title: "Aniimo Reroll Guide",
-    description: "Track whether Aniimo rerolling exists, what account details to verify, and why final reroll advice should wait for launch testing.",
-    intro: "Reroll intent is high around free-to-play launches, but do not reset or create extra characters before checking the current account, server, reward and first-acquisition rules.",
-    points: [
-      ["Current status", "No final reroll route is currently confirmed on Aniimo.games."],
-      ["What to verify", "Check guest account support, account binding, server choice, first rewards, first Aniimo acquisition, deletion rules and platform restrictions in the current client."],
-      ["Safer alternative", "Use best starter and role watchlist pages for planning until live testing proves whether rerolling is useful or possible."],
+    "slug": "aniimo-reroll-guide",
+    "title": "Aniimo Reroll Guide: Restarting, Accounts & Server Rules",
+    "description": "Thinking of restarting Aniimo? Check console first-login linking, separate server progress and reward ownership before creating a new character.",
+    "intro": "There is no verified fast reroll route or guaranteed starting reward on this site. Before restarting Aniimo, check whether you want a fresh playthrough, a different server or access to an existing character: these are different problems, and creating another account will not merge your progress.",
+    "playerWorkflow": true,
+    "checked": "2026-12-01",
+    "updated": "2026-12-01",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official September 14 PC/console FAQ, reread December 1; restart advice is editorial interpretation",
+    "points": [
+      [
+        "Should you restart or keep your character?",
+        "If your goal is a different team, compare the forms and roles you already own before abandoning progress. This guide has not measured the time or reward value of starting over, and does not identify a best reroll target. If an existing character is missing, check the account and server first instead of treating it as a fresh start."
+      ],
+      [
+        "Changing servers does not transfer a save",
+        "The official FAQ says data on different servers is independent. Cross-platform progress sharing requires the same server and linked account. A fresh character on another server does not move your current inventory or progression there. On PS5, the FAQ says server assignment follows the registered PSN region."
+      ],
+      [
+        "Read the console first-login prompt",
+        "For a PSN or Microsoft account that has never logged into Aniimo, the documented popup is the only chance to link an existing Aniimo Pass. Skipping creates a new Pass that cannot then be linked to an existing Pass. Do not skip this prompt to experiment with a restart if you intend to keep an existing character."
+      ],
+      [
+        "Steam beta linking is a separate case",
+        "The same FAQ allows a previous Steam beta account to link an Aniimo Pass email at login or later through Email Link. This documented exception is not evidence that console accounts can be unlinked or reset the same way."
+      ],
+      [
+        "Check rewards before leaving the old character",
+        "The dated console FAQ assigns purchased pre-order pack mail to the first character created on the purchasing console account. This is a historical pack rule, not a current reward offer. Do not assume paid items, old campaign rewards or one-time mail will be issued again on a new account."
+      ],
+      [
+        "If you need a reset or unlink",
+        "Deletion cooldowns, guest-account resets and current unlink procedures have not been verified here. Ask official support about your specific platform and server before deleting a character. Keep your current login usable while you confirm what the requested change would do."
+      ]
     ],
-    faq: [
-      ["Can you reroll in Aniimo?", "Aniimo.games does not confirm rerolling until the current game client shows account, reward and first-acquisition rules."],
-      ["What should a reroll guide include?", "A useful reroll guide should include steps, time required, platforms tested, reward sources, account risks and last verified date."],
+    "faq": [
+      [
+        "Can I reroll in Aniimo for a guaranteed starter?",
+        "No tested fast reroll procedure or guaranteed starter reward is established here. Confirm current account, character and reward rules before resetting."
+      ],
+      [
+        "Does switching servers keep my Aniimo progress?",
+        "No. The official FAQ describes independent data on different servers. Cross-platform sharing works within the same server and linked account."
+      ],
+      [
+        "Can I link my existing account after skipping console setup?",
+        "The September 14 FAQ says the console first-login popup is the only chance to link an existing Aniimo Pass. Its later Email Link rule for Steam beta accounts is a separate case."
+      ]
     ],
+    "links": [
+      [
+        "Official account and server FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Published September 14, 2026; reread December 1."
+      ],
+      [
+        "Compare your current Aniimo",
+        "/compare/aniimo/",
+        "Compare exact forms and published skills before rebuilding."
+      ],
+      [
+        "Account and cross-platform help",
+        "/compare/aniimo-crossplay/",
+        "Check the account/server containing your existing character."
+      ],
+      [
+        "Official support",
+        "mailto:support_en@aniimo.com",
+        "Ask about platform-specific reset or linking rules."
+      ]
+    ]
   },
   {
     slug: "aniimo-best-settings",
@@ -1173,24 +1231,93 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-reddit",
-    title: "Aniimo Reddit: Community Signals & Official Answers",
-    description: "Find Aniimo Reddit discussion topics, then follow official answer paths for servers, downloads, codes, bugs and named creatures without treating posts as proof.",
-    intro: "Looking for Aniimo Reddit discussions? Use this page to identify recurring player questions, then jump to the official or live-verified answer path for servers, downloads, codes, bugs and named creatures. Reddit is a demand signal, not an official source.",
-    points: [
-      ["Useful signal", "Reddit can surface repeated questions about platforms, launch timing, Discord, codes, bugs, AI concerns and multiplayer expectations."],
-      ["Verification boundary", "Community posts should become research leads, not confirmed guide claims, until official or in-game evidence supports them."],
-      ["Refresh workflow", "If a Reddit topic gets repeated traction, update the matching guide page, add source-safe notes, then link back to the official website, Discord, codes or server-status hub."],
-      ["Useful topics", "Launch timing, AI-use rumors, server problems, carried items, shiny forms and character-name questions are the most useful themes to monitor."],
-      ["Fast path", "For a confirmed answer, open the release date, download, codes, server-status or creature database page instead of relying on an unsourced post."],
+    "slug": "aniimo-reddit",
+    quickLinks: [["Open r/Aniimo", "https://www.reddit.com/r/Aniimo/"], ["Language resources thread", "https://www.reddit.com/r/Aniimo/comments/1wy2v12/official_aniimo_resources_for_each_language/"], ["RV Park code-share thread", "https://www.reddit.com/r/Aniimo/comments/1xumo6l/megathread_rv_park_code_share/"]],
+    "title": "Aniimo Reddit: Community Discussions & Player Help",
+    "description": "Find r/Aniimo and search discussions by creature, platform or error. Get account, server, code and multiplayer help with links to verified rules.",
+    "intro": "Looking for the Aniimo community on Reddit? Open r/Aniimo below, or search the community for your creature name, platform or exact error. For account linking, maintenance and rewards, compare any reply with the official rule before acting; the community is separate from this independent guide site.",
+    "playerWorkflow": true,
+    "checked": "2026-12-01",
+    "updated": "2026-12-01",
+    "source": "https://www.reddit.com/r/Aniimo/",
+    "sourceType": "Community navigation and editorial advice; account rules linked to the official September 14 FAQ",
+    "points": [
+      [
+        "Find a useful thread",
+        "Community highlights observed December 1 include language resources, RV Park code sharing, trades and guild recruitment. RV Park sharing codes are not item redeem codes. Start with r/Aniimo and use its search for a specific phrase such as account linking, your console, or the exact Aniimo name. Check the post date and game build when available. A launch-week answer can describe a different client or expired event. Read the replies as well as the headline to see whether the original poster resolved the problem."
+      ],
+      [
+        "Restarting and account linking",
+        "Restart discussions can mix missing characters with deliberate fresh starts. The official FAQ says different servers keep independent progress and console linking to an existing Aniimo Pass is a first-login decision. Check those rules in the linked reroll guide before following an unlink or reset suggestion."
+      ],
+      [
+        "Login errors and maintenance",
+        "Compare reports from the same server, platform and time. A group of matching reports can help you describe the symptom, but cannot establish a global outage. Use the server-status guide for the official announcement path and include your exact error when asking for help."
+      ],
+      [
+        "Creature locations and builds",
+        "Include the Aniimo name and form, region, weather/time if relevant and a screenshot of the in-game record. A route for one form does not prove another form spawns there. Our database links form-specific Wiki records; community map markers should still be confirmed in the client."
+      ],
+      [
+        "Codes and rewards",
+        "Ask for the original announcement and expiry rather than relying on a reposted code image. Typed codes, event rewards and pre-registration mail have different claim paths. Do not enter account credentials on a page linked by an unknown commenter."
+      ],
+      [
+        "Write a question others can answer",
+        "State what you tried, your platform, server, client build and exact symptom. For multiplayer, name the activity rather than asking whether the whole game is co-op. Remove private account details from screenshots before posting. We have not posted on your behalf."
+      ]
     ],
-    faq: [
-      ["Where can I find Aniimo Reddit discussions?", "Search Reddit for player discussion, but use the linked Aniimo.games guides and official Aniimo or Pawprint Studio sources for confirmed answers about launch, codes, servers and platforms."],
-      ["Is Reddit an official Aniimo source?", "No. Reddit discussion can provide search-intent signals, but official sources or live verification should confirm facts."],
-      ["Should Aniimo.games cover Reddit rumors?", "Only as clearly labeled research leads, not as final guide information."],
-      ["What Aniimo Reddit topics are worth tracking?", "Launch timing, Discord invites, code screenshots, AI-use concerns, server issues, mobile availability and character-name questions are useful topics to monitor."],
-      ["Where can I find a verified Aniimo answer?", "Use the linked Aniimo.games guide or an official Aniimo/Pawprint Studio source; Reddit is a lead, not proof."],
+    "faq": [
+      [
+        "Where can I find Aniimo on Reddit?",
+        "Use r/Aniimo, linked below, and search within the community for the exact creature, platform or error. This page is an independent navigation guide, not the subreddit."
+      ],
+      [
+        "Can Reddit tell me whether Aniimo is down?",
+        "Reports are clues. Check whether they match your server and time, then verify current official notices. This site does not provide a real-time outage monitor."
+      ],
+      [
+        "Which account-linking advice should I follow?",
+        "Use the official platform-specific FAQ. Its console first-login rule differs from the Steam beta Email Link case; a comment about one platform may not apply to yours."
+      ]
     ],
+    "links": [
+      [
+        "Open r/Aniimo",
+        "https://www.reddit.com/r/Aniimo/",
+        "Community discussions; not a substitute for official support."
+      ],
+      [
+        "Restart and account rules",
+        "/aniimo-reroll-guide/",
+        "Check before creating another character."
+      ],
+      [
+        "Server status and maintenance help",
+        "/troubleshooting/aniimo-server-status/",
+        "Match the region, notice date and error."
+      ],
+      [
+        "Creature database",
+        "/aniimo/",
+        "Find the reviewed form and habitat."
+      ],
+      [
+        "Codes and claim rules",
+        "/codes/",
+        "Separate codes from campaign rewards."
+      ],
+      [
+        "Multiplayer activity guide",
+        "/compare/aniimo-multiplayer/",
+        "Check the activity you want to play."
+      ],
+      [
+        "Official account FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Original platform-specific linking rules."
+      ]
+    ]
   },
   {
     slug: "aniimo-official-website",
@@ -1780,17 +1907,20 @@ export const glossaryTopics = [
 export const troubleshootingTopics = [
   {
     slug: "aniimo-server-status",
-    title: "Aniimo Server Status: Maintenance Times & Login Help",
-    description: "Check the November 26 Aniimo maintenance schedule for Europe, Americas and APAC, official status sources and login troubleshooting. Reviewed November 28.",
-    intro: "Having trouble logging in? Check the official notice for your server first. This page records dated maintenance schedules and login steps; it does not run a real-time server monitor. Official sources reviewed November 28, 2026.",
-    checked: "2026-11-28", updated: "2026-11-28", source: officialLinks.novemberTwentySixUpdate,
+    quickLinks: [["Check official news", "https://www.aniimo.com/newslist"], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/"]],
+    title: "Aniimo Server Status: Is It Down? Maintenance & Login Help",
+    description: "Check Aniimo server status sources, maintenance history and login steps. Live availability is unverified here; use the current official notice for your server.",
+    intro: "Is Aniimo down right now? This page cannot confirm live availability. Start with the official notice for Europe, Americas or APAC, then match its date and time zone to your login error. The November 26 window below is historical and does not mean maintenance is active today.",
+    checked: "2026-11-28", updated: "2026-12-01", playerWorkflow: true, source: officialLinks.novemberTwentySixUpdate,
     sourceType: "Official scheduled-maintenance notice; live login not independently tested",
     points: [
       ["1. Check the notice and your server", "Use official Aniimo news and the current in-game announcement. The November 26 scheduled window has passed; it does not prove the service is online now."],
       ["2. Update and restart", "The maintenance notice asks players to restart the game client afterward. Confirm the installed version before repeated sign-in attempts."],
       ["3. Separate network and account symptoms", "If you can reach the Function Menu, check its new network-status display. Record server, platform, exact error, local time with time zone and client build. Do not change accounts or reinstall as the first response."],
+      ["Missing character after login", "If you can sign in but see a new or empty character, compare the Aniimo Pass and server with your old save. The official FAQ says server progress is independent; reinstalling or creating another character will not merge it. Use the linked account guide before changing your setup."],
       ["4. Follow the matching symptom", "For black screens, device performance, storage or rewards, use the Known Issues page. Platform-specific fix records help identify the relevant next step."],
     ],
+    links: [["Official Aniimo news", "https://www.aniimo.com/newslist", "Check the newest notice for your server; this is not a live status API."], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/", "Match black screens, crashes and reward problems to dated fix records."], ["Account and server rules", "/aniimo-reroll-guide/", "A missing character can be an account/server mismatch rather than an outage."], ["Official support", "mailto:support_en@aniimo.com", "Send server, platform, client build, error and local time with time zone."]],
     faq: [
       ["Are Aniimo servers down right now?", "Current availability has not been independently tested here. Check official news and in-game notices for your server. A past maintenance schedule or one player's failed login cannot establish the live global state."],
       ["When was the latest reviewed maintenance window?", "November 26, 2026: Europe 06:00–11:00 UTC+0, Americas 02:00–07:00 UTC−4, APAC 14:00–19:00 UTC+8. The notice says duration may vary. These are historical scheduled times, not a current downtime countdown."],

@@ -47,10 +47,10 @@ const detailContentRevisions = {
   "budclaw": "2026-11-29",
   "celestis": "2026-11-29",
   "susuta": "2026-11-29",
-  "bubbeep": "2026-11-28",
-  "coraliz": "2026-11-28",
-  "geoclaw": "2026-11-28",
-  "somniwing": "2026-11-28"
+  "bubbeep": "2026-12-01",
+  "coraliz": "2026-12-01",
+  "geoclaw": "2026-12-01",
+  "somniwing": "2026-12-01"
 };
 
 export function validRevisionDate(value) {
