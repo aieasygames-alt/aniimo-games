@@ -1,3 +1,4 @@
+import { applySearchIntentReview } from "./search-intent-review.js";
 import { applyPublicationReview } from "./publication-review.js";
 import { applyIberianPlayerReview } from "./iberian-player-review.js";
 import { applyLocalizedPublicationReview } from "./localized-publication-review.js";
@@ -2386,3 +2387,6 @@ for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, sear
 for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applyPublicationReview);
 localizedTopics.forEach(applyLocalizedPublicationReview);
 localizedTopics.forEach(applyIberianPlayerReview);
+
+// Final resolved search-intent review; applies only to the six selected English guides.
+for (const topics of [searchSuggestionTopics, officialPitchTopics]) topics.forEach(applySearchIntentReview);

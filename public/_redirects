@@ -156,3 +156,6 @@ https://www.aniimo.games/* https://aniimo.games/:splat 301!
 /pt-br/aniimo/malangel/ /aniimo/malangel/ 301
 /pt-br/aniimo/malevsera/ /aniimo/malevsera/ 301
 /pt-br/aniimo/squashel/ /aniimo/squashel/ 301
+
+/elements/electric/ /elements/lightning/ 301
+/elements/electric /elements/lightning/ 301

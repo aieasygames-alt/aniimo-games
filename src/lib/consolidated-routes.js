@@ -1,5 +1,6 @@
 // Retired duplicate entry points keep their closest complete answer.
 export const consolidatedRoutes = {
+  "/elements/electric/": "/elements/lightning/",
   "/download/pc/": "/download/",
   "/download/mobile/": "/platforms/mobile/",
   "/download/ios/": "/platforms/ios/",

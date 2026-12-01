@@ -26,8 +26,18 @@ for (const [key, entry] of bodyEntries) {
   const actual = await import(pathToFileURL(resolve('dist', entry.file)).href);
   assert.deepEqual(actual.default, expected, `Deferred body differs from audited source: ${key}`);
 }
+const { detailPlayerGuides } = await import('../data/content/detail-player-guides.js');
+const { creatureBodyFields } = await import('./build/creature-content-plugin.mjs');
+const creatureEntries = Object.entries(manifest).filter(([key]) => key.startsWith('virtual:creature-body/'));
+assert.equal(creatureEntries.length, Object.keys(detailPlayerGuides).length);
+for (const [key, entry] of creatureEntries) {
+  assert.ok(!eager.has(key), `${key} must be deferred`);
+  const guide = detailPlayerGuides[key.slice('virtual:creature-body/'.length)];
+  const actual = await import(pathToFileURL(resolve('dist', entry.file)).href);
+  assert.deepEqual(actual.default, Object.fromEntries(Object.entries(guide).filter(([field]) => creatureBodyFields.includes(field))));
+}
 const assets = [...eager].map(key => {
   const file = 'dist/' + manifest[key].file;
   return { file: manifest[key].file, bytes: statSync(file).size, gzip: gzipSync(readFileSync(file)).length };
 });
-console.log(JSON.stringify({ deferredTopics: bodyEntries.length, eagerAssets: assets, eagerBytes: assets.reduce((n,x) => n+x.bytes,0), eagerGzip: assets.reduce((n,x) => n+x.gzip,0) }, null, 2));
+console.log(JSON.stringify({ deferredCreatures: creatureEntries.length, deferredTopics: bodyEntries.length, eagerAssets: assets, eagerBytes: assets.reduce((n,x) => n+x.bytes,0), eagerGzip: assets.reduce((n,x) => n+x.gzip,0) }, null, 2));

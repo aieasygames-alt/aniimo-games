@@ -183,7 +183,7 @@ Success criteria:
 | Aniimo torrent safety | Safety | Safe download | Confirmed policy | V1 |
 | Aniimo beta key safety | Safety | Access safety | Confirmed policy | V1 |
 | Aniimo official website | Safety | Navigation | Confirmed source links | V1 |
-| Aniimo cross-save | Platform | Compatibility | Watchlist | V2 |
+| Aniimo cross-save | Platform | Compatibility | Official September 14 FAQ: same-server sharing and platform-specific linking limits; reviewed December 1 | V2 |
 | Aniimo controller support | Platform | Compatibility | Watchlist | V2 |
 | Aniimo system requirements | Platform | Compatibility | Watchlist | V2 |
 | Aniimo Steam Deck | Platform | Compatibility | Watchlist | V2 |

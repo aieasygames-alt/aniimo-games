@@ -1,11 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { applySearchIntentReview } from '../data/content/search-intent-review.js';
 import { systemGuideReviews } from '../data/content/system-guides.js';
 import { resolveRoute, pageFaqsForRoute } from '../src/lib/routes.js';
 const beginner = new Set(['what-is-twine', 'aniimo-roles', 'aniimo-beginner-mistakes']);
 export const guidePath = slug => `/${beginner.has(slug) ? '' : slug === 'twine-abilities' ? 'mechanics/' : 'topics/'}${slug}/`;
 test('system guide repairs reach real routes and FAQs without editorial placeholders', () => {
-  for (const [slug, review] of Object.entries(systemGuideReviews)) {
+  for (const [slug, original] of Object.entries(systemGuideReviews)) {
+    const review = structuredClone(original);
+    review.slug = slug;
+    applySearchIntentReview(review);
     const path = guidePath(slug);
     const route = resolveRoute(path);
     const topic = route.beginnerTopic || route.searchSuggestionTopic || route.mechanicDeepDiveTopic;
@@ -19,15 +23,15 @@ test('system guide repairs reach real routes and FAQs without editorial placehol
   }
 });
 test('progression and appearance advice preserves costly-action restrictions', () => {
-  const evolution = JSON.stringify(systemGuideReviews['aniimo-evolution-list']);
+  const evolution = JSON.stringify(resolveRoute(guidePath('aniimo-evolution-list')).searchSuggestionTopic);
   assert.match(evolution, /already unlocked Prismana Form/);
   assert.match(evolution, /main element type/);
   assert.match(evolution, /not a proven parent-child chain/);
-  const shiny = JSON.stringify(systemGuideReviews['aniimo-shiny']);
+  const shiny = JSON.stringify(resolveRoute(guidePath('aniimo-shiny')).searchSuggestionTopic);
   assert.match(shiny, /same individual/);
   assert.match(shiny, /cannot be used on Irisalis, Helion or Lunara/);
   assert.match(shiny, /no exact hue probabilities/);
-  const solo = JSON.stringify(systemGuideReviews['aniimo-solo']);
+  const solo = JSON.stringify(resolveRoute(guidePath('aniimo-solo')).searchSuggestionTopic);
   assert.match(solo, /star rewards must be claimed manually/);
   assert.match(solo, /does not prove a solo queue/);
 });

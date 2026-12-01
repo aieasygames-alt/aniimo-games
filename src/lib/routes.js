@@ -1,3 +1,4 @@
+import { beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
 import { consolidatedRoutes, canonicalContentPath } from "./consolidated-routes.js";
 import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
 import { collectionGuide } from "../../data/content/collection-guides.js";
@@ -22,13 +23,13 @@ export const staticRoutes = [
     nav: false,
   },
   { path: "/aniimo/", label: "Database", title: "125 Tracked Aniimo: Names, Habitats & Forms", description: "Search 125 tracked site entries with form-specific Wiki sources, habitats, elements, roles and clearly marked unresolved identities. The 120 matched names cover the index observed November 30, 2026; individual variants are not fully audited." },
-  { path: "/map/", label: "Map", title: "Aniimo Map & Locations: 6 Region Route Guides", description: "Open route-planning maps for six Aniimo regions, find creature location guides and check source-labeled weather, time and spawn notes." },
+  { path: "/map/", label: "Map", title: "Aniimo Map: Creature Locations and Regional Guides", description: "Search Aniimo names for source-listed habitats, open six regional map guides and check exact forms. Find location answers beyond the modeled regional tools." },
   { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
   { path: "/codes/", label: "Codes", title: "Aniimo Codes: Verification & Redemption Help", description: "Check the verified-code publication status, campaign restrictions and redemption errors. Keep rewards separate from unsupported code claims." },
   { path: "/rewards/", label: "Rewards", title: "Aniimo Rewards & Claim Status", description: "Check confirmed Aniimo campaign rewards, milestone items, Susuta egg rewards and current claim-status guidance." },
   { path: "/download/", label: "Download", title: "Aniimo Download: Official PC, Console & Mobile Stores", description: "Find official Aniimo game download links for Steam, Epic, PS5, Xbox, iOS and Android, plus release dates and safe install guidance. Avoid APK mirrors." },
   { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Track Aniimo global release dates for PC, console and mobile with official timeline notes and launch status." },
-  { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: Catching, Twine & Progression", description: "Learn Aniimo basics including catching, Twine, environment encounters, Homeland, RV systems and beginner progression." },
+  { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: First Steps, Teams and Level Gates", description: "Start Aniimo with the right account and server, learn catching and Twine, choose DPS or BREAK partners, and solve level-60 progression and reward-claim questions." },
   { path: "/updates/", label: "Updates", title: "Aniimo Updates & Source Log", description: "Follow Aniimo.games update history, official source checks, content freshness notes and launch tracking changes." },
   { path: "/events/", label: "Events", title: "Aniimo Events: November Deadlines & Season 2 Reservation", description: "Check Carnival, Jaguaraun, Snapshots, Dash, return rewards, Gracewing reset and Season 2 reservation with server-specific official deadlines." },
   { path: "/weekly-plan/", label: "Weekly Plan", title: "Aniimo Weekly Plan: Current Events & Repeatable Activities", description: "Plan a useful Aniimo week using current event status, known repeatable activities, eligibility checks and official source links." },
@@ -302,24 +303,26 @@ export function resolveRoute(path) {
 
   const elementMatch = normalized.match(/^\/elements\/([^/]+)\//);
   if (elementMatch) {
-    const label = titleCase(elementMatch[1]);
+    const guide = collectionGuide(aniimo, "element", elementMatch[1]);
+    const label = guide.label;
     return {
       type: "element",
       path: elementPath(elementMatch[1]),
-      title: `${label} Aniimo Element Guide | Aniimo Wiki`,
-      description: `Compare reviewed ${label} Aniimo forms, including secondary elements, roles, skill conditions, habitats and official sources.`,
+      title: guide.seoTitle || `${label} Aniimo Element Guide | Aniimo Wiki`,
+      description: guide.seoDescription || `Compare reviewed ${label} Aniimo forms, including secondary elements, roles, skill conditions, habitats and official sources.`,
       element: elementMatch[1],
     };
   }
 
   const roleMatch = normalized.match(/^\/roles\/([^/]+)\//);
   if (roleMatch) {
-    const label = collectionGuide(aniimo, "role", roleMatch[1]).label;
+    const guide = collectionGuide(aniimo, "role", roleMatch[1]);
+    const label = guide.label;
     return {
       type: "role",
       path: rolePath(roleMatch[1]),
-      title: `${label} Aniimo Role Guide | Aniimo Wiki`,
-      description: `Compare reviewed ${label} Aniimo forms by elements, skill conditions, habitats and official sources.`,
+      title: guide.seoTitle || `${label} Aniimo Role Guide | Aniimo Wiki`,
+      description: guide.seoDescription || `Compare reviewed ${label} Aniimo forms by elements, skill conditions, habitats and official sources.`,
       role: roleMatch[1],
     };
   }
@@ -538,6 +541,8 @@ export function prerenderRoutes() {
 
 export function pageFaqsForRoute(routeInfo) {
   if (["element", "role", "stage", "status"].includes(routeInfo.type)) return collectionGuide(aniimo, routeInfo.type, routeInfo[routeInfo.type]).faq;
+  if (routeInfo.path === "/map/") return mapSearchFaq;
+  if (routeInfo.path === "/beginner-guide/") return beginnerFaq;
   if (routeInfo.path === "/best-aniimo/") return choiceHub.faq;
   const topic = topicForRoute(routeInfo);
   if (topic?.faq) return topic.faq;
@@ -689,8 +694,8 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: routeInfo.title,
-      description: routeInfo.detail ? routeInfo.detail.description : routeInfo.regionDetail.theme,
-      image: canonicalAssetUrl(entity.image),
+      description: routeInfo.description,
+      image: canonicalAssetUrl(entity.image || gameInfo.ogImage),
       dateModified: contentModifiedForRoute(routeInfo),
       datePublished: "2026-08-27",
       author: {

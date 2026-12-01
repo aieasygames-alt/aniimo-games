@@ -2,6 +2,19 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/aniimo/bolty/": "2026-12-01",
+  "/aniimo/blazen/": "2026-12-01",
+  "/aniimo/bouldus/": "2026-12-01",
+  "/aniimo/flameruff/": "2026-12-01",
+  "/aniimo/tubster/": "2026-12-01",
+  "/aniimo/grizbo/": "2026-12-01",
+  "/aniimo/celestis/": "2026-12-01",
+  "/aniimo/budclaw/": "2026-12-01",
+  "/elements/lightning/": "2026-12-01",
+  "/elements/water/": "2026-12-01",
+  "/roles/dps/": "2026-12-01",
+  "/roles/break/": "2026-12-01",
+
   "/aniimo/leafy/": "2026-12-01",
   "/aniimo/eklue/": "2026-12-01",
   "/aniimo/gracewing/": "2026-12-01",
@@ -44,8 +57,8 @@ export const pageRevisions = {
   "/team-builder/": "2026-11-30",
   "/collection-tracker/": "2026-11-30",
   "/aniimo-elements/": "2026-11-30",
-  "/map/": "2026-11-28",
-  "/beginner-guide/": "2026-11-28",
+  "/map/": "2026-12-01",
+  "/beginner-guide/": "2026-12-01",
   "/guides/": "2026-11-28",
   "/updates/": "2026-11-28",
   "/events/": "2026-11-29",

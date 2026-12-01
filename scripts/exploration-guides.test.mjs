@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { applySearchIntentReview } from '../data/content/search-intent-review.js';
 import { explorationGuideTopics, explorationGuideReviews } from '../data/content/exploration-guides.js';
 import { officialPitchTopics, regions } from '../data/content.js';
 import { resolveRoute, pageFaqsForRoute, prerenderRoutes, structuredDataForRoute } from '../src/lib/routes.js';
@@ -7,12 +8,14 @@ const beginner = new Set(['aniimo-best-settings', 'aniimo-elements', 'aniimo-fir
 const pathFor = slug => `/${beginner.has(slug) ? '' : slug === 'aniimo-combat' ? 'topics/' : 'guides/'}${slug}/`;
 test('exploration guides have real routes, matching FAQ/schema and discoverable related links', () => {
  const prerendered = new Set(prerenderRoutes());
- for (const expected of [...explorationGuideTopics, ...Object.values(explorationGuideReviews)]) {
+ for (const original of [...explorationGuideTopics, ...Object.values(explorationGuideReviews)]) {
+  const expected = structuredClone(original);
+  applySearchIntentReview(expected);
   const path = pathFor(expected.slug), route = resolveRoute(path);
   assert.equal(route.title, expected.title, path);
   assert.ok(prerendered.has(path), path);
   assert.deepEqual(pageFaqsForRoute(route), expected.faq);
-  assert.equal(structuredDataForRoute(route).find(x => x['@type'] === 'Article').dateModified, expected.slug === 'aniimo-elements' ? '2026-11-30' : '2026-11-28');
+  assert.equal(structuredDataForRoute(route).find(x => x['@type'] === 'Article').dateModified, expected.updated === '2026-12-01' ? '2026-12-01' : expected.slug === 'aniimo-elements' ? '2026-11-30' : '2026-11-28');
   for (const [, href] of expected.links.filter(([, href]) => href.startsWith('/'))) assert.notEqual(resolveRoute(href).type, 'not-found', `${path}: ${href}`);
   assert.doesNotMatch(JSON.stringify(expected), /after launch|pre-launch|SEO|Internal links/i);
  }
