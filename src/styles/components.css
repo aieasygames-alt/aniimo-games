@@ -457,3 +457,8 @@ dd {
 .topic-gallery figcaption { padding: 16px; }
 .topic-gallery h3 { font-size: 20px; margin-bottom: 8px; }
 .topic-gallery .media-card img { height: auto; object-fit: contain; background: #eef2ef; }
+
+.copy-control { min-width: 0; max-width: 100%; }
+.copy-control p { margin: 8px 0; }
+.copy-fallback { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.copy-fallback textarea { box-sizing: border-box; width: 100%; min-height: 88px; max-width: 100%; }
