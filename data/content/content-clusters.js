@@ -1,3 +1,4 @@
+import { applyDiscoveryReview } from './discovery-review.js';
 import { applyTaskExpansionReview } from "./task-expansion-review.js";
 import { applyRankingTaskReview } from "./ranking-task-review.js";
 import { applySearchIntentReview } from "./search-intent-review.js";
@@ -2397,3 +2398,6 @@ for (const topics of [searchSuggestionTopics, officialPitchTopics, mechanicDeepD
 
 // Additional existing task pages; retain original source review timestamps.
 for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics, troubleshootingTopics]) topics.forEach(applyTaskExpansionReview);
+
+// December 2 discovery, traversal and role choices supersede older summaries.
+for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics, officialPitchTopics]) topics.forEach(applyDiscoveryReview);

@@ -134,3 +134,17 @@ Base: upstream main 02466f1d40848a9b64bc7b2b03ab3ab0f564f0d2. No new indexed URL
 - Evidence and all 20 paths: original archive research/broader-update-delivery-2026-12-01/. Browser state and private dashboard data excluded from Git.
 
 Publication: local implementation and checks complete; commit and production results recorded in delivery report.
+
+
+## 2026-12-02: Ten existing discovery and task pages
+
+Base: true upstream main 4f2cc07cc69fea3ffac94a2180aa5a1fe0dec946, clean independent clone /private/tmp/aniimo-deploy-20261202. The archive’s snapshot history must never be pushed.
+
+- Six creature guides: Hummin (Basic/Mountain habitat distinction and mineral-red wording), Tuckin (summon timing and restricted recovery), Fentuft (Thunderbond versus Thunder Field), Tromber (flight tradeoff and Waltz), Chirpi (family EP/March/control choices), Emberpup (dodge outcomes and stamina).
+- Four existing task pages: creature-name lookup, swimming/flight comparison, five role choices, and costly beginner mistakes. Ten distinct existing English URLs, no new indexable routes; demand-backed discovery entries supported by related task guides, not ten independently demonstrated query opportunities.
+- Primary public sources re-read December 2: exact Basic Wiki pages 020/022/059/008/007/001, Hummin Mountain, October27 rules. Other swimming examples retain prior dated form reviews. No capture coordinates, transformation recipes, measured speed ranks or gameplay tests claimed. Basic Hummin habitats remain unchanged; Mountain evidence stays in a separately labeled supplement.
+- Topic intro text now travels with the already-deferred topic body. Complete source/build equality checked; metadata remains eager. content chunk 473.86kB (gzip122.49kB), eager JS gzip252658bytes. No over500kB warning. This is a loading improvement, not evidence of ranking or field-performance improvement.
+- QA:71/71 tests;14 release checks; low-value audit120 verified /324 discoverable;358 prerendered routes. Ten full initial React bodies, decision tables, single H1 and canonical checked. Desktop1280px and mobile390px all10 without document overflow. Character lookup→Tromber→back preserved complete body and intro. Node24.18.0 verified; Node22 untested.
+- Search baseline read-only: GSC28d Nov2–29 remains40clicks/1348impressions/3%CTR/27.8position, with no post-Dec1 evidence. Bing7d Nov25–Dec1 All:16clicks/673impressions/2.38%CTR; Web tables and small samples are not directly comparable to All totals or proof of uplift. Bubbeep indexed, canonical matches inspected URL, last crawlNov25 (before Dec1 changes). No bulk index requests submitted.
+- Raw signed-in dashboard captures are excluded from files and Git. Only necessary aggregate conclusions recorded. Prior40-page publication cohorts retain Dec1 dates. Check crawl state aroundDec8 and direction/full-window outcomes Dec15/29; no automatic monitoring configured and no ranking guarantee.
+- Local delivery details and publication verification will be recorded in archive research/search-growth-2026-12-02/README.md. Commit/deploy status must be verified separately from passing local checks.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applySearchIntentReview } from '../data/content/search-intent-review.js';
+import { applyDiscoveryReview } from '../data/content/discovery-review.js';
 import { systemGuideReviews } from '../data/content/system-guides.js';
 import { resolveRoute, pageFaqsForRoute } from '../src/lib/routes.js';
 const beginner = new Set(['what-is-twine', 'aniimo-roles', 'aniimo-beginner-mistakes']);
@@ -10,6 +11,7 @@ test('system guide repairs reach real routes and FAQs without editorial placehol
     const review = structuredClone(original);
     review.slug = slug;
     applySearchIntentReview(review);
+    applyDiscoveryReview(review);
     const path = guidePath(slug);
     const route = resolveRoute(path);
     const topic = route.beginnerTopic || route.searchSuggestionTopic || route.mechanicDeepDiveTopic;

@@ -73,3 +73,19 @@ for (const path of expandedPaths) {
 }
 assert.match(readFileSync('dist/topics/aniimo-locations/index.html','utf8'), /Browse every source-listed habitat/);
 console.log(`Expanded task publication audit passed: ${expandedPaths.length} complete initial bodies.`);
+
+// December 2: discovery aids must be present without client JavaScript.
+const discoveryPaths = [
+ ...['hummin','tuckin','fentuft','tromber','chirpi','emberpup'].map(id=>`/aniimo/${id}/`),
+ '/topics/aniimo-characters/', '/mechanics/twine-abilities/', '/aniimo-roles/', '/aniimo-beginner-mistakes/',
+];
+for (const path of discoveryPaths) {
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ const route=resolveRoute(path);
+ const body=route.detail?.playerGuide || Object.values(route).find(v=>v?.decision);
+ assert.ok(text(html).includes(text(renderCorePage(route))), `Discovery SSR body missing: ${path}`);
+ assert.ok(text(html).includes(body.decision.title), `Discovery answer missing: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1, `Discovery H1: ${path}`);
+ assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${path}"`),`Discovery canonical: ${path}`);
+}
+console.log(`Discovery publication audit passed: ${discoveryPaths.length} complete initial bodies.`);

@@ -2,7 +2,7 @@ import * as content from '../../data/content/content-clusters.js';
 
 // Node builds and audits keep the complete, synchronously resolved content.
 // Only the browser module gets a compact catalog and separately loaded bodies.
-const bodyFields = new Set(['decision', 'points', 'faq', 'links', 'comparison', 'gallery']);
+const bodyFields = new Set(['intro', 'decision', 'points', 'faq', 'links', 'comparison', 'gallery']);
 const prefix = 'virtual:topic-body/';
 
 export function topicContentPlugin() {

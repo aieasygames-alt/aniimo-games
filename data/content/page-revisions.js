@@ -2,6 +2,11 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  // December 2: six exact-form guides and four discovery/task pages.
+  ...Object.fromEntries(['hummin','tuckin','fentuft','tromber','chirpi','emberpup'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
+  "/mechanics/twine-abilities/": "2026-12-02",
+  "/aniimo-roles/": "2026-12-02",
+  "/aniimo-beginner-mistakes/": "2026-12-02",
   // Additional target-first regions and role comparisons.
   "/regions/mistwoods/": "2026-12-01",
   "/regions/echoback-landing/": "2026-12-01",
@@ -68,7 +73,7 @@ export const pageRevisions = {
 
   "/": "2026-11-30",
   "/aniimo/": "2026-11-30",
-  "/topics/aniimo-characters/": "2026-11-30",
+  "/topics/aniimo-characters/": "2026-12-02",
   "/topics/aniimo-wiki-dex/": "2026-11-30",
   "/guides/aniimo-season-2/": "2026-12-01",
   "/compare/aniimo/": "2026-11-30",

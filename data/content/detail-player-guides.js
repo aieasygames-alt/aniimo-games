@@ -1438,3 +1438,11 @@ detailPlayerGuides.glameep.routeChecklist[1][1] = "Both reviewed Basic forms are
 detailPlayerGuides.glameep.points.push(["Keep Tempest separate from Basic and event names", "The independently reviewed Tempest page lists Wind / Grass, Heal, Crescent Bay and Swim Lv.2. It displays the same five skill descriptions as Basic. No specific weather trigger or acquisition recipe is supplied; a Tempest Wiki link does not establish that it is the Prismana encounter named by an event."]);
 detailPlayerGuides.piopiota.sources.push(["Official Piopiota Nighttime form", "https://wiki.aniimo.com/item/051/nighttime-form"]);
 detailPlayerGuides.piopiota.points.push(["Nighttime adds Dark typing", "The separately reviewed Nighttime page lists Dark / Water, Support and Swim Lv.3, with the same displayed trait and four skills as Basic. Neither reviewed record lists a habitat. Its nighttime dating overview does not provide a capture hour, coordinate or transformation recipe."]);
+
+// December 2: form-specific discovery and combat choices. Browser bodies remain deferred.
+import { discoveryDetails, discoveryDetailAdditions } from './discovery-details.js';
+Object.assign(detailPlayerGuides, discoveryDetails);
+for (const [id, { pointsAdd, ...changes }] of Object.entries(discoveryDetailAdditions)) {
+ Object.assign(detailPlayerGuides[id], changes);
+ detailPlayerGuides[id].points.push(...pointsAdd);
+}

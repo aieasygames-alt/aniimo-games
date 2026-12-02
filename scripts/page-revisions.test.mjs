@@ -17,7 +17,7 @@ test('content revision dates stay independent from source checks and unknown his
 
 test('audited routes keep their own substantive content revision', () => {
   assert.equal(contentModifiedForRoute(resolveRoute('/aniimo/glameep/')), '2026-12-01');
-  assert.equal(contentModifiedForRoute(resolveRoute('/aniimo/emberpup/')), '2026-11-29');
+  assert.equal(contentModifiedForRoute(resolveRoute('/aniimo/emberpup/')), '2026-12-02');
   assert.equal(contentModifiedForRoute(resolveRoute('/aniimo/somniwing/')), '2026-12-01');
   assert.equal(contentModifiedForRoute(resolveRoute('/guides/prismana-snapshots/')), '2026-11-30');
   for (const path of prerenderRoutes()) {
