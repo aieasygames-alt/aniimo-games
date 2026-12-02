@@ -2,6 +2,7 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  ...Object.fromEntries(['scorchhowl','inferlupa','stellarys','cornet','iris','irisal'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
   // December 2: six exact-form guides and four discovery/task pages.
   ...Object.fromEntries(['hummin','tuckin','fentuft','tromber','chirpi','emberpup'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
   "/mechanics/twine-abilities/": "2026-12-02",

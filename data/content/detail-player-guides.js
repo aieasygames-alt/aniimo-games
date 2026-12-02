@@ -1446,3 +1446,6 @@ for (const [id, { pointsAdd, ...changes }] of Object.entries(discoveryDetailAddi
  Object.assign(detailPlayerGuides[id], changes);
  detailPlayerGuides[id].points.push(...pointsAdd);
 }
+
+import { combatChoiceDetails } from './combat-choice-details.js';
+Object.assign(detailPlayerGuides, combatChoiceDetails);

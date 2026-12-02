@@ -89,3 +89,14 @@ for (const path of discoveryPaths) {
  assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${path}"`),`Discovery canonical: ${path}`);
 }
 console.log(`Discovery publication audit passed: ${discoveryPaths.length} complete initial bodies.`);
+
+const combatChoices = ['scorchhowl','inferlupa','stellarys','cornet','iris','irisal'];
+for (const id of combatChoices) {
+ const path = `/aniimo/${id}/`;
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ assert.ok(text(html).includes(text(renderCorePage(resolveRoute(path)))), `Combat body missing: ${path}`);
+ assert.ok(html.includes('<table>'), `Combat choice table missing: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,path);
+ assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${path}"`),path);
+}
+console.log('Combat choice publication audit passed: six complete initial bodies.');
