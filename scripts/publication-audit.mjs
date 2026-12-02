@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { rejectedCreatureImages } from '../data/content/image-identity-review.js';
 import { readFileSync } from 'node:fs';
 import { renderCorePage } from '../.prerender/render.mjs';
 import { resolveRoute, fullSitemapRoutes } from '../src/lib/routes.js';
@@ -102,7 +103,7 @@ for (const id of combatChoices) {
 console.log('Combat choice publication audit passed: six complete initial bodies.');
 
 // A rejected portrait must not leak through cards, social metadata or structured data.
-for (const id of ['emberpup','stellarys','iris','irisal','hummin','tuckin']) {
+for (const id of Object.keys(rejectedCreatureImages)) {
  for (const path of fullSitemapRoutes()) {
    const html = readFileSync(path === '/' ? 'dist/index.html' : `dist${path}index.html`, 'utf8');
    assert.ok(!html.includes(`/images/aniimo/aniimo-${id}.webp`), `Rejected portrait on ${path}: ${id}`);
@@ -110,3 +111,15 @@ for (const id of ['emberpup','stellarys','iris','irisal','hummin','tuckin']) {
  const html = readFileSync(`dist/aniimo/${id}/index.html`, 'utf8');
  assert.ok(html.includes(`${id[0].toUpperCase()+id.slice(1)}: illustration awaiting verification`), `Missing accessible fallback: ${id}`);
 }
+
+// Every published English creature detail must expose the actual page before JS.
+let completeCreatureBodies = 0;
+for (const path of fullSitemapRoutes()) {
+ const route = resolveRoute(path);
+ if (!path.startsWith('/aniimo/') || !route.detail) continue;
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ assert.ok(text(html).includes(text(renderCorePage(route))), `Incomplete initial creature body: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Creature heading count: ${path}`);
+ completeCreatureBodies++;
+}
+console.log(`Complete initial creature bodies verified: ${completeCreatureBodies}.`);

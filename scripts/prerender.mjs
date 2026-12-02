@@ -107,7 +107,7 @@ function escapeHtml(value) {
 function fallbackHtml(routeInfo) {
   if (["/regions/nimbus-fields/", "/map/", "/beginner-guide/"].includes(routeInfo.path)
     || routeInfo.regionDetail?.taskGuide || (routeInfo.type === "role" && ["heal", "regen", "support"].includes(routeInfo.role))
-    || routeInfo.type === "localized-topic" || (routeInfo.path.startsWith("/aniimo/") && routeInfo.detail?.playerGuide?.decision)
+    || routeInfo.type === "localized-topic" || (routeInfo.path.startsWith("/aniimo/") && routeInfo.detail)
     || Object.values(routeInfo).some(value => value?.decision)) return renderCorePage(routeInfo);
   const links = fallbackLinks(routeInfo)
     .map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`)
