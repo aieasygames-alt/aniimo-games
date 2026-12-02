@@ -86,3 +86,17 @@ test('duplicate location entries lead to the complete habitat guide and wrong po
    assert.ok(item.skills.length, `Gameplay guide lost: ${id}`);
  }
 });
+
+
+test('Cloudflare exact redirects precede wildcard rules so new consolidations stay in the static rule set', () => {
+ const lines = readFileSync('public/_redirects','utf8').split('\n').filter(x => x.trim() && !x.startsWith('#'));
+ let dynamic = false;
+ let staticCount = 0, dynamicCount = 0;
+ for (const line of lines) {
+   const source = line.split(/\s+/)[0];
+   if (source.includes('*') || /\/:[A-Za-z]/.test(source)) { dynamic = true; dynamicCount++; }
+   else { assert.equal(dynamic, false, `Static rule after wildcard: ${line}`); staticCount++; }
+ }
+ assert.ok(staticCount <= 2000);
+ assert.ok(dynamicCount <= 100);
+});
