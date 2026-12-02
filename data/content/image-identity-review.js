@@ -17,4 +17,9 @@ export const rejectedCreatureImages = {
   flutternym: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/028/basic-form", "reason": "Official illustration is a round blue winged moth with fluffy collar; assigned image is a pink flower creature."},
   gracewing: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/029/basic-form", "reason": "Official illustration is a slender blue winged moth with fluffy collar; assigned image is a pink flower dancer."},
   somniwing: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/030/prismana-form", "reason": "Official Prismana illustration is a green-haired winged creature with fluffy white collar; assigned image is a pink long-eared creature."},
+  tubster: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/010/basic-form", "reason": "Official illustration is a fluffy white bird with a golden tuba-shaped beak; assigned image is a yellow flat floating creature."},
+  sparki: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/026/basic-form", "reason": "Official illustration is a dark round fire creature with orange-yellow flames; assigned image is a brown-white creature with a yellow tuft."},
+  flamerion: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/027/basic-form", "reason": "Official illustration is a dark upright fire creature with flame hair; assigned image is a green-purple flowering creature."},
+  eko: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/031/basic-form", "reason": "Official illustration is a fluffy white batlike creature with blue eyes and pink wings; assigned image is a red-black headphone-wearing humanoid."},
+  eklue: {"checked": "2026-12-02", "source": "https://wiki.aniimo.com/item/032/basic-form", "reason": "Official illustration is a brown-white batlike creature with pink wings and swept dark hair; assigned image is a yellow-white winged creature."},
 };
