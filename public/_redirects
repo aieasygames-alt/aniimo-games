@@ -159,3 +159,17 @@ https://www.aniimo.games/* https://aniimo.games/:splat 301!
 
 /elements/electric/ /elements/lightning/ 301
 /elements/electric /elements/lightning/ 301
+
+# Consolidate duplicate location guides into complete region guides.
+/locations/mistwoods/ /regions/mistwoods/ 301
+/locations/mistwoods /regions/mistwoods/ 301
+/locations/echoback-landing/ /regions/echoback-landing/ 301
+/locations/echoback-landing /regions/echoback-landing/ 301
+/locations/sea-of-flowers/ /regions/sea-of-flowers/ 301
+/locations/sea-of-flowers /regions/sea-of-flowers/ 301
+/locations/blitzwood/ /regions/blitzwood/ 301
+/locations/blitzwood /regions/blitzwood/ 301
+/locations/nimbus-fields/ /regions/nimbus-fields/ 301
+/locations/nimbus-fields /regions/nimbus-fields/ 301
+/locations/forest-of-falling-stars/ /regions/forest-of-falling-stars/ 301
+/locations/forest-of-falling-stars /regions/forest-of-falling-stars/ 301

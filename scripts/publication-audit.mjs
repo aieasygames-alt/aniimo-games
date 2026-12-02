@@ -100,3 +100,13 @@ for (const id of combatChoices) {
  assert.ok(html.includes(`rel="canonical" href="https://aniimo.games${path}"`),path);
 }
 console.log('Combat choice publication audit passed: six complete initial bodies.');
+
+// A rejected portrait must not leak through cards, social metadata or structured data.
+for (const id of ['emberpup','stellarys','iris','irisal','hummin','tuckin']) {
+ for (const path of fullSitemapRoutes()) {
+   const html = readFileSync(path === '/' ? 'dist/index.html' : `dist${path}index.html`, 'utf8');
+   assert.ok(!html.includes(`/images/aniimo/aniimo-${id}.webp`), `Rejected portrait on ${path}: ${id}`);
+ }
+ const html = readFileSync(`dist/aniimo/${id}/index.html`, 'utf8');
+ assert.ok(html.includes(`${id[0].toUpperCase()+id.slice(1)}: illustration awaiting verification`), `Missing accessible fallback: ${id}`);
+}

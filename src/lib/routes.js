@@ -166,7 +166,7 @@ export function newsTopicPath(topic) {
 }
 
 export function locationTopicPath(region) {
-  return normalizePath(`/locations/${region.id}`);
+  return canonicalContentPath(normalizePath(`/locations/${region.id}`));
 }
 
 export function choiceTopicPath(topic) {

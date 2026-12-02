@@ -1,3 +1,4 @@
+import { rejectedCreatureImages } from "./image-identity-review.js";
 import { rosterExpansion } from "./roster-expansion.js";
 import { reviewedRecords } from "./reviewed-records.js";
 
@@ -77,7 +78,7 @@ export function applyReviewedAniimo(item) {
   return {
     ...item, ...record, aliases: [], sourceForm, imageFallback: "initial", status: "Confirmed", element: record.elements.join(" / "),
     // The previous Nimbi/Turbo/Dreaple images belonged to different identities.
-    ...(["bolty", "blazen", "fentuft"].includes(item.id) || item.image?.endsWith("aniimo-group.webp") ? { image: null } : {}),
+    ...(["bolty", "blazen", "fentuft"].includes(item.id) || rejectedCreatureImages[item.id] || item.image?.endsWith("aniimo-group.webp") ? { image: null } : {}),
     stage: "Unverified", region: record.habitats[0] || "Not listed", habitat,
     acquisition: "Exact capture routes, evolution unlocks, spawn times and current reward eligibility have not been verified in this review.",
     condition: "Exact weather, time and encounter conditions have not been verified.",

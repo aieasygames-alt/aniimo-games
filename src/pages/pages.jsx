@@ -1399,7 +1399,7 @@ export function SiteIndexPage({ navigate }) {
         <LinkGroup title="Português (Brasil)" items={portuguesePages} navigate={navigate} />
         <LinkGroup title="Pokédex em Português" items={portugueseAniimoPages} navigate={navigate} />
         <LinkGroup title="Region Guides" items={regions.map((item) => [item.name, regionPath(item), item.theme])} navigate={navigate} />
-        <LinkGroup title="Location Guides" items={regions.map((item) => [`${item.name} Locations`, locationTopicPath(item), `Track ${item.name} route and spawn verification tasks.`])} navigate={navigate} />
+        <LinkGroup title="Location Guides" items={regions.map((item) => [`${item.name} Locations`, locationTopicPath(item), `Choose ${item.name} habitat matches, compare travel goals and open the community map.`])} navigate={navigate} />
         <LinkGroup title="Element Guides" items={elementNames.map((item) => [`${item} Aniimo`, elementPath(item), `Browse ${item} forms by role, habitat and source status.`])} navigate={navigate} />
         <LinkGroup title="Role Guides" items={roleNames.map((item) => [`${item} Aniimo`, rolePath(item), `Browse ${item} forms by elements, habitat and source status.`])} navigate={navigate} />
         <LinkGroup title="Stage Guides" items={stageNames.map((item) => [`${item} Aniimo`, stagePath(item), `Browse ${item} entries by number, element, role and region.`])} navigate={navigate} />

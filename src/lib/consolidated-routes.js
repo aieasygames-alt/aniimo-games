@@ -1,5 +1,11 @@
 // Retired duplicate entry points keep their closest complete answer.
 export const consolidatedRoutes = {
+  "/locations/mistwoods/": "/regions/mistwoods/",
+  "/locations/echoback-landing/": "/regions/echoback-landing/",
+  "/locations/sea-of-flowers/": "/regions/sea-of-flowers/",
+  "/locations/blitzwood/": "/regions/blitzwood/",
+  "/locations/nimbus-fields/": "/regions/nimbus-fields/",
+  "/locations/forest-of-falling-stars/": "/regions/forest-of-falling-stars/",
   "/elements/electric/": "/elements/lightning/",
   "/download/pc/": "/download/",
   "/download/mobile/": "/platforms/mobile/",

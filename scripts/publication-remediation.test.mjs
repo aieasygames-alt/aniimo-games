@@ -65,3 +65,24 @@ test('FAQ schema avoids unrelated static-page answers', () => {
  const source = readFileSync('src/pages/pages.jsx', 'utf8');
  assert.match(source.slice(source.indexOf('export function CodesPage'), source.indexOf('export function RewardsPage')), /FaqBlock items=\{faqs.codes\}/);
 });
+
+
+test('duplicate location entries lead to the complete habitat guide and wrong portraits use an accessible fallback', async () => {
+ const {aniimo, regions} = await import('../data/content.js');
+ const {locationTopicPath, regionPath} = await import('../src/lib/routes.js');
+ const {rejectedCreatureImages} = await import('../data/content/image-identity-review.js');
+ for (const region of regions) {
+   const old = `/locations/${region.id}/`;
+   assert.equal(consolidatedRoutes[old], regionPath(region));
+   assert.equal(locationTopicPath(region), regionPath(region));
+   assert.equal(resolveRoute(resolveRoute(old).redirectTo).regionDetail.id, region.id);
+ }
+ for (const [id, review] of Object.entries(rejectedCreatureImages)) {
+   const item = aniimo.find(x => x.id === id);
+   assert.equal(item.image, null, `Wrong portrait restored: ${id}`);
+   assert.equal(item.imageFallback, 'initial');
+   assert.equal(item.source, review.source);
+   assert.equal(item.review.matched, true);
+   assert.ok(item.skills.length, `Gameplay guide lost: ${id}`);
+ }
+});
