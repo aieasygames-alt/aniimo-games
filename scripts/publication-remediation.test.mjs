@@ -100,3 +100,20 @@ test('Cloudflare exact redirects precede wildcard rules so new consolidations st
  assert.ok(staticCount <= 2000);
  assert.ok(dynamicCount <= 100);
 });
+
+
+test('every active creature portrait matches a reviewed file fingerprint and selected-form source', async () => {
+ const {aniimo} = await import('../data/content.js');
+ const {createHash} = await import('node:crypto');
+ const approved = JSON.parse(readFileSync('data/content/retained-image-identities.json', 'utf8'));
+ const active = aniimo.filter(item => item.image);
+ assert.equal(new Set(approved.map(row => row.id)).size, approved.length);
+ assert.deepEqual(active.map(item => item.id).sort(), approved.map(row => row.id).sort());
+ for (const item of active) {
+   const review = approved.find(row => row.id === item.id);
+   assert.equal(review.identityMatches, true);
+   assert.equal(item.source, review.source, `Selected form changed: ${item.id}`);
+   assert.equal(item.image, review.asset, `Portrait assignment changed: ${item.id}`);
+   assert.equal(createHash('sha256').update(readFileSync(`public${item.image}`)).digest('hex'), review.sha256, `Reviewed image bytes changed: ${item.id}`);
+ }
+});

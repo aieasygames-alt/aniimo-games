@@ -1,0 +1,443 @@
+[
+  {
+    "id": "scorchhowl",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/003/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10053.png",
+    "asset": "/images/aniimo/aniimo-scorchhowl.webp",
+    "sha256": "083d7c6ed0ecc8ffa5459c021b8c042081f9c00cedd6c20d3263f188ee665912",
+    "identityMatches": true
+  },
+  {
+    "id": "inferlupa",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/004/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10055.png",
+    "asset": "/images/aniimo/aniimo-inferlupa.webp",
+    "sha256": "4f663a5103f7368025dfd120745fd3a9cebc46a63ad8fefee2a25b70915164b3",
+    "identityMatches": true
+  },
+  {
+    "id": "chirpi",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/007/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10181.png",
+    "asset": "/images/aniimo/aniimo-chirpi.webp",
+    "sha256": "d69eec444a1ce258fab696c32c8960f8d46afae810cc99e37147f4cfc40954f7",
+    "identityMatches": true
+  },
+  {
+    "id": "tromber",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/008/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10184.png",
+    "asset": "/images/aniimo/aniimo-tromber.webp",
+    "sha256": "ce3db99c9121294e1afe99c1a5c2d69c5bed97ce6443abf4fa1338a42441d672",
+    "identityMatches": true
+  },
+  {
+    "id": "cornet",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/009/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10185.png",
+    "asset": "/images/aniimo/aniimo-cornet.webp",
+    "sha256": "444e34b3e034ed00d66954c83224aae250b71f900c85480aa9da1c65bbacbce0",
+    "identityMatches": true
+  },
+  {
+    "id": "flameruff",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/002/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10052.png",
+    "asset": "/images/aniimo/aniimo-flameruff.webp",
+    "sha256": "da132cbfb444aea0d5ecdf026db892310e0538aefb2f636cc9dca2bbc4c620fa",
+    "identityMatches": true
+  },
+  {
+    "id": "shrubclaw",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/024/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10162.png",
+    "asset": "/images/aniimo/aniimo-shrubclaw.webp",
+    "sha256": "e67c061b44737a4e2a50cf86613ac0e61ede3c5f4a9005e9a075c70bf9ae4704",
+    "identityMatches": true
+  },
+  {
+    "id": "budsquire",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/033/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10321.png",
+    "asset": "/images/aniimo/aniimo-budsquire.webp",
+    "sha256": "a90b766b6e9ac8dddf281fdc3e951e13a3bc001ec80d438b8c5ea8737b10df02",
+    "identityMatches": true
+  },
+  {
+    "id": "thornblade",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/034/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10323.png",
+    "asset": "/images/aniimo/aniimo-thornblade.webp",
+    "sha256": "b2a7583f1868ecad13e848019209ab441fb57faa4086c6807a922096099fdb25",
+    "identityMatches": true
+  },
+  {
+    "id": "melloblum",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/035/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10324.png",
+    "asset": "/images/aniimo/aniimo-melloblum.webp",
+    "sha256": "fc2acbdf4dc7cb092a960f5d0411d3ae811ed89515df074e9e54846dbe1537bb",
+    "identityMatches": true
+  },
+  {
+    "id": "pomegg",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/036/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10471.png",
+    "asset": "/images/aniimo/aniimo-pomegg.webp",
+    "sha256": "621a1f68b97aff24544e329a917156a430e61c3828ae4f9c1a636e44b0c841bc",
+    "identityMatches": true
+  },
+  {
+    "id": "pomawk",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/037/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10475.png",
+    "asset": "/images/aniimo/aniimo-pomawk.webp",
+    "sha256": "bc4b74a36cb2c74f1a6a8dfb073449855a092a654a0b293b49dd67852ab4d527",
+    "identityMatches": true
+  },
+  {
+    "id": "dewy",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/038/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10351.png",
+    "asset": "/images/aniimo/aniimo-dewy.webp",
+    "sha256": "789920dc64189db533643313040d6165027800f65024170dfb804f354146e163",
+    "identityMatches": true
+  },
+  {
+    "id": "fragrancier",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/039/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10352.png",
+    "asset": "/images/aniimo/aniimo-fragrancier.webp",
+    "sha256": "691977d871f4e3d8da6ad0b00c54011cb6d73254ccf4737a94f22693d584e661",
+    "identityMatches": true
+  },
+  {
+    "id": "susuta",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/049/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10171.png",
+    "asset": "/images/aniimo/aniimo-susuta.webp",
+    "sha256": "b73470a15a579e1eb5cbe7b57623726894cda88cbbe602573198514d327dd311",
+    "identityMatches": true
+  },
+  {
+    "id": "lavazar",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/071/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10282.png",
+    "asset": "/images/aniimo/aniimo-lavazar.webp",
+    "sha256": "b7859a8f87f6121886afd1e34e5b2ec0c6920b894ead1cd39f95ccddc1693ece",
+    "identityMatches": true
+  },
+  {
+    "id": "magmarex",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/072/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10283.png",
+    "asset": "/images/aniimo/aniimo-magmarex.webp",
+    "sha256": "3cf7e49a67e9640cd3dc5404dce818cabeebd3b0e76a91e2ca61a8930d272a31",
+    "identityMatches": true
+  },
+  {
+    "id": "reefish",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/001/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10381.png",
+    "asset": "/images/aniimo/aniimo-reefish.webp",
+    "sha256": "024ae55b3c2b267ace8d80f9c855426b8820aee7fd296c2955c0395fc28c07d4",
+    "identityMatches": true
+  },
+  {
+    "id": "coraliz",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/002/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10383.png",
+    "asset": "/images/aniimo/aniimo-coraliz.webp",
+    "sha256": "cca2956d529b1a3b527891d5d4b7568a5bc07254d3ff1b54e01889763a43ae79",
+    "identityMatches": true
+  },
+  {
+    "id": "bubbeep",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/009/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10581.png",
+    "asset": "/images/aniimo/aniimo-bubbeep.webp",
+    "sha256": "94b761d7437d60ac38a6c3f3749671c4dc474f700bb8581e8763178f4ffaee85",
+    "identityMatches": true
+  },
+  {
+    "id": "glameep",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/010/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10583.png",
+    "asset": "/images/aniimo/aniimo-glameep.webp",
+    "sha256": "db7a6de8571ec1afda1d0825309bbc098b60a9f0377f44341778a45a1c2ed166",
+    "identityMatches": true
+  },
+  {
+    "id": "dazmand",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/10002/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10474.png",
+    "asset": "/images/aniimo/aniimo-dazmand.webp",
+    "sha256": "abca2723a271f284171371f24b5c4abdb85f59f107052c9fe65d31cc1d03b4f6",
+    "identityMatches": true
+  },
+  {
+    "id": "wisptis",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/040/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10031.png",
+    "asset": "/images/aniimo/aniimo-wisptis.webp",
+    "sha256": "ab5af1d6ea71652779501d56427f1b96110847f7dfca97945531a3d4326c04c1",
+    "identityMatches": true
+  },
+  {
+    "id": "ignitis",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/041/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10032.png",
+    "asset": "/images/aniimo/aniimo-ignitis.webp",
+    "sha256": "ce18198e8298574c13264933554e2b1094b84968a1c75378a111b49b91f08563",
+    "identityMatches": true
+  },
+  {
+    "id": "fulmintis",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/10003/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10033.png",
+    "asset": "/images/aniimo/aniimo-fulmintis.webp",
+    "sha256": "548cea2210fa5eafde7b79380e0e41eccb08f5aa6fe85bfcaad781f11a64f4c7",
+    "identityMatches": true
+  },
+  {
+    "id": "bonesky",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/042/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10131.png",
+    "asset": "/images/aniimo/aniimo-bonesky.webp",
+    "sha256": "a4adaaf7da6579a562936c8afa3de05afdfb8b350471dd5a61d1b38467df4d4b",
+    "identityMatches": true
+  },
+  {
+    "id": "fenrier",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/043/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10132.png",
+    "asset": "/images/aniimo/aniimo-fenrier.webp",
+    "sha256": "ee6af89eaf54a85772b38588abf127267c4e44a8838ca0535af5268e89417791",
+    "identityMatches": true
+  },
+  {
+    "id": "glynsera",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/044/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10133.png",
+    "asset": "/images/aniimo/aniimo-glynsera.webp",
+    "sha256": "b70405b595ea27d2c2770253c68cb2405b29e4ed0c3a82c96ecc8d6f282fd0e2",
+    "identityMatches": true
+  },
+  {
+    "id": "fenmane",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/060/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10293.png",
+    "asset": "/images/aniimo/aniimo-fenmane.webp",
+    "sha256": "905c111d50253484ce113e7eaea70f6384b2ff4fd1c2fc55f7c0534fd2c24c85",
+    "identityMatches": true
+  },
+  {
+    "id": "helmut",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/061/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10021.png",
+    "asset": "/images/aniimo/aniimo-helmut.webp",
+    "sha256": "b40a0ffcdb46f62ce3cdcaa3a04ae4f88ec4e70e200e55fe47943310c2407ed3",
+    "identityMatches": true
+  },
+  {
+    "id": "pawney",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/062/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10026.png",
+    "asset": "/images/aniimo/aniimo-pawney.webp",
+    "sha256": "73062eb42f88bbbc2369272127d64dea0eb1c58c16a18366cda46e011bb16f1f",
+    "identityMatches": true
+  },
+  {
+    "id": "rookey",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/063/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10027.png",
+    "asset": "/images/aniimo/aniimo-rookey.webp",
+    "sha256": "bab33d0b8acbb5119853c4095db8a9b9681e90398b1b34fb66917af5c8555bc2",
+    "identityMatches": true
+  },
+  {
+    "id": "jawling",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/064/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10024.png",
+    "asset": "/images/aniimo/aniimo-jawling.webp",
+    "sha256": "1e5ac6f6df0c08021c46cbaa7edf3aa1ae3fe985d152056c211933e333ea0d4a",
+    "identityMatches": true
+  },
+  {
+    "id": "helmwhelp",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/065/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10022.png",
+    "asset": "/images/aniimo/aniimo-helmwhelp.webp",
+    "sha256": "a845fabc0a88c29601d60d668135f716b738c9455515eb24bedbb734d0ada28f",
+    "identityMatches": true
+  },
+  {
+    "id": "helgon",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/066/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10023.png",
+    "asset": "/images/aniimo/aniimo-helgon.webp",
+    "sha256": "bce699edc8dbde575b3b2aeb444d6871f34a1af4c353b609fb4c52c80dea11cf",
+    "identityMatches": true
+  },
+  {
+    "id": "infergon",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/067/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10025.png",
+    "asset": "/images/aniimo/aniimo-infergon.webp",
+    "sha256": "62f9d32be5787212748df9f8f67cb266cfea935837b61ee5ab4ba5aeb86a6df1",
+    "identityMatches": true
+  },
+  {
+    "id": "geodeback",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/073/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10284.png",
+    "asset": "/images/aniimo/aniimo-geodeback.webp",
+    "sha256": "bdb9e2a0666738b035f7e3e30b12f8673885290bf3a62487cfb168f50cf336a7",
+    "identityMatches": true
+  },
+  {
+    "id": "minespine",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/074/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10285.png",
+    "asset": "/images/aniimo/aniimo-minespine.webp",
+    "sha256": "9e533b56af4bbcfe8d3e751e1689dd68e87d74274251af67aeaba450ae27021b",
+    "identityMatches": true
+  },
+  {
+    "id": "cozite",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/075/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10431.png",
+    "asset": "/images/aniimo/aniimo-cozite.webp",
+    "sha256": "bbac18c5a858aade5ddc5eedbe875ba31415143786fbe7de37f3a6632708a7be",
+    "identityMatches": true
+  },
+  {
+    "id": "bailite",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/076/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10433.png",
+    "asset": "/images/aniimo/aniimo-bailite.webp",
+    "sha256": "37c6a313035035b42ebd8435f71d03333f08658b9f707b61ce3a86f7f437ee40",
+    "identityMatches": true
+  },
+  {
+    "id": "bulbly",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/077/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10141.png",
+    "asset": "/images/aniimo/aniimo-bulbly.webp",
+    "sha256": "b5331a2bae327151220832f1f159d43af59770941cb99fed9d9b55a7667fbc22",
+    "identityMatches": true
+  },
+  {
+    "id": "veilfloat",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/078/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10142.png",
+    "asset": "/images/aniimo/aniimo-veilfloat.webp",
+    "sha256": "03592287a46bde6e5456f7132e10d60f4dd109b8ad9451e517eda1221d640696",
+    "identityMatches": true
+  },
+  {
+    "id": "luminelle",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/079/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10143.png",
+    "asset": "/images/aniimo/aniimo-luminelle.webp",
+    "sha256": "9887d142d60cb5ea8d34c309d44449efadbeb21c1e24597565b66074ac1449d9",
+    "identityMatches": true
+  },
+  {
+    "id": "fahloo",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/080/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10481.png",
+    "asset": "/images/aniimo/aniimo-fahloo.webp",
+    "sha256": "bb44db16b5ab3d5a266e5fc76a4f2100588c9ec75383f284389959d68fd76e8d",
+    "identityMatches": true
+  },
+  {
+    "id": "erlath",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/081/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10483.png",
+    "asset": "/images/aniimo/aniimo-erlath.webp",
+    "sha256": "32209f68a6e5f3eeb58a50912a72dceb77ca31527092c14b8d4cba37c0e71e68",
+    "identityMatches": true
+  },
+  {
+    "id": "besauce",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/082/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10122.png",
+    "asset": "/images/aniimo/aniimo-besauce.webp",
+    "sha256": "a9c0263df0b24d0dcd14d56d0ab8a96616cc7f5129e7650ef49d855c368a243d",
+    "identityMatches": true
+  },
+  {
+    "id": "popapus",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/011/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10621.png",
+    "asset": "/images/aniimo/aniimo-popapus.webp",
+    "sha256": "1071bf3c3f17339d5b8b13bbbff620c3cf9d2f98f5f8c38d7597d32930a7dd94",
+    "identityMatches": true
+  },
+  {
+    "id": "gachapus",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/012/basic-form/300301",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10623.png",
+    "asset": "/images/aniimo/aniimo-gachapus.webp",
+    "sha256": "1a48108af54fc2c508729dc7b2250f0ba18e52eceed0d5c0300dbfcfb6ce713c",
+    "identityMatches": true
+  },
+  {
+    "id": "squashel",
+    "checked": "2026-12-02",
+    "source": "https://wiki.aniimo.com/item/048/basic-form",
+    "officialIllustration": "https://worldx-website-cdn.aniimo.com/official-website/worldx/wiki_stage/init/Wiki_Aniimo_10512.png",
+    "asset": "/images/aniimo/aniimo-squashel.webp",
+    "sha256": "adcdd67f687284df9ba3f7a0ce9cfab0be61b1a49954cb1cee30a7f01dbd645f",
+    "identityMatches": true
+  }
+]
