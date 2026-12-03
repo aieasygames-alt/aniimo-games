@@ -1,3 +1,4 @@
+import { applyDecemberReview } from './december-rollover.js';
 import { applyDiscoveryReview } from './discovery-review.js';
 import { applyTaskExpansionReview } from "./task-expansion-review.js";
 import { applyRankingTaskReview } from "./ranking-task-review.js";
@@ -2401,3 +2402,6 @@ for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopic
 
 // December 2 discovery, traversal and role choices supersede older summaries.
 for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics, officialPitchTopics]) topics.forEach(applyDiscoveryReview);
+
+// Apply current season settlement after earlier review layers.
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applyDecemberReview);

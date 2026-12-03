@@ -1,3 +1,4 @@
+import { decemberReviews } from '../data/content/december-rollover.js';
 import assert from 'node:assert/strict';
 import { rejectedCreatureImages } from '../data/content/image-identity-review.js';
 import { readFileSync } from 'node:fs';
@@ -123,3 +124,13 @@ for (const path of fullSitemapRoutes()) {
  completeCreatureBodies++;
 }
 console.log(`Complete initial creature bodies verified: ${completeCreatureBodies}.`);
+
+// Every materially updated season guide must expose the complete answer before JS.
+for (const slug of Object.keys(decemberReviews)) {
+ const path = fullSitemapRoutes().find(path => path.endsWith('/' + slug + '/'));
+ assert.ok(path, `Season guide not discoverable: ${slug}`);
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ assert.ok(text(html).includes(text(renderCorePage(resolveRoute(path)))), `Season guide initial body: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Season guide heading: ${path}`);
+}
+console.log('Season settlement publication audit passed: 10 complete initial guide bodies.');

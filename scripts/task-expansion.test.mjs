@@ -1,3 +1,4 @@
+import { decemberReviews } from '../data/content/december-rollover.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aniimo, regions } from '../data/content.js';
@@ -38,7 +39,7 @@ test('all twelve task flows reach resolved topic bodies and valid destinations',
   const path = paths.find(path => path.endsWith('/'+slug+'/'));
   assert.ok(path, slug);
   const topic = Object.values(resolveRoute(path)).find(value => value?.slug === slug);
-  assert.deepEqual(topic.decision, review.decision, `Wrong late review order: ${slug}`);
+  assert.deepEqual(topic.decision, decemberReviews[slug]?.decision || review.decision, `Wrong late review order: ${slug}`);
   for (const [,href] of review.links) assert.ok(paths.includes(href), `Unknown link ${href}`);
  }
  const download = Object.values(resolveRoute('/troubleshooting/aniimo-download-not-available/')).find(value=>value?.slug);

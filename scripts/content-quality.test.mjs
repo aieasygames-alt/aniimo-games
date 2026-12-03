@@ -84,7 +84,13 @@ test("reviewed official records retain form-specific source and honest unknowns"
 });
 
 test("daily Egg Heist opens on consecutive days, not one weekday", () => {
-  const event = liveUpdate.events.find((entry) => entry.name === "Egg Heist PvP Test");
+  const published = liveUpdate.events.find((entry) => entry.name === "Egg Heist PvP Test");
+  // Historical recurrence arithmetic is independent of the new cautious settlement state.
+  const event = structuredClone(published);
+  delete event.serverWindows;
+  delete event.serverSchedule;
+  assert.equal(eventStatus(published, new Date("2026-12-03T10:00:00Z")), "Check in client");
+  assert.equal(eventStatus(published, new Date("2026-12-09T22:30:00Z")), "Ended");
   for (const day of ["25", "26", "27", "28"]) {
     assert.equal(eventStatus(event, new Date(`2026-11-${day}T17:59:59+08:00`)), "Closed today");
     assert.equal(eventStatus(event, new Date(`2026-11-${day}T18:00:00+08:00`)), "Active");

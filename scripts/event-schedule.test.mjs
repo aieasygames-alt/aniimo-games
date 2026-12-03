@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { eventStatus, eventSchedule, liveUpdate } from "../data/content/freshness.js";
 import { fieldNotesForPath } from "../data/content/october-field-notes.js";
 
-const weekly = liveUpdate.events.find((event) => event.recurrence);
+// Test recurrence arithmetic separately from the published season settlement override.
+const weekly = structuredClone(liveUpdate.events.find((event) => event.recurrence));
+delete weekly.serverWindows;
 const inferlupa = liveUpdate.events.find((event) => event.name.includes("Inferlupa"));
 test("weekly windows respect UTC+8 opening, closing and next cycle", () => {
   for (const [date, expected] of [

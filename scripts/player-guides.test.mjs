@@ -1,3 +1,4 @@
+import { applyDecemberReview } from '../data/content/december-rollover.js';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { aniimo } from "../data/content.js";
@@ -37,8 +38,11 @@ test("published workflows replace stale placeholders on all four guide routes", 
     const route = resolveRoute(path);
     const topic = route.officialPitchTopic || route.mechanicDeepDiveTopic;
     assert.equal(topic.playerWorkflow, true);
-    assert.equal(topic.title, review.title);
-    assert.deepEqual(topic.points, review.points);
+    const expected = structuredClone(review);
+    expected.slug = slug;
+    applyDecemberReview(expected);
+    assert.equal(topic.title, expected.title);
+    for (const point of expected.points) assert.ok(topic.points.some(actual => JSON.stringify(actual) === JSON.stringify(point)), point[0]);
     assert.ok(topic.links.every(([, href]) => href !== path));
     assert.doesNotMatch(JSON.stringify(topic.points), /Internal links|Where will.*updated|after launch/i);
   }

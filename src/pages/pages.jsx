@@ -1,3 +1,4 @@
+import { rolloverDeadlines, rolloverSource } from '../../data/content/season-deadlines.js';
 import { mapCreatureMatches } from "../lib/map-habitat-search.js";
 import { beginnerChecklist, beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
 import { CopyButton } from "../components/copy-button.jsx";
@@ -692,7 +693,7 @@ export function BeginnerPage({ navigate }) {
         ["Deciding what to spend", "Read the recipient, terrain and resource conditions of your current party’s skills. A preview of new Aniimo does not establish which materials or items Season 2 requires."],
       ]} />
       <div className="hero-actions"><a className="secondary-action" href="/guides/aniimo-season-2/" onClick={event => navigate(event, "/guides/aniimo-season-2/")}>Season 2 deadlines and preparation</a><a className="secondary-action" href="/guides/aniimo-egg-heist-guide/" onClick={event => navigate(event, "/guides/aniimo-egg-heist-guide/")}>Choose an Egg Heist mode</a></div>
-      <p className="small">Returning-player decisions revised December 1, 2026 using the November 27 season announcement and September 14 account FAQ. New-season resets, carry-over rules and exact unlock gates are not inferred from the preview.</p>
+      <p className="small">Returning-player decisions revised December 1, 2026 using the November 27 season announcement and September 14 account FAQ. The linked season guide now includes resets and carry-over rules from the December 2 wrap-up, reviewed December 3. Exact new-region unlock gates still need their own source.</p>
       <InfoPanel title="Your next useful steps" rows={beginnerChecklist} />
       <div className="hero-actions"><a className="primary-action" href="/aniimo-first-hour-guide/" onClick={event => navigate(event, "/aniimo-first-hour-guide/")}>Starting today: first-hour steps</a><a className="secondary-action" href="/topics/aniimo-evolution-list/" onClick={event => navigate(event, "/topics/aniimo-evolution-list/")}>Stuck leveling: check the gate</a></div>
       <LinkGroup title="Start Playing" items={[
@@ -792,12 +793,23 @@ function PlayerActionStatus({ navigate, focus = "code" }) {
   );
 }
 
+function SeasonRolloverPanel() {
+  return <section className="field-note" aria-label="Season 1 settlement checklist">
+    <p className="eyebrow">Official December 2 wrap-up · reviewed December 3</p>
+    <h2>Before Season 1 ends: claim Sim rewards and expiring mail</h2>
+    <p>Unclaimed Holo-Battle Sim rewards become unavailable; previous-period Interlink rewards are mailed. Redeem wanted Stamp Shop and Homeland furniture stock before closing. Season 2 begins December 10 after maintenance.</p>
+    <DecisionTable data={rolloverDeadlines} />
+    <div className="hero-actions"><a className="secondary-action" href="/guides/aniimo-season-2/">Season 2 carry-over checklist</a><a className="secondary-action" href="/mechanics/egg-heist-rewards/">Eggs, boxes and rank resets</a><a className="text-link" href={rolloverSource} target="_blank" rel="noreferrer">Read official settlement notice</a></div>
+  </section>;
+}
+
 export function UpdatesPage({ navigate, compact = false }) {
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Current Game" title="Aniimo Updates, Events & Player Guides" as={compact ? "h2" : "h1"} />
       {!compact && <CurrentGuides navigate={navigate} compact />}
-      <p className="section-copy">Catch up on the November 12 and 26 updates, current activity deadlines, return rewards and the December 10 Season 2 preview.{compact ? "" : " The site changelog and source-monitoring detail remain below for readers who need them."}</p>
+      <p className="section-copy">Prepare for the December season rollover: check server closing times, claim Holo-Battle Sim rewards and review Egg Heist carry-over rules. The latest known-issues notice also records December 1 and November 27 fixes.{compact ? "" : " The site changelog and source-monitoring detail remain below for readers who need them."}</p>
+      <SeasonRolloverPanel />
       <section className="current-update-callout" aria-label="Current Aniimo update">
         <div>
           <span className="eyebrow">Current update</span>
@@ -976,16 +988,17 @@ export function WeeklyPlanPage({ navigate }) {
   const repeatableEvents = liveUpdate.events.filter((event) => repeatableNames.has(event.name));
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Plan your next useful Aniimo session" />
+      <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Plan your next useful Aniimo session" as="h1" />
       <CurrentGuides navigate={navigate} compact />
       <p className="section-copy">This page turns the current official event schedule into a short planning checklist. It does not invent daily tasks, reward quantities or reset rules that still require current-client verification.</p>
+      <SeasonRolloverPanel />
       <FieldNotes path="/weekly-plan/" />
       <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November event notices" next="Check the current client before relying on a requirement, reset timing or availability state." />
       <FreshnessNotice subject="Weekly plan" checked={sourceLastChecked} sourceType="official event notices" message="This is a planning layer over published events, not a claim that unlisted daily caps, resets or rewards are current." />
       <section className="event-summary-grid" aria-label="Weekly activity counts"><article><span className="eyebrow">Active windows</span><strong>{activeEvents.length}</strong><p>Current time-window activities listed by the official update.</p></article><article><span className="eyebrow">Repeatable focus</span><strong>{repeatableEvents.length}</strong><p>Season progression, Holo-Battle, Egg Heist and the new PvP activities are tracked separately from one-off windows.</p></article></section>
       <section className="section compact-section" aria-label="Repeatable activity plan"><SectionTitle icon={<Compass />} kicker="Start here" title="Choose one repeatable goal before opening a map" /><div className="detail-panels">{repeatableEvents.map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><dl><div><dt>Requirement</dt><dd>{event.requirements}</dd></div><div><dt>Schedule</dt><dd>{eventSchedule(event)}</dd></div></dl><a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official details <ChevronRight size={16} /></a></article>)}</div></section>
       <section className="section compact-section" aria-label="Current limited time events"><SectionTitle icon={<Sparkles />} kicker="Time-limited" title="Check these windows before they end" /><div className="detail-panels">{liveUpdate.events.filter((event) => !repeatableNames.has(event.name) && ["Active", "Check in client"].includes(eventStatus(event))).map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><p className="small"><strong>Requirement:</strong> {event.requirements}</p><p className="small"><strong>Window:</strong> {eventSchedule(event)}</p></article>)}</div></section>
-      <InfoPanel title="Before You Finish a Session" rows={[["Update check", "Restart the client after the October 29 season update, then retry a repeatable issue before reporting it."], ["New-region check", "Confirm the Whisperwake Isles story or account requirement in the current client before planning a route."], ["PvP check", "Egg Heist PvP and 1v1 Spar have separate rules; verify opening windows, lineup and eligibility in the mode screen."], ["Progress proof", "Record platform, server, client version and a screenshot when an eligibility or reward state differs from the official notice."], ["Map objective", "For exploration, pick one creature or resource objective and use the matching region guide instead of opening every marker layer."], ["No claimed reset", "Daily and weekly reset hours, caps and reward quantities stay out of this plan unless confirmed in the live client or an official update."]]} />
+      <InfoPanel title="Before You Finish a Session" rows={[["Update check", "Install the current official update and retry once. The refreshed known-issues notice has December 1 and November 27 fix sections."], ["New-region check", "Confirm the Whisperwake Isles story or account requirement in the current client before planning a route."], ["PvP check", "Egg Heist closes 30 minutes before Season 1 ends. Its PvP test closes for rework; Spar is a separate activity."], ["Progress proof", "Record platform, server, client version and a screenshot when an eligibility or reward state differs from the official notice."], ["Map objective", "For exploration, pick one creature or resource objective and use the matching region guide instead of opening every marker layer."], ["No claimed reset", "Daily and weekly reset hours, caps and reward quantities stay out of this plan unless confirmed in the live client or an official update."]]} />
       <div className="hero-actions section-actions"><a className="primary-action" href="/events/" onClick={(event) => navigate(event, "/events/")}><CalendarDays size={18} /> Full event schedule</a><a className="secondary-action" href="/map/" onClick={(event) => navigate(event, "/map/")}><Map size={18} /> Pick a region route</a><a className="secondary-action" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-known-issues/")}><CheckCircle2 size={18} /> Resolve an issue</a></div>
     </section>
   );

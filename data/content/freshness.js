@@ -1,3 +1,4 @@
+import { rolloverSource } from './season-deadlines.js';
 import { officialLinks, releaseInfo } from "./sources.js";
 import { inferlupaEventSource, octoberReviewDate } from "./october-field-notes.js";
 
@@ -285,6 +286,29 @@ for (const event of liveUpdate.events) {
     event.serverWindows = Object.keys(serverOffsets).map(server => ({ server, startsAt: null, endsBefore: end }));
   }
 }
+
+// December 2 settlement supersedes older season calendar placeholders.
+for (const event of liveUpdate.events) {
+  const seasonEnd = '2026-12-09T23:00:00Z';
+  const heistEnd = '2026-12-09T22:30:00Z';
+  const seasonEntries = ["Legendary Journey: Windchaser's Departure", "Holo-Battle Interlink"];
+  if (seasonEntries.includes(event.name) || event.name === 'Egg Heist PvP Test') {
+    const egg = event.name === 'Egg Heist PvP Test';
+    event.endsAt = egg ? heistEnd : seasonEnd;
+    event.serverWindows = Object.keys(serverOffsets).map(server => ({ server, startsAt: null, endsBefore: event.endsAt }));
+    event.serverSchedule = egg ? 'Season 1 closes: Europe December 9 22:30 UTC+0 / Americas December 9 18:30 UTC−4 / APAC December 10 06:30 UTC+8. Check the client for daily availability before closing.' : 'Season 1 closes: Europe December 9 23:00 UTC+0 / Americas December 9 19:00 UTC−4 / APAC December 10 07:00 UTC+8. Check current activity windows before then.';
+    event.source = rolloverSource;
+    event.checked = '2026-12-03';
+    if (egg) event.detail += ' The December 2 wrap-up closes this PvP test for map, rules and balance rework; no full-release date is given. This is separate from Spar.';
+    else if (event.name === 'Holo-Battle Interlink') event.detail = 'The screen closes after Season 1 and reopens in Season 2. Unclaimed previous-period Interlink rewards are mailed. Sim rewards are different: claim them before the season ends.';
+    else event.detail = 'Walking with Irisalis and Gift of Blessings participation and crafting close with Season 1. Vow of Reunion continues Irisalis Petals, crafting and unlocked-Rift progress in Season 2; see the season guide.';
+  }
+  if (event.name === 'Egg Heist Team Mode collectible bonus') {
+    event.detail += ' The December 2 wrap-up temporarily closes Egg Heist at December 9 22:30 UTC, before this older bonus calendar ends. Do not plan runs after the mode cutoff.';
+    event.serverWindows.forEach(window => { if (Date.parse(window.endsBefore) > Date.parse(heistEnd)) window.endsBefore = heistEnd; });
+  }
+}
+liveUpdate.events.push({ name: 'Magical Wonder Night season settlement', source: rolloverSource, checked: '2026-12-03', endsAt: '2026-12-09T23:00:00Z', serverWindows: Object.keys(serverOffsets).map(server => ({server, startsAt:null, endsBefore:'2026-12-09T23:00:00Z'})), serverSchedule: 'Ends Europe December 9 23:00 UTC+0 / Americas December 9 19:00 UTC−4 / APAC December 10 07:00 UTC+8.', requirements: 'Check current Home season access and exchange stock.', detail: 'Redeem wanted seasonal furniture before closing. Owned furniture, crops and mutated crops remain. Sugar Crystals convert to items exchangeable for Mutated Crops next season; specified seeds and Weird Jelly Beans convert to Home Coin at an unpublished rate.' });
 
 export function eventServerStates(event, now = new Date()) {
   if (event.personalWindow || !Number.isFinite(now.getTime())) return [];
