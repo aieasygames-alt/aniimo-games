@@ -1,7 +1,7 @@
 import React from "react";
 import { ChevronRight } from "lucide-react";
 import { aniimo, regions, siteLastUpdated, statuses } from "../../data/content.js";
-import { aniimoPath, localizedAniimoPath, elementPath, regionPath, rolePath, stagePath, statusPath, isIndexableAniimo } from "../lib/routes.js";
+import { aniimoPath, localizedAniimoPath, hasLocalizedDetail, elementPath, regionPath, rolePath, stagePath, statusPath, isIndexableAniimo } from "../lib/routes.js";
 import { messagesForPath } from "../../data/locales/index.js";
 
 function uiMessages() {
@@ -228,7 +228,7 @@ export function RelatedAniimo({ title, items, navigate, localized = false }) {
       <h2>{title}</h2>
       <div className="related-grid">
         {items.map((item) => (
-          <a className="related-card" key={item.id} href={localized ? localizedAniimoPath(item) : aniimoPath(item)} onClick={(event) => navigate(event, localized ? localizedAniimoPath(item) : aniimoPath(item))}>
+          <a className="related-card" key={item.id} href={localized && hasLocalizedDetail(item) ? localizedAniimoPath(item) : aniimoPath(item)} onClick={(event) => navigate(event, localized && hasLocalizedDetail(item) ? localizedAniimoPath(item) : aniimoPath(item))}>
             <span className="related-mark">{item.no}</span>
             <strong>{item.name}</strong>
             <span>{item.element} / {item.role}</span>

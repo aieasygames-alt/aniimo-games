@@ -155,7 +155,7 @@ const indexChecks = [
   ["Open Graph image", /property="og:image"/],
   ["Twitter card", /name="twitter:card"/],
   ["server-rendered H1", /<h1>[^<]+<\/h1>/],
-  ["server-rendered Aniimo content", /What is Aniimo\?/],
+  ["server-rendered Aniimo content", /120-source-matched Aniimo database/],
   ["Organization JSON-LD", /"@type":"Organization"/],
   ["WebPage JSON-LD", /"@type":"WebPage"/],
   ["machine-readable modified date", new RegExp(`"dateModified":"${contentModifiedForRoute(resolveRoute("/"))}"`)],

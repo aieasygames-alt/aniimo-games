@@ -15,7 +15,7 @@ import {
 import { matchesAniimoSearch, databaseFiltersFromSearch } from "./lib/database-search.js";
 import { applySeo } from "./seo/runtime.js";
 import { RouteContent } from "./pages/route-content.jsx";
-import { localizedAniimoPath } from "./lib/routes.js";
+import { localizedAniimoPath, hasLocalizedDetail } from "./lib/routes.js";
 import "./styles.css";
 
 // Topic bodies are loaded before rendering, so visible text and FAQ metadata agree.
@@ -117,7 +117,7 @@ function App() {
   }, [path]);
 
   const routeInfo = resolveRoute(path);
-  const portugueseHref = path.startsWith("/pt-br/") ? "/" : (path.startsWith("/aniimo/") && routeInfo.detail ? `/pt-br/aniimo/${routeInfo.detail.id}/` : "/pt-br/aniimo-download/");
+  const portugueseHref = path.startsWith("/pt-br/") ? "/" : (path.startsWith("/aniimo/") && routeInfo.detail && hasLocalizedDetail(routeInfo.detail) ? `/pt-br/aniimo/${routeInfo.detail.id}/` : "/pt-br/aniimo-download/");
   const ui = messagesForPath(path);
   const chrome = siteChromeForLocale(localeForPath(path));
   const aniimoMatch = path.match(/^\/aniimo\/([^/]+)\//);

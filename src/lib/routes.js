@@ -5,6 +5,9 @@ import { collectionGuide } from "../../data/content/collection-guides.js";
 import { choiceHub } from "../../data/content/choice-guides.js";
 import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
 
+export const localizedDetailIds = ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"];
+export const hasLocalizedDetail = item => localizedDetailIds.includes(item.id);
+
 export const siteUrl = "https://aniimo.games";
 
 export const editorialEntity = {
@@ -31,7 +34,7 @@ export const staticRoutes = [
   { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Track Aniimo global release dates for PC, console and mobile with official timeline notes and launch status." },
   { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: First Steps, Teams and Level Gates", description: "Start Aniimo with the right account and server, learn catching and Twine, choose DPS or BREAK partners, and solve level-60 progression and reward-claim questions." },
   { path: "/updates/", label: "Updates", title: "Aniimo Updates & Source Log", description: "Follow Aniimo.games update history, official source checks, content freshness notes and launch tracking changes." },
-  { path: "/events/", label: "Events", title: "Aniimo Events: November Deadlines & Season 2 Reservation", description: "Check Carnival, Jaguaraun, Snapshots, Dash, return rewards, Gracewing reset and Season 2 reservation with server-specific official deadlines." },
+  { path: "/events/", label: "Events", title: "Aniimo Events: December Season Deadlines & Rewards", description: "Check December season settlement, early Egg Heist closure, rewards to claim and Season 2 reservation with server-specific official deadlines." },
   { path: "/weekly-plan/", label: "Weekly Plan", title: "Aniimo Weekly Plan: Current Events & Repeatable Activities", description: "Plan a useful Aniimo week using current event status, known repeatable activities, eligibility checks and official source links." },
   { path: "/launch-day/", label: "Launch Day", title: "Aniimo Launch Day Server Status, Codes & Fixes", description: "Use the Aniimo launch day command center for server status, official downloads, active codes, unlock timing and common launch fixes." },
   { path: "/launch-tracker/", label: "Launch Tracker", title: "Aniimo Launch Tracker", description: "Track Aniimo launch readiness across platform dates, official rewards, code status, source checks and post-launch verification tasks." },
@@ -460,7 +463,7 @@ export function fullSitemapRoutes() {
     ...freshnessPages.map(freshnessPagePath),
     ...localizedTopics.map(localizedTopicPath),
     ...indexableAniimo.map(aniimoPath),
-    ...indexableAniimo.filter((item) => ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"].includes(item.id)).map((item) => localizedAniimoPath(item)),
+    ...indexableAniimo.filter((item) => hasLocalizedDetail(item)).map((item) => localizedAniimoPath(item)),
     ...regions.map(regionPath),
   ]).filter(path => !consolidatedRoutes[path]);
 }

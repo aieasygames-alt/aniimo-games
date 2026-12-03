@@ -2,6 +2,23 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/": "2026-12-03",
+  "/events/": "2026-12-03",
+  // December 3: remaining live-access, catching and platform guidance.
+  "/how-to-catch-aniimo/": "2026-12-03",
+  "/aniipod-guide/": "2026-12-03",
+  "/aniimo-beginner-tips/": "2026-12-03",
+  "/topics/aniimo-beta/": "2026-12-03",
+  "/topics/aniimo-beta-key/": "2026-12-03",
+  "/topics/aniimo-steam-deck/": "2026-12-03",
+  "/topics/aniimo-game-pass/": "2026-12-03",
+  "/topics/aniimo-wiki-dex/": "2026-12-03",
+  "/topics/aniimo-torrent/": "2026-12-03",
+  "/topics/aniimo-gameplay/": "2026-12-03",
+  "/launch/aniimo-launch-countdown/": "2026-12-03",
+  "/troubleshooting/aniimo-store-page-not-visible/": "2026-12-03",
+  "/troubleshooting/aniimo-region-availability/": "2026-12-03",
+
   "/topics/aniimo-reddit/": "2026-12-03",
   "/troubleshooting/aniimo-server-status/": "2026-12-03",
   "/compare/aniimo-pvp/": "2026-12-03",
@@ -67,7 +84,7 @@ export const pageRevisions = {
   "/media/aniimo-screenshots/": "2026-11-30",
   "/codes/": "2026-11-30",
   "/rewards/": "2026-11-30",
-  "/download/": "2026-11-30",
+  "/download/": "2026-12-03",
   "/about/": "2026-11-30",
   "/editorial-policy/": "2026-11-30",
   "/privacy-policy/": "2026-11-30",
@@ -81,10 +98,8 @@ export const pageRevisions = {
   "/platforms/ios/": "2026-11-30",
   "/platforms/android/": "2026-11-30",
 
-  "/": "2026-11-30",
   "/aniimo/": "2026-11-30",
   "/topics/aniimo-characters/": "2026-12-02",
-  "/topics/aniimo-wiki-dex/": "2026-11-30",
   "/guides/aniimo-season-2/": "2026-12-03",
   "/compare/aniimo/": "2026-11-30",
   "/team-builder/": "2026-11-30",
@@ -94,7 +109,6 @@ export const pageRevisions = {
   "/beginner-guide/": "2026-12-03",
   "/guides/": "2026-11-28",
   "/updates/": "2026-12-03",
-  "/events/": "2026-12-03",
   "/weekly-plan/": "2026-12-03",
   "/best-aniimo/": "2026-11-28",
 };

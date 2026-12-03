@@ -26,8 +26,8 @@ test('revised support articles preserve account-linking and server distinctions 
    const text = JSON.stringify(topic);
    assert.doesNotMatch(text, /GSC|high-intent|Search Console|after PC launch/);
    assert.match(text, /server/i);
-   assert.match(text, /Steam/);
-   assert.equal(topic.updated, '2026-11-30');
+   assert.match(text, /account/i);
+   assert.equal(topic.updated, slug === 'aniimo-platforms' ? '2026-11-30' : '2026-12-03');
  }
 });
 

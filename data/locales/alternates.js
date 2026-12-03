@@ -1,4 +1,4 @@
-import { isIndexableAniimo } from "../../src/lib/routes.js";
+import { isIndexableAniimo, hasLocalizedDetail } from "../../src/lib/routes.js";
 
 // Explicit topic peers. Unmatched translations keep only their own language;
 // a localized article is never paired with an unrelated English homepage.
@@ -18,7 +18,7 @@ const groups = [
 export function localeAlternatesForRoute(route, locale) {
   const path = route.path;
   let group = groups.find(peers => Object.values(peers).includes(path));
-  if (route.detail && isIndexableAniimo(route.detail) && ['aniimo', 'localized-aniimo'].includes(route.type)) {
+  if (route.detail && isIndexableAniimo(route.detail) && hasLocalizedDetail(route.detail) && ['aniimo', 'localized-aniimo'].includes(route.type)) {
     group = { en: `/aniimo/${route.detail.id}/`, 'pt-BR': `/pt-br/aniimo/${route.detail.id}/` };
   }
   if (!group) return [{ lang: locale, href: path }];

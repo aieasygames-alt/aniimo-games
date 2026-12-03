@@ -9,7 +9,7 @@ import { collectionGuide, collectionAuditDate } from "../../data/content/collect
 import { choiceHub, choiceCandidates, choiceReviewDate, comparisonFields, selectedAniimo, compareSelectionPath } from "../../data/content/choice-guides.js";
 import { habitatGuide, playerGuideDate } from "../../data/content/player-guides.js";
 import { currentGuideLinks, novemberReviewDate } from "../../data/content/november-refresh.js";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { fieldNotesForPath, updateOutlook } from "../../data/content/october-field-notes.js";
 import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Compass, Download, Gift, Map, Search, Sparkles, Plus, X, Copy, Download as DownloadIcon } from "lucide-react";
 import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificationTemplate, codes, conversionTopics, currentPatch, downloadTopics, editorialGuides, eventSchedule, eventStatus, faqs, freshnessPages, freshnessWatchlist, gameInfo, glossaryTopics, gscLatestObservations, gscObservationTemplate, launchDayCommandCenter, launchEvidenceQueues, launchPriorityPages, launchRewards, launchStatusEntries, launchTracker, liveIssueRegistry, liveSupportStatus, liveUpdate, localizedTopics, mapGuide, mechanicDeepDiveTopics, mechanics, mediaDetailTopics, mediaGalleryItems, newsTopics, officialLinks, officialPitchTopics, platformStatusByName, platformUnlockQueue, platforms, postLaunchEvidence, refreshPlanningTopics, regions, releaseInfo, searchIntentStatus, searchPriorityAniimoIds, searchSuggestionTopics, seoGuides, siteLastUpdated, socialDiscussionResearch, socialIntentTopics, sourceArchiveItems, sourceLastChecked, spawnVerificationQueue, statuses, troubleshootingTopics, updates, updateWorkflowMatrix, verificationTemplates } from "../../data/content.js";
@@ -122,7 +122,7 @@ export function HomePage(props) {
           <div className="hero-copy">
             <p className="eyebrow">Independent Aniimo game guide</p>
             <h1>Aniimo status, updates &amp; 125-entry guide.</h1>
-            <p>Check server status, November 26 patch notes, downloads and our 120-source-matched Aniimo database without sorting through rumor fixes.</p>
+            <p>Check December season deadlines, server notices, official downloads and our 120-source-matched Aniimo database.</p>
             <div className="hero-actions">
               <a className="primary-action" href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>
                 <CheckCircle2 size={18} />
@@ -595,6 +595,7 @@ export function DownloadPage({ navigate }) {
                 </article>
               ))}
             </div>
+            <InfoPanel title="Wishlist or install?" rows={[["Play now", "Use the live official store’s play, get or install option for your supported device and country."], ["Save a listing", "A wishlist or saved-store entry tracks interest; it does not install the game or link your Aniimo account."], ["Claim a reward", "Check the original campaign eligibility and claim window. Wishlisting does not establish a reward entitlement."]]} />
             <details className="download-details">
               <summary>More platform, reward and troubleshooting details</summary>
               <InfoPanel title="Page Status" rows={[["Last reviewed", sourceLastChecked], ["Platform status", "PC, consoles and mobile are live; mobile storefront visibility can vary by country and device."], ["Safe install path", "Use the official website and platform stores only."]]} />

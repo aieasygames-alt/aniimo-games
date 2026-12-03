@@ -187,7 +187,7 @@ Success criteria:
 | Aniimo controller support | Platform | Compatibility | Watchlist | V2 |
 | Aniimo system requirements | Platform | Compatibility | Watchlist | V2 |
 | Aniimo Steam Deck | Platform | Compatibility | Watchlist | V2 |
-| Aniimo Game Pass | Platform | Subscription | Watchlist | V2 |
+| Aniimo Game Pass | Platform | Subscription | Confirmed US Xbox cloud inclusion; plan/region limits checked 2026-12-03 | V2 |
 | Aniimo PS4 | Platform | Console availability | Watchlist | V2 |
 | Aniimo Switch | Platform | Console availability | Watchlist | V2 |
 | Aniimo character list | Database | Index browsing | Current database | V3 |

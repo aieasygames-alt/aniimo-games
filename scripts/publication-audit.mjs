@@ -143,3 +143,12 @@ for (const path of ['/topics/aniimo-reddit/', '/topics/aniimo-discord/', '/troub
  assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, path);
 }
 console.log('Search support publication audit passed: 5 complete initial guide bodies.');
+
+// Entire discoverable site: indexable content must use the actual client body.
+for (const path of fullSitemapRoutes()) {
+ const html = readFileSync(path === '/' ? 'dist/index.html' : `dist${path}index.html`, 'utf8');
+ const expected = text(renderCorePage(resolveRoute(path)));
+ assert.ok(expected.length > 0 && text(html).includes(expected), `Full-site initial body mismatch: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Full-site H1: ${path}`);
+}
+console.log(`Full-site publication audit passed: ${fullSitemapRoutes().length} complete initial bodies.`);

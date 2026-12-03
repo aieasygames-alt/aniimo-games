@@ -33,3 +33,13 @@ test('unmatched localized campaigns do not fabricate an English homepage transla
   const path = '/pt-br/aniimo-pre-registro/';
   assert.deepEqual(localeAlternatesForRoute(resolveRoute(path), 'pt-BR'), [{ lang: 'pt-BR', href: path }]);
 });
+
+test('every advertised translation is a published document, not a redirect-only or unbuilt creature route', () => {
+ const published=new Set(prerenderRoutes());
+ for(const path of prerenderRoutes()){
+  const route=resolveRoute(path);if(route.redirectTo||route.type==='not-found')continue;
+  for(const link of localeAlternatesForRoute(route,localeForPath(path))){
+   assert.ok(published.has(link.href),`${path} advertises unpublished ${link.href}`);
+  }
+ }
+});

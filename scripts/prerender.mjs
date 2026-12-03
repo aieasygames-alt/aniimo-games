@@ -79,7 +79,11 @@ function injectMeta(html, route) {
   const scheduleHtml = routeInfo.path === "/events/" ? `<section><h2>Published activity windows</h2><p>These are recorded schedules, not a live server-status check.</p>${liveUpdate.events.map((event) => `<article><h3>${escapeHtml(event.name)}</h3><p>${escapeHtml(eventSchedule(event))}</p><p>${escapeHtml(event.requirements)}</p><p>${escapeHtml(event.detail)}</p><a href="${escapeHtml(event.source)}">Official event source</a></article>`).join("")}</section>` : "";
   const latestHtml = ["/", "/updates/", "/events/"].includes(routeInfo.path) ? `<section><h2>${escapeHtml(currentPatch.title)}</h2><p>${escapeHtml(currentPatch.summary)}</p><p>Notice published ${currentPatch.published}; scheduled update ${currentPatch.date}; source checked ${currentPatch.checked}.</p><a href="${escapeHtml(currentPatch.source)}">Official patch notice</a><p><a href="/guides/aniimo-season-2/">Season 2 announcement</a></p></section>` : "";
   const currentHtml = ["/", "/updates/", "/events/", "/weekly-plan/", "/guides/", "/rewards/pre-registration/"].includes(routeInfo.path) ? `<section><h2>November catch-up guides — reviewed November 28, 2026</h2><ul>${[...currentGuideLinks, ...explorationGuideTopics.map(topic => [topic.title, `/guides/${topic.slug}/`, topic.description])].map(([title, path, description]) => `<li><a href="${path}">${escapeHtml(title)}</a>: ${escapeHtml(description)}</li>`).join("")}</ul></section>` : "";
-  const fallback = fallbackHtml(routeInfo).replace("</main>", `${latestHtml}${currentHtml}${noteHtml}${scheduleHtml}</main>`);
+  // Publish the same complete component for every discoverable route. Keep
+  // editorial-only fallbacks separate; they are not search destinations.
+  const fallback = !isNoindexRoute(routeInfo.path) && routeInfo.type !== "not-found"
+    ? renderCorePage(routeInfo)
+    : fallbackHtml(routeInfo).replace("</main>", `${latestHtml}${currentHtml}${noteHtml}${scheduleHtml}</main>`);
   // JSON-LD is raw JSON inside a script element; HTML entity escaping makes it invalid JSON.
   const structuredData = JSON.stringify(structuredDataForRoute(routeInfo, pageFaqsForRoute(routeInfo)))
     .replaceAll("<", "\\u003c")
