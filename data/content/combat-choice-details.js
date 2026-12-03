@@ -7,6 +7,8 @@ export const combatChoiceDetails = {
     "title": "Scorchhowl Location & Skills: Burn Breaker and Dodge Choices",
     "quickAnswer": "Scorchhowl Basic is Fire / DPS and lists Beast Fang Ridge. Choose damage, Lockdown or Paralysis from its dodge kicks; max-charge Burn Breaker consumes all remaining EP.",
     "points": [
+      ["Basic, Thunderstorm and Prismana: compare the actual fields", "The three official pages re-read December 3 all display HP 95, ATK 119, BREAK 52, M.DEF 75, P.DEF 80 and REGEN 90, plus DPS, Beast Fang Ridge, Hustle and the same five listed combat skills. Basic and Prismana are Fire; Thunderstorm is Fire / Lightning. Prismana is not a demonstrated combat-stat upgrade over Basic in these fields. Home Ability icon values differ, but their labels were not readable in this review, so they are not assigned jobs here."],
+      ["Thunderstorm lore does not give a transformation recipe", "The overview says thunder enhanced its muscles and turned its flames blue. It does not give a weather timer, location trigger or action sequence. Verify the form in the live Aniilog before searching Beast Fang Ridge; do not spend an item on an invented lightning-strike requirement."],
       [
         "Plan around the charge cost",
         "Burn Breaker displays Cost 30 and Power 84. At maximum charge it consumes all remaining EP, adding 30% damage for each extra 10 EP consumed. Leave room for your next action when deciding whether to hold; the source does not explain rounding or partial ten-EP increments."
@@ -65,13 +67,13 @@ export const combatChoiceDetails = {
         "They have different published roles: DPS versus BREAK. No tested universal ranking or evolution requirement is established here."
       ]
     ],
-    "sources": [
+    "sources": [["Official Thunderstorm form", "https://wiki.aniimo.com/item/003/thunderstorm-form"], ["Official Prismana form", "https://wiki.aniimo.com/item/003/prismana-form"],
       [
         "Official Scorchhowl Basic form",
         "https://wiki.aniimo.com/item/003/basic-form"
       ]
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-03",
     "relatedGuides": [
       [
         "Inferlupa BREAK decisions",

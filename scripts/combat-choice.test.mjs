@@ -9,7 +9,7 @@ test('six combat-choice guides resolve with complete decision tables and valid d
  for(const [id,guide] of Object.entries(combatChoiceDetails)){
   const route=resolveRoute(`/aniimo/${id}/`);
   assert.deepEqual(route.detail.playerGuide,guide);
-  assert.equal(contentModifiedForRoute(route),'2026-12-02');
+  assert.equal(contentModifiedForRoute(route), id === 'scorchhowl' ? '2026-12-03' : '2026-12-02');
   for(const row of guide.decision.rows) assert.equal(row.length,guide.decision.headers.length);
   for(const [,href] of guide.relatedGuides) assert.ok(paths.has(href),href);
  }

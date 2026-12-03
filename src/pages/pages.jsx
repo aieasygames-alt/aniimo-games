@@ -2425,19 +2425,28 @@ export function PlatformPage({ type }) {
       ],
     },
   };
-  const platformConfig = platformMap[type] || platformMap.steam;
+  const mobileGuide = ['mobile', 'ios', 'android'].includes(type) ? downloadTopics.find(topic => topic.slug === type) : undefined;
+  const baseConfig = platformMap[type] || platformMap.steam;
+  const platformConfig = mobileGuide ? {...baseConfig, title: mobileGuide.title, intro: mobileGuide.intro, notes: (mobileGuide.points || []).map(([title, body]) => ({title, body}))} : baseConfig;
   const pagePlatforms = platforms.filter((storefront) =>
     platformConfig.names.includes(storefront.name),
   );
 
   return (
-    <section className="section split-section download-band">
+    <section className="section split-section download-band platform-guide">
       <a className="text-link" href="/download/">Back to all download options <ChevronRight size={16} /></a>
       <div>
         <SectionTitle as="h1" icon={<Download />} kicker="Platforms" title={platformConfig.title} />
-        {platformConfig.image && <img className="page-banner" src={platformConfig.image} alt={`${platformConfig.names.join(" and ")} Aniimo store listing`} width="1600" height="900" loading="lazy" decoding="async" />}
+        {!mobileGuide && platformConfig.image && <img className="page-banner" src={platformConfig.image} alt={`${platformConfig.names.join(" and ")} Aniimo store listing`} width="1600" height="900" loading="lazy" decoding="async" />}
         <p className="section-copy">{platformConfig.intro}</p>
         <SeoGuideBlock compact items={platformConfig.notes} />
+        {mobileGuide && <>
+          <DecisionTable data={mobileGuide.decision} />
+          <section><h2>Mobile installation questions</h2><dl>{(mobileGuide.faq || []).map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl></section>
+          <p className="small">Sources re-read December 3, 2026. Device and store eligibility must be checked on your own current listing.</p>
+          <nav aria-label="Mobile installation sources and next steps"><ul>{(mobileGuide.links || []).map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul></nav>
+        </>}
+        {!mobileGuide && <>
         <section><h2>Keep your existing character when installing</h2>
           {['ps5', 'xbox'].includes(type) ? <><p>The official September 14 FAQ permits linking an existing Aniimo Pass only in the console's first-login popup. Skipping creates a new Pass; the FAQ says that new Pass cannot subsequently be linked to your existing one. Check the account before confirming.</p><p>{type === 'ps5' ? 'PSN region automatically determines server assignment. Confirm that this server matches the one containing your existing character. The dated FAQ supports PS5 and PS5 Pro, not PS4.' : 'Confirm the Xbox account, intended Aniimo Pass and server before accepting the first-login prompt. A store purchase and a game-account link are separate actions.'}</p></> : type === 'steam' ? <p>For a Steam beta account, the FAQ describes linking Aniimo Pass at the initial prompt, or later through the in-game Email Link option if skipped. This later-link exception should not be applied to consoles.</p> : <p>Confirm the Aniimo account and server containing your existing character before starting a new save. A different server has independent progress; reinstalling the client does not merge servers.</p>}
           <p>The documented cross-platform rule is shared progress with the same account on the same server. Different servers remain independent. If your character appears missing, record the account, server and platform before creating another character or making a purchase.</p>
@@ -2446,6 +2455,7 @@ export function PlatformPage({ type }) {
           {['steam', 'epic-games'].includes(type) ? <p>Use the official client or store repair tools. The PC FAQ describes launcher Quick Repair and resource verification; a verification counter at 94% is not by itself proof of a freeze. Check available storage and disk activity, preserve the error and avoid deleting account data or disabling security protections.</p> : ['ios', 'android', 'mobile'].includes(type) ? <p>Check the listing using the store account and device you will play on. Record country, operating-system version, available storage and the exact install error. A missing listing or incompatibility message needs different handling from an in-game login error. Use the official stores rather than APKs, profiles or modified clients.</p> : <p>Check the official console store with the purchasing account, update the game and record the error. For a historical pre-order pack, the FAQ requires logging in on the purchasing console first to claim mail on the first character; cross-platform linking alone does not claim it.</p>}
           <p><a href={officialLinks.pcConsoleSupport}>Official PC/console FAQ</a>: published September 14, 2026; source reviewed November 30. These are dated rules, not a live outage test. If the current client differs, send the exact symptom, platform, server and time to <a href="mailto:support_en@aniimo.com">support_en@aniimo.com</a>.</p>
         </section>
+        </>}
       </div>
       <div className="platform-list">
         {pagePlatforms.map((item) => (

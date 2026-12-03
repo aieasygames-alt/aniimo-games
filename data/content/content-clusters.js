@@ -414,6 +414,10 @@ export const beginnerTopics = [
     "description": "Find a target, check its form and encounter conditions, then use Aniipods, traps and timing. Separate confirmed catching basics from unknown catch rates.",
     "intro": "Aniimo are caught using Aniipods, traps and timed attempts, according to the official Xbox description. Start with the exact creature and form you want: environment, weather, phenomena and time of day can affect encounters. This guide explains the confirmed loop without inventing a universal catch-rate formula.",
     "points": [
+      ["Sparkelf after Season 1: check the Formula first", "The wrap-up refreshed December 3 confirms that players who obtained Flame Cookie Formula can still buy Flame Cookies from the Event Vendor and turn them in while nurturing the ecosystem to obtain Sparkelf Basic after the collaboration ends. Prismana Sparkelf instead has a chance through RV dispatches. Check whether you own the Formula before planning the Basic route; the notice does not promise a new post-event way to obtain that prerequisite."],
+      ["Irisalis: identify the step you have already reached", "Keep Irisalis Petals, a crafted Legendary Aniipod and an unlocked Rift separate. During Season 2 Vow of Reunion, Petals carry over, an uncrafted Legendary Aniipod: Irisalis remains craftable, unused named Irisalis / Departure with the Wind Aniipods remain usable, and an unlocked Rift with uncaught Irisalis remains catchable. Follow your actual state instead of restarting a completed step."],
+      ["Season 2 target checklist", "Prismana Frostwingel uses Companion Handbook and Prismana Malevsera Season Achievement from December 10–January 20; Conchkid uses Starfrost Wishes from December 18–January 20. Those are preview acquisition channels, not verified wild spawn coordinates. Tempestra’s Legendary Journey starts December 18, later than the December 10 update."],
+
       [
         "Find the right target first",
         "Open the database and select the exact species and form. Habitat labels help narrow the search, but a region tag is not an exact spawn coordinate. A missing location on a detail page means this site has no verified route to offer yet."
@@ -442,6 +446,8 @@ export const beginnerTopics = [
       ]
     ],
     "links": [
+      ["Season settlement · refreshed December 3", "https://www.aniimo.com/newslist/detail/100359"],
+      ["Season 2 preview · December 3", "https://www.aniimo.com/newslist/detail/100372"],
       [
         "Official catching description",
         "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
@@ -507,6 +513,9 @@ export const beginnerTopics = [
     "description": "Understand Aniipods in Aniimo, check an item before a catch and distinguish historical Ultra rewards from current ways to obtain it.",
     "intro": "Aniipods are catching tools in Aniimo. Before using one, read the exact item name and description in your current client. An old announcement mentioning Aniipod Ultra establishes a historical reward, not an always-open claim route or a guaranteed catch.",
     "points": [
+      ["Already crafted an Irisalis Aniipod? Keep the exact item", "The December 3 refreshed settlement notice preserves unused Legendary Aniipod: Irisalis and Legendary Aniipod: Departure with the Wind for Season 2. If you have not crafted the Irisalis item, Vow of Reunion retains that crafting option and your Irisalis Petals. This does not make either item a universal pod for Tempestra or every Season 2 species."],
+      ["An unlocked Rift is a different state from an unused pod", "An unlocked Rift with an uncaught Irisalis remains catchable during Vow of Reunion. Check the Rift first if you already used the item to reach that stage; the carry-over notice does not direct you to craft and spend a second pod. It does not publish the full crafting cost, a catch probability or an expiry extension for unrelated items."],
+
       [
         "Before using an Aniipod",
         "Compare the selected item with the target and any restrictions shown in the encounter. Keep the full item name when asking for help: similarly named event and creature-specific items should not be treated as interchangeable."
@@ -535,6 +544,8 @@ export const beginnerTopics = [
       ]
     ],
     "links": [
+      ["Season settlement · refreshed December 3", "https://www.aniimo.com/newslist/detail/100359"],
+      ["Season 2 preview · December 3", "https://www.aniimo.com/newslist/detail/100372"],
       [
         "Official catching description",
         "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
@@ -826,6 +837,57 @@ export const downloadTopics = [
     ["Safety note", "Avoid unofficial installers, APK mirrors and reposted download buttons before official storefront access is live."],
   ],
 }));
+
+
+const mobileDownloadReviews = {
+ mobile: {
+  title: 'Aniimo Mobile: Install, Update and Keep Your Existing Character',
+  description: 'Install Aniimo through App Store or Google Play, check device messages and retain the same account and server when changing platforms.',
+  intro: 'Aniimo mobile launched September 23, 2026. Start with the official App Store or Google Play destination for your actual device and account country. A season preview is not a second mobile launch, and a missing store listing is different from an installed game failing to connect.',
+  points: [
+   ['Choose the official route for the device', 'Open the game website and follow its App Store or Google Play link. Read the listing’s device and system requirements, then the current install or update prompt. A listing visible on another phone or in another country does not prove local compatibility. Record an exact restriction rather than assuming more storage fixes an unsupported device.'],
+   ['Preserve the existing account and server', 'Before changing phones or moving from PC, note the Aniimo Pass and server of your character. The official September 14 FAQ says progress is shared across platforms within the same server; different servers are independent. A new-character screen warrants checking both identifiers before concluding that progress was deleted. Console first-login linking has its own one-time restriction.'],
+   ['Separate local installation from server access', 'For a failed install or update, inspect the store message and free space. For a game that opens but cannot log in, record the client version, server, time and exact error, then check the current official notice. Do not apply Windows launcher Quick Repair to an iPhone or Android app: that FAQ procedure belongs to the PC launcher.'],
+   ['Prepare for the December 10 update', 'Season 2 opens after December 10 maintenance; the notice does not establish an exact completion hour or a mobile update size. Check the current store build after maintenance rather than reusing an old beta installer. Keep your account/server note before any reinstall and confirm that the intended sign-in method is available.'],
+   ['If local installation is unavailable', 'The official PC/console FAQ also describes Xbox Cloud Gaming on mobile browsers, with account-dependent playtime and a stable connection required. It is streaming, not an APK or evidence that the native app supports your phone. Check the current Xbox eligibility and region before choosing that separate route.']
+  ]
+ },
+ ios: {
+  title: 'Aniimo on iPhone: App Store, Updates and Account Checks',
+  description: 'Diagnose Aniimo iPhone App Store visibility, installation and login separately, while keeping your existing account and server.',
+  intro: 'Use the official App Store destination on the iPhone or iPad you intend to play on. Read its compatibility message for that device and store account. The historical September 23 mobile launch does not guarantee every model or country is supported.',
+  points: [
+   ['No listing versus an incompatible device', 'Follow the App Store link from the official Aniimo website. If the browser listing opens but the store app cannot install, compare the displayed account region, supported devices and system requirement. Save the exact message. Do not change the store country simply because an example from another region shows an install button.'],
+   ['Download or update will not finish', 'Check the App Store error, available storage and the current system version before repeating the download. Read the size shown for the current build; the Windows 40 GB recommendation is not an iPhone requirement. This guide has not verified one permanent installation footprint or a universal cache-clearing procedure for all iOS versions.'],
+   ['Game opens but your character is missing', 'Check Aniimo Pass and server against the device where your character is visible. The official FAQ makes the same-server requirement explicit. A working Apple store account alone does not establish that the game is using the same Aniimo account or server; keep these account types separate when describing the problem to support.'],
+   ['After the Season 2 maintenance', 'The December 3 settlement notice says Season 2 begins December 10 after maintenance. Check the App Store for the current official build and the live server notice; no exact maintenance finish hour or iOS update size is established here. A future content trailer does not demonstrate that a server is already open.'],
+   ['Use a platform-specific support report', 'Record iPhone/iPad model, iOS/iPadOS version, store country, game build, server, timestamp and exact failed step. Distinguish install failure from a login error and from a controller problem. Do not send a password or recovery code. PC launcher Quick Repair and Windows DirectX instructions are not iOS repair steps.']
+  ]
+ },
+ android: {
+  title: 'Aniimo Android: Google Play, Update Errors and Existing Saves',
+  description: 'Use official Google Play, diagnose Android compatibility and update failures, and check the same Aniimo account and server before reinstalling.',
+  intro: 'Open Aniimo’s official Google Play destination on your intended Android device. A missing listing, an incompatible-device message, a stalled download and a login failure are separate cases. Mobile launched September 23, 2026; use the current listing to determine access today.',
+  points: [
+   ['Read the Google Play reason first', 'Start from the official game website rather than a reposted APK button. Check the country of the store account, the device model and the Android requirement shown by Google Play. Visibility on another device is not proof that yours qualifies. Keep the exact unsupported-device or account message instead of assuming that the game has not launched.'],
+   ['For a stalled install or update', 'Check available storage and the exact Play Store error. Compare with the current download prompt; this guide does not establish one fixed Android footprint for every build. A desktop file-verification procedure is not a phone repair instruction. If the store downloads successfully but the game cannot authenticate, move to the account/server branch rather than repeatedly downloading the same file.'],
+   ['Protect the character before reinstalling', 'Note the Aniimo Pass, sign-in method and server where your existing character appears. The official FAQ says same-account progress is shared within the same server and different servers are independent. Confirm that you can use the intended sign-in method before removing a working client. Do not interpret a character on a different server as proof of data loss.'],
+   ['Use the current client around Season 2', 'Season 2 is scheduled after December 10 maintenance. The official notice does not establish an exact reopening hour or Android patch size. Check the official store update and server notice after maintenance. An old beta APK is not a supported replacement for the current client, and a modified APK does not resolve store eligibility.'],
+   ['Escalate a repeatable symptom', 'Send official support your model, Android version, Google Play country, game build, server, timestamp and exact error. State whether the failure happens before installation, at opening, at login or after a particular action. Keep passwords and recovery codes out of the report. Windows launcher Quick Repair and Windows driver instructions do not apply to the Android app.']
+  ]
+ }
+};
+for (const topic of downloadTopics) {
+ const review = mobileDownloadReviews[topic.slug];
+ if (!review) continue;
+ Object.assign(topic, review, {
+  checked: '2026-12-03', updated: '2026-12-03', playerWorkflow: true,
+  source: 'https://www.aniimo.com/newslist/detail/100089', sourceType: 'September 14 platform FAQ re-read December 3; current store/device eligibility must be checked separately',
+  faq: [['Does the September launch date guarantee my device is supported?', 'No. Check the current official store listing for your actual device and account country.'], ['Does PC Quick Repair fix the mobile app?', 'No. The official Settings → Quick Repair procedure belongs to the Windows launcher. Use the mobile store message and device-specific support instead.']],
+  decision: {title: 'Identify the failed stage', headers: ['Symptom','First check','Next step'], rows: [['No store listing','Official URL, account country, device compatibility','Store-visibility guide'],['Install or update error','Exact store message and free space','Record device and current build'],['Game opens, login fails','Aniimo Pass, server, current notice','Account/server diagnosis']]},
+  links: [['Official download destinations','https://www.aniimo.com/'],['Platform FAQ · September 14','https://www.aniimo.com/newslist/detail/100089'],['Season settlement refreshed December 3','https://www.aniimo.com/newslist/detail/100359'],['Missing store page','/troubleshooting/aniimo-store-page-not-visible/'],['Account and cross-save','/topics/aniimo-cross-save/'],['Current issue reports','/troubleshooting/aniimo-known-issues/']]
+ });
+}
 
 export const codeRewardTopics = [
   ["how-to-redeem", "How to Redeem Aniimo Codes", "Redeem Aniimo codes from the current game client, then verify reward delivery, platform restrictions and source status.", "Current-client flow: open the main menu, open Settings, choose Account, select Gift Code Redemption, enter the code exactly, then claim the reward from in-game mail. Check the current client and official source before treating any string as active."],

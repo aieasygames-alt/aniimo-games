@@ -648,3 +648,8 @@ th {
 .topic-comparison thead { background: #eef7ef; }
 .topic-comparison th:first-child { width: 23%; }
 .topic-comparison:focus-visible { outline: 3px solid #1f6d55; outline-offset: 3px; }
+
+/* Platform guides have a full-width return link before the two content columns. */
+.platform-guide > .text-link { grid-column: 1 / -1; }
+.platform-guide > div { min-width: 0; }
+.platform-guide h1 { overflow-wrap: anywhere; }

@@ -11,7 +11,9 @@ export function enrichPlayerDetail(item) {
   if (!guide) return item;
   const pathfinding = { bubbeep: "Swim Lv. 1", coraliz: "Swim Lv. 1", somniwing: "Fly Lv. 2" }[item.id] || guide.pathfinding;
   const result = { ...item, playerGuide: guide, pathfinding,
-    sourceNote: item.sourceNote + ` Focused skill, pathfinding and player-answer supplement reviewed ${guide.checked || playerGuideDate}; see the linked form-specific sources above.`,
+    ...(item.id === 'scorchhowl' ? {review: {...item.review, unverified: 'Evolution and transformation steps, exact capture conditions, Home Ability labels and current-client balance; selected displayed form comparisons are in the player guide'}} : {}),
+    ...(item.id === 'sparkelf' ? {acquisition: 'The December 3 settlement notice preserves the Basic route for existing Flame Cookie Formula owners and a chance of Prismana from RV dispatches; prerequisites and limits are explained below. Exact odds and a new post-event Formula source are not published.'} : {}),
+    sourceNote: (['scorchhowl', 'nimbi'].includes(item.id) ? item.sourceNote.replace('their individual combat data was not audited.', 'selected variant comparisons were subsequently reviewed December 3; see the player guide for exact scope.') : item.sourceNote) + ` Focused skill, pathfinding and player-answer supplement reviewed ${guide.checked || playerGuideDate}; see the linked form-specific sources above.`,
     faq: [...item.faq, ...(guide.faq || [])] };
   if (guide.loadBody) {
     let pending;

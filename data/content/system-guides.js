@@ -100,6 +100,16 @@ const related = [
   ['Twine ability examples', '/mechanics/twine-abilities/'], ['Beginner mistakes', '/aniimo-beginner-mistakes/'],
   ['Bubbeep', '/aniimo/bubbeep/'], ['Coraliz', '/aniimo/coraliz/'], ['Geoclaw', '/aniimo/geoclaw/'], ['Somniwing', '/aniimo/somniwing/'],
 ];
+const decemberSystemAdditions = {
+ 'aniimo-locations': [
+ ['New Season 2 areas: preview rather than live capture routes', 'The December 3 preview places Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches in Whisperwake Isles for the December 10 update. The homepage instead uses Rimefrost Reach for the final name; the dated preview wording is used here. No entry level, individual species coordinates or complete route for those areas is supplied.'],
+ ['Choose the right dated Prismana phase', 'The next Vein Abundance schedule names Prismana Scrubbit at Rosy Mirelands / Nimbus Fields for December 14–20, Jartillary at Tidehaze Isle / Zephyrus Landbridge for December 21–27, Stashix at Sunset Shoals / Argent Strait for December 28–January 3, and Stromp at Frostbound Reaches / Beast Fang Ridge for January 4–10. The image gives calendar dates without exact hours or timezone. Use the Prismatic Energy guide for the opening phase and Carnival, then confirm the client event clock before traveling.'],
+ ],
+ 'aniimo-evolution-list': [
+ ['A variant comparison is not an evolution recipe', 'The December 3 exact-page comparison finds Scorchhowl Thunderstorm adds Lightning to Basic’s Fire, while Nimbi Rainfall adds Lightning to Basic’s Wind. Each compared pair retains the same six displayed combat attributes and listed combat skills. Their thunder and water-absorption overview text gives no executable transformation sequence. Check the exact variant before planning upgrades; a name does not establish a level, item or weather unlock.'],
+ ['New season rewards have separate acquisition channels', 'The December 3 preview assigns Prismana Frostwingel to Companion Handbook and Prismana Malevsera to Season Achievement for December 10–January 20, and Conchkid to Starfrost Wishes for December 18–January 20. Those channels do not prove that one evolves into another or that they are ordinary wild catches. Inspect the relevant reward track after its announced opening; no exact tier, material recipe or unlock requirement is supplied here.'],
+ ],
+};
 export function applySystemGuideReview(topic) {
   const review = systemGuideReviews[topic.slug];
   if (!review) return;
@@ -121,4 +131,12 @@ export function applySystemGuideReview(topic) {
       ['Geoclaw Basic source', 'https://wiki.aniimo.com/item/025/basic-form'],
       ['Somniwing Prismana source', 'https://wiki.aniimo.com/item/030/prismana-form'],
       ...related.filter(([, href]) => !href.endsWith(`/${topic.slug}/`) && (relatedSlugs ? relatedSlugs.some(slug => href.endsWith(`/${slug}/`)) : ['bubbeep', 'coraliz', 'geoclaw', 'somniwing', 'twine-abilities', 'aniimo-locations'].some(slug => href.endsWith(`/${slug}/`))))].filter(([label]) => sourceApplies(label))});
+ const decemberPoints = decemberSystemAdditions[topic.slug];
+ if (decemberPoints) {
+  topic.points = [...decemberPoints, ...topic.points];
+  topic.updated = '2026-12-03';
+  topic.links.unshift(['Season 2 update preview · December 3', 'https://www.aniimo.com/newslist/detail/100372'], ['Form comparisons and calendar', '/guides/aniimo-prismatic-energy/']);
+  if (topic.slug === 'aniimo-evolution-list') topic.links.push(['Scorchhowl form comparison', '/aniimo/scorchhowl/'], ['Nimbi form comparison', '/aniimo/nimbi/']);
+ }
+
 }

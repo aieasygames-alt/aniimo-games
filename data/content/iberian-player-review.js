@@ -210,6 +210,18 @@ const sourceLabels = {
   es: { website: 'Sitio oficial', officialWiki: 'Wiki oficial', pcConsoleSupport: 'FAQ oficial de PC y consolas — 14 de septiembre', liveLaunch: 'Anuncio oficial del lanzamiento', seasonTwoAnnouncement: 'Anuncio de la segunda temporada', steam: 'Steam oficial', epic: 'Epic Games Store oficial', googlePlay: 'Google Play oficial', appStore: 'App Store oficial' },
 };
 
+const decemberLocaleUpdates = {
+ pt: {'aniimo-launch-tracker': [
+  ['Segunda temporada: calendário confirmado em 3 de dezembro', 'A atualização de Echoes of the Singing Sea está prevista para 10 de dezembro, após manutenção, sem horário exato de conclusão confirmado. A prévia de 3 de dezembro lista Prismana Frostwingel pelo Companion Handbook e Prismana Malevsera por Season Achievement de 10 de dezembro a 20 de janeiro. Conchkid aparece em Starfrost Wishes de 18 de dezembro a 20 de janeiro; Tempestra em Legendary Journey de 18 de dezembro a 3 de março. São janelas futuras, não provas de acesso em 3 de dezembro.'],
+  ['Antes da troca: reivindique a recompensa certa', 'O encerramento da primeira temporada ocorre em 9 de dezembro às 23:00 UTC+0 / 19:00 UTC−4, equivalente a 10 de dezembro às 07:00 UTC+8. Egg Heist fecha 30 minutos antes. Resgate manualmente Holo-Battle Sim e anexos de correio com prazo; Interlink tem uma regra separada de envio por correio. Não converta esses horários em um horário brasileiro sem conferir seu servidor e fuso.'],
+  ['Não confunda obtenção com evolução', 'Handbook, Season Achievement, Starfrost Wishes e Legendary Journey são canais distintos. A prévia não informa nível exato da trilha, receita de evolução, probabilidade ou coordenada de captura para cada criatura. Abra a atividade correspondente quando começar; uma imagem promocional não torna todos os alvos capturáveis na natureza.']
+ ]},
+ es: {'aniimo-fecha-de-lanzamiento': [
+  ['Segunda temporada: actualización prevista para el 10 de diciembre', 'La vista previa oficial del 3 de diciembre presenta Echoes of the Singing Sea. La apertura será después del mantenimiento del 10 de diciembre; no se confirma aquí una hora exacta de finalización. Prismana Frostwingel usa Companion Handbook y Prismana Malevsera Season Achievement del 10 de diciembre al 20 de enero. Son ventanas futuras respecto a esta revisión, sin niveles de recompensa ni probabilidades publicados.'],
+  ['Conchkid y Tempestra empiezan más tarde', 'Conchkid figura en Starfrost Wishes del 18 de diciembre al 20 de enero; Tempestra en Legendary Journey del 18 de diciembre al 3 de marzo. La fecha de actualización no abre automáticamente todos los premios. Estos canales no establecen una evolución entre criaturas ni una ruta de captura salvaje.'],
+  ['Qué reclamar antes del cambio', 'La primera temporada termina el 9 de diciembre a las 23:00 UTC+0 / 19:00 UTC−4, o el 10 a las 07:00 UTC+8: el mismo instante. Egg Heist cierra 30 minutos antes. Reclama Holo-Battle Sim y revisa los adjuntos de correo que caducan; la regla de envío de Interlink es distinta. Comprueba tu servidor antes de convertir los horarios a tu zona local.']
+ ]}
+};
 export function applyIberianPlayerReview(topic) {
   const record = iberianReviewRecords[topic.locale]?.[topic.slug];
   if (!record) return;
@@ -222,4 +234,11 @@ export function applyIberianPlayerReview(topic) {
     links: sources.map(key => [sourceLabels[topic.locale][key], official[key], '']),
     relatedGuides: related,
   });
+ const additions = decemberLocaleUpdates[topic.locale]?.[topic.slug];
+ if (additions) {
+  topic.points = [...additions, ...topic.points];
+  topic.updated = '2026-12-03';
+  topic.links.unshift([topic.locale === 'pt' ? 'Prévia oficial · 3 de dezembro' : 'Vista previa oficial · 3 de diciembre', 'https://www.aniimo.com/newslist/detail/100372'], [topic.locale === 'pt' ? 'Encerramento da temporada · atualizado em 3 de dezembro' : 'Cierre de temporada · actualizado el 3 de diciembre', 'https://www.aniimo.com/newslist/detail/100359']);
+ }
+
 }

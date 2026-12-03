@@ -12,8 +12,8 @@ test('Portuguese and Spanish player guides resolve to useful source-linked workf
     const path = localizedTopicPath(topic);
     assert.equal(resolveRoute(path).localizedTopic, topic);
     assert.ok(fullSitemapRoutes().includes(path));
-    assert.equal(topic.points.length, 5);
-    assert.equal(new Set(topic.points.map(([title]) => title)).size, 5);
+    assert.equal(topic.points.length, ['aniimo-launch-tracker', 'aniimo-fecha-de-lanzamiento'].includes(topic.slug) ? 8 : 5);
+    assert.equal(new Set(topic.points.map(([title]) => title)).size, topic.points.length);
     assert.deepEqual(pageFaqsForRoute(resolveRoute(path)), topic.faq);
     for (const [, href] of topic.relatedGuides) assert.notEqual(resolveRoute(href).type, 'not-found', `${path} -> ${href}`);
     for (const [label, href] of topic.links) {

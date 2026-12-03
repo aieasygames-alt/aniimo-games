@@ -2,8 +2,10 @@
 // These are decision checks, not tested rotations or performance rankings.
 export const skillDecisions = {
   nimbi: {
+    checked: '2026-12-03', sources: [["Official Nimbi Basic", "https://wiki.aniimo.com/item/017/basic-form"], ["Official Nimbi Rainfall", "https://wiki.aniimo.com/item/017/rainfall-form"]],
     title: 'Which Nimbi skill should consume Shrouded in Mist?',
     points: [
+      ["Basic versus Rainfall: typing changes, displayed stats do not", "Re-read December 3: Basic is Wind / Support with Crescent Bay, Nimbus Fields and The Argent Strait habitats. Rainfall is Wind / Lightning / Support and lists only Nimbus Fields. Both display HP 80, ATK 84, BREAK 43, M.DEF 82, P.DEF 69, REGEN 93, Fly Lv.1, Puff Up and the same three listed combat skills. Rainfall is not a demonstrated increase to these combat stats. Its water-absorption overview supplies no exact transformation procedure or rain-only spawn rule."],
       ['Spend the state on the effect you need', 'The published trait says a skill consumes Shrouded in Mist. Do not plan as though one ready state enhances Cloud Orb, Thunder Bolt and Cloud Shield together. Check that the state is ready before choosing the next action.'],
       ['Cloud Shield changes both strength and time', 'The listed enhanced shield rises from 15% to 18% of max HP, while the duration changes from 20 to 30 seconds. That is 3 percentage points more capacity and 10 seconds more duration, not an 18% increase to all defensive stats. The stamina-consumption reduction also changes from 15% to 18%.'],
       ['Damage and control answer different needs', 'Cloud Orb lists an enhanced explosion equal to 180% Might. Thunder Bolt instead lists a 120% Might explosion and 5 seconds of Paralysis. Those conditional descriptions do not establish total DPS, enemy susceptibility or a universal best choice.'],
@@ -29,8 +31,10 @@ export const skillDecisions = {
     ],
   },
   irisalis: {
+    checked: '2026-12-03', sources: [["Reviewed Prismana skills", "https://wiki.aniimo.com/item/10001/prismana-form/1000"], ["Season settlement refreshed December 3", "https://www.aniimo.com/newslist/detail/100359"]],
     title: 'Prismana Irisalis: clone refreshes and the next discounted skill',
     points: [
+      ["Continue the acquisition step you actually reached", "The settlement notice refreshed December 3 keeps Irisalis Petals for Season 2 Vow of Reunion, retains crafting of Legendary Aniipod: Irisalis, keeps unused Irisalis / Departure with the Wind pods usable, and retains an unlocked Rift with uncaught Irisalis. Check Petals, item inventory and Rift state in that order; you need not assume all progress resets. This concerns Irisalis acquisition, not proof that every form can be selected or that the same item catches Tempestra."],
       ['Check which clone is being refreshed', 'Irisalis Shadow and Florae Descent each describe a 30-second clone and their own recast reset. The Ultimate clone can coexist with the skill clone. This supports tracking the two sources separately, not assuming unlimited clones from repeated casting.'],
       ['Spend Dance Power on the intended skill', 'The trait says clone hits grant Dance Power and nine power discounts the next skill by 50% EP. Using the displayed costs, Irisalis Shadow would cost 20 rather than 40 EP, while Whirling Blossom Rain would cost 10 rather than 20. These are conditional arithmetic examples, not a measured rotation.'],
       ['Whirling Blossom Rain depends on active clones', 'Its description activates all Iris clones, so the number and remaining duration of active clones affect what is available to trigger. A button press with no surviving clones should not be treated as the same setup as two active clones.'],
@@ -41,5 +45,5 @@ export const skillDecisions = {
 export function applySkillDecisions(item) {
   const guide = skillDecisions[item.id];
   if (!guide) return item;
-  return {...item, playerGuide: {...guide, checked: item.review.checked, sources: [['Reviewed official form', item.source]]}, updated: '2026-11-30'};
+  return {...item, ...(item.id === 'nimbi' ? {review: {...item.review, unverified: 'Transformation steps, exact capture conditions, other variants and current-client balance; Basic/Rainfall displayed combat fields compared December 3'}, sourceNote: item.sourceNote.replace('their individual combat data was not audited.', 'Basic and Rainfall displayed combat fields were compared December 3; other variants remain unreviewed.')} : {}), playerGuide: {...guide, checked: guide.checked || item.review.checked, sources: guide.sources || [['Reviewed official form', item.source]]}, updated: guide.checked || '2026-11-30'};
 }

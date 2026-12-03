@@ -7,5 +7,5 @@ export const rolloverDeadlines = {
     ['Americas · UTC−4', 'December 9, 2026 · 18:30', 'December 9, 2026 · 19:00'],
     ['APAC · UTC+8', 'December 10, 2026 · 06:30', 'December 10, 2026 · 07:00'],
   ],
-  note: 'Official wrap-up published December 2; checked December 3. Season 2 opens December 10 after update maintenance; no exact maintenance completion hour is established here. These replace older event-calendar assumptions for season settlement.',
+  note: 'Official wrap-up first reviewed December 2; refreshed notice checked December 3. Season 2 opens December 10 after update maintenance; no exact maintenance completion hour is established here. These replace older event-calendar assumptions for season settlement.',
 };

@@ -35,7 +35,7 @@ test('French and German articles carry usable localized guidance and matching FA
  const topics = localizedTopics.filter(x => ['fr','de'].includes(x.locale));
  assert.equal(topics.length, 11);
  for (const topic of topics) {
-   assert.equal(topic.updated, '2026-11-30');
+   assert.equal(topic.updated, ['aniimo-date-de-sortie','wann-kommt-aniimo'].includes(topic.slug) ? '2026-12-03' : '2026-11-30');
    assert.ok(topic.points.length >= 4);
    assert.ok(topic.faq.length);
    assert.doesNotMatch(JSON.stringify(topic), /GSC|high-intent|Next Checks|after launch/);
@@ -47,9 +47,9 @@ test('priority skill explanations distinguish consumed states, marks and conditi
  const {aniimo} = await import('../data/content.js');
  const records = Object.fromEntries(['nimbi','helion','lunara','irisalis'].map(id=>[id,aniimo.find(x=>x.id===id)]));
  for (const item of Object.values(records)) {
-   assert.equal(item.playerGuide.points.length,4);
+   assert.equal(item.playerGuide.points.length,['nimbi','irisalis'].includes(item.id) ? 5 : 4);
    assert.equal(item.playerGuide.sources[0][1],item.source);
-   assert.equal(item.updated,'2026-11-30');
+   assert.equal(item.updated,['nimbi','irisalis'].includes(item.id) ? '2026-12-03' : '2026-11-30');
  }
  assert.match(JSON.stringify(records.nimbi.playerGuide),/3 percentage points/);
  assert.match(JSON.stringify(records.helion.playerGuide),/Solar Halo alone/);

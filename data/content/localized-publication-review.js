@@ -247,6 +247,18 @@ const revisions = {
     ]
   }
 };
+const decemberDateUpdates = {
+ 'aniimo-date-de-sortie': [
+  ['Saison 2 : mise à jour le 10 décembre, pas un nouveau lancement', 'La présentation officielle du 3 décembre annonce Echoes of the Singing Sea après la maintenance du 10 décembre, sans heure exacte de fin confirmée ici. Prismana Frostwingel figure dans Companion Handbook et Prismana Malevsera dans Season Achievement du 10 décembre au 20 janvier. Ces périodes sont encore futures au moment de cette vérification. Aucun palier précis ni taux d’obtention n’est établi par cette présentation.'],
+  ['Conchkid et Tempestra ouvrent le 18 décembre', 'Conchkid est annoncé dans Starfrost Wishes du 18 décembre au 20 janvier. Tempestra figure dans Legendary Journey du 18 décembre au 3 mars. Le début de la saison ne rend donc pas automatiquement toutes les récompenses disponibles. Ces canaux ne prouvent ni une évolution entre espèces ni un lieu de capture sauvage.'],
+  ['À réclamer avant le changement de saison', 'La saison 1 se termine le 9 décembre à 23:00 UTC+0 / 19:00 UTC−4, soit le 10 décembre à 07:00 UTC+8. Egg Heist ferme trente minutes plus tôt. Réclamez manuellement Holo-Battle Sim et vérifiez les pièces jointes des courriers qui expirent ; Interlink suit une règle distincte d’envoi par courrier. Vérifiez votre serveur avant de convertir l’heure.']
+ ],
+ 'wann-kommt-aniimo': [
+  ['Season 2 am 10. Dezember: Update statt erneutem Spielstart', 'Die offizielle Vorschau vom 3. Dezember kündigt Echoes of the Singing Sea für den 10. Dezember nach der Wartung an. Eine genaue Endzeit der Wartung ist hier nicht bestätigt. Prismana Frostwingel ist für Companion Handbook und Prismana Malevsera für Season Achievement vom 10. Dezember bis 20. Januar aufgeführt. Das sind zum Prüfdatum zukünftige Zeiträume; genaue Belohnungsstufen und Chancen fehlen.'],
+  ['Conchkid und Tempestra starten später', 'Conchkid ist für Starfrost Wishes vom 18. Dezember bis 20. Januar angekündigt, Tempestra für Legendary Journey vom 18. Dezember bis 3. März. Der Saisonbeginn öffnet nicht automatisch jede Belohnung. Die genannten Bezugswege sind keine bestätigten Entwicklungsrezepte oder Fangkoordinaten.'],
+  ['Vor dem Wechsel die richtigen Belohnungen abholen', 'Season 1 endet am 9. Dezember um 23:00 UTC+0 / 19:00 UTC−4 beziehungsweise am 10. Dezember um 07:00 UTC+8: derselbe Zeitpunkt. Egg Heist schließt dreißig Minuten früher. Holo-Battle Sim muss manuell abgeholt werden; prüfe auch ablaufende Postanhänge. Für Interlink gilt eine eigene Postregel. Prüfe vor einer lokalen Zeitumrechnung deinen Server.']
+ ]
+};
 export function applyLocalizedPublicationReview(topic) {
  const record = revisions[topic.locale]?.[topic.slug];
  if (!record) return;
@@ -272,4 +284,10 @@ export function applyLocalizedPublicationReview(topic) {
     [fr ? 'Annonce du lancement' : 'Startankündigung', officialLinks.liveLaunch, fr ? 'Dates historiques du lancement PC, consoles et mobile.' : 'Historische Startdaten für PC, Konsolen und Mobile.'],
    ]
  });
+ if (decemberDateUpdates[topic.slug]) {
+  topic.points = [...decemberDateUpdates[topic.slug], ...topic.points];
+  topic.updated = '2026-12-03';
+  topic.links.unshift([fr ? 'Présentation officielle du 3 décembre' : 'Offizielle Vorschau vom 3. Dezember', 'https://www.aniimo.com/newslist/detail/100372'], [fr ? 'Fin de saison · actualisation du 3 décembre' : 'Saisonabschluss · aktualisiert am 3. Dezember', 'https://www.aniimo.com/newslist/detail/100359']);
+ }
+
 }

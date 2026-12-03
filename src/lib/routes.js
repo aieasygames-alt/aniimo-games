@@ -425,7 +425,11 @@ export function resolveRoute(path) {
   if (localizedTopic) return { type: "localized-topic", path: localizedTopicPath(localizedTopic), title: localizedTopic.title, description: localizedTopic.description, localizedTopic };
 
   const staticRoute = staticRoutes.find((item) => item.path === normalized);
-  if (staticRoute) return { type: "static", ...staticRoute };
+  if (staticRoute) {
+    const mobileType = normalized.match(/^\/platforms\/(mobile|ios|android)\/$/)?.[1];
+    const platformGuide = mobileType && downloadTopics.find(topic => topic.slug === mobileType);
+    return { type: "static", ...staticRoute, ...(platformGuide ? {platformGuide, title: platformGuide.title, description: platformGuide.description} : {}) };
+  }
 
   return {
     type: "not-found",
@@ -751,7 +755,8 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
 }
 
 function topicForRoute(routeInfo) {
-  return routeInfo.beginnerTopic
+  return routeInfo.platformGuide
+    || routeInfo.beginnerTopic
     || routeInfo.downloadTopic
     || routeInfo.codeRewardTopic
     || routeInfo.newsTopic

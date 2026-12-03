@@ -2,6 +2,21 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  // December 3: verified season preview, acquisition and mobile workflows.
+  "/topics/aniimo-locations/": "2026-12-03",
+  "/topics/aniimo-evolution-list/": "2026-12-03",
+  "/platforms/mobile/": "2026-12-03",
+  "/platforms/ios/": "2026-12-03",
+  "/platforms/android/": "2026-12-03",
+  "/aniimo/scorchhowl/": "2026-12-03",
+  "/aniimo/nimbi/": "2026-12-03",
+  "/aniimo/irisalis/": "2026-12-03",
+  "/aniimo/sparkelf/": "2026-12-03",
+  "/pt-br/aniimo-launch-tracker/": "2026-12-03",
+  "/es/aniimo-fecha-de-lanzamiento/": "2026-12-03",
+  "/fr/aniimo-date-de-sortie/": "2026-12-03",
+  "/de/wann-kommt-aniimo/": "2026-12-03",
+
   "/": "2026-12-03",
   "/events/": "2026-12-03",
   // December 3: remaining live-access, catching and platform guidance.
@@ -28,7 +43,7 @@ export const pageRevisions = {
   "/guides/aniimo-prismatic-energy/": "2026-12-03",
   "/guides/aniimo-holo-battle/": "2026-12-03",
   "/guides/aniimo-homeland-guide/": "2026-12-03",
-  ...Object.fromEntries(['scorchhowl','inferlupa','stellarys','cornet','iris','irisal'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
+  ...Object.fromEntries(['inferlupa','stellarys','cornet','iris','irisal'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
   // December 2: six exact-form guides and four discovery/task pages.
   ...Object.fromEntries(['hummin','tuckin','fentuft','tromber','chirpi','emberpup'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
   "/mechanics/twine-abilities/": "2026-12-02",
@@ -94,9 +109,6 @@ export const pageRevisions = {
   "/platforms/epic-games/": "2026-11-30",
   "/platforms/ps5/": "2026-11-30",
   "/platforms/xbox/": "2026-11-30",
-  "/platforms/mobile/": "2026-11-30",
-  "/platforms/ios/": "2026-11-30",
-  "/platforms/android/": "2026-11-30",
 
   "/aniimo/": "2026-11-30",
   "/topics/aniimo-characters/": "2026-12-02",

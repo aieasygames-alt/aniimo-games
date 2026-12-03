@@ -1,8 +1,10 @@
-// Focused review of the December 2 notice. Older source checks retain their dates.
+// December 3 preview and refreshed settlement notice. Older checks retain their dates.
 import { rolloverSource, rolloverDeadlines } from './season-deadlines.js';
 export { rolloverSource, rolloverDeadlines } from './season-deadlines.js';
 export const fixesSource = 'https://www.aniimo.com/newslist/detail/100275';
-const wrap = ['Season 1 wrap-up · published December 2', rolloverSource];
+export const previewSource = 'https://www.aniimo.com/newslist/detail/100372';
+const preview = ['Season 2 update preview · December 3', previewSource];
+const wrap = ['Season 1 wrap-up · refreshed December 3', rolloverSource];
 const fixes = ['Known issues · December 1 / November 27 fix entries', fixesSource];
 export const decemberReviews = {
   'aniimo-season-2': {
@@ -10,8 +12,13 @@ export const decemberReviews = {
     description: 'Check Season 1 end times, early Egg Heist closure, rank resets, Irisalis carry-over, rewards to claim and Season 2 reservation deadlines.',
     intro: 'Season 2: Echoes of the Singing Sea opens December 10, 2026 after update maintenance. The December 2 wrap-up now confirms Season 1 settlement rules: Egg Heist closes 30 minutes before the season ends. Use your server row below, then claim rewards that will not be mailed.',
     decision: rolloverDeadlines,
-    remove: ['Prepare without guessing the new season rules'],
+    remove: ['Prepare without guessing the new season rules', '69 new Aniimo and Tempestra', 'Four areas and three story chapters', 'Winter and Homeland previews'],
     extra: [
+      ["December 10 is not every reward’s opening date", "The December 3 preview schedules Season 2 after the December 10 update. Prismana Frostwingel is listed for December 10–January 20 through Companion Handbook; Prismana Malevsera for the same dates through Season Achievement. Conchkid is listed for December 18–January 20 through Starfrost Wishes. Legendary Tempestra is December 18–March 3 through Legendary Journey: Echoes of the Singing Sea. These are announced future windows as of December 3, not currently playable claims. Exact opening hours, reward tiers and acquisition odds are not supplied by the preview."],
+      ["Choose a Season 2 activity by its acquisition route", "For Frostwingel, inspect the Companion Handbook reward track after the update; for Malevsera, inspect Season Achievement objectives. For Conchkid, wait for the December 18 Starfrost Wishes phase. For Tempestra, follow Legendary Journey when it opens December 18. Do not search a generic habitat or spend an old Irisalis Aniipod on these names merely because they appear in the same season trailer."],
+      ["New regions and story, with prerequisites still unannounced", "The dated preview names Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches under Whisperwake Isles, plus the stories A Joyful Gathering Place, An Ethereal Ode and Flames on the Icy Summit. The homepage uses Rimefrost Reach for the last area; this guide follows the dated preview wording. Existing island-entry requirements do not establish the gates for every new area. The 69 new Aniimo headline is promotional scope, not 69 additional independently audited species in this database."],
+
+      ['Starfrost Home event: prepare, decorate, collect', 'The December 3 preview schedules Starfrost Ode for December 10–January 20. Starwish Vote prepares the tree with neighbors, Starfrost Trimming decorates it, and Gifts of Joy brings Aniimo gifts. Frostpine and Baby Ginger crops, mutated counterparts and 26 themed furniture items are previewed. Check the Homeland guide for the sequence; seed costs, mutation odds and individual reward requirements are not established by the artwork.'],
       ['Claim these before the season ends', 'Claim Holo-Battle Sim rewards and inspect expiring Season 1 mail attachments. Interlink rewards from the previous period are mailed, but unclaimed Sim rewards become unavailable. Redeem Stamp Shop stock and wanted Homeland furniture before their exchanges close. Automatic mail for specified completed objectives is not a promise that every unclaimed reward survives.'],
       ['Stamps, eggs and exclusive Aniimo', 'Unused Windchaser Stamps convert automatically to Credits at 1:2000 and are mailed at the next season start. Season-exclusive Prismana and Companion Handbook exclusive Aniimo cannot be obtained in Season 2; the notice says they return in stages after Season 3. Hypnyto and its Prismana Egg return later without a fixed date.'],
       ['Irisalis progress has a continuation', 'Vow of Reunion continues in Season 2: Irisalis Petals carry over and can still be used to obtain Irisalis. Players who have not crafted Legendary Aniipod: Irisalis can craft it in the new event. Already obtained unused Legendary Aniipod: Irisalis or Departure with the Wind remain usable. An unlocked Rift with an uncaught Irisalis remains catchable during Vow of Reunion.'],
@@ -19,16 +26,18 @@ export const decemberReviews = {
       ['Keep reservation and maintenance clocks separate', 'Reservation closes December 10 at 14:00 UTC+8 (06:00 UTC). Distribution opens at 19:00 UTC+8 (11:00 UTC) and closes January 21, 2027 at 14:00 UTC+8; delivered mail expires after seven days. Those campaign times do not give the exact maintenance completion hour.'],
     ],
     faq: [['What resets in Egg Heist for Season 2?', 'Ranks move to the published starting brackets and all Season 1 Talents reset. Collectibles, equipment, currencies and specified eggs carry over under separate rules; see the rewards guide.'], ['Will all unclaimed Season 1 rewards be mailed?', 'No. The notice mails specified qualified achievement, Handbook, rank and Interlink rewards. Unclaimed Holo-Battle Sim rewards become unavailable, and some Season 1 mail expires at closing. Claim those manually.']],
-    links: [wrap, ['Egg Heist carry-over and box pools', '/mechanics/egg-heist-rewards/'], ['Homeland season settlement', '/guides/aniimo-homeland-guide/']],
+    links: [preview, wrap, ['Egg Heist carry-over and box pools', '/mechanics/egg-heist-rewards/'], ['Homeland season settlement', '/guides/aniimo-homeland-guide/']],
   },
   'aniimo-egg-heist-guide': {
     intro: 'Prepare for the December season rollover before choosing a run. Egg Heist closes 30 minutes before Season 1 ends, then Season 2 resets ranks and Talents. The fair PvP test closes for further development; Team Mode and Spar are separate activities.',
     decision: rolloverDeadlines,
     extra: [
+      ["Season 2 preview: five new maps and seven collectibles", "The December 3 preview schedules Operation: Egg Heist for December 10–March 3 and advertises five new maps and seven new collectibles. Mineral Cavern is the named map example. Use the Team Mode map selection and Season 2 reward pool after maintenance; the preview does not reverse the separately announced PvP test closure or publish the rules of all five maps."],
+
       ['Stop planning runs at the settlement cutoff', 'Use the Egg Heist closing column, not the later season-ending time or an older event-bonus deadline. A scheduled drop-rate bonus does not keep a closed mode available. Inspect the settlement result and Inventory Warehouse before leaving; qualified unclaimed Season 1 rank rewards are mailed after the update.'],
       ['Prepare for a different Season 2 loadout', 'All Season 1 Talents reset and a new Ability Tree replaces them. Eggshell Coin remains usable for upgrades. Season 1 Blue, Purple and Gold Essence and Honeyglow Starine are retained and sellable; Season 2 Talents use new-season items. Do not assume an old build remains activated.'],
       ['PvP test closure is mode-specific', 'The wrap-up closes the Egg Heist PvP test while maps, rules and balance are reworked. No full-release date is provided. This does not announce closure of Spar or every multiplayer activity. Existing Team Mode maps remain alongside new maps, with Season 2 Ancient Relics and Collectibles.'],
-    ], links: [wrap, ['Season 2 rank and reward settlement', '/mechanics/egg-heist-rewards/']],
+    ], links: [preview, wrap, ['Season 2 rank and reward settlement', '/mechanics/egg-heist-rewards/']],
   },
   'egg-heist-rules': {
     intro: 'The December 2 wrap-up announces Egg Heist settlement and closure of the fair PvP test for further development. The October PvP rules below describe that test; they are not a promise of Season 2 availability. Team Mode has separate rules.',
@@ -52,21 +61,26 @@ export const decemberReviews = {
       ['Qualified unclaimed rank rewards', 'Mailed after update', 'Inspect expiring mail separately before the season ends'],
     ], note: 'December 2 wrap-up, checked December 3. Pool eligibility does not guarantee any species, form or hatch probability.'},
     extra: [
+      ["Seven additions do not change old-box eligibility", "The December 3 preview advertises seven new collectibles for the December 10–March 3 Egg Heist season. It does not name every collectible or publish their odds. Keep old Season 1 collectible boxes separate: the settlement notice explicitly excludes new Season 2 collectibles from those boxes. A gameplay egg’s cross-season Aniimo pool is a different rule."],
+
       ['Collectibles and displays', 'Season 1 exclusive Collectibles stop regular drops, with limited-event returns and a permanent acquisition path announced for Season 3. The Season 1 Display Case remains usable for adding and removing items; Season 2 has its own case and collectibles. Unsold collectibles remain. A later Season 2 update will allow duplicates to be exchanged for same-season Blind Boxes; do not treat that exchange as available at launch.'],
       ['Rank reset brackets', 'Pro Egg Snatcher I–IV / Rising Egg Scout I–III / Rookie Egg Hunter I–III start at Rookie Egg Hunter III. Expert Egg Raider I–V / Elite Egg Seeker I–IV start at Rising Egg Scout III. Egg Emperor / Egg Heist Master I–V start at Pro Egg Snatcher IV. You can view Season 1 rank and stats in Season Record and claim new-season rank rewards while climbing.'],
       ['A bonus window is not a mode-opening guarantee', 'Egg Heist settlement closes December 9 at 22:30 UTC+0 / 18:30 UTC−4, or December 10 at 06:30 UTC+8. These are the same instant, 30 minutes before the season ends. Earlier collectible-bonus schedules must not be used to plan runs beyond this cutoff.'],
     ],
-    faq: [['Should I keep an old collectible box for Season 2 items?', 'Old Season 1 Collectible Blind Boxes and Selection Gift Boxes do not contain new Season 2 Collectibles. The specified gameplay eggs have different carry-over pool rules; inspect the exact name.'], ['Does a carried egg guarantee a Season 2 Aniimo?', 'No. The listed Umbral Aniimo Eggs, Mysterious Prismana Eggs and Mystery Egg Boxes can hatch Season 1 and Season 2 Aniimo except season exclusives. The notice supplies no guarantee or exact odds.']], links: [wrap],
+    faq: [['Should I keep an old collectible box for Season 2 items?', 'Old Season 1 Collectible Blind Boxes and Selection Gift Boxes do not contain new Season 2 Collectibles. The specified gameplay eggs have different carry-over pool rules; inspect the exact name.'], ['Does a carried egg guarantee a Season 2 Aniimo?', 'No. The listed Umbral Aniimo Eggs, Mysterious Prismana Eggs and Mystery Egg Boxes can hatch Season 1 and Season 2 Aniimo except season exclusives. The notice supplies no guarantee or exact odds.']], links: [preview, wrap],
   },
   'aniimo-homeland-guide': {
     remove: ['4. Work on the current crop Index', '5. Check rewards and limited stock'],
     extra: [
+      ["Starfrost Ode: December 10–January 20 preview", "The dated December 3 preview names the Home event Starfrost Ode. Limited crops are Frostpine and Baby Ginger, with Starfrost Tree and Candied Ginger shown as their mutated counterparts. The homepage’s Gingerkin wording differs; use the dated preview names when comparing with the updated client. No seed cost, mutation probability or new RV entry requirement is published here."],
+      ["Plan the Home event sequence before decorating", "The preview orders Starwish Vote (prepare the Starfrost Tree with neighbors), Starfrost Trimming (decorate it), then Gifts of Joy (Aniimo bring gifts). It advertises 26 themed furniture items and a themed ride. Check the current stage and its reward/exchange conditions once open; the art does not establish that every item is free, a daily yield, or that all furniture opens at once. These future tasks are separate from the Season 1 crop settlement above."],
+
       ['Magical Wonder Night closes with Season 1', 'The December 2 wrap-up ties the Home season to Season 1 closing: December 9 at 23:00 UTC+0 / 19:00 UTC−4, or December 10 at 07:00 UTC+8. Use these settlement instructions instead of assuming the earlier event calendar remains the final cutoff. Redeem wanted Night of Wonders Set / Batshadow Pumpkin furniture before the exchange closes; owned furniture remains yours.'],
       ['What happens to crops and seasonal currency?', 'Already obtained crops and mutated crops carry over. Seasonal production finishes its current cycle and then stops; unsubmitted seasonal orders are removed. Wonder Sugar Crystals convert into items exchangeable for Mutated Crops next season. Magic Pumpkin Seeds, Memory Lanternfruit Seeds and Weird Jelly Beans convert to Home Coin at a set but unpublished rate. No numeric conversion rate is established here.'],
       ['Nighttime Gathering settlement and fixes', 'Contribution and unclaimed rewards are mailed at season settlement. The December 1 known-issues entry shortens the Nighttime Gathering turn-in cooldown; it does not state a numeric new cooldown. Keep this separate from November task-switching fixes.'],
       ['The short Resource Exchange window has ended', 'Home Shop Resource Exchange ran November 27 at 04:00 through December 2 at 03:59 in each published server zone. As of this December 3 review it has ended; do not plan purchases from that expired limited-stock window. Furniture Index collection rewards are a separate system.'],
       ['Giant Magmarex production adjustment', 'The December 1 improvements say deploying Giant Magmarex no longer yields Magmarex Eggs of the same size class. This specific size-class restriction does not establish that every Magmarex egg source or every breeding system has stopped.'],
-    ], links: [wrap, fixes],
+    ], links: [preview, wrap, fixes],
   },
   'aniimo-holo-battle': {
     intro: 'Holo-Battle Sim and Interlink have different season-end reward rules. The December 2 wrap-up temporarily closes both screens after Season 1 and reopens them in Season 2: unclaimed previous-period Interlink rewards are mailed, but unclaimed Sim rewards become unavailable.',
@@ -80,8 +94,11 @@ export const decemberReviews = {
     extra: [['A short pre-season claim check', 'Open Sim and inspect each completed objective’s claim state before the server season cutoff. Then check Interlink records and your mailbox separately. A clear record is not proof that the Sim reward was already claimed.']], links: [wrap],
   },
   'aniimo-prismatic-energy': {
-    extra: [['Regional Energy survives the season rollover', 'The December 2 wrap-up says Prismatic Energy in each region carries into Season 2. Prismana Aniimo that have already spawned but remain uncaught also carry over. This is a persistence rule, not a guarantee that a new surge, exact species or particular form will appear. Keep a note of your region and existing map marker before maintenance.']],
-    faq: [['Does Season 2 reset my regional Prismatic Energy?', 'The December 2 wrap-up says regional Prismatic Energy and already spawned uncaught Prismana Aniimo carry over. It does not announce a guaranteed new spawn or publish exact odds.']], links: [wrap, ['Full season carry-over checklist', '/guides/aniimo-season-2/']],
+    extra: [
+      ["Season 2 Vein Abundance calendar: plan one phase at a time", "The December 3 preview pairs Whisperwake Isles and Breezy Plains locations: December 11–13, Tidehaze Isle / Forest of Falling Stars (exclusive Aniimo column is a slash, not a named guarantee); December 14–20, Prismana Scrubbit at Rosy Mirelands / Nimbus Fields; December 21–27, Prismana Jartillary at Tidehaze Isle / Zephyrus Landbridge; December 28–January 3, Prismana Stashix at Sunset Shoals / Argent Strait; January 4–10, Prismana Stromp at Frostbound Reaches / Beast Fang Ridge. January 11–20 is labeled Prismana Carnival. These are the image’s calendar dates; it gives no precise hours, timezone or exact odds."],
+      ["Four island Prismana previews are not four identical unlocks", "The preview names Prismana Squashel, Eklue, Wavwal and Strean and says to nurture the Whisperwake ecosystem to attract Prismana. That overview does not publish each species’ food recipe, threshold or coordinate. Match the active phase and exact form in the updated client before spending resources; an Eklue Basic habitat record is not a verified Prismana route."],
+['Regional Energy survives the season rollover', 'The December 2 wrap-up says Prismatic Energy in each region carries into Season 2. Prismana Aniimo that have already spawned but remain uncaught also carry over. This is a persistence rule, not a guarantee that a new surge, exact species or particular form will appear. Keep a note of your region and existing map marker before maintenance.']],
+    faq: [['Does Season 2 reset my regional Prismatic Energy?', 'The December 2 wrap-up says regional Prismatic Energy and already spawned uncaught Prismana Aniimo carry over. It does not announce a guaranteed new spawn or publish exact odds.']], links: [preview, wrap, ['Full season carry-over checklist', '/guides/aniimo-season-2/']],
   },
   'aniimo-known-issues': {
     title: 'Aniimo Known Issues: December Fixes, Crashes and Reward Bugs',
@@ -115,7 +132,7 @@ export function applyDecemberReview(topic) {
     topic.links = [...(topic.links || []), ['Earlier guide source and rules', topic.source]];
   }
   Object.assign(topic, changes, {updated: '2026-12-03', checked: '2026-12-03', source: primary,
-    sourceType: primary === fixesSource ? 'December 2 official issue notice; December 1 / November 27 fix sections, reviewed December 3' : 'December 2 season settlement reviewed December 3; earlier mechanics use their dated source links', playerWorkflow: true});
+    sourceType: primary === fixesSource ? 'December 2 official issue notice; December 1 / November 27 fix sections, reviewed December 3' : 'Season settlement refreshed December 3; dated December 3 preview linked where used; earlier mechanics retain their sources', playerWorkflow: true});
   topic.points = [...extra, ...(topic.points || []).filter(([title]) => !remove.includes(title) && !extra.some(([added]) => added === title)).map(point => replace[point[0]] || point)];
   topic.faq = [...faq, ...(topic.faq || []).filter(([question]) => !faq.some(([added]) => added === question) && !(topic.slug === 'aniimo-holo-battle' && question === 'Is Holo-Battle Interlink permanently open?') && !(topic.slug === 'aniimo-known-issues' && question === 'Is every item in the October 29 issue list still active?'))];
   topic.links = [...links, ...(topic.links || []).filter(([,href]) => !links.some(([,url]) => url === href))];

@@ -1449,3 +1449,17 @@ for (const [id, { pointsAdd, ...changes }] of Object.entries(discoveryDetailAddi
 
 import { combatChoiceDetails } from './combat-choice-details.js';
 Object.assign(detailPlayerGuides, combatChoiceDetails);
+
+// Season-end acquisition is distinct from the Wiki combat record.
+detailPlayerGuides.sparkelf = {
+ title: 'Sparkelf after Season 1: Formula, Basic and Prismana routes', checked: '2026-12-03',
+ points: [
+ ['Check whether you obtained Flame Cookie Formula', 'The collaboration ends with Season 1. The December 3 refreshed wrap-up preserves the following route for players who obtained the Formula: buy Flame Cookies from the Event Vendor and turn them in when nurturing the ecosystem to obtain Sparkelf Basic. It does not announce a new post-event way to obtain the Formula. Check that prerequisite before spending time on the route.'],
+ ['Prismana uses RV dispatches', 'The same notice says RV dispatches have a chance to obtain Sparkelf Prismana. It does not publish a probability, dispatch duration or guaranteed number of attempts. The Basic ecosystem route is not a promise of a Prismana reward.'],
+ ['Creature availability differs from collaboration cosmetics', 'The notice says there are currently no plans to bring back the Sparkelf accessory, Sparkelf Lamp furniture, Sparkelf Surprise Profile Card, Springing Sparkelf avatar and Prismatic Flame avatar frame. A continued creature-acquisition route does not keep those cosmetics claimable.'],
+ ['Use the correct season cutoff', 'Season 1 ends December 9 at 23:00 UTC+0 / 19:00 UTC−4, or December 10 at 07:00 UTC+8. These are the same instant. The Formula continuation is a settlement rule; it is not an extension of every collaboration reward or a precise capture coordinate.']
+ ],
+ faq: [['Can I still obtain Sparkelf after Season 1?', 'The refreshed settlement notice preserves the Basic ecosystem route for players who obtained Flame Cookie Formula, and says Prismana has a chance through RV dispatches. It does not announce a new way to obtain the Formula after the event.']],
+ sources: [['Season settlement refreshed December 3','https://www.aniimo.com/newslist/detail/100359']],
+ relatedGuides: [['Season 2 settlement checklist','/guides/aniimo-season-2/'],['Capture routes by current progress','/how-to-catch-aniimo/']]
+};
