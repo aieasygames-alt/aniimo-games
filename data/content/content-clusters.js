@@ -1455,7 +1455,8 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    "title": "Aniimo Discord: Official Server Link & Player Help",
+    "title": "Aniimo Discord: Official Invite, News and Help",
+    decision: {title: "Choose the right help path", headers: ["Need", "Open", "Check first"], rows: [["Official Discord invite", "discord.gg/aniimo via the button above", "Same invite in the official website Follow Us section"], ["Maintenance or Season 2 timing", "Official website news and official announcements", "Your server zone; an activity cutoff is not a maintenance-end time"], ["Gameplay discussion", "Community help or the Reddit weekly Q&A", "Exact mode, creature form and client build"], ["Private account investigation", "Official game support", "A public chat reply cannot inspect your account"]], note: "Invite verified on the official website December 3; Discord channel layout and admission were not inspected."},
     "description": "Open the Aniimo Discord invite linked by the official website. Find announcement, maintenance, code and player-help paths without confusing fan servers.",
     "intro": "The official Aniimo website links to discord.gg/aniimo. Use the official server button below to open that invite, or verify it from the website’s Follow Us section. This independent guide site does not operate the server or provide Discord account support.",
     "quickLinks": [
@@ -1471,7 +1472,7 @@ export const searchSuggestionTopics = [
     "points": [
       [
         "Find announcements and maintenance",
-        "After joining, read the server rules and look for official announcement channels. Compare the date, server region and time zone with the website notice. Player reports can help identify a shared symptom, but a busy help channel alone does not establish a global outage."
+        "The December 2 website wrap-up says Season 2 starts December 10 after update maintenance, without an exact completion hour. Follow the website news link while checking official Discord announcements for any newer schedule. After joining, read the server rules; no particular channel name or support-ticket system has been verified here. Match Europe, Americas or APAC and its stated UTC offset. A report that Egg Heist has closed does not establish that every game server is down."
       ],
       [
         "Look up codes without mixing code types",
@@ -1493,7 +1494,7 @@ export const searchSuggestionTopics = [
     "faq": [
       [
         "What is the official Aniimo Discord link?",
-        "The official Aniimo website links to https://discord.gg/aniimo in its Follow Us section, verified December 1, 2026."
+        "The official Aniimo website links to https://discord.gg/aniimo in its Follow Us section, verified December 3, 2026."
       ],
       [
         "Is this website the official Discord owner?",
@@ -1505,9 +1506,10 @@ export const searchSuggestionTopics = [
       ]
     ],
     "source": "https://www.aniimo.com/main",
-    "checked": "2026-12-01",
+    "checked": "2026-12-03",
     "sourceType": "Discord invite directly linked by the official Aniimo website",
     "links": [
+      ["December 2 season wrap-up", "https://www.aniimo.com/newslist/detail/100359", "Activity cutoffs and December 10 start after maintenance."],
       [
         "Official website",
         "https://www.aniimo.com/main",
@@ -1530,24 +1532,25 @@ export const searchSuggestionTopics = [
       ]
     ],
     "slug": "aniimo-discord",
-    "updated": "2026-12-01",
+    "updated": "2026-12-03",
     "playerWorkflow": true
   },
   {
     "slug": "aniimo-reddit",
-    quickLinks: [["Open r/Aniimo", "https://www.reddit.com/r/Aniimo/"], ["Language resources thread", "https://www.reddit.com/r/Aniimo/comments/1wy2v12/official_aniimo_resources_for_each_language/"], ["RV Park code-share thread", "https://www.reddit.com/r/Aniimo/comments/1xumo6l/megathread_rv_park_code_share/"]],
-    "title": "Aniimo Reddit: Community Discussions & Player Help",
-    "description": "Find r/Aniimo and search discussions by creature, platform or error. Get account, server, code and multiplayer help with links to verified rules.",
+    decision: {title: "Where should I ask?", headers: ["Your task", "Best starting point", "Include"], rows: [["Short gameplay question", "Weekly Q&A linked above", "Exact Aniimo/form, quest or menu and what you tried"], ["Find friends or a community", "December recruitment linked above", "Server, platform, language and activity"], ["Cannot log in", "Official notice, then matching player reports", "Server, exact error and time zone"], ["Missing reward or account", "Official support for private investigation", "Public posts should omit private account details"]], note: "Community destinations observed December 3; discussions are not official incident confirmations."},
+    quickLinks: [["Open r/Aniimo", "https://www.reddit.com/r/Aniimo/"], ["Weekly Q&A · Dec 2", "https://www.reddit.com/r/Aniimo/comments/1ybchkl/megathread_raniimo_weekly_qa_december_02_2026/"], ["December recruitment", "https://www.reddit.com/r/Aniimo/comments/1ybchk8/megathread_monthly_community_recruitment_december/"]],
+    "title": "Aniimo Reddit: r/Aniimo, Weekly Q&A and Player Help",
+    "description": "Open r/Aniimo, the December weekly Q&A and community recruitment thread. Find where to ask about locations, login errors and playing with friends.",
     "intro": "Looking for the Aniimo community on Reddit? Open r/Aniimo below, or search the community for your creature name, platform or exact error. For account linking, maintenance and rewards, compare any reply with the official rule before acting; the community is separate from this independent guide site.",
     "playerWorkflow": true,
-    "checked": "2026-12-01",
-    "updated": "2026-12-01",
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
     "source": "https://www.reddit.com/r/Aniimo/",
     "sourceType": "Community navigation and editorial advice; account rules linked to the official September 14 FAQ",
     "points": [
       [
         "Find a useful thread",
-        "Community highlights observed December 1 include language resources, RV Park code sharing, trades and guild recruitment. RV Park sharing codes are not item redeem codes. Start with r/Aniimo and use its search for a specific phrase such as account linking, your console, or the exact Aniimo name. Check the post date and game build when available. A launch-week answer can describe a different client or expired event. Read the replies as well as the headline to see whether the original poster resolved the problem."
+        "On December 3, r/Aniimo highlights a Weekly Q&A titled December 02, 2026 and Monthly Community Recruitment for December 2026. Use Q&A for a short gameplay question; check existing replies first and expect possible spoilers. Use recruitment for finding community spaces. The sidebar prohibits user-to-user transactions, so do not treat recruitment as permission to buy or sell Aniimo or accounts. These are observed thread titles, not a promise that they stay pinned. Return to the community home for newer replacements."
       ],
       [
         "Restarting and account linking",
@@ -2210,14 +2213,16 @@ export const glossaryTopics = [
 export const troubleshootingTopics = [
   {
     slug: "aniimo-server-status",
+    decision: {title: "December transition: which clock applies?", headers: ["Server / UTC zone", "Egg Heist closes", "Season 1 ends"], rows: [["Europe · UTC+0", "Dec 9 · 22:30", "Dec 9 · 23:00"], ["Americas · UTC−4", "Dec 9 · 18:30", "Dec 9 · 19:00"], ["APAC · UTC+8", "Dec 10 · 06:30", "Dec 10 · 07:00"]], note: "2026 dates from the December 2 wrap-up. These activity deadlines describe the same two instants in different zones. Season 2 opens December 10 after maintenance; no maintenance start/end interval is published in this source."},
     quickLinks: [["Check official news", "https://www.aniimo.com/newslist"], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/"]],
-    title: "Aniimo Server Status: Is It Down? Maintenance & Login Help",
-    description: "Check Aniimo server status sources, maintenance history and login steps. Live availability is unverified here; use the current official notice for your server.",
-    intro: "Is Aniimo down right now? This page cannot confirm live availability. Start with the official notice for Europe, Americas or APAC, then match its date and time zone to your login error. The November 26 window below is historical and does not mean maintenance is active today.",
-    checked: "2026-11-28", updated: "2026-12-01", playerWorkflow: true, source: officialLinks.novemberTwentySixUpdate,
-    sourceType: "Official scheduled-maintenance notice; live login not independently tested",
+    title: "Aniimo Server Status: Is It Down? December Maintenance",
+    description: "Check Aniimo server status sources and December 10 season transition times. Separate Egg Heist closure from server downtime and troubleshoot login errors.",
+    intro: "Is Aniimo down right now? Live availability has not been independently tested here. The December 2 notice confirms Season 2 begins December 10 after update maintenance, but gives no exact maintenance completion hour. Season-end and Egg Heist closing times below are activity deadlines, not a published server maintenance duration.",
+    checked: "2026-12-03", updated: "2026-12-03", playerWorkflow: true, source: "https://www.aniimo.com/newslist/detail/100359",
+    sourceType: "December 2 season wrap-up reviewed December 3; older maintenance records retain their dates; no live login test",
     points: [
-      ["1. Check the notice and your server", "Use official Aniimo news and the current in-game announcement. The November 26 scheduled window has passed; it does not prove the service is online now."],
+      ["1. Check the notice and your server", "Open official news or the in-game notice and check its publication date. The latest reviewed wrap-up announces a December 10 update but no exact maintenance completion hour. The old November 26 window is historical. Reservation reward distribution at 19:00 UTC+8 is a separate campaign clock, not a server reopening promise."],
+      ["Companion Mode not currently available", "If normal login works but this message appears when joining a friend, record the activity, both players’ servers, invitation settings and exact error. Check the mode screen and official notices before repeating the invitation. The reviewed source does not publish a universal fix or unlock requirement for this exact message; reinstalling is not established as a solution."],
       ["2. Update and restart", "The maintenance notice asks players to restart the game client afterward. Confirm the installed version before repeated sign-in attempts."],
       ["3. Separate network and account symptoms", "If you can reach the Function Menu, check its new network-status display. Record server, platform, exact error, local time with time zone and client build. Do not change accounts or reinstall as the first response."],
       ["Missing character after login", "If you can sign in but see a new or empty character, compare the Aniimo Pass and server with your old save. The official FAQ says server progress is independent; reinstalling or creating another character will not merge it. Use the linked account guide before changing your setup."],
@@ -2225,6 +2230,7 @@ export const troubleshootingTopics = [
     ],
     links: [["Official Aniimo news", "https://www.aniimo.com/newslist", "Check the newest notice for your server; this is not a live status API."], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/", "Match black screens, crashes and reward problems to dated fix records."], ["Account and server rules", "/aniimo-reroll-guide/", "A missing character can be an account/server mismatch rather than an outage."], ["Official support", "mailto:support_en@aniimo.com", "Send server, platform, client build, error and local time with time zone."]],
     faq: [
+      ["What time does December 10 maintenance end?", "The December 2 wrap-up says Season 2 begins December 10 after update maintenance, without an exact completion hour. Egg Heist and Season 1 closing times are separate activity deadlines. Check the newest official notice for a full maintenance schedule."],
       ["Are Aniimo servers down right now?", "Current availability has not been independently tested here. Check official news and in-game notices for your server. A past maintenance schedule or one player's failed login cannot establish the live global state."],
       ["When was the latest reviewed maintenance window?", "November 26, 2026: Europe 06:00–11:00 UTC+0, Americas 02:00–07:00 UTC−4, APAC 14:00–19:00 UTC+8. The notice says duration may vary. These are historical scheduled times, not a current downtime countdown."],
       ["What should I do after maintenance?", "Restart and update the client. If login still fails, save the error text, server, platform, client build and time, then compare the latest official notice and relevant known-issue entry."],

@@ -70,10 +70,10 @@ export const launchStatusEntries = [
 export const liveSupportStatus = {
   state: "Live server availability has not been independently tested",
   status: "Watchlist",
-  lastChecked: supportReviewDate,
-  source: officialLinks.novemberTwentySixUpdate,
-  sourceType: "Official news review on November 28; no live login test",
-  summary: "The latest reviewed maintenance notice scheduled an update for November 26. That window has passed. A scheduled end time or the absence of a newer notice does not confirm that every server is online, and no live server probe is operated here.",
+  lastChecked: "2026-12-03",
+  source: "https://www.aniimo.com/newslist/detail/100359",
+  sourceType: "December 2 wrap-up reviewed December 3; no live login test",
+  summary: "Season 2 begins December 10 after update maintenance. The December 2 wrap-up gives activity closing times but no exact maintenance completion hour. This site does not operate a live server probe; a mode closing or an older maintenance window does not confirm a global outage.",
   platformScope: "The notice lists Europe, Americas and APAC schedules. Platform, account and local network failures require separate checks.",
   nextAction: "Open official news and the current in-game notice. Restart the updated client, then record the server, platform, error and time if login still fails.",
   incidentHistory: [

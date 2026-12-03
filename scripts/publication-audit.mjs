@@ -134,3 +134,12 @@ for (const slug of Object.keys(decemberReviews)) {
  assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, `Season guide heading: ${path}`);
 }
 console.log('Season settlement publication audit passed: 10 complete initial guide bodies.');
+
+// Search-intent updates must preserve complete destinations and answers before JS.
+for (const path of ['/topics/aniimo-reddit/', '/topics/aniimo-discord/', '/troubleshooting/aniimo-server-status/', '/compare/aniimo-pvp/', '/compare/aniimo-coop/']) {
+ const route = resolveRoute(path);
+ const html = readFileSync(`dist${path}index.html`, 'utf8');
+ assert.ok(text(html).includes(text(renderCorePage(route))), `Search support initial body: ${path}`);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length, 1, path);
+}
+console.log('Search support publication audit passed: 5 complete initial guide bodies.');

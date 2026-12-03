@@ -2,6 +2,10 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/topics/aniimo-reddit/": "2026-12-03",
+  "/troubleshooting/aniimo-server-status/": "2026-12-03",
+  "/compare/aniimo-pvp/": "2026-12-03",
+  "/compare/aniimo-coop/": "2026-12-03",
   "/compare/aniimo-multiplayer/": "2026-12-03",
   "/guides/return-to-idyll/": "2026-12-03",
   "/guides/aniimo-prismatic-energy/": "2026-12-03",
@@ -53,7 +57,7 @@ export const pageRevisions = {
   "/regions/nimbus-fields/": "2026-12-01",
   "/troubleshooting/aniimo-known-issues/": "2026-12-03",
   "/compare/is-aniimo-on-switch/": "2026-12-01",
-  "/topics/aniimo-discord/": "2026-12-01",
+  "/topics/aniimo-discord/": "2026-12-03",
   "/topics/aniimo-ps4/": "2026-12-01",
   "/topics/aniimo-controller-support/": "2026-12-01",
   "/topics/aniimo-system-requirements/": "2026-12-01",

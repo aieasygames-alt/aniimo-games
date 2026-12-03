@@ -63,43 +63,52 @@ export const entryReviews = {
     "sourceType": "Official published rules and storefront wording; reviewed November 29"
   },
   "aniimo-pvp": {
-    "title": "Aniimo PvP: Spar Duels and Fair Egg Heist Rules",
-    "description": "Aniimo PvP includes invited Spar duels and a fair Egg Heist PvP test. Their lineups, objectives and rewards are separate; the October notice does not establish a universal ranked ladder.",
-    "intro": "Aniimo PvP includes invited Spar duels and a fair Egg Heist PvP test. Their lineups, objectives and rewards are separate; the October notice does not establish a universal ranked ladder.",
+    "title": "Aniimo PvP: Spar Duels and Egg Heist Test Closure",
+    "description": "Check Aniimo PvP modes: Spar 4V4 duels, the Egg Heist test closure at season rollover and which old eligibility and reward rules are historical.",
+    "intro": "Aniimo has Spar duels and an Egg Heist PvP test with different rules. The December 2 wrap-up says the Egg Heist test will close at the season transition for map, rule and balance work. No full-release date is announced; this is not a notice closing Spar.",
     "points": [
       [
         "Spar: invited duels",
         "Players can invite each other to 4V4 real-time PvP battles in Twine state. The October 27 notice opens Fair Mode first; it does not provide a complete ranked-season or matchmaking-bracket specification."
       ],
       [
-        "Fair Egg Heist: win the Giga-Egg",
+        "Historical test objective: win the Giga-Egg",
         "Three teams compete for the sole Legendary Giga-Egg. Maintaining Twine builds its activation value. At 100% activation or match end, the team currently in Twine with it wins."
       ],
       [
-        "Eligibility and fairness",
-        "The published PvP test requires character Level 50 and Rising Egg Scout rank. It lists daily 18:00–24:00, without an explicit time zone in that line; check the client. Equipment loadouts and carried items are not allowed, and deployed Aniimo stats are balanced."
+        "Historical eligibility, not a Season 2 opening schedule",
+        "The October test requires character Level 50 and Rising Egg Scout rank and lists daily 18:00–24:00 without a zone in that line. It balances deployed Aniimo stats and excludes equipment loadouts and carried items. These test rules do not establish when PvP returns after its announced closure."
       ],
       [
-        "Rewards have conditions",
+        "Historical test rewards have conditions",
         "Each winning member receives one Giga-Egg, guaranteeing an Umbral Egg with a small, unspecified Prismana Egg chance. Teams reaching an unspecified activation threshold can receive an end chest with a chance at season Collectibles. No exact odds or threshold are published in this notice."
       ],
       [
-        "Keep the November bonus separate",
-        "The November 26 bonus increases Team Mode common and prized collectible drop rates by 100% during its published window. It does not guarantee a drop, double egg odds or establish a bonus for every PvP reward."
+        "Before the test closes",
+        "Egg Heist settles December 9 at 22:30 UTC+0 / 18:30 UTC−4, or December 10 at 06:30 UTC+8. These are the same instant, 30 minutes before Season 1 ends. Check the in-client mode state rather than using the old daily window across the transition. Season 1 Talents reset in Season 2; use the separate reward guide for retained eggs and equipment."
       ]
     ],
     "faq": [
       [
         "Does Aniimo have PvP?",
-        "Yes. The October 27 notice describes Spar duels and a fair Egg Heist PvP test. Spar uses invited 4V4 Aniimo battles; fair Egg Heist uses a three-team Giga-Egg objective."
+        "Yes. Spar is an invited 4V4 Aniimo duel system. The separate Egg Heist PvP test closes at the season transition for further development, with no full-release date announced in the December 2 wrap-up. That notice does not announce Spar closure."
       ],
       [
         "What determines the fair Egg Heist winner?",
         "The team currently in Twine with the Giga-Egg wins when its activation reaches 100% or the match ends. Holding it earlier does not guarantee victory."
+      ],
+      [
+        "When will Egg Heist PvP return?",
+        "The December 2 wrap-up promises a preview before the full release but supplies no return date. Do not use the October test’s daily window as a Season 2 schedule."
       ]
     ],
-    "source": "https://aniimo.com/newslist/detail/100244",
+    "source": "https://www.aniimo.com/newslist/detail/100359",
     "links": [
+      [
+        "Season settlement and mode changes",
+        "https://www.aniimo.com/newslist/detail/100359",
+        "December 2 notice; no exact PvP return date."
+      ],
       [
         "Official October 27 rules",
         "https://aniimo.com/newslist/detail/100244",
@@ -122,14 +131,40 @@ export const entryReviews = {
       ]
     ],
     "playerWorkflow": true,
-    "checked": "2026-11-29",
-    "updated": "2026-11-29",
-    "sourceType": "Official published rules and storefront wording; reviewed November 29"
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "sourceType": "December 2 wrap-up reviewed December 3; October 27 mode rules retain their historical scope",
+    "decision": {
+      "title": "Which PvP mode do you mean?",
+      "headers": [
+        "Mode",
+        "Published rules",
+        "Season transition"
+      ],
+      "rows": [
+        [
+          "Spar",
+          "Invited 4V4 Aniimo battles in Twine; Fair Mode opened first",
+          "Wrap-up does not announce Spar closure"
+        ],
+        [
+          "Egg Heist PvP test",
+          "Three teams compete for a Legendary Giga-Egg",
+          "Test closes; full-release date unannounced"
+        ],
+        [
+          "Egg Heist Team Mode",
+          "Separate team activity in the Lost Isles",
+          "Existing maps retained with new-season drops"
+        ]
+      ],
+      "note": "October 27 mechanics and December 2 settlement are separate source claims, not a live matchmaking test."
+    }
   },
   "aniimo-coop": {
-    "title": "Aniimo Co-op: Which Activities Support Team Play?",
-    "description": "Aniimo supports team activities, but their rules differ. Use the published Egg Heist and Interlink options rather than assuming every story quest supports shared co-op progression.",
-    "intro": "Aniimo supports team activities, but their rules differ. Use the published Egg Heist and Interlink options rather than assuming every story quest supports shared co-op progression.",
+    "title": "Aniimo Co-op: Play With Friends and Fix Invite Problems",
+    "description": "Choose Aniimo co-op activities, check Companion Mode and invitation settings, and see how Egg Heist and Interlink change during the December season transition.",
+    "intro": "To play Aniimo with friends, first choose the activity: Companion Mode, Egg Heist Team Mode and Holo-Battle Interlink have different rules. A failed invitation or Companion Mode unavailable message does not by itself mean the whole game is offline.",
     "points": [
       [
         "Choose a team activity",
@@ -146,6 +181,14 @@ export const entryReviews = {
       [
         "If invitations fail",
         "Check client version, mode eligibility and Chat Settings > Notifications. The October update adds switches for friend requests, recommendations and invitation acceptance; one blocked invitation is not proof of a global outage."
+      ],
+      [
+        "Companion Mode not currently available: what to check",
+        "Record the exact message, the activity and both players’ platform, server and client build. Check the current mode screen and Chat Settings > Notifications invitation acceptance range. If both players can log in normally, describe this as a mode or invitation problem when seeking help. No universal fix, exact unlock level or reinstall remedy for this message is verified by these notices."
+      ],
+      [
+        "Plan sessions around the season transition",
+        "Egg Heist closes December 9 at 22:30 UTC+0 / 18:30 UTC−4, or December 10 at 06:30 UTC+8. Interlink’s screen closes after Season 1 and reopens in Season 2; previous-period unclaimed Interlink rewards are mailed. The Egg Heist PvP test closes for rework, while Team Mode has separate continuation rules. Season 2 starts December 10 after maintenance without an exact completion hour in the wrap-up."
       ]
     ],
     "faq": [
@@ -156,10 +199,19 @@ export const entryReviews = {
       [
         "Does every quest share progress in co-op?",
         "The reviewed notices do not establish universal shared quest completion. Jaguaraun catches by friends count for specified Companion Mode tasks, which is a narrower rule."
+      ],
+      [
+        "Does Companion Mode unavailable mean Aniimo servers are down?",
+        "Not necessarily. Check normal login separately, then the activity state, servers and invitation settings. The reviewed official notices do not establish a universal fix for this exact message."
       ]
     ],
-    "source": "https://aniimo.com/newslist/detail/100244",
+    "source": "https://www.aniimo.com/newslist/detail/100359",
     "links": [
+      [
+        "Season settlement and mode changes",
+        "https://www.aniimo.com/newslist/detail/100359",
+        "December 2 notice; no exact PvP return date."
+      ],
       [
         "Official October 27 rules",
         "https://aniimo.com/newslist/detail/100244",
@@ -187,9 +239,40 @@ export const entryReviews = {
       ]
     ],
     "playerWorkflow": true,
-    "checked": "2026-11-29",
-    "updated": "2026-11-29",
-    "sourceType": "Official published rules and storefront wording; reviewed November 29"
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "sourceType": "December 2 wrap-up reviewed December 3; October 27 mode rules retain their historical scope",
+    "decision": {
+      "title": "Choose an activity before troubleshooting",
+      "headers": [
+        "Activity",
+        "Published option",
+        "Transition or limitation"
+      ],
+      "rows": [
+        [
+          "Egg Heist Team Mode",
+          "Three-player teams described by the storefront",
+          "Settles 30 minutes before Season 1; existing maps continue in S2"
+        ],
+        [
+          "Holo-Battle Interlink",
+          "Matching, teaming up or solo on independent paths",
+          "Trailblazer I; screen closes after S1 and reopens in S2"
+        ],
+        [
+          "Companion Mode",
+          "Specified friend interactions count for specified tasks",
+          "No universal shared quest completion established"
+        ],
+        [
+          "Spar",
+          "Invited 4V4 Aniimo duels",
+          "Competitive duel, separate from cooperative activities"
+        ]
+      ],
+      "note": "December 2 settlement supplements the earlier mode rules. Cross-save alone does not prove every cross-platform matchmaking pool."
+    }
   },
   "aniimo-crossplay": {
     "title": "Aniimo Crossplay and Cross-save: Account and Server Boundaries",
