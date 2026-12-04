@@ -17,7 +17,7 @@ test('discovery decisions publish on ten resolved routes with valid links and ma
   const route=resolveRoute(path);
   const body=route.detail?.playerGuide || Object.values(route).find(v=>v?.decision);
   assert.ok(body?.decision,path);
-  assert.equal(contentModifiedForRoute(route),'2026-12-02',path);
+  assert.equal(contentModifiedForRoute(route),path === '/topics/aniimo-characters/' ? '2026-12-04' : '2026-12-02',path);
   for(const row of body.decision.rows) assert.equal(row.length,body.decision.headers.length);
   for(const [,href] of [...(body.links||[]),...(body.relatedGuides||[])]) if(href.startsWith('/')) assert.ok(paths.has(href),`${path} → ${href}`);
   assert.ok(pageFaqsForRoute(route).length>0,path);

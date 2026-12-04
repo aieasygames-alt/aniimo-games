@@ -2,6 +2,7 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/aniimo/scrubbit/": "2026-12-04",
   // December 3: verified season preview, acquisition and mobile workflows.
   "/topics/aniimo-locations/": "2026-12-03",
   "/topics/aniimo-evolution-list/": "2026-12-03",
@@ -18,7 +19,7 @@ export const pageRevisions = {
   "/de/wann-kommt-aniimo/": "2026-12-03",
 
   "/": "2026-12-03",
-  "/events/": "2026-12-03",
+  "/events/": "2026-12-04",
   // December 3: remaining live-access, catching and platform guidance.
   "/how-to-catch-aniimo/": "2026-12-03",
   "/aniipod-guide/": "2026-12-03",
@@ -40,7 +41,7 @@ export const pageRevisions = {
   "/compare/aniimo-coop/": "2026-12-03",
   "/compare/aniimo-multiplayer/": "2026-12-03",
   "/guides/return-to-idyll/": "2026-12-03",
-  "/guides/aniimo-prismatic-energy/": "2026-12-03",
+  "/guides/aniimo-prismatic-energy/": "2026-12-04",
   "/guides/aniimo-holo-battle/": "2026-12-03",
   "/guides/aniimo-homeland-guide/": "2026-12-03",
   ...Object.fromEntries(['inferlupa','stellarys','cornet','iris','irisal'].map(id=>[`/aniimo/${id}/`, '2026-12-02'])),
@@ -111,17 +112,17 @@ export const pageRevisions = {
   "/platforms/xbox/": "2026-11-30",
 
   "/aniimo/": "2026-11-30",
-  "/topics/aniimo-characters/": "2026-12-02",
-  "/guides/aniimo-season-2/": "2026-12-03",
+  "/topics/aniimo-characters/": "2026-12-04",
+  "/guides/aniimo-season-2/": "2026-12-04",
   "/compare/aniimo/": "2026-11-30",
   "/team-builder/": "2026-11-30",
   "/collection-tracker/": "2026-11-30",
   "/aniimo-elements/": "2026-11-30",
-  "/map/": "2026-12-01",
+  "/map/": "2026-12-04",
   "/beginner-guide/": "2026-12-03",
   "/guides/": "2026-11-28",
   "/updates/": "2026-12-03",
-  "/weekly-plan/": "2026-12-03",
+  "/weekly-plan/": "2026-12-04",
   "/best-aniimo/": "2026-11-28",
 };
 

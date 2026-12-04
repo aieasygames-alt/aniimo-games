@@ -1,7 +1,9 @@
 // Existing-page discovery aids. Only substantive page revisions receive today’s date.
 export const discoveryTopicReviews = {
   "aniimo-characters": {
-    "intro": "Looking for an Aniimo name? Start with a remembered feature, then verify the exact form and habitat. Use the shortlist below for creature names, traversal and party jobs; this page does not supply a complete human story-character roster.",
+    "title": "Aniimo Characters: Creature Names, Forms and Locations",
+    "description": "Identify Aniimo by appearance, traversal or party role, open exact-form creature guides, and distinguish Season 2 event names from the verified roster.",
+    "intro": "Aniimo are the collectible creatures; this guide identifies creature names rather than listing human story NPCs. Looking for an Aniimo name? Start with a remembered feature, then verify the exact form and habitat. Use the shortlist below for creature names, traversal and party jobs; this page does not supply a complete human story-character roster.",
     "decision": {
       "title": "Find an Aniimo name from the job or feature you remember",
       "headers": [
@@ -45,6 +47,10 @@ export const discoveryTopicReviews = {
     },
     "extra": [
       [
+        "Season 2 names need their own acquisition record",
+        "Scrubbit has reviewed Basic and Rainfall Wiki records; its December 14–20 Prismana event is separate. Jartillary (December 21–27), Stashix (December 28–January 3) and Stromp (January 4–10) are named in the December 3 preview’s Vein Abundance calendar. Use the linked phase guide for paired event areas. Those announcements do not verify their types, combat values or a permanent habitat, so they are not added as speculative database records."
+      ],
+      [
         "When a name search fails",
         "Try a distinctive word from the remembered name, then inspect the source-linked record and exact form. If you only have an image, compare the official illustration and in-game label before spending capture items. An unresolved legacy name is retained for reference rather than treated as a newly confirmed creature."
       ],
@@ -54,6 +60,8 @@ export const discoveryTopicReviews = {
       ]
     ],
     "links": [
+      ["Scrubbit forms and event", "/aniimo/scrubbit/"],
+      ["Jartillary, Stashix and Stromp phase calendar", "/guides/aniimo-prismatic-energy/"],
       [
         "Hummin forms and locations",
         "/aniimo/hummin/"
@@ -363,7 +371,7 @@ export function applyDiscoveryReview(topic) {
  const review = discoveryTopicReviews[topic.slug];
  if (!review) return;
  const {extra, links, faqAdd, faqReplace, ...changes} = review;
- Object.assign(topic, changes, {updated:'2026-12-02', playerWorkflow:true});
+ Object.assign(topic, changes, {updated:topic.slug === 'aniimo-characters' ? '2026-12-04' : '2026-12-02', playerWorkflow:true});
  topic.points = [...topic.points, ...extra];
  if (faqReplace) topic.faq = faqReplace;
  if (faqAdd) topic.faq = [...(topic.faq || []), ...faqAdd];

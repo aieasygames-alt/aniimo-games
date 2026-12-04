@@ -370,7 +370,7 @@ export function MapPage({ compact, navigate }) {
   const databasePath = `/aniimo/?q=${encodeURIComponent(query.trim())}&region=${encodeURIComponent(selectedRegion?.wikiHabitat || selectedRegion?.name || "All")}`;
   return (
         <section id="map" className="section">
-          <SectionTitle icon={<Compass />} kicker="World" title="Aniimo Map: Find Creatures and Regional Guides" as={compact ? "h2" : "h1"} />
+          <SectionTitle icon={<Compass />} kicker="World" title="Aniimo Map: Creature Locations, Habitats and Region Guides" as={compact ? "h2" : "h1"} />
           {!compact && <p className="section-copy">Search an Aniimo name for its exact-form habitat record, or select one of the six regional guides. These tools cover part of the world; a listed habitat is a starting region, not a verified capture coordinate.</p>}
           {!compact && <div className="map-toolbar"><label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search map regions" placeholder="Search regions, Aniimo or mechanics" /></label><Select label="Region" value={regionFilter} onChange={setRegionFilter} options={["All", ...regions.map((item) => item.name)]} /><CopyButton label="Copy map link" getText={() => `${window.location.origin}/map/?q=${encodeURIComponent(query)}&region=${encodeURIComponent(regionFilter)}`} /></div>}
           {!compact && <p role="status" className="filter-summary">Showing {filteredRegions.length} of {regions.length} regional guides</p>}
@@ -381,6 +381,7 @@ export function MapPage({ compact, navigate }) {
             ["My search returns no regional guide", "A creature result can still be useful: Crescent Bay and Rosetower Woods are examples outside this six-guide coverage. Clear Region if it excludes your target."],
             ["I need an exact pin", "Use the external community map where available, then verify its form, layer and current encounter in the client. This site’s habitat lookup does not supply surveyed coordinates."],
           ]} />}
+          {!compact && <section className="field-note" aria-label="Season 2 event areas versus habitats"><h2>Searching for a Season 2 Prismana location?</h2><p>Scrubbit’s December 14–20 event pairs Rosy Mirelands / Nimbus Fields. Later phases pair Jartillary with Tidehaze Isle / Zephyrus Landbridge, Stashix with Sunset Shoals / Argent Strait and Stromp with Frostbound Reaches / Beast Fang Ridge. These limited event areas are separate from the permanent exact-form habitat lookup above.</p><p>Some announced areas are outside the six regional guides. A missing card here does not mean the area or event is absent from the game. The preview provides no surveyed pins, food thresholds or exact hours; inspect the current event screen before choosing an area.</p><a className="text-link" href="/guides/aniimo-prismatic-energy/">Check phase dates and paired areas</a> · <a className="text-link" href="https://www.aniimo.com/newslist/detail/100372" target="_blank" rel="noreferrer">Official December 3 preview · reviewed December 4</a></section>}
           <div className="region-grid">
             {filteredRegions.map((item) => (
               <article className="region-card" key={item.id}>
@@ -925,6 +926,22 @@ export function UpdatesPage({ navigate, compact = false }) {
   );
 }
 
+function SeasonPlanningPanel() {
+  return <section className="field-note" aria-label="Season 2 session priorities">
+    <p className="eyebrow">December 3 official preview · reviewed December 4</p>
+    <h2>Choose your next session by the opening date</h2>
+    <InfoPanel title="Before and after the December 10 update" rows={[
+      ["Before settlement", "Claim Holo-Battle Sim rewards, inspect expiring mail and redeem wanted seasonal stock. Use the server-specific cutoff below."],
+      ["After December 10 maintenance", "Check Field Research: Investigate the Anomaly, labeled a Weekly Event. Its reset hour, end date and task rewards have not been published."],
+      ["December 14–20", "Prismana Scrubbit: Rosy Mirelands / Nimbus Fields. Check the event form; Basic and Rainfall habitat records are separate."],
+      ["From December 18", "A Legendary Reunion and Tempestra’s Legendary Journey are separate entries, both announced through March 3. Inspect each event’s requirements."],
+      ["Later Vein Abundance phases", "Jartillary December 21–27; Stashix December 28–January 3; Stromp January 4–10. Do not plan these as opening-day claims."],
+    ]} />
+    <p>These are preview dates, with no exact opening hours or time zone supplied. Maintenance completion and the updated client determine actual access.</p>
+    <div className="hero-actions"><a className="secondary-action" href="/guides/aniimo-prismatic-energy/">Prismana dates and paired areas</a><a className="secondary-action" href="/aniimo/scrubbit/">Scrubbit form comparison</a><a className="text-link" href="https://www.aniimo.com/newslist/detail/100372" target="_blank" rel="noreferrer">Official December 3 preview</a></div>
+  </section>;
+}
+
 export function EventsPage({ navigate }) {
   const [scheduleNow, setScheduleNow] = useState(() => new Date());
   useEffect(() => {
@@ -937,13 +954,15 @@ export function EventsPage({ navigate }) {
   const upcomingEvents = orderedEvents.filter((event) => eventStatus(event, scheduleNow) === "Upcoming");
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo events: current windows and what to check" as="h1" />
+      <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo Events: December Deadlines and Season 2 Calendar" as="h1" />
       <CurrentGuides navigate={navigate} compact />
-      <p className="section-copy">Check November activities, personal return rewards and upcoming Season 2 registration. Europe UTC+0, Americas UTC−4 and APAC UTC+8 deadlines are listed separately when the official notice distinguishes them. A listed event is not proof that it is open on every server.</p>
+      <p className="section-copy">Check Season 1 claim deadlines, Season 2 Field Research and dated Prismana / legendary event phases. Europe UTC+0, Americas UTC−4 and APAC UTC+8 deadlines are listed separately when the official notice distinguishes them. A listed event is not proof that it is open on every server.</p>
+      <SeasonPlanningPanel />
+      <SeasonRolloverPanel />
       <FieldNotes path="/events/" />
       <FieldNotes outlook />
-      <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November update notices" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
-      <FreshnessNotice subject="November event schedule" checked={novemberReviewDate} sourceType="official update and known-issue notices" message="Use the published Europe UTC+0, Americas UTC−4 or APAC UTC+8 schedule. Per-server labels follow the published clock windows and refresh every 30 seconds while this page is open; they do not measure live service availability. Personal windows require a client check." />
+      <AnswerStatus status="Confirmed" checked="2026-12-04" sourceType="Official settlement and December 3 preview" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
+      <FreshnessNotice subject="December event schedule" checked="2026-12-04" sourceType="official settlement, update and preview notices" message="Use the published Europe UTC+0, Americas UTC−4 or APAC UTC+8 schedule. Per-server labels follow the published clock windows and refresh every 30 seconds while this page is open; they do not measure live service availability. Personal windows require a client check." />
       <div className="detail-panels">
         <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Notice published", liveUpdate.published], ["Scheduled update", liveUpdate.date], ["Time standard", "PvP and season windows use the published regional schedule where available; date-only activities require a client check."], ["Mobile", "November 12 improves iOS storage checks; November 26 lists S25 Ultra and Android background-download fixes. Use current client storage guidance."]]} />
         <InfoPanel title="Last Recorded Resource Update" rows={[["Patch", `${currentPatch.title} (${currentPatch.date})`], ["Player action", currentPatch.summary], ["Eligibility", currentPatch.eligibility]]} />
@@ -986,15 +1005,16 @@ export function EventsPage({ navigate }) {
 export function WeeklyPlanPage({ navigate }) {
   const repeatableNames = new Set(["Legendary Journey: Windchaser's Departure", "Holo-Battle Interlink", "Egg Heist Team Mode: Chaos Mode", "Egg Heist PvP Test", "Real-time 1v1 Spar", "Aniimo Dash"]);
   const activeEvents = liveUpdate.events.filter((event) => eventStatus(event) === "Active");
-  const repeatableEvents = liveUpdate.events.filter((event) => repeatableNames.has(event.name));
+  const repeatableEvents = liveUpdate.events.filter((event) => repeatableNames.has(event.name) && eventStatus(event) !== "Ended");
   return (
     <section className="section updates-band">
-      <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Plan your next useful Aniimo session" as="h1" />
+      <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Aniimo Weekly Plan: Claims Before Rollover, Then Season 2" as="h1" />
       <CurrentGuides navigate={navigate} compact />
       <p className="section-copy">This page turns the current official event schedule into a short planning checklist. It does not invent daily tasks, reward quantities or reset rules that still require current-client verification.</p>
       <SeasonRolloverPanel />
+      <SeasonPlanningPanel />
       <FieldNotes path="/weekly-plan/" />
-      <AnswerStatus status="Confirmed" checked={novemberReviewDate} sourceType="Official November event notices" next="Check the current client before relying on a requirement, reset timing or availability state." />
+      <AnswerStatus status="Confirmed" checked="2026-12-04" sourceType="Official settlement and December 3 preview" next="Check the current client before relying on a requirement, reset timing or availability state." />
       <FreshnessNotice subject="Weekly plan" checked={sourceLastChecked} sourceType="official event notices" message="This is a planning layer over published events, not a claim that unlisted daily caps, resets or rewards are current." />
       <section className="event-summary-grid" aria-label="Weekly activity counts"><article><span className="eyebrow">Active windows</span><strong>{activeEvents.length}</strong><p>Current time-window activities listed by the official update.</p></article><article><span className="eyebrow">Repeatable focus</span><strong>{repeatableEvents.length}</strong><p>Season progression, Holo-Battle, Egg Heist and the new PvP activities are tracked separately from one-off windows.</p></article></section>
       <section className="section compact-section" aria-label="Repeatable activity plan"><SectionTitle icon={<Compass />} kicker="Start here" title="Choose one repeatable goal before opening a map" /><div className="detail-panels">{repeatableEvents.map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><dl><div><dt>Requirement</dt><dd>{event.requirements}</dd></div><div><dt>Schedule</dt><dd>{eventSchedule(event)}</dd></div></dl><a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official details <ChevronRight size={16} /></a></article>)}</div></section>

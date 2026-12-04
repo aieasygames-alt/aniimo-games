@@ -29,7 +29,7 @@ test('35 additions cover every observed official name without merging regional I
     assert.deepEqual(item.forms,[...new Set(page.forms.map(x=>x.name.replace(' Form','')))]);
     assert.ok(item.innateSkills.some(([name])=>['ATK','Attack'].includes(name)),id);
     assert.equal(item.review.checked,'2026-11-30');
-    assert.equal(modified(resolveRoute(`/aniimo/${id}/`)),['irisalis','sparkelf','nimbi'].includes(id) ? '2026-12-03' : '2026-11-30');
+    assert.equal(modified(resolveRoute(`/aniimo/${id}/`)),id === 'scrubbit' ? '2026-12-04' : ['irisalis','sparkelf','nimbi'].includes(id) ? '2026-12-03' : '2026-11-30');
     assert.ok(fullSitemapRoutes().includes(`/aniimo/${id}/`));
     assert.equal(resolveRoute(`/aniimo/${id}/`).detail.id,id);
     assert.ok(readFileSync('public/_redirects','utf8').includes(`/pt-br/aniimo/${id}/ /aniimo/${id}/ 301`));

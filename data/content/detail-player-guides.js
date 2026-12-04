@@ -1463,3 +1463,99 @@ detailPlayerGuides.sparkelf = {
  sources: [['Season settlement refreshed December 3','https://www.aniimo.com/newslist/detail/100359']],
  relatedGuides: [['Season 2 settlement checklist','/guides/aniimo-season-2/'],['Capture routes by current progress','/how-to-catch-aniimo/']]
 };
+
+// December 4: exact forms and future event acquisition have independent evidence.
+detailPlayerGuides.scrubbit = {
+  "title": "Scrubbit: Basic vs Rainfall and the Prismana event",
+  "seoTitle": "Scrubbit Location, Rainfall Form and Prismana Event Dates",
+  "seoDescription": "Find Scrubbit in Rosy Mirelands, compare Basic and Rainfall skills and stats, and check the December 14–20 Prismana event at two announced areas.",
+  "quickAnswer": "Scrubbit Basic and Rainfall both list Rosy Mirelands, Water / BREAK, Fly Lv.1 and Swim Lv.2. The separate Prismana event is announced for December 14–20, 2026 at Rosy Mirelands / Nimbus Fields; it does not establish permanent Prismana habitat or the event form’s combat stats.",
+  "pathfinding": "Fly Lv.1; Swim Lv.2",
+  "checked": "2026-12-04",
+  "decision": {
+    "title": "Which Scrubbit record answers your question?",
+    "headers": [
+      "Record",
+      "Verified answer",
+      "Limit"
+    ],
+    "rows": [
+      [
+        "Basic",
+        "Water / BREAK; Rosy Mirelands; Fly Lv.1 / Swim Lv.2",
+        "No surveyed capture coordinate"
+      ],
+      [
+        "Rainfall",
+        "Same displayed type, role, habitat, traversal and six stats as Basic",
+        "Rainy romance lore gives no transformation recipe"
+      ],
+      [
+        "Prismana event",
+        "December 14–20; Rosy Mirelands / Nimbus Fields",
+        "Dates only; exact hours, odds and combat record unannounced"
+      ]
+    ],
+    "note": "Basic and Rainfall official Wiki pages read December 4. Prismana dates come from the December 3 preview and describe a separate event form."
+  },
+  "points": [
+    [
+      "Basic and Rainfall share the displayed numbers",
+      "Both reviewed pages display HP 112, BREAK 107, ATK 88, MDEF 80, PDEF 70 and REGEN 85 (total 542). Both list Water Orb for mobility: launch a waterball. This comparison establishes displayed equality for these fields, not identical acquisition requirements or a tested performance ranking."
+    ],
+    [
+      "Read the marks before following up",
+      "The pages display Thoughtful Service and Sludge Clearing clauses. The final Basic Attack hit places a far-side mark; hitting that marked side with a skill removes it and deals 35 Might. Thoughtful Service lists healing for 3% of own maximum HP; Sludge Clearing lists six Water Debuff stacks. Inspect the equipped/current trait rather than assuming both clauses always activate together."
+    ],
+    [
+      "Ten Water Debuff stacks change the finisher",
+      "Frogs Love Baths displays 40 cost and 120 Power across three hits. At least ten Water Debuff stacks are required for the clause that consumes three stacks and increases Might by 35%. Back Pounding Leaf Strike displays 10 cost / 30 Power; Limber Up Rapid Kicks displays 15 / 30 with 3% own maximum HP healing. Build around the stated trigger, not an unconditional finisher bonus."
+    ],
+    [
+      "Healing reduction and Rainfall unlock are different questions",
+      "Rain Pond Leaf Strike displays 10 cost / 20 Power and reduces received healing by 70% for 20 seconds. Rainfall’s rainy romantic moment and bouquet story is not a verified rain hour, weather-spawn rule or evolution recipe. Neither page establishes a Prismana skill kit."
+    ],
+    [
+      "Plan Prismana as a limited phase",
+      "The December 3 preview pairs Rosy Mirelands and Nimbus Fields for December 14–20. Nurture the ecosystem in either listed area during the phase, then inspect the current event requirements and exact form. No offering recipe, threshold, precise hour, timezone or guaranteed odds is supplied. This future phase is separate from the Basic/Rainfall habitat record."
+    ]
+  ],
+  "faq": [
+    [
+      "When and where is the Prismana Scrubbit event?",
+      "Basic and Rainfall list Rosy Mirelands. The separate December 14–20 Prismana event pairs Rosy Mirelands / Nimbus Fields. No precise coordinate or permanent Prismana habitat is verified here."
+    ],
+    [
+      "How do I unlock Rainfall Scrubbit?",
+      "The reviewed Wiki supplies Rainfall lore and form data, but no exact unlock procedure. Rain-themed lore alone does not establish a weather trigger or recipe."
+    ],
+    [
+      "Does Rainfall Scrubbit have higher stats than Basic?",
+      "The six displayed stats are the same on the two reviewed pages. This does not establish acquisition requirements or the separate Prismana form’s combat values."
+    ]
+  ],
+  "sources": [
+    [
+      "Official Scrubbit Basic",
+      "https://wiki.aniimo.com/item/017/basic-form/300301"
+    ],
+    [
+      "Official Scrubbit Rainfall",
+      "https://wiki.aniimo.com/item/017/rainfall-form/300301"
+    ],
+    [
+      "Season 2 preview · December 3",
+      "https://www.aniimo.com/newslist/detail/100372"
+    ]
+  ],
+  "relatedGuides": [
+    [
+      "Prismana phase calendar",
+      "/guides/aniimo-prismatic-energy/"
+    ],
+    [
+      "Season 2 carry-over checklist",
+      "/guides/aniimo-season-2/"
+    ]
+  ]
+};

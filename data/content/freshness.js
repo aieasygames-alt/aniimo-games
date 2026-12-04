@@ -310,6 +310,73 @@ for (const event of liveUpdate.events) {
 }
 liveUpdate.events.push({ name: 'Magical Wonder Night season settlement', source: rolloverSource, checked: '2026-12-03', endsAt: '2026-12-09T23:00:00Z', serverWindows: Object.keys(serverOffsets).map(server => ({server, startsAt:null, endsBefore:'2026-12-09T23:00:00Z'})), serverSchedule: 'Ends Europe December 9 23:00 UTC+0 / Americas December 9 19:00 UTC−4 / APAC December 10 07:00 UTC+8.', requirements: 'Check current Home season access and exchange stock.', detail: 'Redeem wanted seasonal furniture before closing. Owned furniture, crops and mutated crops remain. Sugar Crystals convert to items exchangeable for Mutated Crops next season; specified seeds and Weird Jelly Beans convert to Home Coin at an unpublished rate.' });
 
+// Announced dates only; not a measurement of live event access.
+liveUpdate.events.push(...[
+  {
+    "name": "Field Research: Investigate the Anomaly",
+    "endDateUnknown": true,
+    "startDate": "2026-12-10",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Weekly Event in the preview; inspect tasks and claims after maintenance. No reset hour, end date or reward quantities published.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "A Legendary Reunion",
+    "startDate": "2026-12-18",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Past Legendary Aniimo Return; Irisalis pictured. Does not promise every past species/form or identical acquisition requirements.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2027-03-03"
+  },
+  {
+    "name": "Legendary Journey: Echoes of the Singing Sea",
+    "startDate": "2026-12-18",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Tempestra preview window; check the named journey and its entry requirements.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2027-03-03"
+  },
+  {
+    "name": "Vein Abundance: Prismana Scrubbit",
+    "startDate": "2026-12-14",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Rosy Mirelands / Nimbus Fields. Event areas, not permanent habitat; no guaranteed odds.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2026-12-20"
+  },
+  {
+    "name": "Vein Abundance: Prismana Jartillary",
+    "startDate": "2026-12-21",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Tidehaze Isle / Zephyrus Landbridge. Nurture either area during the active phase; inspect current requirements.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2026-12-27"
+  },
+  {
+    "name": "Vein Abundance: Prismana Stashix",
+    "startDate": "2026-12-28",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Sunset Shoals / Argent Strait. Cross-year phase; no capture coordinate or exact odds published.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2027-01-03"
+  },
+  {
+    "name": "Vein Abundance: Prismana Stromp",
+    "startDate": "2027-01-04",
+    "requirements": "Entry gates not specified by the preview; check the updated client.",
+    "detail": "Frostbound Reaches / Beast Fang Ridge. Later phase, not a December launch-day claim.",
+    "source": "https://www.aniimo.com/newslist/detail/100372",
+    "checked": "2026-12-04",
+    "endDate": "2027-01-10"
+  }
+]);
+
 export function eventServerStates(event, now = new Date()) {
   if (event.personalWindow || !Number.isFinite(now.getTime())) return [];
   return (event.serverWindows || []).map(window => {
@@ -356,6 +423,7 @@ export function eventStatus(event, now = new Date()) {
 
 export function eventSchedule(event) {
   if (event.serverSchedule) return event.serverSchedule;
+  if (event.startDate && !event.endDate) return `Starts ${event.startDate} — end date and reset hour not announced; exact opening hour and time zone not specified. Check your server's client.`;
   if (event.startDate) return `${event.startDate} to ${event.endDate} — dates only; exact closing hour and time zone not specified. Check your server's client.`;
   if (event.recurrence) {
     const { period, opens, closes } = event.recurrence;

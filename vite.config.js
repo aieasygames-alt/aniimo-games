@@ -19,6 +19,8 @@ export default defineConfig({
           if (id.includes("/src/components/")) return "components";
           if (id.includes("/src/lib/")) return "routes";
           if (id.includes("/src/seo/")) return "seo";
+          // Keep the independently maintained event registry out of the growing content chunk.
+          if (id.endsWith("/data/content/freshness.js")) return "event-calendar";
           if (id.includes("/data/content/")) return "content";
           return undefined;
         },

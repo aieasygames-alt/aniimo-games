@@ -24,7 +24,7 @@ test('regional season clocks agree and Egg Heist settlement precedes each by 30 
 test('final composed topics preserve actionable settlement distinctions and source links', () => {
   assert.equal(Object.keys(decemberReviews).length, 10);
   for (const slug of Object.keys(decemberReviews)) {
-    assert.equal(topic(slug)?.updated, '2026-12-03', slug);
+    assert.equal(topic(slug)?.updated, decemberReviews[slug].revision || '2026-12-03', slug);
     assert.ok(topic(slug).links.some(([, href]) => [rolloverSource, fixesSource].includes(href)), slug);
     for (const [,href] of topic(slug).links.filter(([,h])=>h.startsWith('/'))) {
       assert.notEqual(resolveRoute(href).type, 'not-found', `${slug}: ${href}`);

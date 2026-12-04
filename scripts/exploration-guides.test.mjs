@@ -19,7 +19,7 @@ test('exploration guides have real routes, matching FAQ/schema and discoverable 
   assert.equal(route.title, expected.title, path);
   assert.ok(prerendered.has(path), path);
   assert.deepEqual(pageFaqsForRoute(route), expected.faq);
-  assert.equal(structuredDataForRoute(route).find(x => x['@type'] === 'Article').dateModified, expected.updated === '2026-12-03' ? '2026-12-03' : expected.updated === '2026-12-01' ? '2026-12-01' : expected.slug === 'aniimo-elements' ? '2026-11-30' : '2026-11-28');
+  assert.equal(structuredDataForRoute(route).find(x => x['@type'] === 'Article').dateModified, expected.updated === '2026-12-04' ? '2026-12-04' : expected.updated === '2026-12-03' ? '2026-12-03' : expected.updated === '2026-12-01' ? '2026-12-01' : expected.slug === 'aniimo-elements' ? '2026-11-30' : '2026-11-28');
   for (const [, href] of expected.links.filter(([, href]) => href.startsWith('/'))) assert.notEqual(resolveRoute(href).type, 'not-found', `${path}: ${href}`);
   assert.doesNotMatch(JSON.stringify(expected), /after launch|pre-launch|SEO|Internal links/i);
  }
