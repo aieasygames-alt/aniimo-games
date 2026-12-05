@@ -1559,3 +1559,17 @@ detailPlayerGuides.scrubbit = {
     ]
   ]
 };
+
+// Dated event supplements do not refresh the exact-form skill review date.
+detailPlayerGuides.glameep.points.push(
+  ['Prismana return: November 30–December 7', 'The October 27 Vein Abundance notice returns Prismana Glameep to Crescent Bay / Echoback Landing from November 30 at 04:00 through December 7, 2026 at 03:59 in each server zone. Student II is required. This event pairs two regions; it does not give a permanent Basic spawn pin, a guaranteed catch, or a Tempest transformation recipe.'],
+  ['Convert your server deadline before traveling', 'The final event cutoff is December 6 at 19:59 UTC for APAC, December 7 at 03:59 UTC for Europe and December 7 at 07:59 UTC for Americas. Unlike a shared global deadline, these end eight hours and four hours apart. Confirm the event target and form in your own server before investing in the trip. After that cutoff, this particular notice supplies no further Glameep return date.'],
+);
+detailPlayerGuides.glameep.faq.push(['Does the December 7 Prismana deadline remove Basic Glameep?', 'The deadline belongs to the Vein Abundance Prismana return. The separate Basic Wiki habitat record lists Crescent Bay; that listing supplies neither an event extension nor an exact permanent capture route.']);
+detailPlayerGuides.glameep.sources.push(['Official Vein Abundance return schedule (re-read December 5)', 'https://www.aniimo.com/newslist/detail/100244']);
+detailPlayerGuides.glameep.relatedGuides.push(['Server-specific activity calendar', '/events/']);
+
+detailPlayerGuides.gracewing.points.push(['Limited reset: check the individual before rebuilding', 'The November 26 notice covers Gracewing obtained before that balance update in Basic, Sea of Flowers, Nighttime or Mountain Woods form. All regional reset cutoffs equal December 10, 2026 at 20:00 UTC: Europe December 10 20:00, Americas December 10 16:00 UTC−4, APAC December 11 04:00 UTC+8. Refunded EXP, Star Up, Awakening and Capafruit development is deducted or reset. The reset is optional; compare the individual preview with the support role you still need. Event eligibility names are quoted from the patch, not inferred from Wiki variant labels.']);
+detailPlayerGuides.gracewing.faq.push(['Where can I check the Gracewing refund rules?', 'Use the linked reset checklist for the four eligible pre-update forms, each development refund and the shared December 10 20:00 UTC deadline. Confirm your individual in the client; no automatic refund is announced.']);
+detailPlayerGuides.gracewing.relatedGuides.unshift(['Gracewing reset and refund checklist', '/guides/gracewing-reset/']);
+detailPlayerGuides.gracewing.sources.push(['Official limited-reset notice (re-read December 5)', 'https://www.aniimo.com/newslist/detail/100312']);

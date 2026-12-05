@@ -201,3 +201,57 @@ export function applyNovemberReview(topic) {
 const snapshots = novemberGuideTopics.find(topic => topic.slug === "prismana-snapshots");
 snapshots.updated = "2026-11-30";
 snapshots.checked = "2026-11-30";
+
+// Focused deadline/action review: official notices re-read December 5, 2026.
+const resetReview = novemberGuideTopics.find(topic => topic.slug === 'gracewing-reset');
+Object.assign(resetReview, {
+  title: 'Gracewing Reset: Refund Checklist & December 10–11 Deadline',
+  description: 'Check Gracewing reset eligibility, what progression you lose, and the shared December 10 20:00 UTC deadline before choosing whether to rebuild.',
+  intro: 'Gracewing obtained before the November 26 balance update may qualify for the limited reset in four named forms. All three regional deadlines represent December 10, 2026 at 20:00 UTC, which is December 11 at 04:00 in APAC. A refund removes the corresponding development; check the individual preview before confirming.',
+  updated: '2026-12-05', checked: '2026-12-05',
+  decision: {
+    title: 'What a Gracewing reset gives back — and removes',
+    headers: ['Development', 'Refund', 'Effect on this Gracewing'],
+    rows: [
+      ['EXP', 'All EXP Items used', 'Corresponding EXP deducted'],
+      ['Star Up', 'All materials used', 'Returns to its initial state'],
+      ['Capability Awakening', 'All materials used', 'Returns to its initial state'],
+      ['Capafruit', 'Fruit returned; uses become available again', 'Fruit effects removed'],
+    ],
+    note: 'The November 26 notice names Basic, Sea of Flowers, Nighttime and Mountain Woods forms obtained before that balance update. It does not announce an automatic refund or a refund for every other expense.',
+  },
+});
+resetReview.points.push(
+  ['Decide before confirming', 'If you still use this individual as your healer, compare the materials you would recover with the development you would remove and the cost of building your alternative. If you have not decided to rebuild, the deadline alone is not a reason to reset. This is a decision checklist, not a claim that Gracewing became weaker.'],
+  ['If the reset option is missing', 'Check when this individual was obtained and the form shown in the current client against the four announcement names. Record the server, individual and displayed eligibility message before contacting official support. This guide cannot establish an undocumented menu path, undo option or exception for a later catch.'],
+);
+resetReview.faq.push(
+  ['Is December 11 an extra day for APAC?', 'No. APAC December 11 04:00 UTC+8 equals Europe December 10 20:00 UTC+0 and Americas December 10 16:00 UTC−4. All three reset deadlines are the same instant.'],
+  ['Does the Season 2 update automatically reset Gracewing?', 'The notice offers a limited reset; it does not announce an automatic reset. Confirm eligibility and the refund preview in the client rather than assuming a season change will refund materials.'],
+);
+resetReview.links.unshift(['Gracewing skills and support choices', '/aniimo/gracewing/']);
+
+const dashReview = novemberGuideTopics.find(topic => topic.slug === 'aniimo-dash');
+Object.assign(dashReview, {
+  title: 'Aniimo Dash: Solo & Group Quests, Rewards and Closing Times',
+  description: 'Plan Aniimo Dash solo and group quests, check Level 40 entry and Prismana Egg shop rewards, and resolve the older track clock versus Season 1 end.',
+  intro: 'Aniimo Dash requires Pathfinder Level 40. Use Full Throttle for solo completion and A-grade tasks; use Speed Showdown for likes and item-use tasks in Group Races. Before the season closes, inspect quest progress and shop rewards in the client. The older track clock and newer Season 1 end time differ, so do not rely on a final extra racing window.',
+  updated: '2026-12-05', checked: '2026-12-05',
+  decision: {
+    title: 'Choose the race that advances your weekly task',
+    headers: ['November 26 weekly quest', 'Required mode', 'Check before leaving'],
+    rows: [
+      ['Like other Pathfinders 10 times', 'Group Races', 'Like-task progress, not race completion alone'],
+      ['Use items 10 times', 'Group Races', 'Item-use progress, not just collecting boxes'],
+      ['Complete one Solo Race', 'Full Throttle', 'Completion recorded on the quest page'],
+      ['Earn A grade or higher once', 'Full Throttle', 'A qualifying grade, not simply finishing'],
+    ],
+    note: 'These are the four added weekly quests from November 26. Their reward quantities and any automatic claiming behavior are not specified in that notice.',
+  },
+});
+dashReview.points.push(
+  ['Plan around the earlier season end', 'The November 12 track notice ends racing at Europe December 9 23:59 UTC+0 / Americas December 9 19:59 UTC−4 / APAC December 10 07:59 UTC+8. The December 3 wrap-up ends Season 1 at 23:00 / 19:00 / 07:00 respectively, 59 minutes earlier. It does not separately reconcile Dash. Finish races and inspect rewards before the earlier season-end time where possible; check the mode screen for actual access. This is planning advice, not a newly announced Dash shutdown.'],
+  ['Check rewards before logging out', 'Inspect completed weekly and track missions, then the Dash shop for any Prismana Egg you can actually redeem with your available currency. The reviewed notices do not specify unused Dash currency conversion, automatic quest-reward mail, or a Season 2 shop carryover. Do not assume that the mail guarantees for other modes apply here.'],
+);
+dashReview.faq.push(['Can I keep racing for 59 minutes after Season 1 ends?', 'The older track notice and newer season-end notice leave that interval unresolved. No extra access is promised here. Complete your planned races before the earlier season-end time and check the live mode screen.']);
+dashReview.links.push(['Season 1 wrap-up and reward rules', 'https://www.aniimo.com/newslist/detail/100359'], ['Season 2 transition guide', '/guides/aniimo-season-2/']);

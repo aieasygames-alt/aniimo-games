@@ -2,6 +2,8 @@
 // Seeded from the November 27–29 published content audits. Unknown dates
 // stay absent. Update a route override only when its content changes materially.
 export const pageRevisions = {
+  "/guides/gracewing-reset/": "2026-12-05",
+  "/guides/aniimo-dash/": "2026-12-05",
   "/aniimo/scrubbit/": "2026-12-04",
   // December 3: verified season preview, acquisition and mobile workflows.
   "/topics/aniimo-locations/": "2026-12-03",
@@ -83,10 +85,10 @@ export const pageRevisions = {
 
   "/aniimo/leafy/": "2026-12-01",
   "/aniimo/eklue/": "2026-12-01",
-  "/aniimo/gracewing/": "2026-12-01",
+  "/aniimo/gracewing/": "2026-12-05",
   "/aniimo/glacy/": "2026-12-01",
   "/aniimo/piopiota/": "2026-12-01",
-  "/aniimo/glameep/": "2026-12-01",
+  "/aniimo/glameep/": "2026-12-05",
   "/regions/nimbus-fields/": "2026-12-01",
   "/troubleshooting/aniimo-known-issues/": "2026-12-03",
   "/compare/is-aniimo-on-switch/": "2026-12-01",
