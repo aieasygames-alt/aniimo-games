@@ -1,0 +1,10 @@
+Browser tab: 19, Title: "Season 2:Echoes of the Singing Sea officially begins on December 10! | aniimo", URL: "https://www.aniimo.com/newslist/detail/100342".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 8, 13
++			37 text ANIIMO
++		38 text 
++		39 text 
++			40 text 
++	41 container CookiebotWidget
++		42 button Open cookie settings widget
+The focused UI element is 1 AXWebArea Season 2:Echoes of the Singing Sea officially begins on December 10! | aniimo, URL: aniimo.com/newslist/detail/100342

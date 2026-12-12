@@ -5,3 +5,6 @@ dist
 .env.local
 .gsc/
 .tmp_keyword_pdf_extract/
+
+# Temporary server-render build, never published.
+.prerender/

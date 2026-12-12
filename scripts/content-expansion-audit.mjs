@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { canonicalUrl, fullSitemapRoutes, localizedTopicPath, resolveRoute, sitemapRoutes } from "../src/lib/routes.js";
-import { localizedTopics } from "../data/content.js";
+import { localizedTopics, choiceTopics } from "../data/content.js";
 
 const planPath = "CONTENT_EXPANSION_PLAN.md";
 const issues = [];
@@ -57,6 +57,13 @@ if (!existsSync(planPath)) {
   }
 }
 
+// Choice pages must show the evidence boundary in visible copy, not just metadata.
+for (const topic of choiceTopics) {
+  if (!topic.checked || !topic.points?.length || !topic.links?.length || !topic.faq?.some(([,answer]) => /no tested universal best/.test(answer))) {
+    issues.push(`Choice page needs dated conditions, sources and an explicit ranking boundary: ${topic.slug}`);
+  }
+}
+
 if (issues.length) {
   console.error(`Content expansion audit failed with ${issues.length} issue(s):`);
   issues.forEach((issue) => console.error(`- ${issue}`));
@@ -85,7 +92,7 @@ function routeForPage(page) {
   const manualRoutes = {
     "Aniimo server status": "/troubleshooting/aniimo-server-status/",
     "Aniimo known issues": "/troubleshooting/aniimo-known-issues/",
-    "Aniimo codes not working": "/codes/aniimo-codes-not-working/",
+    "Aniimo codes not working": "/codes/",
     "Aniimo APK safety": "/topics/aniimo-apk/",
     "Aniimo torrent safety": "/topics/aniimo-torrent/",
     "Aniimo beta key safety": "/topics/aniimo-beta-key/",

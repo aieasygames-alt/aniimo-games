@@ -1,0 +1,28 @@
+
+> aniimo-wiki@0.1.0 test
+> node --test scripts/*.test.mjs
+
+✔ build artifact validation accepts a complete prerendered route (1.916ms)
+✔ build artifact validation reports missing SEO markers (0.329737ms)
+✔ all remaining 87 identities have a recorded audit outcome and exact source binding (10.907304ms)
+✔ regional number collisions and Prismana-only identity do not overwrite other records (3.52022ms)
+✔ region associations derive from reviewed habitats, including The Mistwoods naming (0.37745ms)
+✔ reviewed official records retain form-specific source and honest unknowns (1.196844ms)
+✔ daily Egg Heist opens on consecutive days, not one weekday (0.563549ms)
+✔ server-local notices do not imply a global active instant (0.206243ms)
+✔ weekly windows respect UTC+8 opening, closing and next cycle (1.676089ms)
+✔ date-only announcement never pretends to have an exact active window (0.572934ms)
+✔ timed, ongoing and invalid dates have explicit states (0.402365ms)
+✔ linked event pages share the same reviewed source (0.312475ms)
+✔ current hubs do not spotlight the expired October Inferlupa event (0.273598ms)
+✔ server-specific and personal windows never use one global active state (0.281024ms)
+✔ route collections have no duplicates and preserve canonical paths (2.2416ms)
+✔ route validation reports duplicates and malformed paths (0.367953ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.572188

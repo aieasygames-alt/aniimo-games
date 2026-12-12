@@ -46,11 +46,11 @@ export const mechanics = [
 ].map(([title, text]) => ({ title, text, source: officialLinks.googlePlay }));
 
 export const mapGuide = [
-  ["Region coverage", "All six public world regions have official artwork, a route guide and a linked community-map entrance for planning."],
-  ["Map size searches", "Aniimo.games tracks map-size intent through the six public regions, visible region art and launch verification queues. Exact world scale, border size and travel-time measurements should be added only after official or in-game confirmation."],
-  ["Encounter routing", "Each region links to representative Aniimo, a usable route-planning map and source-labeled location notes; exact spawns remain separate until verified."],
-  ["Verification pass", "After launch, update each area with coordinates, weather windows, time-of-day notes and traversal requirements."],
-  ["Internal linking", "Region pages link back into Aniimo details so search visitors can move between map, evolution and database pages."],
+  ["Coverage and island access", "Six regional tools are linked below; they are not a complete count of the game world. Whisperwake Isles has Crescent Bay, Rosy Mirelands, Wildwater Gorge and Cloudreach Falls, with a separate source-linked entry guide."],
+  ["Choose a precise target", "Match the Aniimo name and form to its reviewed habitat record before opening a community pin. Basic, Rainfall and Prismana records can have different acquisition conditions."],
+  ["Energy and event spawns", "If Prismana Flow triggers while visiting another world, return to your own world and check its map. Timed Vein Abundance appearances follow their own phase, region and server clock."],
+  ["Missing map indicators", "November 12 lists fixes for some Lumin Marking completion indicators and Pathfinder Challenge marker counts. November 26 prevents placing Mark Sharing markers within Bloom range; this is not proof that the Bloom is missing."],
+  ["World size", "No complete measured world area is verified here. A count of site region pages, community pins or map layers cannot establish a square-kilometer measurement."],
 ];
 
 export const seoGuides = {
@@ -117,25 +117,21 @@ export const seoGuides = {
   ],
   map: [
     {
-      title: "How the Aniimo map guide works",
-      body:
-        "The Aniimo map guide organizes the currently modeled regions into search-friendly route pages. Each region page connects official scenery, representative Aniimo, mechanics and verification notes. Season 1 Part 2 also adds Whisperwake Isles and four new areas; those routes remain a separate verification queue until names, access conditions and in-game markers are confirmed locally.",
+      title: "Choose habitat, event or challenge",
+      body: "For an Aniimo catch, choose the exact form and its reviewed habitat. For a timed target, check the event phase and server clock. For a challenge, distinguish Challenge from the harder Rematch marker. These are different route decisions."
     },
     {
-      title: "What can change after launch?",
-      body:
-        "Exact spawn points, time windows, weather requirements and traversal locks should be verified after players can test the live game. The current map avoids pretending that preview footage is a final coordinate table. Instead, it separates confirmed region names and public mechanics from launch-day route details that still need in-game confirmation.",
+      title: "Whisperwake Isles access",
+      body: "The November 26 notice requires Level 50, Wayfarer III and completion of A New Journey. Its four areas are Crescent Bay, Rosy Mirelands, Wildwater Gorge and Cloudreach Falls. The six community-map links below cover the regional tools already modeled on this site, not the whole world."
     },
     {
-      title: "How big is the Aniimo map?",
-      body:
-        "Aniimo.games does not list a final square-kilometer map size yet because official sources have not published a complete measured world scale. The map guide currently tracks six modeled region pages, while Whisperwake Isles is tracked as a new Season 1 Part 2 exploration area pending route verification. Add travel-time checks, border screenshots, route screenshots and region-to-region path notes before making exact map-size claims.",
+      title: "Use community markers carefully",
+      body: "Start with one target layer and a return point, then compare the marker with your current client. A reviewed habitat establishes an area, not exact coordinates, weather, time or variant availability. Community map contents can change independently of this guide."
     },
     {
-      title: "Best next map upgrades",
-      body:
-        "After launch, the strongest map upgrades will be coordinates, route screenshots, weather filters, time-of-day filters, required Twine abilities and internal links from every region to related Aniimo pages. That structure helps both players and search crawlers understand the relationship between locations, elements, roles and evolution lines.",
-    },
+      title: "If a marker looks missing",
+      body: "Return to your own world to inspect a Prismana Flow spawn triggered while visiting someone else. For challenge-count or Lumin Amber completion mismatches, update the client and compare the specific November 12 fix. Mark Sharing placement near Blooms is restricted by the November 26 update."
+    }
   ],
 };
 
@@ -156,9 +152,9 @@ export const editorialGuides = {
     ["Verification rule", "A code should only be marked active after it appears on an official channel or can be redeemed in-game."],
   ],
   wiki: [
-    ["Aniimo index", "The database currently tracks all 90 public Aniimo entries discoverable from the official Wiki probe page. Entries with incomplete element, role or stage data remain labeled as watchlist fields."],
-    ["Map index", "Six modeled world regions are connected to guide pages with official artwork and representative Aniimo. Whisperwake Isles is tracked separately until its new routes are verified."],
-    ["Maintenance", "New official Wiki and site updates should flow into the changelog before pages are refreshed."],
+    ["Aniimo index", "The database retains 125 site entries: 120 matched official Wiki records and five unresolved legacy identities, reviewed November 30, 2026. The 120 matched names cover the official index observed November 30, 2026; stages and capture requirements remain unverified."],
+    ["Map index", "Six regional tools link reviewed creature habitats with community maps. Whisperwake Isles entry requirements and four area names are covered in the linked island guide; exact catch coordinates remain unverified."],
+    ["Choose the right record", "Open the exact form and source before planning a catch. A region association is useful evidence, but it does not establish a guaranteed spawn or a form unlock."],
   ],
 };
 
@@ -169,17 +165,18 @@ export const faqs = {
     ["What is Twine in Aniimo?", "Twine lets players become collected Aniimo and use their skills for puzzles, battles, traversal and exploration."],
   ],
   database: [
-    ["Where can I find Aniimo characters?", "Use the Aniimo database to search all 90 public creatures by name, element, role, region, stage and evolution. Each detail page links to its current source-labeled location guide."],
-    ["How many Aniimo names are listed?", "This site currently tracks 90 public Aniimo names discoverable from the official Aniimo Wiki probe page."],
-    ["Are elements and roles official?", "Confirmed entries use official Wiki element, role and stage labels. Newly synced index-only entries keep unknown fields labeled until verified."],
+    ["Where can I find Aniimo characters?", "Search the 125 tracked site entries by name, element, role and Wiki-listed habitat. Source-linked detail pages distinguish listed variants from unverified evolution and acquisition requirements."],
+    ["How many Aniimo names are listed?", "This site retains 125 entries: 120 matched official Wiki records and five unresolved legacy names. The matched names cover all 120 unique English names in the official index observed November 30, 2026; individual variants are not fully audited."],
+    ["Are elements and roles official?", "Matched entries use the element and role on a specific official Wiki form page. Stages remain unverified. Five unmatched legacy names retain Unknown classification."],
   ],
   map: [
-    ["How big is the Aniimo map?", "A final measured Aniimo world size is not confirmed here yet. Aniimo.games currently tracks six modeled region pages and a separate Whisperwake Isles verification queue; measurements will be added only after official or reproducible evidence is available."],
+    ["How big is the Aniimo map?", "A final measured Aniimo world size is not confirmed here yet. Aniimo.games currently tracks six modeled region pages and a separate Whisperwake Isles access guide; measurements will be added only after official or reproducible evidence is available."],
     ["Where can I find Aniimo locations?", "Search by region or creature name, then open the linked region guide and community map for current source-labeled location notes. Exact spawn coordinates, weather and time conditions need verification in the live game."],
   ],
   codes: [
-    ["Are there official Aniimo codes?", "No public redeem code is confirmed here yet. This page separates redeem codes from official milestone rewards."],
-    ["What are the official pre-registration rewards?", "Official rewards include Glimmer, Aniipod Ultra, Companion Promise avatar frame, Sunlit Meadow outfit, a Prismana Aniimo choice and a Susuta egg."],
+    ["Are any Aniimo codes verified here?", "No redeem string is currently verified for publication in our reviewed records. This describes this guide's evidence and does not establish that no codes exist."],
+    ["Where should I redeem a code?", "Follow the original campaign's instructions and the option available in your current client. We have not independently verified a universal redemption menu path."],
+    ["Are reservation and purchase rewards redeem codes?", "These are separate reward types. Check the campaign's eligibility, account, server and delivery rules; an old announcement does not prove that a reward is still claimable."],
   ],
   download: [
     ["Where can I download Aniimo?", "Use the official Steam, Epic Games Store, Xbox or PlayStation listing for PC and console. Check the official App Store or Google Play listing for mobile availability in your region."],
@@ -189,7 +186,7 @@ export const faqs = {
     ["Is Aniimo out yet?", "Yes. Aniimo is live on PC, consoles, iOS and Android. Availability can still vary by country, storefront and device."],
     ["Is Aniimo on Steam?", "Yes. Aniimo is live through its official Steam listing for PC."],
     ["Are there Aniimo codes?", "No public redeem code is confirmed on Aniimo.games yet. Confirmed pre-registration and milestone rewards are tracked separately from redeem codes."],
-    ["How many Aniimo are confirmed?", "Aniimo.games currently tracks 90 public Aniimo names from the official Wiki probe workflow."],
+    ["How many Aniimo are confirmed?", "The November 30 roster review matched 120 of the 125 tracked site entries to official Wiki records. Five legacy identities remain unresolved; 125 is not the total game roster."],
     ["Is Aniimo free to play?", "Official storefront language describes Aniimo as a free-to-play creature-catching open-world RPG."],
     ["Is Aniimo on mobile?", "Yes. Aniimo is live on iOS and Android. Check the official App Store or Google Play listing for your country and device."],
   ],
@@ -197,6 +194,8 @@ export const faqs = {
 
 export const updates = [
   { date: "2026-12-12", title: "Season 2 events, support and practical guides refreshed", text: "Added the December 10 Season 2 update, server-specific event windows, Legendary Reunion and Field Research, Starfrost and Tempestra schedules, Egg Heist reset and gear rules, low-upkeep Home guidance, Aniipod Ultra and Quick Twine changes, and the December 10 official known issues. Older Wiki fields retain their earlier review date." },
+  { date: "2026-11-28", title: "November content catch-up and Season 2 preview", text: "Added 11 detailed guides from official November notices and current community questions; refreshed seven existing guides, reward entry points and server-specific event schedules. Upcoming December 10 content remains labeled as a preview, with reservation and mailbox deadlines recorded separately." },
+  { date: "2026-11-27", title: "Three basic-form records and current official news reviewed", text: "Corrected Celestis, Budclaw and Susuta from their exact official Wiki pages, added field-specific review boundaries, refreshed the November 26 notice and Season 2 announcement, and fixed daily Egg Heist scheduling. Other legacy records still await review." },
   { date: "2026-11-14", title: "November 12 update and current event support refreshed", text: "Updated the current patch to Aniimo Affinity, Aniimo Dash, Prismana Snapshots, Whirlbite reset support and the November 12 platform, mobile and Egg Heist fixes. Event windows now use the official November notice where available." },
   { date: "2026-11-08", title: "November fixes and Season 1 Part 2 event windows refreshed", text: "Updated the directly verified issue log through November 4, added Aniimo Go! and the three Prismana Photo phases from the Season 1 Part 2 notice, and kept the November 6 build signal pending primary-source verification." },
   { date: "2026-10-30", title: "Season 1 Part 2 and post-update support coverage refreshed", text: "Updated the current version to the October 29 Season 1 Part 2 launch, added Whisperwake Isles, 51 new Aniimo, 1v1 Spar and Egg Heist PvP coverage, and added the official iOS storage notice and post-update known-issues source." },

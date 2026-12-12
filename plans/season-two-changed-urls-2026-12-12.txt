@@ -20,9 +20,9 @@ https://aniimo.games/troubleshooting/aniimo-known-issues/
 https://aniimo.games/topics/aniimo-controller-support/
 https://aniimo.games/topics/aniimo-steam-deck/
 https://aniimo.games/topics/aniimo-reddit/
-https://aniimo.games/topics/aniimo-discord/
-https://aniimo.games/download/
 https://aniimo.games/platforms/steam/
 https://aniimo.games/launch-day/
 https://aniimo.games/source-archive/
-https://aniimo.games/regions/nimbus-fields/
+https://aniimo.games/guides/aniimo-season-2/
+https://aniimo.games/guides/aniimo-prismatic-energy/
+https://aniimo.games/topics/aniimo-news/

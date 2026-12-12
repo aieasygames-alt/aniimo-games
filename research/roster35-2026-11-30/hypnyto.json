@@ -1,0 +1,26 @@
+{
+  "name": "Hypnyto",
+  "text": "NO.10006\nHypnyto",
+  "url": "https://wiki.aniimo.com/item/10006/basic-form/1000",
+  "observed": "2026-11-30",
+  "combat": "Official Aniimo Wiki - Complete Aniimo Index\nNO.10006\nBasic Info\nAniimo Ability\nAniimo Training\nNO.10006\nHypnyto\nWind\nDPS\nOverview\nLazy yet sharp, Hypnyto loves to lounge in soft, cozy nests. The pair of eye-like markings on its wings enhance the hypnotic effect when it releases its waves.\nAttributes：520\nHP：\n103\nBREAK：\n50\nATK：\n130\nM.DEF：\n70\nP.DEF：\n70\nREGEN：\n97\nView Illustration\nBasic Form\nPrismana Form\nEvolution\n]\nLumin Stage\n]\nNova Stage\n]\nNova Stage\nHome Abilities\n3\n3\nPathfinding\nFly Lv.2\nMobility\nGust\nFlaps the wings to create a rectangular wind field that lasts 5s.\nAniimo Traits\nRefracted Feather Array\nWhen a Basic Attack lands a hit, drops 1 [Refracting Feather] behind the target. The feather lasts 15s. This effect can trigger only once every 3s. Up to 3 instances of [Refracting Feather] can exist at the same time. No more feathers will drop while 3 are already present. For each [Refracting Feather] present, increases the caster’s Crit Rate by 6%.\nSkill Details\nCombat Skills\nInnate Skills\nFeatherblade Chase\nFires a feather to deal damage, dropping [Refracting Feathers] to the left and right of the locked-on target. If there is a [Refracted Feather Array] on the field, move [Refracted Feather Array] to under the target’s feet.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n63\nGale Bind\nFires a Wind Bomb to deal damage to the targets. Hit targets enter [Lockdown] for 12s.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n30\nGleamwing Chase\nRemoves debuffs on the caster, then fires feathers to deal damage and drops [Refracted Feathers] on the left and right sides of the locked-on target. If there is a [Refracted Feather Array] on the field, moves the [Refracted Feather Array] under the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n30\nDazzling Prismglare\nFires a beam forward from both eyes and wings, dealing damage to the target. If there are 3 instances of [Refracting Feather] on the field, relocates them all to the area near the target. Beams link between the [Refracting Feather] to form a closed area, creating a [Refracted Feather Array] that lasts 8s. Every 0.3s, it deals 1 hit with damage equal to 8 Might to targets on the edge of the span.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n75\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "innate": "This website uses cookies\nWe use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.\nCookie Setting\nAllow all\nAllow necessary cookies only\nOfficial Aniimo Wiki - Complete Aniimo Index\nNO.10006\nBasic Info\nAniimo Ability\nAniimo Training\nNO.10006\nHypnyto\nWind\nDPS\nOverview\nLazy yet sharp, Hypnyto loves to lounge in soft, cozy nests. The pair of eye-like markings on its wings enhance the hypnotic effect when it releases its waves.\nAttributes：520\nHP：\n103\nBREAK：\n50\nATK：\n130\nM.DEF：\n70\nP.DEF：\n70\nREGEN：\n97\nView Illustration\nBasic Form\nPrismana Form\nEvolution\n]\nLumin Stage\n]\nNova Stage\n]\nNova Stage\nHome Abilities\n3\n3\nPathfinding\nFly Lv.2\nMobility\nGust\nFlaps the wings to create a rectangular wind field that lasts 5s.\nAniimo Traits\nRefracted Feather Array\nWhen a Basic Attack lands a hit, drops 1 [Refracting Feather] behind the target. The feather lasts 15s. This effect can trigger only once every 3s. Up to 3 instances of [Refracting Feather] can exist at the same time. No more feathers will drop while 3 are already present. For each [Refracting Feather] present, increases the caster’s Crit Rate by 6%.\nSkill Details\nCombat Skills\nInnate Skills\nBewinged Kaleido-Eye\nPulls targets in the area toward a point 8 m in front. After 1s, it detonates, dealing damage to targets within range and applying [Confused] for 3s.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n165\nATK\nWields the power of wind to attack targets from a distance.\nElement:\nType:\nMagic\nCost:\n0\nPower:\n6\nResonance Training\nLV 6\tReach level 60.\tPhenomena Crystal x1\nLV 7\tReach level 65.\tPhenomena Crystal x2\nTOP\nTerms of Use\nPrivacy Policy\nCookies Policy\nProbability Details\n©2025 Pawprint Interactive Entertainment Pte. Ltd. All rights reserved.",
+  "forms": [
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/10006/basic-form/1000"
+    },
+    {
+      "name": "Prismana Form",
+      "url": "https://wiki.aniimo.com/item/10006/prismana-form/1000"
+    },
+    {
+      "name": "Basic Form",
+      "url": "https://wiki.aniimo.com/item/10006/basic-form/1000"
+    },
+    {
+      "name": "Prismana Form",
+      "url": "https://wiki.aniimo.com/item/10006/prismana-form/1000"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import {
   socialDiscussionResearch,
   socialIntentTopics,
   sourceArchiveItems,
-  sourceLastChecked,
+  siteLastUpdated,
   troubleshootingTopics,
 } from "../data/content.js";
 
@@ -73,7 +73,7 @@ for (const item of aniimo) {
   for (const field of ["id", "name", "no", "element", "role", "stage", "status", "description", "source"]) {
     requireText("aniimo", item, field, field === "description" ? 50 : 1);
   }
-  if (!item.image) issues.push(`aniimo ${item.id} is missing an image path.`);
+  if (!item.image && item.imageFallback !== "initial") issues.push(`aniimo ${item.id} is missing an image path.`);
 }
 
 for (const item of mediaGalleryItems) {

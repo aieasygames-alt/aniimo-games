@@ -55,13 +55,21 @@ if (wikiProbeGaps.status !== "Watchlist" || !wikiProbeGaps.lastChecked || !wikiP
 }
 
 for (const event of liveUpdate.events) {
-  if (!event.name || !(event.startsAt || event.startDate) || !event.detail || !event.source) issues.push(`Live update event is incomplete: ${JSON.stringify(event)}`);
-  if (event.startDate && (!/^\d{4}-\d{2}-\d{2}$/.test(event.startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(event.endDate || ""))) issues.push(`Date-only event must include both ISO dates: ${event.name}`);
+  const deadlineOnly = !event.startsAt && !event.startDate && event.serverWindows?.length > 0 && event.serverWindows.every(window => window.server && Number.isFinite(Date.parse(window.endsBefore)));
+  if (!event.name || !(event.startsAt || event.startDate || event.personalWindow || deadlineOnly) || !event.detail || !event.source) issues.push(`Live update event is incomplete: ${JSON.stringify(event)}`);
+  if (event.startDate) {
+    const isoDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    if (!isoDate(event.startDate) || (event.endDateUnknown ? event.endDate !== undefined || event.recurrence !== undefined : !isoDate(event.endDate))) issues.push(`Date-only event needs valid ISO dates or an explicit unknown end without recurrence: ${event.name}`);
+  }
+  if (event.personalWindow) {
+    if (!event.serverSchedule || !event.requirements || event.startsAt || event.startDate || event.endsAt || event.endDate || eventStatus(event) !== "Check in client") issues.push(`Personal event must have eligibility and a personal schedule, not global dates: ${event.name}`);
+    continue;
+  }
   const start = new Date(event.startsAt || event.startDate);
   const end = event.endsAt || event.endDate ? new Date(event.endsAt || event.endDate) : null;
-  if (Number.isNaN(start.valueOf()) || (end && Number.isNaN(end.valueOf()))) issues.push(`Live update event has an invalid date: ${event.name}`);
-  if (end && end <= start) issues.push(`Live update event ends before it starts: ${event.name}`);
-  if (!new Set(["Active", "Upcoming", "Ended", "Check in client", "Closed this week"]).has(eventStatus(event))) issues.push(`Live update event has an unsupported calculated status: ${event.name}`);
+  if ((!deadlineOnly && Number.isNaN(start.valueOf())) || (end && Number.isNaN(end.valueOf()))) issues.push(`Live update event has an invalid date: ${event.name}`);
+  if (!deadlineOnly && end && end <= start) issues.push(`Live update event ends before it starts: ${event.name}`);
+  if (!new Set(["Active", "Upcoming", "Ended", "Check in client", "Closed this week", "Closed today"]).has(eventStatus(event))) issues.push(`Live update event has an unsupported calculated status: ${event.name}`);
   if (event.recurrence && ![event.recurrence.opens, event.recurrence.closes].every((value) => Number.isInteger(value) && value >= 0 && value < 10080)) issues.push(`Invalid weekly window: ${event.name}`);
 }
 

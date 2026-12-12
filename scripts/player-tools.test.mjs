@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { aniimo } from '../data/content.js';
+import { matchesAniimoSearch, databaseFiltersFromSearch } from '../src/lib/database-search.js';
+import { cleanCollectionState, parseCollectionBackup, updateCollectionState } from '../src/lib/collection-state.js';
+const ids = aniimo.map(item => item.id);
+
+test('advertised search finds local numbers, roles, forms, skills and combined words', () => {
+  const somniwing = aniimo.find(item => item.id === 'somniwing');
+  for (const query of ['030', 'REGEN', '  Somniwing   Prismana ', 'Hypnotic Spores', 'Wind REGEN']) assert.ok(matchesAniimoSearch(somniwing, query), query);
+  assert.equal(matchesAniimoSearch(somniwing, 'Somniwing Fire'), false);
+  assert.ok(aniimo.every(item => matchesAniimoSearch(item, '  ')));
+});
+
+test('database URL state restores all filters and defaults independently', () => {
+  assert.deepEqual(databaseFiltersFromSearch('?q=Wind+REGEN&element=Grass&region=Blitzwood&role=REGEN&stage=Unverified&status=Confirmed&sort=Name'), {
+    q:'Wind REGEN', element:'Grass', region:'Blitzwood', role:'REGEN', stage:'Unverified', status:'Confirmed', sort:'Name'
+  });
+  assert.deepEqual(databaseFiltersFromSearch(''), {q:'',element:'All',region:'All',role:'All',stage:'All',status:'All',sort:'Number'});
+});
+
+test('legacy untracked values and unknown entries do not inflate collection totals', () => {
+  const state = cleanCollectionState({somniwing:'wanted', infergon:'none', ghost:'captured', eko:{bad:true}}, ids);
+  assert.deepEqual(state, {somniwing:'wanted'});
+  assert.deepEqual(updateCollectionState(state, 'somniwing', 'none'), {});
+  for (const input of [null, [], 'text', 17]) assert.deepEqual(cleanCollectionState(input, ids), {});
+});
+
+test('backups reject malformed or unrelated data while accepting legacy none values', () => {
+  assert.deepEqual(parseCollectionBackup('{"somniwing":"captured","eko":"none"}', ids), {somniwing:'captured'});
+  for (const text of ['null', '[]', '{', '{"ghost":"wanted"}', '{"somniwing":"invalid"}', ' '.repeat(131073)]) assert.throws(() => parseCollectionBackup(text, ids));
+});

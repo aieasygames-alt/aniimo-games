@@ -249,7 +249,7 @@
 .file-action { position: relative; overflow: hidden; }
 .file-action input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; border: 1px solid rgba(23,32,29,.2); border-radius: 8px; padding: 10px 14px; background: #fff; color: #1f6d55; font-weight: 750; cursor: pointer; overflow-wrap: anywhere; }
-.comparison-table td { min-width: 150px; vertical-align: top; }
+.comparison-table td { min-width: 240px; max-width: 340px; vertical-align: top; }
 .team-slots { display: grid; grid-template-columns: repeat(6, minmax(90px, 1fr)); gap: 10px; margin: 20px 0; }
 .team-slot { position: relative; display: grid; min-height: 120px; place-items: center; align-content: center; gap: 4px; border: 1px dashed rgba(23,32,29,.25); border-radius: 8px; background: #fff; color: #63716a; text-align: center; }
 .team-slot .creature-image { width: 64px; height: 64px; margin: 0; }
@@ -629,7 +629,7 @@ th {
 .player-desk-grid a { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 750; }
 .field-note { margin: 24px 0; padding: clamp(18px, 3vw, 32px); border: 1px solid #cad6cb; border-left: 5px solid #286148; border-radius: 4px 18px 18px 4px; background: #f5f8f1; min-width: 0; }
 .field-note h2 { margin: 8px 0 20px; font-size: clamp(22px, 3vw, 30px); }
-.field-note dl { margin: 0 0 20px; }
+.field-note dl { display: block; margin: 0 0 20px; }
 .field-note dl > div { display: grid; grid-template-columns: minmax(130px, 1fr) 3fr; gap: 20px; padding: 14px 0; border-top: 1px solid #d9e2d6; }
 .field-note dt { font-weight: 800; }
 .field-note dd { margin: 0; line-height: 1.65; }
@@ -640,3 +640,16 @@ th {
   .player-desk-grid { grid-template-columns: 1fr; }
   .field-note dl > div { grid-template-columns: 1fr; gap: 6px; }
 }
+
+.topic-comparison { margin: 24px 0; max-width: 100%; }
+.topic-comparison table { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; }
+.topic-comparison caption { padding: 16px; text-align: left; font-weight: 700; color: #1f6d55; }
+.topic-comparison th, .topic-comparison td { padding: 16px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid #e1e8e2; }
+.topic-comparison thead { background: #eef7ef; }
+.topic-comparison th:first-child { width: 23%; }
+.topic-comparison:focus-visible { outline: 3px solid #1f6d55; outline-offset: 3px; }
+
+/* Platform guides have a full-width return link before the two content columns. */
+.platform-guide > .text-link { grid-column: 1 / -1; }
+.platform-guide > div { min-width: 0; }
+.platform-guide h1 { overflow-wrap: anywhere; }

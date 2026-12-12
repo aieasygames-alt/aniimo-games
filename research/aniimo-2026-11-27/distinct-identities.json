@@ -1,0 +1,66 @@
+[
+  {
+    "description": "Don’t be surprised to see them floating in the clouds in small groups above the grasslands.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form",
+      "Cloudmist Form",
+      "Plateau Form"
+    ],
+    "habitats": [
+      "Crescent Bay",
+      "Nimbus Fields",
+      "The Argent Strait"
+    ],
+    "mobility": "Puff Up\nPuffs up, allowing it to jump higher and perform one dash while airborne.",
+    "name": "Nimbi",
+    "no": "017",
+    "skills": "Combat Skills\nInnate Skills\nCloud Orb\nThrows a missile condensed from clouds at the target. If the user is [Shrouded in Mist], the missile creates a larger explosion on hit, dealing damage equal to 180% Might.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nThunder Bolt\nTosses projectiles formed from thunderclouds to attack the targets. When in the [Shrouded in Mist] state, the projectiles will explode after hitting targets, dealing damage equal to 120% Might and inflicting [Paralysis] on the targets for 5s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nCloud Shield\nCreates a cloud shield to protect itself, absorbing damage up to 15% max HP and reducing stamina consumption by 15% for 20s. While affected by [Shrouded in Mist], the shield absorbs damage up to 18% max HP instead, and stamina consumption is reduced by 18% for 30s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/017/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Shrouded in Mist\nGains 1 stack after being off the field for 5s or casting a basic attack. At 4 stacks, enters [Shrouded in Mist] state. Casting a skill consumes this state to enhance the skill’s effects."
+  },
+  {
+    "description": "They like to sleep hidden in the clouds, because with the presence of wind pressure and static electricity, the fluffy wool easily attracts things carried by the winds.",
+    "forms": [
+      "Basic Form",
+      "Rainfall Form",
+      "Cloudmist Form",
+      "Prismana Form",
+      "Plateau Form"
+    ],
+    "habitats": [
+      "Nimbus Fields"
+    ],
+    "mobility": "Cloud Float\nFloat freely among the clouds.",
+    "name": "Turbo",
+    "no": "018",
+    "skills": "Combat Skills\nInnate Skills\nNimbi Burst\nInhales to trigger an explosion that deals AoE damage. Increases the entire team’s damage and BREAK efficiency by 15% for 20s. If the user is [Shrouded in Mist], the damage and BREAK efficiency boost also applies to all nearby allies, with the boost increased to 30%.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nNebula Burst\nInhales, then slams the ground, triggering an explosion that deals AoE damage in a circular area around itself. Increases party members’ Dark damage by 15% for 20s. If the user is [Shrouded in Mist], the Dark damage boost also applies to all nearby allies, with the boost increased to 30%.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nCloud Orb\nThrows a missile condensed from clouds at the target. If the user is [Shrouded in Mist], the missile creates a larger explosion on hit, dealing damage equal to 180% Might.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nThunder Bolt\nTosses projectiles formed from thunderclouds to attack the targets. When in the [Shrouded in Mist] state, the projectiles will explode after hitting targets, dealing damage equal to 120% Might and inflicting [Paralysis] on the targets for 5s.\nElement:\nType:\nMagic\nCost:\n10\nPower:\n30\nCloud Shield\nCreates a cloud shield to protect itself, absorbing damage up to 15% max HP and reducing stamina consumption by 15% for 20s. While affected by [Shrouded in Mist], the shield absorbs damage up to 18% max HP instead, and stamina consumption is reduced by 18% for 30s.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0",
+    "source": "https://wiki.aniimo.com/item/018/basic-form",
+    "tags": [
+      "Wind",
+      "Support"
+    ],
+    "trait": "Shrouded in Mist\nGains 1 stack after being off the field for 5s or casting a basic attack. At 4 stacks, enters [Shrouded in Mist] state. Casting a skill consumes this state to enhance the skill’s effects."
+  },
+  {
+    "description": "Their fur that has absorbed dream energy presents a mesmerizing illusion of colors. When the fur is used as a pillow, Pathfinders sink into sweet dreams.",
+    "forms": [
+      "Basic Form"
+    ],
+    "habitats": [],
+    "mobility": "",
+    "name": "Dreaple",
+    "no": "019",
+    "skills": "Combat Skills\nInnate Skills\nNimbi Attack\nSummons a Nimbi that follows the caster, damaging targets in its path and applying 1 stack of [Drowsiness]. When hitting the caster, the Nimbi charges back toward the target.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n30\nNightmare Devourer\nRestores 5% HP to this Aniimo and nearby allies, then absorbs [Nightmare] from nearby targets. Each absorbed [Nightmare] status increases healing by 2%, up to 3 stacks.\nElement:\nType:\nSupport\nCost:\n20\nPower:\n0\nHypnotic Cloud Shot\nFires a Hypnotic Cloud Shot at the target. After it explodes, it deals damage to targets in the area and applies 1 stack of Drowsiness.\nElement:\nType:\nMagic\nCost:\n20\nPower:\n45",
+    "source": "https://wiki.aniimo.com/item/019/basic-form",
+    "tags": [
+      "Dark",
+      "Support"
+    ],
+    "trait": "Counting Sheep\nEvery 10s, the next skill applies 1 stack of [Drowsiness] to the target. At 3 stacks, the target enters [Nightmare] for 20s. Targets in [Nightmare] have their Dark Resistance reduced by 27% and cannot move or cast skills for 3s. Taking damage removes the control effect."
+  }
+]

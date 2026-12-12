@@ -1,3 +1,4 @@
+import { regions as reviewedRegions } from "./regions.js";
 import { gscObservationDate, sourceLastChecked } from "./site-meta.js";
 import { officialLinks, releaseInfo } from "./sources.js";
 import { seasonTwoReviewed } from "./season-two.js";
@@ -7,6 +8,8 @@ export const verificationStatus = {
   Watchlist: "Waiting for official source or in-game confirmation.",
   Verified: "Confirmed by official source or direct in-game verification.",
 };
+
+const supportReviewDate = "2026-11-28";
 
 export const launchStatusEntries = [
   {
@@ -85,6 +88,7 @@ export const liveSupportStatus = {
   ],
 };
 
+// Evidence labels describe the source claim, not a reproduction test or global live state.
 export const liveIssueRegistry = [
   {
     issue: "December 10 Season 2 update and feature changes",
@@ -132,161 +136,73 @@ export const liveIssueRegistry = [
     checked: seasonTwoReviewed,
   },
   {
-    issue: "November patch and post-update fixes",
-    category: "Version",
-    platforms: "All platforms; exact client build should be checked in-game",
-    status: "Watchlist",
-    workaround: "Confirm the installed build and compare the official November fix notices before treating an older issue as unresolved.",
-    source: officialLinks.octoberPostLaunchIssues,
-    checked: sourceLastChecked,
+    issue: "RV interface prolonged black screen; PS5 video freeze after returning to login",
+    category: "Official fix record", evidence: "Fix listed · Nov 26", platforms: "RV: PS5 / Xbox; return-to-login video: PS5", status: "Verified",
+    workaround: "Update and restart first. If it persists, record whether the black screen occurs in the RV or after returning to login; this notice does not cover every black-screen symptom.",
+    source: officialLinks.novemberTwentySixUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Network request failed or parameter error",
-    category: "Login and network",
-    platforms: "PC, console and mobile",
-    status: "Watchlist",
-    workaround: "Record the exact error, platform, region, server, client build and time; check server status before reinstalling or changing accounts.",
-    source: officialLinks.main,
-    checked: sourceLastChecked,
+    issue: "Home batch-action, sorting/releasing and Dash frame drops",
+    category: "Official fix record", evidence: "Fix listed · Nov 26", platforms: "PS5 / Xbox for Home batch actions; see the notice for each optimization", status: "Verified",
+    workaround: "Retest the same menu or race in the updated client. Note the exact action and platform if performance remains poor.",
+    source: officialLinks.novemberTwentySixUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Loading screen or area fails after the season update",
-    category: "Loading",
-    platforms: "All platforms; mobile and PC reports need separate checks",
-    status: "Watchlist",
-    workaround: "Restart the updated client, capture the stuck percentage or area, and record whether the issue reproduces after changing server or character.",
-    source: officialLinks.octoberPostLaunchIssues,
-    checked: sourceLastChecked,
+    issue: "Galaxy S25 Ultra stutter; restart during background download",
+    category: "Official fix record", evidence: "Fix listed · Nov 26", platforms: "Galaxy S25 Ultra performance; Android background download", status: "Verified",
+    workaround: "Install the official update and capture device model, OS, client build and whether the restart happens while downloading in the background.",
+    source: officialLinks.novemberTwentySixUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Egg Heist PvP, Giga-Egg or extraction problem",
-    category: "Egg Heist",
-    platforms: "Operation: Egg Heist and its PvP modes",
-    status: "Watchlist",
-    workaround: "Record mode, difficulty, team state, objective state and exact failure. Do not assume a Chaos Mode fix applies to PvP.",
-    source: officialLinks.octoberPostLaunchIssues,
-    checked: sourceLastChecked,
+    issue: "PS5 invitation rejoin, login retry and occasional crash",
+    category: "Official fix record", evidence: "Fix listed · Nov 12", platforms: "PS5", status: "Verified",
+    workaround: "The notice lists separate fixes for rejoining after leaving a party, retrying login after verification timeout, and occasional crashes. A recurrence needs its own error and reproduction steps.",
+    source: officialLinks.novemberTwelveUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Controller, PS5 invitation or input problem",
-    category: "Controls",
-    platforms: "Steam, Epic, PS5, Xbox and mobile controllers",
-    status: "Watchlist",
-    workaround: "Record platform, controller model, connection type, prompt mismatch and client build; keep Steam Input steps separate from console and mobile paths.",
-    source: officialLinks.octoberPostLaunchIssues,
-    checked: sourceLastChecked,
+    issue: "Thundercloud movement and crowded Astra display",
+    category: "Official fix record", evidence: "Fixes dated Nov 13 / Nov 12", platforms: "Aniimo Dash / crowded Astra scenes", status: "Verified",
+    workaround: "The October 29 page contains later dated fix entries for these symptoms. Do not read its opening list as proof they remain active today.",
+    source: officialLinks.octoberPostLaunchIssues, checked: supportReviewDate,
   },
   {
-    issue: "Login queue or slower loading",
-    platforms: "All platforms during high traffic",
-    status: "Watchlist",
-    workaround: "Wait briefly, confirm the current client version and check server status before retrying repeated sign-ins.",
-    source: officialLinks.liveLaunch,
-    checked: sourceLastChecked,
+    issue: "Network request failed, parameter error or login queue",
+    category: "Troubleshooting", evidence: "Cause unconfirmed", platforms: "PC, console and mobile", status: "Watchlist",
+    workaround: "Check the current official notice and client version. If the Function Menu is accessible, record its network status. Save the exact error, server, platform and time; a single failed login does not establish a global outage.",
+    source: officialLinks.novemberTwentySixUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Server not ready or sign-in failure",
-    platforms: "Platform, account, or region dependent",
-    status: "Watchlist",
-    workaround: "Check for a confirmed outage first. Then verify account, storefront region, connection, and current game update before reinstalling.",
-    source: officialLinks.main,
-    checked: sourceLastChecked,
+    issue: "Loading freeze or controller/input problem",
+    category: "Troubleshooting", evidence: "Cause unconfirmed", platforms: "Separate PC, console and mobile reports", status: "Watchlist",
+    workaround: "Record the stuck screen or percentage, controller model, connection type and client build. Keep Steam settings separate from PS5 invitations and mobile input; no universal controller workaround is established here.",
+    source: officialLinks.novemberTwelveUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Code or reward claim does not appear",
-    category: "Rewards and codes",
-    platforms: "All platforms; account and campaign eligibility can differ",
-    status: "Watchlist",
-    workaround: "Verify the official source, exact code case, expiry, region and account eligibility; then restart the current client and check in-game mail.",
-    source: officialLinks.main,
-    checked: sourceLastChecked,
+    issue: "iOS storage warning or missing store/install button",
+    category: "Troubleshooting", evidence: "Current requirement needs client check", platforms: "iOS; other storefronts depend on country and device", status: "Watchlist",
+    workaround: "Check the official store and the current client storage message. November 12 improved iOS storage checks; the October temporary-space figure is historical and should not be treated as a universal current requirement.",
+    source: officialLinks.novemberTwelveUpdate, checked: supportReviewDate,
   },
   {
-    issue: "Download, update or store page is unavailable",
-    category: "Download and store",
-    platforms: "PC, console and mobile storefronts",
-    status: "Watchlist",
-    workaround: "Check the matching official storefront, country, account region, free storage and client version. Do not use APK mirrors or modified installers.",
-    source: officialLinks.main,
-    checked: sourceLastChecked,
+    issue: "Missing reward, code claim or purchase delivery",
+    category: "Troubleshooting", evidence: "Eligibility / delivery needs checking", platforms: "Account and campaign dependent", status: "Watchlist",
+    workaround: "Check campaign dates, eligibility and mail expiry. Keep the receipt and contact official support for a purchase delivery failure; avoid repeated purchases. Do not share account credentials in a public report.",
+    source: officialLinks.main, checked: supportReviewDate,
   },
   {
-    issue: "Android Stars and the Knight Journey freeze",
-    platforms: "Android devices",
-    status: "Watchlist",
-    workaround: "Try Performance Mode, disable Shadows, or use the upper-right skip button as described in the official notice.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Mobile reward claim after PC login",
-    platforms: "Mobile after switching from PC",
-    status: "Watchlist",
-    workaround: "Log in again and confirm the current client before reporting the reward as missing.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Irisalis Ultimate damage or clone failure",
-    platforms: "Rare cases under poor network conditions",
-    status: "Watchlist",
-    workaround: "Confirm the client is current and record network conditions, platform and the affected skill before reporting it.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Alpha capture status error",
-    platforms: "All platforms; rare capture cases",
-    status: "Watchlist",
-    workaround: "Retry only after confirming the current client; record the Alpha, platform, server and exact error message.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Forest of Butterfly Dreams event page display issue",
-    platforms: "Indoor locations such as ChillBeanz",
-    status: "Watchlist",
-    workaround: "Leave the current area and reopen the event page as described in the official notice.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Monthly Pass or Companion Handbook gifting failure",
-    platforms: "Some mobile accounts",
-    status: "Watchlist",
-    workaround: "Avoid repeated purchases; record the account, character, platform and purchase result for official support.",
-    source: officialLinks.octoberKnownIssues,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Store page or install button missing",
-    platforms: "Steam, Epic, PlayStation, Xbox, App Store, Google Play",
-    status: "Watchlist",
-    workaround: "Open the official store for the same country and account. Confirm device support and regional availability; do not use mirrors or unofficial installers.",
-    source: officialLinks.website,
-    checked: sourceLastChecked,
-  },
-  {
-    issue: "Code or reward claim does not complete",
-    platforms: "Platform and campaign dependent",
-    status: "Watchlist",
-    workaround: "Confirm that the code or reward is official, current, and eligible for the account, platform, and region before retrying.",
-    source: officialLinks.main,
-    checked: sourceLastChecked,
+    issue: "Quest progress, Egg Heist objective or reward mismatch",
+    category: "Troubleshooting", evidence: "Cause unconfirmed", platforms: "Record mode, difficulty, quest and server", status: "Watchlist",
+    workaround: "Compare the relevant dated fix entry, then record the exact quest or objective state, match mode, time and client version. An Egg Heist Team Mode fix does not automatically apply to every PvP symptom.",
+    source: officialLinks.octoberPostLaunchIssues, checked: supportReviewDate,
   },
 ];
 
-export const tierListSnapshots = [
-  {
-    id: "pre-launch-watchlist",
-    label: "Live-data watchlist",
-    status: "Watchlist",
-    updated: gscObservationDate,
-    context: "No complete balance, ability values, team synergy or progression data has been verified here yet.",
-    evidence: "Official Aniimo names, public roles, elements, stages, descriptions, and release materials.",
-    nextCheck: "Replace this snapshot with dated PVE, PVP, support and early-game notes after direct current-client testing.",
-  },
-];
+export const tierListSnapshots = [{
+ id: "role-form-comparison", label: "Official-source role comparison", status: "Watchlist", updated: "2026-11-28",
+ context: "Reviewed form-specific skills support selection by job; no current-client performance ranking was tested.",
+ evidence: "Exact form, elements, role, listed habitat, trait and displayed skill conditions from linked official Wiki pages.",
+ nextCheck: "A future strength ranking needs reproducible mode, build, loadout and encounter comparisons.",
+}];
 
 export const searchIntentStatus = {
   "aniimo-discord": { statusId: "discord", action: "Verify invite from the official website before publishing it as official." },
@@ -298,21 +214,20 @@ export const searchIntentStatus = {
 
 export const wikiProbeGaps = {
   status: "Watchlist",
-  lastChecked: sourceLastChecked,
-  note: "A missing individual Wiki route is a retrieval gap, not proof that a local Aniimo was removed. Keep the local name-only record until a stable official source or correction confirms a change.",
-  numbers: ["083", "084", "085", "086", "087", "088", "089", "090", "091", "092", "093"],
+  lastChecked: "2026-11-27",
+  note: "A missing individual Wiki route is a retrieval gap, not proof that a local Aniimo was removed. The five unresolved names are Witchin, Cheekie, Wavwal, Malangel and Malevsera. Numbers below are legacy site references, not current official IDs. Keep these records until a matching primary source confirms their identities.",
+  numbers: ["legacy-022", "legacy-086", "legacy-087", "legacy-092", "legacy-093"],
+  identities: ["Witchin", "Cheekie", "Wavwal", "Malangel", "Malevsera"],
 };
 
 export const launchPriorityPages = [
   ["/aniimo-tier-list/", "Tier list", "aniimo tier list", "Refresh with dated PVE/PVP evidence after live testing."],
-  ["/rewards/junior-wayfarer/", "Junior Wayfarer rewards", "aniimo junior wayfarer", "Verify eligibility and delivery after launch."],
   ["/troubleshooting/aniimo-server-status/", "Server status", "aniimo servers", "Update online, maintenance, degraded, or outage state."],
   ["/aniimo/", "Aniimo database", "aniimo wiki", "Improve character snippets and verified fields."],
   ["/rewards/", "Rewards hub", "aniimo pre register rewards", "Keep claim status and official reward details current."],
   ["/compare/aniimo-ai/", "AI source check", "does aniimo use ai", "Keep developer and official-source wording current."],
   ["/topics/aniimo-discord/", "Official Discord", "aniimo discord", "Verify invite and announcement freshness."],
   ["/download/", "Download hub", "aniimo download", "Update platform availability and safe-download paths."],
-  ["/rewards/milestones/", "Milestone rewards", "aniimo milestone rewards", "Confirm reward delivery and campaign status."],
 ];
 
 export const verificationTemplates = {
@@ -339,13 +254,8 @@ export const verificationTemplates = {
 };
 
 export const spawnVerificationQueue = [
-  ["Mistwoods", "Emberpup, Flameruff, Hummin, Tuckin", "Add route screenshots, weather notes and time-of-day checks after launch."],
-  ["Echoback Landing", "Chirpi, Tromber, Cornet, Shelly, Reefish", "Verify beach routes, sound cues and Twine traversal notes."],
-  ["Sea of Flowers", "Iris, Irisal, Leafy, Flutternym, Bubbeep", "Verify collection paths, perfume village routes and environmental encounter notes."],
-  ["Blitzwood", "Bolty, Blazen, Sparki, Eko, Eklue", "Verify electric phenomena, weather timing and charged route behavior."],
-  ["Nimbus Fields", "Glacy, Fentuft, Cubbo, Grizbo", "Verify open-field traversal, cold routes and sky-adjacent travel notes."],
-  ["Forest of Falling Stars", "Celestis, Stellarys, Susuta, Popota", "Verify story route timing, rare encounter cues and special discoveries."],
-  ["Whisperwake Isles", "Season 2 adds 69 Aniimo; four new areas are officially named", "Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches are announced. Verify exact routes, encounter conditions and current-client availability before publishing individual location pages."],
+  ...reviewedRegions.map((region) => [region.name, region.aniimo.join(", "), "Verify exact coordinates and current-client encounter conditions for the Wiki-listed habitats; do not infer variant requirements."]),
+  ["Whisperwake Isles", "Season 2 adds 69 Aniimo; four new areas are officially named", "Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches are announced. Verify routes, encounter conditions and current-client availability before publishing individual location pages."],
 ].map(([region, aniimo, task]) => ({
   region,
   aniimo,

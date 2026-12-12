@@ -1,3 +1,18 @@
+import { applySeasonTwoReview } from "./season-two.js";
+import { applyDecemberReview } from './december-rollover.js';
+import { applyDiscoveryReview } from './discovery-review.js';
+import { applyTaskExpansionReview } from "./task-expansion-review.js";
+import { applyRankingTaskReview } from "./ranking-task-review.js";
+import { applySearchIntentReview } from "./search-intent-review.js";
+import { applyPublicationReview } from "./publication-review.js";
+import { applyIberianPlayerReview } from "./iberian-player-review.js";
+import { applyLocalizedPublicationReview } from "./localized-publication-review.js";
+import { applyEntryReview } from "./entry-guides.js";
+import { reviewedChoiceTopics, decisionGuideTopics } from "./choice-guides.js";
+import { explorationGuideTopics, applyExplorationGuideReview } from "./exploration-guides.js";
+import { applySystemGuideReview } from "./system-guides.js";
+import { applyPlayerTopicReview } from "./player-guides.js";
+import { novemberGuideTopics, applyNovemberReview } from "./november-refresh.js";
 import { gameInfo, officialLinks, releaseInfo } from "./sources.js";
 import { sourceLastChecked } from "./site-meta.js";
 
@@ -371,73 +386,107 @@ export const localizedTopics = [
     ],
   },
   {
-    "locale": "de",
-    "slug": "aniimo-controller-support",
-    "title": "Aniimo Controller Support: Season 2 PC, Deck & DualSense",
-    "description": "Set up Aniimo Steam PC input and check Season 2 controller navigation, Steam Deck compatibility, DualSense motion flight and separate mobile support limits.",
-    "intro": "Steam PC input troubleshooting starts with the official disable Steam Input, restart and retest path. The December update adds controller navigation improvements, Steam Deck compatibility verification and DualSense motion-control flight.",
-    "points": [
-      [
-        "Steam PC setup",
-        "Open Steam Library > Aniimo > Properties > Controller, disable Steam Input, restart and retest native input. This Steam FAQ path does not automatically apply to console or mobile."
-      ],
-      [
-        "Steam macOS and Steam Deck",
-        "The official update says the Steam version runs natively on macOS and has passed Steam Deck compatibility verification. Check the current Steam listing for device requirements and per-device settings; this does not guarantee a frame rate."
-      ],
-      [
-        "Controller improvements",
-        "The update improves precise item quantities, Home interaction priorities and navigation, button layout responsiveness, radial shortcuts and Party management. Steam Input troubleshooting remains specific to Steam PC."
-      ],
-      [
-        "DualSense",
-        "Motion-Control Flight has Steering Wheel and Flight modes, sensitivity and inversion settings, and a neutral-position reset. Existing stick and button controls remain available."
-      ],
-      [
-        "Mobile",
-        "Downloads, verification and extraction are faster, the mobile package is smaller and rendering/shader loading is optimized. Device compatibility and Bluetooth controller behavior still need platform-specific checks."
-      ]
+    locale: "de",
+    slug: "aniimo-controller-support",
+    title: "Aniimo Controller Support: PC, Konsole und Mobile",
+    description: "Pruefe auf Deutsch den Aniimo Controller Support fuer PC, Xbox, PS5, Steam Deck und Mobile sowie den aktuellen Verifizierungsstatus.",
+    intro: "Controller Support ist eine der haeufigsten Aniimo Fragen nach dem Launch. Diese Seite trennt offizielle Plattformwege von Eingabeoptionen, die erst durch Support-Hinweise oder reproduzierbare Tests bestaetigt werden muessen.",
+    points: [
+      ["PC", "Steam und Epic Games Store sind offizielle PC-Wege. Controller-Mapping, Vibration und Remapping brauchen eine offizielle Angabe oder einen reproduzierbaren Test."],
+      ["Konsole", "Xbox und PlayStation 5 werden als offizielle Plattformwege verfolgt. Die genaue Steuerung muss im Live-Client oder durch Plattformdokumentation bestaetigt werden."],
+      ["Mobile und Steam Deck", "Touch-Steuerung, Bluetooth-Controller und Steam-Deck-Kompatibilitaet werden getrennt geprueft."],
     ],
-    "faq": [
-      [
-        "What changed for controllers in Season 2?",
-        "Precise item quantities, Home interaction priorities, radial shortcuts, Party management and responsiveness across layouts improved in the December update."
-      ],
-      [
-        "Why are Steam button prompts wrong?",
-        "Use the official Steam Input troubleshooting path: disable Steam Input in Aniimo Controller properties, restart and retest. Record the controller model, connection and client version if it persists."
-      ],
-      [
-        "Can DualSense control flight by motion?",
-        "Yes. The update lists Steering Wheel and Flight modes, sensitivity and inversion controls, and a neutral-position reset. Existing sticks and buttons remain available."
-      ],
-      [
-        "Is mobile Bluetooth support the same as Steam Deck verification?",
-        "No. Steam Deck compatibility is confirmed by the update; mobile Bluetooth behavior and per-device mappings require separate checks."
-      ]
+    faq: [
+      ["Hat Aniimo Controller Support?", "Aniimo.games trennt offizielle Plattformwege von Controller-Funktionen, die noch eine offizielle oder reproduzierbare Bestaetigung brauchen."],
+      ["Kann ich Aniimo auf Steam Deck spielen?", "Steam-Deck-Kompatibilitaet, Textgroesse und Controller-Layout sollten separat getestet werden."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100398",
-    "sourceType": "Official Season 2 update notice"
-  }
+  },
 ];
 
 export const beginnerTopics = [
   {
-    slug: "how-to-catch-aniimo",
-    title: "How to Catch Aniimo",
-    description: "Learn the confirmed Aniimo catching basics with Aniipods and traps, then find the route, condition and item evidence still needed for each creature.",
-    intro: "Catching is one of Aniimo's core live-game loops. Official storefront text confirms Aniipods, traps and timed catching; exact routes, item tiers and success conditions remain creature-specific evidence work.",
-    points: [
-      ["Use Aniipods", "Official store text describes catching Aniimo with Aniipods. Exact item tiers and catch-rate behavior should be verified from the current client or official guide."],
-      ["Watch encounter behavior", "Unique Aniimo may react to environment, weather, phenomena and time of day, so route notes should capture more than a single coordinate."],
-      ["Build from evidence", "Use a tested route, condition and item before turning a capture observation into advice. Prismana event availability is not a permanent route claim."],
-      ["Record the source", "When a catch route is added, include the region, condition, screenshot or official source, and verification date."],
+    "slug": "how-to-catch-aniimo",
+    "source": "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "How to Catch Aniimo: Aniipods, Traps & Encounter Conditions",
+    "description": "Find a target, check its form and encounter conditions, then use Aniipods, traps and timing. Separate confirmed catching basics from unknown catch rates.",
+    "intro": "Aniimo are caught using Aniipods, traps and timed attempts, according to the official Xbox description. Start with the exact creature and form you want: environment, weather, phenomena and time of day can affect encounters. This guide explains the confirmed loop without inventing a universal catch-rate formula.",
+    "points": [
+      ["Sparkelf after Season 1: check the Formula first", "The wrap-up refreshed December 3 confirms that players who obtained Flame Cookie Formula can still buy Flame Cookies from the Event Vendor and turn them in while nurturing the ecosystem to obtain Sparkelf Basic after the collaboration ends. Prismana Sparkelf instead has a chance through RV dispatches. Check whether you own the Formula before planning the Basic route; the notice does not promise a new post-event way to obtain that prerequisite."],
+      ["Irisalis: identify the step you have already reached", "Keep Irisalis Petals, a crafted Legendary Aniipod and an unlocked Rift separate. During Season 2 Vow of Reunion, Petals carry over, an uncrafted Legendary Aniipod: Irisalis remains craftable, unused named Irisalis / Departure with the Wind Aniipods remain usable, and an unlocked Rift with uncaught Irisalis remains catchable. Follow your actual state instead of restarting a completed step."],
+      ["Season 2 target checklist", "Prismana Frostwingel uses Companion Handbook and Prismana Malevsera Season Achievement from December 10–January 20; Conchkid uses Starfrost Wishes from December 18–January 20. Those are preview acquisition channels, not verified wild spawn coordinates. Tempestra’s Legendary Journey starts December 18, later than the December 10 update."],
+
+      [
+        "Find the right target first",
+        "Open the database and select the exact species and form. Habitat labels help narrow the search, but a region tag is not an exact spawn coordinate. A missing location on a detail page means this site has no verified route to offer yet."
+      ],
+      [
+        "Read the encounter and item prompts",
+        "Check the current Aniipod description and encounter prompts before spending an item. Official text confirms traps and timing as part of catching; it does not establish one trap, throw direction or weakened-health threshold that works for every target."
+      ],
+      [
+        "If a catch does not work",
+        "Separate an absent target from a failed capture. For an absent target, compare the named area and any verified conditions. For a visible target, inspect item eligibility and the encounter message. Keep a screenshot of that message rather than assuming a hidden percentage."
+      ],
+      [
+        "Keep event catches separate",
+        "An event reward, an egg hatch and an overworld capture can produce different acquisition routes. Check the current event deadline and exact item name before treating a reward announcement as a permanent wild encounter."
+      ]
     ],
-    faq: [
-      ["Can I catch every Aniimo right away?", "Do not assume every Aniimo is available in every region or condition. Check the current route, condition and source status for the creature you want."],
-      ["What should a catch guide include?", "A useful catch guide includes region, route, condition, required item, screenshot evidence and last verified date."],
+    "faq": [
+      [
+        "How do I catch Aniimo?",
+        "Find the intended creature, inspect the encounter and Aniipod description, then use the catching tools and timing shown by the game. Official text confirms Aniipods and traps."
+      ],
+      [
+        "Does this guide list exact catch rates?",
+        "No. We have not verified a complete probability table, universal low-health rule or guaranteed throw recipe. Species pages identify what is known for that exact form."
+      ]
     ],
+    "links": [
+      ["Season settlement · refreshed December 3", "https://www.aniimo.com/newslist/detail/100359"],
+      ["Season 2 preview · December 3", "https://www.aniimo.com/newslist/detail/100372"],
+      [
+        "Official catching description",
+        "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
+      ],
+      [
+        "Browse creature forms",
+        "/aniimo/"
+      ],
+      [
+        "Choose a catching item",
+        "/aniipod-guide/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Cannot find the creature",
+          "Check its exact form and habitat",
+          "A region label is not a confirmed coordinate"
+        ],
+        [
+          "Target is visible but attempt fails",
+          "Read item eligibility and encounter feedback",
+          "No universal success percentage is verified"
+        ],
+        [
+          "Want an event creature",
+          "Check the relevant event and deadline",
+          "Reward availability is not a permanent spawn"
+        ]
+      ]
+    }
   },
   {
     slug: "what-is-twine",
@@ -456,50 +505,165 @@ export const beginnerTopics = [
   },
   {
     "slug": "aniipod-guide",
-    "title": "Aniimo Aniipod Guide: Ultra Guarantees & Season 2 Potential",
-    "description": "Understand the Season 2 Aniipod Ultra guaranteed catch, recommended attributes of at least 7 Innate Potential and the boundary around Perfect Potential odds.",
-    "image": "/images/mechanics/mechanic-aniipod.webp",
-    "intro": "Aniipod Ultra guarantees a successful catch with at least 7 points of Innate Potential in the captured Aniimo’s recommended attributes. This December update changes the older Elite Potential guarantee; it does not guarantee every Ultra catch is Perfect.",
+    "source": "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniipod Guide: Catching Items, Ultra Rewards & Item Checks",
+    "description": "Understand Aniipods in Aniimo, check an item before a catch and distinguish historical Ultra rewards from current ways to obtain it.",
+    "intro": "Aniipods are catching tools in Aniimo. Before using one, read the exact item name and description in your current client. An old announcement mentioning Aniipod Ultra establishes a historical reward, not an always-open claim route or a guaranteed catch.",
     "points": [
+      ["Already crafted an Irisalis Aniipod? Keep the exact item", "The December 3 refreshed settlement notice preserves unused Legendary Aniipod: Irisalis and Legendary Aniipod: Departure with the Wind for Season 2. If you have not crafted the Irisalis item, Vow of Reunion retains that crafting option and your Irisalis Petals. This does not make either item a universal pod for Tempestra or every Season 2 species."],
+      ["An unlocked Rift is a different state from an unused pod", "An unlocked Rift with an uncaught Irisalis remains catchable during Vow of Reunion. Check the Rift first if you already used the item to reach that stage; the carry-over notice does not direct you to craft and spend a second pod. It does not publish the full crafting cost, a catch probability or an expiry extension for unrelated items."],
+
       [
-        "Updated guarantee",
-        "The December 10 update guarantees a successful catch with at least 7 points of Innate Potential in the captured Aniimo's recommended attributes. The earlier description guaranteed at least Elite Potential."
+        "Before using an Aniipod",
+        "Compare the selected item with the target and any restrictions shown in the encounter. Keep the full item name when asking for help: similarly named event and creature-specific items should not be treated as interchangeable."
       ],
       [
-        "Perfect Potential",
-        "The notice also increases the affected Aniimo's chance of Perfect Potential through catching or hatching. It does not give a percentage or guarantee a Perfect catch from every Aniipod Ultra."
+        "Where to get more",
+        "Check the acquisition or source information displayed for that exact item in the game, then the current official event notice. This site has not verified a complete permanent shop, crafting and drop table for every Aniipod tier. Do not spend currency based only on an old launch reward list."
       ],
-      ["Use an Ultra", "Check that the current item is Aniipod Ultra, then compare the captured Aniimo's recommended attributes with its result. Keep its guarantee separate from the unreported Perfect Potential probability."]
+      [
+        "Ultra rewards and old campaigns",
+        "Historical milestone or launch reward mentions do not prove a claim is available today. Check the campaign period, eligibility and delivery instructions before looking for missing mail; redeem codes are a separate route."
+      ],
+      [
+        "When an item seems unusable",
+        "Capture the item description and encounter message, confirm the target form, then check current known issues. An unusable item alone does not prove an account problem or a universal game bug."
+      ]
     ],
     "faq": [
       [
-        "What does Aniipod Ultra guarantee now?",
-        "A successful catch with at least 7 points of Innate Potential in the captured Aniimo’s recommended attributes, according to the December update."
+        "Is Aniipod Ultra a guaranteed catch?",
+        "No verified universal guarantee is documented here. Use the current item description and any target-specific restrictions rather than interpreting the name as a probability."
       ],
       [
-        "Does Aniipod Ultra guarantee Perfect Potential?",
-        "No. The notice says Perfect Potential chances through catching or hatching increase, but gives no exact probability and does not promise Perfect Potential from every Ultra."
+        "Can I still claim old Aniipod rewards?",
+        "Only if the original campaign eligibility and current claim window allow it. A historical reward mention is not proof of an active claim."
       ]
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100398",
-    "sourceType": "Official Season 2 update notice"
+    "links": [
+      ["Season settlement · refreshed December 3", "https://www.aniimo.com/newslist/detail/100359"],
+      ["Season 2 preview · December 3", "https://www.aniimo.com/newslist/detail/100372"],
+      [
+        "Official catching description",
+        "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
+      ],
+      [
+        "Catching steps",
+        "/how-to-catch-aniimo/"
+      ],
+      [
+        "Current events",
+        "/events/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Choosing an item",
+          "Read its exact description",
+          "Do not infer probabilities from the tier name"
+        ],
+        [
+          "Looking for Ultra rewards",
+          "Check campaign eligibility and claim window",
+          "Old launch announcements may have expired"
+        ],
+        [
+          "Item rejected by encounter",
+          "Save the message and target form",
+          "Different acquisition routes have different restrictions"
+        ]
+      ]
+    },
+    "image": "/images/mechanics/mechanic-aniipod.webp"
   },
   {
-    slug: "aniimo-beginner-tips",
-    title: "Aniimo Beginner Tips",
-    description: "Aniimo beginner tips: start safely on a live platform, use the right account, check rewards and learn catching and Twine without relying on rumor guides.",
-    intro: "This beginner page focuses on practical first-session choices: use an official platform, confirm the right account and server, separate rewards from codes, then learn catching and Twine before chasing unverified routes.",
-    points: [
-      ["Start official", "Use the official Steam, Epic, PS5, Xbox, App Store or Google Play listing. Mobile is live, but storefront visibility can still vary by country and device."],
-      ["Confirm account and server", "PC and mobile share data when the same Aniimo account is used, but data on different servers is independent."],
-      ["Track rewards separately", "Pre-registration rewards and redeem codes are different. Do not treat rewards as active codes."],
-      ["Use the database", "Start with the Aniimo database, then follow region, role and element links for comparison."],
+    "slug": "aniimo-beginner-tips",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Beginner Tips: Account Setup, First Catch & Twine",
+    "description": "Start Aniimo with the right account and server, learn catching and Twine, and avoid confusing expired rewards with active codes.",
+    "intro": "Start Aniimo by confirming your account and server before creating a character, then learn catching and Twine through the opening game prompts. Official account guidance says progress is shared across platforms within the same server; different servers keep independent progress.",
+    "points": [
+      [
+        "Set up the account before switching platforms",
+        "Use the intended Aniimo Pass and follow the official platform-linking instructions. The launch FAQ describes a one-time console first-login link to an existing account, so read that prompt before skipping it. A missing character after switching platforms should trigger an account and server check."
+      ],
+      [
+        "Build a small working collection",
+        "Use the catching guide to find a target and inspect Aniipod eligibility. Try collected Aniimo through Twine for exploration, puzzles and combat. Compare the form and role you actually own instead of chasing an unsupported universal best starter list."
+      ],
+      [
+        "Use focused help when you get stuck",
+        "For a route problem, open the matching region or creature page. For a battle problem, compare elements and roles. For login, loading or crashes, check dated notices and the known-issues guide before changing your whole setup."
+      ],
+      [
+        "Check the December season transition",
+        "Season 1 closes December 9 UTC / December 10 UTC+8, with Egg Heist closing earlier. Returning and new players should use the season guide for claim deadlines; an old pre-registration reward list is not a current redeem-code list."
+      ]
     ],
-    faq: [
-      ["What should beginners check first?", "Start with the official platform, intended Aniimo account and server, then check rewards, catching, Twine and the database."],
-      ["Should beginners use unofficial downloads?", "No. Use official storefronts or the official Aniimo website. Avoid APK mirrors, modified clients and account offers."],
+    "faq": [
+      [
+        "What should I do first in Aniimo?",
+        "Confirm the intended account and server, follow the opening prompts, then practice catching and Twine. Use a targeted guide when you encounter a specific obstacle."
+      ],
+      [
+        "Can I move progress by selecting another server?",
+        "No. Official guidance says progress on different servers is independent. Recheck the original server before assuming progress was lost."
+      ]
     ],
+    "links": [
+      [
+        "Official account and launch FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "First-hour checklist",
+        "/aniimo-first-hour-guide/"
+      ],
+      [
+        "Season 2 settlement",
+        "/guides/aniimo-season-2/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "First login",
+          "Check account linking and server",
+          "Console first-login choices can matter"
+        ],
+        [
+          "First exploration obstacle",
+          "Try the collected Aniimo through Twine",
+          "Exact abilities depend on the form"
+        ],
+        [
+          "Returning after a break",
+          "Read current season deadlines",
+          "Old reward windows may be closed"
+        ]
+      ]
+    }
   },
   {
     slug: "aniimo-first-hour-guide",
@@ -520,19 +684,77 @@ export const beginnerTopics = [
     ],
   },
   {
-    slug: "aniimo-reroll-guide",
-    title: "Aniimo Reroll Guide",
-    description: "Track whether Aniimo rerolling exists, what account details to verify, and why final reroll advice should wait for launch testing.",
-    intro: "Reroll intent is high around free-to-play launches, but do not reset or create extra characters before checking the current account, server, reward and first-acquisition rules.",
-    points: [
-      ["Current status", "No final reroll route is currently confirmed on Aniimo.games."],
-      ["What to verify", "Check guest account support, account binding, server choice, first rewards, first Aniimo acquisition, deletion rules and platform restrictions in the current client."],
-      ["Safer alternative", "Use best starter and role watchlist pages for planning until live testing proves whether rerolling is useful or possible."],
+    "slug": "aniimo-reroll-guide",
+    "title": "Aniimo Reroll Guide: Restarting, Accounts & Server Rules",
+    "description": "Thinking of restarting Aniimo? Check console first-login linking, separate server progress and reward ownership before creating a new character.",
+    "intro": "There is no verified fast reroll route or guaranteed starting reward on this site. Before restarting Aniimo, check whether you want a fresh playthrough, a different server or access to an existing character: these are different problems, and creating another account will not merge your progress.",
+    "playerWorkflow": true,
+    "checked": "2026-12-01",
+    "updated": "2026-12-01",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official September 14 PC/console FAQ, reread December 1; restart advice is editorial interpretation",
+    "points": [
+      [
+        "Should you restart or keep your character?",
+        "If your goal is a different team, compare the forms and roles you already own before abandoning progress. This guide has not measured the time or reward value of starting over, and does not identify a best reroll target. If an existing character is missing, check the account and server first instead of treating it as a fresh start."
+      ],
+      [
+        "Changing servers does not transfer a save",
+        "The official FAQ says data on different servers is independent. Cross-platform progress sharing requires the same server and linked account. A fresh character on another server does not move your current inventory or progression there. On PS5, the FAQ says server assignment follows the registered PSN region."
+      ],
+      [
+        "Read the console first-login prompt",
+        "For a PSN or Microsoft account that has never logged into Aniimo, the documented popup is the only chance to link an existing Aniimo Pass. Skipping creates a new Pass that cannot then be linked to an existing Pass. Do not skip this prompt to experiment with a restart if you intend to keep an existing character."
+      ],
+      [
+        "Steam beta linking is a separate case",
+        "The same FAQ allows a previous Steam beta account to link an Aniimo Pass email at login or later through Email Link. This documented exception is not evidence that console accounts can be unlinked or reset the same way."
+      ],
+      [
+        "Check rewards before leaving the old character",
+        "The dated console FAQ assigns purchased pre-order pack mail to the first character created on the purchasing console account. This is a historical pack rule, not a current reward offer. Do not assume paid items, old campaign rewards or one-time mail will be issued again on a new account."
+      ],
+      [
+        "If you need a reset or unlink",
+        "Deletion cooldowns, guest-account resets and current unlink procedures have not been verified here. Ask official support about your specific platform and server before deleting a character. Keep your current login usable while you confirm what the requested change would do."
+      ]
     ],
-    faq: [
-      ["Can you reroll in Aniimo?", "Aniimo.games does not confirm rerolling until the current game client shows account, reward and first-acquisition rules."],
-      ["What should a reroll guide include?", "A useful reroll guide should include steps, time required, platforms tested, reward sources, account risks and last verified date."],
+    "faq": [
+      [
+        "Can I reroll in Aniimo for a guaranteed starter?",
+        "No tested fast reroll procedure or guaranteed starter reward is established here. Confirm current account, character and reward rules before resetting."
+      ],
+      [
+        "Does switching servers keep my Aniimo progress?",
+        "No. The official FAQ describes independent data on different servers. Cross-platform sharing works within the same server and linked account."
+      ],
+      [
+        "Can I link my existing account after skipping console setup?",
+        "The September 14 FAQ says the console first-login popup is the only chance to link an existing Aniimo Pass. Its later Email Link rule for Steam beta accounts is a separate case."
+      ]
     ],
+    "links": [
+      [
+        "Official account and server FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Published September 14, 2026; reread December 1."
+      ],
+      [
+        "Compare your current Aniimo",
+        "/compare/aniimo/",
+        "Compare exact forms and published skills before rebuilding."
+      ],
+      [
+        "Account and cross-platform help",
+        "/compare/aniimo-crossplay/",
+        "Check the account/server containing your existing character."
+      ],
+      [
+        "Official support",
+        "mailto:support_en@aniimo.com",
+        "Ask about platform-specific reset or linking rules."
+      ]
+    ]
   },
   {
     slug: "aniimo-best-settings",
@@ -617,6 +839,57 @@ export const downloadTopics = [
   ],
 }));
 
+
+const mobileDownloadReviews = {
+ mobile: {
+  title: 'Aniimo Mobile: Install, Update and Keep Your Existing Character',
+  description: 'Install Aniimo through App Store or Google Play, check device messages and retain the same account and server when changing platforms.',
+  intro: 'Aniimo mobile launched September 23, 2026. Start with the official App Store or Google Play destination for your actual device and account country. A season preview is not a second mobile launch, and a missing store listing is different from an installed game failing to connect.',
+  points: [
+   ['Choose the official route for the device', 'Open the game website and follow its App Store or Google Play link. Read the listing’s device and system requirements, then the current install or update prompt. A listing visible on another phone or in another country does not prove local compatibility. Record an exact restriction rather than assuming more storage fixes an unsupported device.'],
+   ['Preserve the existing account and server', 'Before changing phones or moving from PC, note the Aniimo Pass and server of your character. The official September 14 FAQ says progress is shared across platforms within the same server; different servers are independent. A new-character screen warrants checking both identifiers before concluding that progress was deleted. Console first-login linking has its own one-time restriction.'],
+   ['Separate local installation from server access', 'For a failed install or update, inspect the store message and free space. For a game that opens but cannot log in, record the client version, server, time and exact error, then check the current official notice. Do not apply Windows launcher Quick Repair to an iPhone or Android app: that FAQ procedure belongs to the PC launcher.'],
+   ['Prepare for the December 10 update', 'Season 2 opens after December 10 maintenance; the notice does not establish an exact completion hour or a mobile update size. Check the current store build after maintenance rather than reusing an old beta installer. Keep your account/server note before any reinstall and confirm that the intended sign-in method is available.'],
+   ['If local installation is unavailable', 'The official PC/console FAQ also describes Xbox Cloud Gaming on mobile browsers, with account-dependent playtime and a stable connection required. It is streaming, not an APK or evidence that the native app supports your phone. Check the current Xbox eligibility and region before choosing that separate route.']
+  ]
+ },
+ ios: {
+  title: 'Aniimo on iPhone: App Store, Updates and Account Checks',
+  description: 'Diagnose Aniimo iPhone App Store visibility, installation and login separately, while keeping your existing account and server.',
+  intro: 'Use the official App Store destination on the iPhone or iPad you intend to play on. Read its compatibility message for that device and store account. The historical September 23 mobile launch does not guarantee every model or country is supported.',
+  points: [
+   ['No listing versus an incompatible device', 'Follow the App Store link from the official Aniimo website. If the browser listing opens but the store app cannot install, compare the displayed account region, supported devices and system requirement. Save the exact message. Do not change the store country simply because an example from another region shows an install button.'],
+   ['Download or update will not finish', 'Check the App Store error, available storage and the current system version before repeating the download. Read the size shown for the current build; the Windows 40 GB recommendation is not an iPhone requirement. This guide has not verified one permanent installation footprint or a universal cache-clearing procedure for all iOS versions.'],
+   ['Game opens but your character is missing', 'Check Aniimo Pass and server against the device where your character is visible. The official FAQ makes the same-server requirement explicit. A working Apple store account alone does not establish that the game is using the same Aniimo account or server; keep these account types separate when describing the problem to support.'],
+   ['After the Season 2 maintenance', 'The December 3 settlement notice says Season 2 begins December 10 after maintenance. Check the App Store for the current official build and the live server notice; no exact maintenance finish hour or iOS update size is established here. A future content trailer does not demonstrate that a server is already open.'],
+   ['Use a platform-specific support report', 'Record iPhone/iPad model, iOS/iPadOS version, store country, game build, server, timestamp and exact failed step. Distinguish install failure from a login error and from a controller problem. Do not send a password or recovery code. PC launcher Quick Repair and Windows DirectX instructions are not iOS repair steps.']
+  ]
+ },
+ android: {
+  title: 'Aniimo Android: Google Play, Update Errors and Existing Saves',
+  description: 'Use official Google Play, diagnose Android compatibility and update failures, and check the same Aniimo account and server before reinstalling.',
+  intro: 'Open Aniimo’s official Google Play destination on your intended Android device. A missing listing, an incompatible-device message, a stalled download and a login failure are separate cases. Mobile launched September 23, 2026; use the current listing to determine access today.',
+  points: [
+   ['Read the Google Play reason first', 'Start from the official game website rather than a reposted APK button. Check the country of the store account, the device model and the Android requirement shown by Google Play. Visibility on another device is not proof that yours qualifies. Keep the exact unsupported-device or account message instead of assuming that the game has not launched.'],
+   ['For a stalled install or update', 'Check available storage and the exact Play Store error. Compare with the current download prompt; this guide does not establish one fixed Android footprint for every build. A desktop file-verification procedure is not a phone repair instruction. If the store downloads successfully but the game cannot authenticate, move to the account/server branch rather than repeatedly downloading the same file.'],
+   ['Protect the character before reinstalling', 'Note the Aniimo Pass, sign-in method and server where your existing character appears. The official FAQ says same-account progress is shared within the same server and different servers are independent. Confirm that you can use the intended sign-in method before removing a working client. Do not interpret a character on a different server as proof of data loss.'],
+   ['Use the current client around Season 2', 'Season 2 is scheduled after December 10 maintenance. The official notice does not establish an exact reopening hour or Android patch size. Check the official store update and server notice after maintenance. An old beta APK is not a supported replacement for the current client, and a modified APK does not resolve store eligibility.'],
+   ['Escalate a repeatable symptom', 'Send official support your model, Android version, Google Play country, game build, server, timestamp and exact error. State whether the failure happens before installation, at opening, at login or after a particular action. Keep passwords and recovery codes out of the report. Windows launcher Quick Repair and Windows driver instructions do not apply to the Android app.']
+  ]
+ }
+};
+for (const topic of downloadTopics) {
+ const review = mobileDownloadReviews[topic.slug];
+ if (!review) continue;
+ Object.assign(topic, review, {
+  checked: '2026-12-03', updated: '2026-12-03', playerWorkflow: true,
+  source: 'https://www.aniimo.com/newslist/detail/100089', sourceType: 'September 14 platform FAQ re-read December 3; current store/device eligibility must be checked separately',
+  faq: [['Does the September launch date guarantee my device is supported?', 'No. Check the current official store listing for your actual device and account country.'], ['Does PC Quick Repair fix the mobile app?', 'No. The official Settings → Quick Repair procedure belongs to the Windows launcher. Use the mobile store message and device-specific support instead.']],
+  decision: {title: 'Identify the failed stage', headers: ['Symptom','First check','Next step'], rows: [['No store listing','Official URL, account country, device compatibility','Store-visibility guide'],['Install or update error','Exact store message and free space','Record device and current build'],['Game opens, login fails','Aniimo Pass, server, current notice','Account/server diagnosis']]},
+  links: [['Official download destinations','https://www.aniimo.com/'],['Platform FAQ · September 14','https://www.aniimo.com/newslist/detail/100089'],['Season settlement refreshed December 3','https://www.aniimo.com/newslist/detail/100359'],['Missing store page','/troubleshooting/aniimo-store-page-not-visible/'],['Account and cross-save','/topics/aniimo-cross-save/'],['Current issue reports','/troubleshooting/aniimo-known-issues/']]
+ });
+}
+
 export const codeRewardTopics = [
   ["how-to-redeem", "How to Redeem Aniimo Codes", "Redeem Aniimo codes from the current game client, then verify reward delivery, platform restrictions and source status.", "Current-client flow: open the main menu, open Settings, choose Account, select Gift Code Redemption, enter the code exactly, then claim the reward from in-game mail. Check the current client and official source before treating any string as active."],
   ["active", "Active Aniimo Codes", "Track active Aniimo codes, rewards, expiration dates and verification status once official codes are published.", "No active public redeem code is confirmed on Aniimo.games yet."],
@@ -632,16 +905,27 @@ export const newsTopics = [
   ["closed-beta", "Aniimo Closed Beta Timeline", "Closed beta signup and start dates are treated as past milestones, separate from global launch timing.", officialLinks.main],
   ["platform-announcement", "Aniimo Platform Announcement", "Platform pages cover PC, console, iOS and Android official storefront availability.", officialLinks.website],
   ["pre-registration-rewards", "Aniimo Pre-Registration Rewards News", "Pre-registration rewards include milestone items and campaign rewards tracked from official sources.", officialLinks.website],
-].map(([slug, title, summary, source]) => ({ slug, title, summary, source, date: "2026-08-28" }));
+].map(([slug, title, summary, source]) => ({ slug, title, summary, source, date: "2026-08-28" })).concat([
+  { slug: "november-26-update", title: "Aniimo November 26 Update: Entry Requirements and Events", date: "2026-11-23", checked: "2026-11-27", source: officialLinks.novemberTwentySixUpdate,
+    summary: "The notice published November 23 schedules the November 26 update, lowers Whisperwake Isles entry requirements and adds Fantasy Resonance, Annual Carnival, Return to Idyll and Homeland improvements.",
+    points: [
+      ["Whisperwake Isles entry", "Reach Level 50 and Wayfarer III, and complete Breezy Plains: A New Journey. Rainbow of the Ground now requires Level 45 and Wayfarer II."],
+      ["Annual Carnival", "November 27 14:00 to December 1 12:00 on each server's published time zone: Europe UTC+0, Americas UTC−4, APAC UTC+8. Student I players can claim a free gift at Shop > Pack. Starlight Echoes rewards spending; it is not a free code."],
+      ["Fantasy Resonance", "Student I; from the update until December 17 03:59 on the server schedule. Jaguaraun appears daily at 04:00; complete tasks for tokens and Offering Recipes."],
+      ["Return to Idyll", "Requires Student I, at least 14 consecutive days offline and at least 42 days since the last activation. It ends at 04:00 on the fifteenth day after activation."],
+      ["Homeland changes", "The largest RV model and RV skin changes unlock at Level 16. Rain automatically waters crops."],
+      ["Availability", "These details come from the official notice, checked November 27. Maintenance completion and actual client availability have not been tested."],
+    ] },
+  { slug: "season-2-announcement", title: "Aniimo Season 2: Echoes of the Singing Sea Announced", date: "2026-11-27", checked: "2026-11-27", source: officialLinks.seasonTwoAnnouncement,
+    summary: "The official November 27 announcement schedules Season 2: Echoes of the Singing Sea for December 10, with a separate new-version pre-registration campaign and mailbox rewards at version launch.",
+    points: [
+      ["Season date", "The official announcement schedules Season 2 for December 10. This is an announced future release, not current live availability."],
+      ["New-version pre-registration", "November 27 to December 10 at 14:00 UTC+8. Sign in on the official event page; rewards arrive through the mailbox when the new version launches."],
+      ["Campaign distinction", "This campaign is separate from global-launch pre-registration and redeem codes. Use the linked official announcement for eligibility and reward terms."],
+    ] },
+]);
 
-export const choiceTopics = [
-  ["best-starter-aniimo", "Best Starter Aniimo to Track", "A pre-launch watchlist for early Aniimo choices, written without final tier-list claims."],
-  ["best-fire-aniimo", "Best Fire Aniimo to Track", "Compare confirmed Fire Aniimo for pre-launch planning by role, stage and evolution line."],
-  ["best-support-aniimo", "Best Support Aniimo to Track", "Compare confirmed Support Aniimo before launch by utility, region and source status."],
-  ["best-dps-aniimo", "Best DPS Aniimo to Track", "Compare confirmed DPS Aniimo before launch by element, evolution line and source status."],
-  ["best-healer-aniimo", "Best Healer Aniimo to Track", "Compare Heal-tagged Aniimo before launch by recovery role, element and route notes."],
-  ["aniimo-tier-list", "Aniimo Tier List Watchlist", "A cautious pre-launch tier-list watchlist that explains provisional ordering before live testing exists."],
-].map(([slug, title, description]) => ({ slug, title, description }));
+export const choiceTopics = reviewedChoiceTopics;
 
 export const officialPitchTopics = [
   {
@@ -663,145 +947,61 @@ export const officialPitchTopics = [
     ],
   },
   {
-    "slug": "aniimo-twine-guide",
-    "title": "Aniimo Twine Guide",
-    "description": "Learn Aniimo Twine and Season 2 Quick Twine temporary Party rules for exploration, combat and safe returns to your usual lineup.",
-    "image": "/images/mechanics/mechanic-twine.webp",
-    "intro": "Twine lets you become collected Aniimo and use their abilities. In Season 2, Quick Twine puts assisting Aniimo into a separate temporary Party, helping keep exploratory interactions separate from your usual lineup.",
-    "points": [
-      [
-        "Twine basics",
-        "Use a collected Aniimo’s abilities for combat, traversal, exploration or puzzles. Check the specific ability and current-client restrictions before choosing a route."
-      ],
-      [
-        "Quick Twine",
-        "Quick Twine puts assisting Aniimo in a separate temporary Party. It clears when teleporting to another scene, changing Parties or stopping Twine. Check the field Party before entering a mode."
-      ],
-      ["Keep ability evidence specific", "Ability route requirements, cooldowns and encounter results remain character- and version-specific; the Quick Twine Party behavior does not establish a combat ranking."]
+    slug: "aniimo-twine-guide",
+    title: "Aniimo Twine Guide",
+    description: "Learn how Aniimo Twine is officially described and what combat, traversal and puzzle details still need launch verification.",
+    image: "/images/mechanics/mechanic-twine.webp",
+    intro: "Twine is one of Aniimo's distinctive mechanics. Players want to know what it means, how it works and whether it changes exploration or combat.",
+    points: [
+      ["What Twine means", "Twine is the system that lets a player become a collected Aniimo and use that Aniimo's abilities."],
+      ["Why it matters", "Twine can connect creature collection to puzzle routes, traversal locks, combat roles and team planning."],
+      ["What to verify later", "After launch, each Aniimo detail page should list tested Twine use cases, route requirements, cooldowns and combat utility."],
     ],
-    "faq": [
-      [
-        "When is the Quick Twine Party cleared?",
-        "The temporary Party clears when you teleport to another scene, switch Parties or stop Twining. Check your field lineup before entering a mode."
-      ],
-      [
-        "Does Quick Twine establish the best combat team?",
-        "No. The temporary Party feature describes interaction behavior; role coverage, skills and tested encounter performance still determine team choices."
-      ]
+    faq: [
+      ["Is Twine like a transformation system?", "Yes, it is safest to describe Twine as a transformation-style system because official text says players become collected Aniimo."],
+      ["Do all Aniimo have Twine abilities?", "That should be verified after launch. Current pages should avoid exact skill claims unless official details exist."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100398",
-    "sourceType": "Official Season 2 update notice"
   },
   {
-    "slug": "aniimo-egg-heist-guide",
-    "title": "Aniimo Egg Heist Season 2 Guide: Ranks, Gear & Tides",
-    "description": "Plan Season 2 Egg Heist with rank-reset rules, mailed rewards, Crystal Mine Cavern tides, new gear cores, compatible chips and current entry checks.",
-    "image": "/images/mechanics/mechanic-egg-heist.webp",
-    "intro": "Season 2 changes ranks, equipment, chips and Sanctum exploration. Start with the reset and reward rules, then check your current mode entry requirements and plan around Crystal Mine Cavern’s receding tide.",
-    "points": [
-      [
-        "Rank transition",
-        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
-      ],
-      [
-        "Crystal Mine Cavern",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
-      ],
-      [
-        "Guards",
-        "Umbral Turbo summons Nimbi below 50% HP. Umbral Malevsera burns its own HP near a Pathfinder and cannot be damaged by your attacks; other guards and traps can defeat it. Keep it on-screen to stop it moving."
-      ],
-      [
-        "Talents and challenges",
-        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
-      ],
-      [
-        "Equipment and chips",
-        "Only newly obtained Season 2 gear gets a random core attribute for a playstyle such as DPS, BREAK or Heal. Existing gear remains usable. Chips now fall into Skill, DPS and Survival categories, with Season 1 chips compatible with both gear seasons."
-      ],
-      [
-        "Shop and eggs",
-        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
-      ]
+    slug: "aniimo-egg-heist-guide",
+    title: "Aniimo Egg Heist Guide: Team Mode, Requirements & Status",
+    description: "Check Aniimo Egg Heist team mode and the Season 1 Part 2 fair PvP test, including entry requirements, rewards and rules still awaiting verification.",
+    image: "/images/mechanics/mechanic-egg-heist.webp",
+    intro: "Egg Heist now has both its established team mode and a Season 1 Part 2 fair PvP test. This guide separates the two so players can check entry rules, objectives and current-client details without mixing their rewards or strategies.",
+    points: [
+      ["Mode identity", "Egg Heist is described as a PVEVP mode, so pages should explain that it combines exploration, enemy pressure and player-versus-player risk."],
+      ["Chaos Mode entry", "The September update lists Chaos Mode with a Tier IV Elite Egg Seeker requirement and a Chaos Ticket. It recommends team play and says strict escape conditions apply."],
+      ["Published reward wording", "Chaos Mode lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates. Exact percentages, full tables and drop guarantees are not published here."],
+      ["Season 1 Part 2 PvP test", "Three teams compete for one Legendary Giga-Egg in a fair mode with adjusted Aniimo stats and no carried equipment or items. The official notice describes this as a test; verify the daily opening window and eligibility in the current client."],
+      ["Lost Isles watchlist", "The Lost Isles setting should be tracked separately from the six public region pages until route details are confirmed."],
     ],
-    "faq": [
-      [
-        "What resets in Season 2 Egg Heist?",
-        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
-      ],
-      [
-        "Can I use Season 1 equipment and chips?",
-        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
-      ],
-      [
-        "How does Crystal Mine Cavern work?",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
-      ],
-      [
-        "Are exact Egg Heist drop rates confirmed?",
-        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
-      ]
+    faq: [
+      ["Is Egg Heist confirmed?", "Yes. Egg Heist is an official gameplay mode mentioned in public Aniimo material."],
+      ["Are Egg Heist rewards known?", "The current official wording lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates in Chaos Mode. Exact values and reward tables still need official or in-game verification."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100386",
-    "sourceType": "Official Season 2 update notice"
   },
   {
-    "slug": "aniimo-homeland-guide",
-    "title": "Aniimo Homeland Guide: Season 2 RV & Low-Upkeep Planning",
-    "description": "Build a useful Season 2 Homeland with facility Aniimo locking, RV levels 23–25, updated Formulas, Park buff Details, Home Load and Starfrost Ode requirements.",
-    "image": "/images/mechanics/mechanic-homeland.webp",
-    "intro": "Choose one production goal, supply the facility, lock the Aniimo you need to that job and check storage before adding more chains. Season 2 adds RV levels 23–25, doubles Home Load and updates orders, Formulas and building controls.",
-    "points": [
-      [
-        "Choose a useful output",
-        "Start with one item you need for progression or an order. Check its current Formula, ingredient supply and facility before assigning workers. Avoid adding production chains you cannot keep supplied; this is an editorial planning method, not a tested maximum-profit recipe."
-      ],
-      [
-        "Keep a worker at its facility",
-        "Season 2 lets you lock an Aniimo to a specific facility so it keeps working there. Set up the jobs you need first, check storage and input supplies, then use spare capacity for optional goals."
-      ],
-      [
-        "New progression",
-        "RV levels 23–25 add Formulas and orders. Processed-goods requirements and rewards change for some daily orders. Agave Syrup now uses Natural Mineral Spring instead of Plain Fresh Water; check existing production plans against the new Formula."
-      ],
-      [
-        "Build and share",
-        "Home Load doubles. Separate Building Materials, Furniture and All modes make selection easier, and doors/windows create wall openings. New Home Plot Layouts can be shared using a Plot Code; verify the layout's requirements before spending."
-      ],
-      [
-        "Starfrost Ode",
-        "The Home season requires RV Lv. 10 and Act Seven: Festivals of Astra. It includes Frostpine and Baby Ginger, themed furniture, a vehicle and three phases. Use Events for the server-specific end time; Starfrost Wishes has a separate December 18 start."
-      ],
-      [
-        "Park Details",
-        "The updated Park buff display lets you select Details to see buffs already received. Inspect this before crafting again; a decoration or shared layout does not by itself establish a bonus."
-      ],
-      [
-        "Low upkeep checklist",
-        "Check active facilities, input stocks, storage, feeding and the next RV objective during a visit. Record actual feeding intervals, recipes and production rates in your current client before relying on an optimizer's predicted output."
-      ]
+    slug: "aniimo-homeland-guide",
+    title: "Aniimo Homeland Layout Guide: RV, Production & Home Coins",
+    description: "Plan an Aniimo Homeland layout by RV level, production goal, Home Coins, crops, facilities and worker coverage without claiming one universal best build.",
+    image: "/images/mechanics/mechanic-homeland.webp",
+    intro: "Looking for an Aniimo Homeland layout? Start with one goal—RV progression, production or Home Coins—then place the facilities and plots you can actually use in a short daily route. This guide gives a practical setup checklist while keeping Park Buff recipes, exact production values and stacking rules in the client-verification queue.",
+    points: [
+      ["Personal RV", "Official text presents the RV as part of the player's personal home base."],
+      ["Optimize in the right order", "Set a goal first: reach the next RV level, produce a needed material, or improve daily Home Coins. Then check unlocked plots, facilities, recipes, storage and worker coverage before rearranging decoration."],
+      ["Build a functional layout", "Keep crops, processing buildings, storage and frequently used interactions close enough for a repeatable daily route. A layout that looks efficient is not automatically the best layout for every RV level or account."],
+      ["Choose Aniimo for the task", "Assign companions by the active Homeland job and displayed efficiency, then compare the home gain with the value of keeping that Aniimo available for combat or exploration."],
+      ["Keep a verification boundary", "Record the RV level, facility level, recipe, worker, platform, client version and before/after result when testing a setup. Do not turn one account's Home Coin result into a universal benchmark."],
     ],
-    "faq": [
-      [
-        "How can I reduce Homeland upkeep?",
-        "Choose a small production goal, check inputs and storage, and use Season 2 facility locking to keep an Aniimo at its job. Feeding intervals and production rates need current-client checks before relying on optimizer estimates."
-      ],
-      [
-        "What is new for RV levels?",
-        "The December 10 update opens RV levels 23–25 with Formulas and orders. It also changes some daily-order quantities and rewards; verify your next upgrade requirements in-client."
-      ],
-      [
-        "Where can I see Park buffs?",
-        "The updated Park buff display lets you select Details to see buffs already received. Check this before crafting again; a layout or furniture object alone does not prove a bonus."
-      ]
+    faq: [
+      ["Does Aniimo have housing?", "Aniimo has a Homeland/RV system in official public material."],
+      ["How do I optimize my Aniimo Homeland?", "Choose one goal, inventory your unlocked plots and facilities, staff the active jobs, then compare the expected production or Home Coin result with storage, travel time and the Aniimo you remove from your field team."],
+      ["What is the best Homeland layout?", "There is no universal best layout without the same RV level, facilities, recipes, workers and goal. Use a compact functional loop first, then test changes one at a time."],
+      ["How do I earn more Home Coins?", "Prioritize a production chain you can actually staff and supply, keep storage from blocking output, and compare the result against the cost and time needed for your next RV objective. Exact rates need current-client testing."],
+      ["How do I activate Park Buffs?", "Check the buff panel in your current client for unlock conditions, ingredients and active-effect indicators. Exact recipes and stacking rules are not verified here; crafting alone should not be assumed to activate an effect."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100386",
-    "sourceType": "Official Season 2 update notice"
-  }
-];
+  },
+].concat(novemberGuideTopics, explorationGuideTopics, decisionGuideTopics);
 
 export const socialIntentTopics = [
   {
@@ -850,19 +1050,74 @@ export const socialIntentTopics = [
     ],
   },
   {
-    slug: "is-aniimo-on-switch",
-    title: "Is Aniimo on Nintendo Switch?",
-    description: "Is Aniimo on Switch or Switch 2? Check the direct availability answer, official listing status and currently confirmed platforms.",
-    intro: "Switch availability is a high-impression community question for creature-collecting games. Answer Switch and Switch 2 directly, then point players to the confirmed platforms without inventing an unconfirmed release.",
-    points: [
-      ["Current confirmed platforms", "Confirmed tracking covers official website, Steam, Epic Games Store, Xbox, PlayStation 5, App Store and Google Play."],
-      ["Switch status", "Do not list Nintendo Switch as confirmed unless Aniimo announces an official Nintendo store page or platform announcement."],
-      ["User action", "Players should use official Aniimo channels and this platform hub for updates instead of third-party rumors."],
+    "title": "Is Aniimo on Switch or Switch 2? Current Platform Status",
+    "description": "Check Aniimo Switch and Switch 2 status: no release is confirmed in the reviewed official sources. Learn why PC controller support does not confirm a console port.",
+    "intro": "No Nintendo Switch or Switch 2 release is confirmed in the official sources reviewed here. The official website links PC, PS5, Xbox and mobile destinations. A Nintendo controller appearing in the PC compatibility list does not mean Aniimo runs on a Nintendo console.",
+    "points": [
+      [
+        "What you can play on",
+        "Start with the official website’s platform links for PC, PS5, Xbox, iOS or Android. Check the live store on your device and in your region before downloading. The website destinations were observed December 1; account-region availability can differ."
+      ],
+      [
+        "Release date and port rumors",
+        "No Nintendo Switch or Switch 2 release date is verified in this source set. A community request, trailer comment or third-party download page is not a platform announcement. Watch official news for a named platform and its official store destination."
+      ],
+      [
+        "Controller names are not console versions",
+        "The official configuration chart lists Nintendo Switch Pro and Switch 2 Pro controllers for PC, alongside PS4 controllers. Those entries concern input devices connected to PC. They do not confirm a Nintendo or PS4 build."
+      ],
+      [
+        "Before switching to another platform",
+        "The official support FAQ says different servers have independent progress. Console linking to an existing Aniimo Pass is offered at first login; skipping it creates a new Pass and prevents later linking to the existing one under that FAQ. Read the account guide before starting on another device."
+      ]
     ],
-    faq: [
-      ["Is Aniimo confirmed for Nintendo Switch?", "No Nintendo Switch or Switch 2 listing is treated as confirmed on Aniimo.games right now."],
-      ["What platforms are confirmed?", "Official tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."],
+    "faq": [
+      [
+        "Is Aniimo on Nintendo Switch or Switch 2?",
+        "No Nintendo Switch or Switch 2 version is confirmed in the official sources reviewed. Use the official website’s platform destinations rather than third-party port claims."
+      ],
+      [
+        "Is there a Nintendo Switch or Switch 2 release date?",
+        "No verified Nintendo Switch or Switch 2 release date is available in the sources reviewed for this guide."
+      ],
+      [
+        "Does controller support confirm a console release?",
+        "No. The official PC list includes PS4 and Nintendo controllers, but that describes PC input compatibility rather than those consoles running the game."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official website platform destinations and September 14 console/account FAQ",
+    "links": [
+      [
+        "Official platform destinations",
+        "https://www.aniimo.com/main",
+        "Check the current platform buttons and news."
+      ],
+      [
+        "Official console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "PS5/PS5 Pro support and first-login linking rules."
+      ],
+      [
+        "Platform hub",
+        "/download/",
+        "Choose a supported device."
+      ],
+      [
+        "Account linking guide",
+        "/aniimo-reroll-guide/",
+        "Check the account and server before a fresh start."
+      ],
+      [
+        "Controller compatibility",
+        "/topics/aniimo-controller-support/",
+        "Separate input-device support from console availability."
+      ]
+    ],
+    "slug": "is-aniimo-on-switch",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
     slug: "is-aniimo-pay-to-win",
@@ -882,23 +1137,77 @@ export const socialIntentTopics = [
     ],
   },
   {
-    slug: "aniimo-ai",
-    title: "Does Aniimo Use AI? Official Disclosure Check",
-    description: "Does Aniimo use AI? Check official developer and platform disclosures, separate facts from AI-art rumors, and see when this page was last verified.",
-    intro: "Search Console now shows Aniimo AI-use queries near page one. This page answers that trust intent carefully: it records what official sources say, keeps art and development claims separate, and avoids repeating unsupported AI rumors.",
-    points: [
-      ["Current source position", "Aniimo.games does not claim Aniimo is AI-made unless Pawprint Studio or an official platform listing states that directly."],
-      ["What is confirmed", "Official public sources identify Aniimo as a free-to-play creature-catching open-world RPG from Pawprint Studio, with Pawprint Interactive Entertainment Pte. Ltd. listed as publisher."],
-      ["What not to infer", "Do not turn trailer style, localization wording or store metadata into a claim that Aniimo uses generative AI."],
-      ["How to update this page", "If official art, development, trailer, store or community policy pages add AI-related disclosures, update this page, the source archive and trust pages with the exact source and date checked."],
+    "slug": "aniimo-ai",
+    "title": "Does Aniimo Use AI? Gameplay AI and Generative AI Explained",
+    "description": "What Aniimo’s developer letter and contest FAQ actually say about AI: gameplay behavior, AI teammates, original submissions and the limits of generative-AI evidence.",
+    "intro": "The official developer letter mentions AI behaviors and AI teammates. Those are gameplay features, not a disclosure that artwork, voices or other assets were generated with AI. The sources reviewed here do not establish whether generative AI was used in production.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "playerWorkflow": true,
+    "sourceType": "Official developer letter and contest FAQ; limited production-disclosure evidence",
+    "source": "https://aniimo.com/newslist/detail/100064",
+    "points": [
+      [
+        "What the developer actually says",
+        "The September 3 developer letter describes new idle AI behaviors and improved work logic for Home Aniimo, plus AI teammate support for Holo-Battle Interlink. These statements concern how game characters behave or assist the player; they do not describe an asset-generation pipeline."
+      ],
+      [
+        "What the contest rule covers",
+        "The November 26 Co-Dev Contest FAQ says submissions must be original and created entirely by the entrant, and that AI-generated content will not be accepted. This is a rule for contest submissions. It is not a statement about how the studio produced the released game."
+      ],
+      [
+        "What remains unanswered",
+        "We have not verified a direct production disclosure establishing the use or absence of generative AI in the game’s art, voices, text or code. The developer letter and contest FAQ do not settle that question. An absent disclosure in this limited source set is not proof that generative AI was never used."
+      ],
+      [
+        "Storefront check limitation",
+        "The Steam listing could not be read during this November 29 review because access timed out. This page therefore makes no claim about the current presence, absence or wording of a Steam AI Content Disclosure. Check the live listing if that disclosure affects your decision."
+      ],
+      [
+        "How to assess a claim",
+        "Look for a dated developer statement or platform disclosure that names the asset or workflow and its scope. Trailer appearance, a translated sentence, a social post or the word AI by itself does not establish generative-AI use."
+      ]
     ],
-    faq: [
-      ["Is Aniimo made with AI?", "Aniimo.games does not confirm that Aniimo is made with AI without an official statement or platform disclosure."],
-      ["Does Aniimo use generative AI art?", "Aniimo.games does not publish AI-art claims unless official Aniimo, Pawprint Studio or platform disclosures support them directly."],
-      ["Why are people searching Aniimo AI?", "They want a trust check before installing, wishlisting or sharing the game, so this page should answer the question without amplifying rumors."],
-      ["Should trailer polish be treated as AI proof?", "No. Visual style, upscaling, edits or localization should not be treated as proof of generative AI use."],
-      ["Why does this page exist?", "Players are searching AI-related trust questions, so this page gives a source-aware answer instead of letting rumors define the topic."],
+    "faq": [
+      [
+        "Does Aniimo use AI?",
+        "Its developer letter explicitly describes gameplay AI behaviors and AI teammate support. That does not answer whether generative AI was used to produce assets."
+      ],
+      [
+        "Is Aniimo made with generative AI?",
+        "This review has not verified a direct production disclosure establishing either use or non-use. The reviewed developer letter and contest FAQ are insufficient for that verdict."
+      ],
+      [
+        "Does the no-AI contest rule prove the game is AI-free?",
+        "No. The rule applies to player submissions for the Co-Dev Contest, not the studio’s production workflow."
+      ],
+      [
+        "Was the Steam AI disclosure checked?",
+        "The listing timed out during the November 29 review, so its current disclosure wording was not verified. Open the live Steam listing for a current check."
+      ]
     ],
+    "links": [
+      [
+        "Developer letter — September 3",
+        "https://aniimo.com/newslist/detail/100064",
+        "Read the Home behavior and Interlink teammate passages."
+      ],
+      [
+        "Co-Dev Contest FAQ — November 26",
+        "https://www.aniimo.com/newslist/detail/100322",
+        "Read the original-submission and no-AI requirement."
+      ],
+      [
+        "Steam listing — current disclosure not verified",
+        "https://store.steampowered.com/app/4126040/Aniimo/",
+        "Open the live platform listing."
+      ],
+      [
+        "Co-Dev Contest guide",
+        "/guides/aniimo-codev-contest/",
+        "Check the campaign’s entry requirements."
+      ]
+    ]
   },
   {
     slug: "aniimo-developer",
@@ -1007,7 +1316,7 @@ export const searchSuggestionTopics = [
       ["After launch", "Add exact routes, screenshots and tested ability notes once live verification exists."],
     ],
     faq: [
-      ["How many Aniimo characters are listed?", "Aniimo.games currently tracks 90 public Aniimo entries from the official Wiki workflow."],
+      ["How many Aniimo characters are listed?", "Aniimo.games retains 125 site entries: 120 matched official Wiki records and five unresolved legacy names, reviewed November 30, 2026. The matched names cover the 120 unique English names observed in the official index on November 30, 2026; individual variants are not fully audited."],
       ["Are all characters playable?", "The site should avoid final playable claims unless official or in-game sources confirm the exact status."],
     ],
   },
@@ -1027,19 +1336,82 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-beta",
-    title: "Aniimo Beta and Test Timeline",
-    description: "Track Aniimo closed beta history, test timing and what should be separated from global launch information.",
-    intro: "Beta searches need careful handling because old test dates can be confused with launch dates. This page separates past closed beta milestones from current global launch planning and future test announcements.",
-    points: [
-      ["Past test milestone", `Closed beta is tracked as a past milestone from ${releaseInfo.closedBeta}.`],
-      ["Signup deadline", `The beta signup deadline is tracked as ${releaseInfo.betaSignupDeadline}.`],
-      ["Launch separation", "Release-date pages should keep closed beta history separate from global launch availability."],
+    "slug": "aniimo-beta",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Beta Status: Live Access & Old Test Clients",
+    "description": "Aniimo is live: use the current official client. Check what the old closed beta means for access, launcher updates and account linking.",
+    "intro": "Aniimo is already live. You do not need a historical closed-beta key to enter the public free-to-play release through a supported official storefront. The September 14 launch FAQ explicitly says previous test clients cannot be reused and players need the latest launcher.",
+    "points": [
+      [
+        "Replace an old test installation",
+        "Start from the official website or store listing and install the current release. If a shortcut opens an old beta launcher or asks for obsolete access, check which installation you launched before looking for another key."
+      ],
+      [
+        "Keep test history separate from live access",
+        "Earlier sign-up deadlines describe a past closed test. They are not deadlines for the current public release, and a repost of a beta announcement does not establish a new test. Use a dated official announcement for any future playtest."
+      ],
+      [
+        "Continue with the intended account",
+        "Read the official account-linking FAQ when moving from a test account to a store account. Follow the existing Aniimo Pass path where applicable, then confirm the same server. Account linking and server selection are separate checks."
+      ],
+      [
+        "If the current client will not open",
+        "Match the exact error to system requirements and known issues. The official PC launcher provides Quick Repair in Settings for applicable resource and loading problems; it does not repair a wrong server or grant test access."
+      ]
     ],
-    faq: [
-      ["Is Aniimo beta still open?", "Aniimo.games treats the listed closed beta as a past milestone unless official sources announce another test."],
-      ["Where should new test news go?", "New test news should update the beta page, launch tracker, update log and sitemap metadata."],
+    "faq": [
+      [
+        "Do I need an Aniimo beta key now?",
+        "The public live release is free to play through official storefronts and does not require an old closed-beta key. A future separate test would need its own official access rules."
+      ],
+      [
+        "Can I use my old beta client?",
+        "The official September 14 launch FAQ says previous beta clients cannot be used and the latest launcher is required."
+      ]
     ],
+    "links": [
+      [
+        "Official launch and old-client FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Official Steam release",
+        "https://store.steampowered.com/app/4126040/Aniimo/"
+      ],
+      [
+        "Download options",
+        "/download/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Old test launcher asks for access",
+          "Install the current official release",
+          "Do not buy a historical key"
+        ],
+        [
+          "Want to keep your account",
+          "Follow official account-linking instructions",
+          "Different servers keep independent progress"
+        ],
+        [
+          "Saw a new test claim",
+          "Check its dated official announcement",
+          "An old beta repost is not a new invitation"
+        ]
+      ]
+    }
   },
   {
     slug: "aniimo-news",
@@ -1057,87 +1429,326 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-wiki-dex",
-    title: "Aniimo Wiki Dex: All 90 Creatures, Names & Evolutions",
-    description: "Browse the Aniimo wiki dex and all 90 creature entries with official names, numbers, roles, elements, evolutions and source notes.",
-    intro: "Wiki, dex, all Aniimo and list searches usually mean users want a complete creature index. This page connects that intent to the Aniimo.games database while keeping official Wiki facts and launch-only route claims separate.",
-    points: [
-      ["Database path", "Use the Aniimo database for tracked names, official numbers, elements, roles, stages, images and source status."],
-      ["Dex meaning", "Dex-style searches map to creature-list, all Aniimo, element, role, stage and individual Aniimo detail pages."],
-      ["Watchlist names", "Names such as Helion, Lunara or Otti should only become detail pages when official data or the local database confirms them."],
-    ],
-    faq: [
-      ["Does Aniimo.games have an Aniimo dex?", "The database acts as a dex-style index for currently tracked public Aniimo entries."],
-      ["Where is the full Aniimo list?", "Use the Aniimo database for the full tracked list, then open individual detail pages for location, evolution, forms and source notes."],
-      ["Are all Aniimo names confirmed?", "Aniimo.games tracks public official Wiki entries and keeps incomplete fields labeled until verified."],
-    ],
-  },
-  {
-    slug: "aniimo-beta-key",
-    title: "Aniimo Beta Key and Access Safety",
-    description: "Track Aniimo beta key, beta code, account-buying and test-access searches with official-source safety guidance.",
-    intro: "Beta key and beta code searches can lead to gray-market account and key pages. This guide explains what beta access information is actually confirmed and how to stay safe.",
-    points: [
-      ["Past beta context", `The currently tracked closed beta started on ${releaseInfo.closedBeta}, with signup deadline ${releaseInfo.betaSignupDeadline}.`],
-      ["Do not buy keys", "Avoid beta key buying, account buying, reposted key lists and unofficial download pages unless official Aniimo channels confirm a legitimate access path."],
-      ["Where to update", "If a new beta or playtest is announced, update this page, beta timeline, launch tracker, download pages and source archive."],
-    ],
-    faq: [
-      ["Can I buy an Aniimo beta key?", "Aniimo.games does not recommend buying beta keys or accounts. Use official Aniimo channels for access information."],
-      ["Is Aniimo beta still available?", "Aniimo.games treats the tracked closed beta as a past milestone unless official sources announce another test."],
-    ],
-  },
-  {
-    "slug": "aniimo-steam-deck",
-    "title": "Aniimo Steam Deck: December Compatibility & Setup",
-    "description": "The December update confirms Aniimo Steam Deck compatibility verification. Check current settings, controller mappings, client version and device performance.",
-    "intro": "The official December update says Aniimo has passed Steam Deck compatibility verification and improves performance on the device. Check the current Steam compatibility details and your client build before choosing settings.",
+    "slug": "aniimo-wiki-dex",
+    "source": "https://wiki.aniimo.com/",
+    "sourceType": "Official Wiki roster review November 30; navigation and guidance reviewed December 3",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Wiki & Dex: Forms, Habitats, Skills & Comparisons",
+    "description": "Browse Aniimo by name, form, element and role. Find exact detail pages, distinguish habitat labels from spawn routes and compare collected forms.",
+    "intro": "Use the Aniimo database to find a creature by name, then open its exact form before planning a catch or team slot. The November 30 roster review matched 120 entries to official Wiki records; five tracked legacy names remain unresolved. These figures describe this site’s review, not a permanent total for the game.",
     "points": [
       [
-        "Steam macOS and Steam Deck",
-        "The official update says the Steam version runs natively on macOS and has passed Steam Deck compatibility verification. Check the current Steam listing for device requirements and per-device settings; this does not guarantee a frame rate."
+        "Search before comparing",
+        "Open the database, search the displayed name and narrow by element, region, role or stage. Exact detail pages collect the known form, habitat and skill information; unresolved names are kept separate from verified official matches."
       ],
       [
-        "Controller improvements",
-        "The update improves precise item quantities, Home interaction priorities and navigation, button layout responsiveness, radial shortcuts and Party management. Steam Input troubleshooting remains specific to Steam PC."
+        "Read habitats as a starting point",
+        "A habitat label narrows your search area. It is not a tested coordinate, spawn timer, weather requirement or catch probability. Use the relevant region guide for route context and keep unverified acquisition details out of your shopping or farming plan."
       ],
       [
-        "DualSense",
-        "Motion-Control Flight has Steering Wheel and Flight modes, sensitivity and inversion settings, and a neutral-position reset. Existing stick and button controls remain available."
+        "Keep variants separate",
+        "Do not transfer every stat, ability or encounter condition from one form to another. Match the displayed form and source status before comparing roles. An unavailable portrait is represented with a named fallback rather than a guessed creature image."
       ],
       [
-        "Mobile",
-        "Downloads, verification and extraction are faster, the mobile package is smaller and rendering/shader loading is optimized. Device compatibility and Bluetooth controller behavior still need platform-specific checks."
+        "Move from a detail page to a decision",
+        "Use the comparator to inspect candidates and the team builder to organize a collection. Element and role labels help shortlist options, but they do not establish a measured damage ranking or guarantee an ideal team for every activity."
       ]
     ],
     "faq": [
       [
-        "Is Aniimo Steam Deck verified?",
-        "The December 10 official update states that Aniimo passed Steam Deck compatibility verification. Check the current Steam page for device-specific details."
+        "How many Aniimo are in this site’s verified dex?",
+        "The November 30 review matched 120 records to official Wiki entries, with five tracked legacy names unresolved. This is a dated site inventory, not a claim about every future game addition."
       ],
       [
-        "What performance should I expect?",
-        "The notice reports improvements but does not guarantee a frame rate, battery life or settings preset. Record the client build and your settings when comparing results."
+        "Does the dex include exact spawn coordinates?",
+        "Only use a precise route when the individual page documents it. A habitat label alone does not supply a verified coordinate or spawn condition."
       ]
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100398",
-    "sourceType": "Official Season 2 update notice"
+    "links": [
+      [
+        "Search and filter the dex",
+        "/aniimo/"
+      ],
+      [
+        "Compare selected forms",
+        "/compare/"
+      ],
+      [
+        "Build a team",
+        "/team-builder/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Know a name",
+          "Search the database",
+          "Select the exact form"
+        ],
+        [
+          "Looking for a catch location",
+          "Read habitat and region evidence",
+          "A habitat tag is not a tested spawn point"
+        ],
+        [
+          "Choosing a team slot",
+          "Compare role, element and form",
+          "No universal damage ranking is implied"
+        ]
+      ]
+    }
   },
   {
-    slug: "aniimo-game-pass",
-    title: "Is Aniimo on Game Pass?",
-    description: "Track whether Aniimo is on Xbox Game Pass, how it relates to free-to-play status and where to verify official Xbox availability.",
-    intro: "Game Pass searches appear around Xbox launches, but Aniimo's free-to-play status should not be confused with Game Pass availability.",
-    points: [
-      ["Xbox path", "Aniimo.games tracks Xbox as an official platform path through the Microsoft Store listing."],
-      ["Game Pass status", "Do not list Aniimo as a Game Pass title unless Microsoft, Xbox or official Aniimo channels state it directly."],
-      ["Free-to-play boundary", "Aniimo is tracked as free-to-play from storefront language, which is separate from Game Pass catalog inclusion."],
+    "slug": "aniimo-beta-key",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Do You Need an Aniimo Beta Key? Live Access Explained",
+    "description": "No old beta key is needed for Aniimo’s public release. Find the official client and distinguish access errors from account and server problems.",
+    "intro": "You do not need to buy an Aniimo beta key for the current public free-to-play release. Open the official store listing or current launcher instead. Historical test keys, access-code lists and accounts for sale are not the normal path into the live game.",
+    "points": [
+      [
+        "Check what is asking for a key",
+        "A third-party download page, old test launcher and live store account are different access paths. If the prompt comes from an old client, the official launch FAQ says to replace it with the latest launcher."
+      ],
+      [
+        "Use the platform account you intend to keep",
+        "Enter through the official store or website and read account-link prompts carefully. The launch FAQ explains linking an existing Aniimo Pass on Steam and one-time console first-login choices. Do not create extra accounts just to test a purchased key."
+      ],
+      [
+        "Diagnose the actual error",
+        "A missing store listing may involve account region or device eligibility; a missing character may involve the selected server. Neither problem is resolved by an old beta code. Use the matching troubleshooting page and keep the exact error message."
+      ],
+      [
+        "Keep rewards separate",
+        "A redeem code grants its stated reward when valid; it is not automatically a beta invitation. Pre-registration rewards and historical test access also have their own eligibility and dates."
+      ]
     ],
-    faq: [
-      ["Is Aniimo on Game Pass?", "Aniimo.games does not confirm Game Pass availability unless an official Xbox, Microsoft or Aniimo source states it."],
-      ["Do I need Game Pass to play Aniimo?", "Aniimo is tracked as free-to-play, but platform-specific access rules should be verified from the official Xbox listing at launch."],
+    "faq": [
+      [
+        "Where can I get an Aniimo beta key?",
+        "For the current public release, use official storefront access rather than seeking a historical beta key. Any separately announced future test would have its own official process."
+      ],
+      [
+        "Is a redeem code required to play?",
+        "An old beta key or a reward code is not required for the public free-to-play release. Platform account and storefront eligibility still apply."
+      ]
     ],
+    "links": [
+      [
+        "Official old-client and account FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Open the official Steam listing",
+        "https://store.steampowered.com/app/4126040/Aniimo/"
+      ],
+      [
+        "Missing store listing help",
+        "/troubleshooting/aniimo-store-page-not-visible/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Asked to pay for a beta key",
+          "Use the official live store listing",
+          "The public release is free to play"
+        ],
+        [
+          "Old launcher rejects access",
+          "Install the latest official client",
+          "Historical test clients cannot be reused"
+        ],
+        [
+          "Character is missing",
+          "Check account linking and server",
+          "A key does not transfer server progress"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "aniimo-steam-deck",
+    "source": "https://store.steampowered.com/app/4126040/Aniimo/",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo on Steam Deck: SteamOS, Controllers & Cloud Options",
+    "description": "Check Aniimo Steam Deck status: Windows requirements and partial controller support do not establish SteamOS compatibility; Deck performance remains unverified.",
+    "intro": "Aniimo has a live Steam release, but the official listing’s Windows requirements and partial controller support do not establish Steam Deck compatibility under SteamOS. We have not verified a current Deck rating, reproducible Proton setup or measured frame-rate result.",
+    "points": [
+      [
+        "Check the operating system first",
+        "The Steam listing specifies 64-bit Windows 10 as the minimum OS, 8 GB RAM, DirectX 11 and 40 GB storage; its recommended configuration lists Windows 11 and 16 GB RAM. Meeting a memory or storage figure alone does not establish Linux or SteamOS support."
+      ],
+      [
+        "Controller support answers a different question",
+        "Steam lists partial controller support, including Xbox and DualSense input. This describes input support, not anti-cheat compatibility, launcher behavior, readable UI or stable performance on Steam Deck."
+      ],
+      [
+        "Treat performance presets as unverified here",
+        "No tested FPS, battery-life estimate, graphics preset or Proton version is offered by this guide. If comparing a community report, check its date, client build, operating system and whether it actually reaches live gameplay."
+      ],
+      [
+        "Consider the official cloud path separately",
+        "The official FAQ links Xbox Cloud Gaming with Microsoft-account access, and the Xbox listing now describes cloud availability with plan and regional conditions. Streaming is a different route from running the Steam client locally; Deck browser/controller behavior was not tested in this review."
+      ],
+      ["Preserve your existing character", "Before starting on another device, confirm the intended Aniimo Pass and original server. The official FAQ says different servers keep independent progress. Read Steam account-linking instructions before creating a replacement character."]
+    ],
+    "faq": [
+      [
+        "Is Aniimo Steam Deck Verified?",
+        "This review has not confirmed a current Steam Deck rating. Read the current Steam compatibility panel; Windows requirements and partial controller support alone are insufficient."
+      ],
+      [
+        "Can I play through cloud streaming instead?",
+        "Official Xbox cloud access exists subject to account, region, plan and service limits. We have not tested its browser, input or performance on Steam Deck."
+      ]
+    ],
+    "links": [
+      [
+        "Steam requirements and controller labels",
+        "https://store.steampowered.com/app/4126040/Aniimo/"
+      ],
+      [
+        "Official cloud FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Game Pass and cloud conditions",
+        "/topics/aniimo-game-pass/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Installing under SteamOS",
+          "Check the current Steam compatibility panel",
+          "Windows support does not establish SteamOS support"
+        ],
+        [
+          "Choosing a controller",
+          "Read the platform-specific support details",
+          "Partial support is not a Deck performance result"
+        ],
+        [
+          "Considering streaming",
+          "Check Xbox cloud eligibility",
+          "Cloud access does not verify native SteamOS play"
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "aniimo-game-pass",
+    "source": "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Is Aniimo on Game Pass? Xbox Cloud & Free-to-Play Access",
+    "description": "Xbox lists Aniimo with Game Pass and cloud access. Compare Essential, Premium and Ultimate cloud wording with the separate free-to-play download.",
+    "intro": "Yes: the US Xbox listing displays a Game Pass badge and says Aniimo is cloud playable with Game Pass Essential, Premium and Ultimate, as observed December 3, 2026. The game is also described as free to play with in-app purchases. Installing the game and accessing a cloud-streaming service are separate choices.",
+    "points": [
+      [
+        "If you want to install the game",
+        "Use the official Xbox or PC storefront and check the supported device and local account eligibility. The free-to-play label is not a reason to buy a subscription solely to obtain a historical beta key or download link."
+      ],
+      [
+        "If you want cloud play",
+        "The observed listing explicitly names Essential, Premium and Ultimate in its cloud-inclusion text. It also lists a PC-only subscription option elsewhere; that separate option is not evidence that a PC-only plan includes cloud access. Check the current terms for your selected plan and country."
+      ],
+      [
+        "Understand the service limits",
+        "The page also advertises ad-supported streaming with Xbox-account, session and monthly conditions. Do not interpret this as unrestricted free streaming everywhere. Read the terms actually presented for your account before choosing a plan or starting a session."
+      ],
+      [
+        "Keep cloud access and saved progress separate",
+        "The official launch FAQ links xbox.com/play and says playtime depends on account status and a stable connection is needed. It separately states that progress is shared across platforms within the same server; a subscription does not merge progress from different servers."
+      ]
+    ],
+    "faq": [
+      [
+        "Is Aniimo on Xbox Game Pass?",
+        "The US Xbox store listing displayed Game Pass and cloud inclusion for Essential, Premium and Ultimate when checked December 3. Catalog, plan and regional terms can change."
+      ],
+      [
+        "Do I need Game Pass to download Aniimo?",
+        "Aniimo is described as free to play. A local installation and access to Xbox Cloud Gaming are separate; check the official store and the terms for your account."
+      ],
+      [
+        "Does PC Game Pass alone prove cloud access?",
+        "No. The observed cloud wording names Essential, Premium and Ultimate. A separate PC-only subscription listing does not establish cloud entitlement."
+      ]
+    ],
+    "links": [
+      [
+        "Official US Xbox listing",
+        "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
+      ],
+      [
+        "Official cloud and account FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Xbox Cloud Gaming",
+        "https://xbox.com/play"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Local Xbox or PC installation",
+          "Open the official free-to-play listing",
+          "Store and device eligibility still apply"
+        ],
+        [
+          "Subscription cloud access",
+          "Check Essential, Premium or Ultimate terms",
+          "Observed US listing; local terms may differ"
+        ],
+        [
+          "PC-only plan",
+          "Check its exact entitlement",
+          "Do not infer cloud access from the plan list"
+        ],
+        [
+          "Ad-supported stream option",
+          "Read the account’s session/monthly terms",
+          "Not a promise of unlimited free streaming"
+        ]
+      ]
+    }
   },
   {
     slug: "aniimo-cross-save",
@@ -1157,53 +1768,235 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-controller-support",
-    title: "Aniimo Controller Support: PC, Console & Mobile Status",
-    description: "Does Aniimo have controller support? Check the current PC, console, Steam Deck and mobile controller status, plus what still needs verification.",
-    intro: "Controller support is one of the highest-demand Aniimo setup questions. Official Steam support directs PC players to disable Steam Input, restart the game and retest native controller input; platform-specific behavior remains separated below.",
-    points: [
-      ["Steam PC setup", "Open Steam Library > Aniimo > Properties > Controller, disable Steam Input, restart Aniimo and retest. This is the official Steam FAQ path for controller problems and button prompts."],
-      ["Console status", "Xbox and PlayStation 5 storefront paths are tracked. Native console control schemes should be verified by the live client or official platform documentation."],
-      ["Current post-update status", "The November 4 official fix notice includes controller mail reading, conflicting button assignments and PS5 team invitations. Check the current client before treating these dated fixes as unresolved."],
-      ["Mobile and Steam Deck", "Mobile touch controls are distinct from Bluetooth controller support; Steam Deck compatibility, text size and controller mapping still need separate testing."],
-      ["Device matrix", "Use the PC Steam Input path only for Steam PC. Console, mobile and Steam Deck reports need platform, controller model, connection type, client build and reproduction steps."],
-      ["How to report a problem", "Record platform, controller model, connection type, input issue, game version and timestamp. Route crashes or black screens to Known Issues."],
+    "title": "Aniimo Controller Support: PC & Mobile Compatibility",
+    "description": "Check Aniimo controller compatibility status: official PC and mobile models, Bluetooth requirements, Joy-Con limits and Steam Input troubleshooting.",
+    "intro": "Aniimo’s official configuration chart lists controller support for PC and mobile. Mobile support includes Bluetooth PS5 and Xbox controllers, with device-specific limits below. Nintendo Switch and Joy-Con controllers are explicitly unsupported on mobile; support for a controller on PC does not announce a Switch version.",
+    "points": [
+      [
+        "PC controller list",
+        "The official chart names PS4, PS5, DualSense Edge (PS5), Xbox, Xbox Elite, Xbox 360, Nintendo Switch Pro Controller, Nintendo Switch 2 Pro Controller, 8BitDo Pro 2, Betop Asura and Machenike G5 Pro. A listed family does not establish every wired/wireless adapter combination."
+      ],
+      [
+        "Mobile controller list",
+        "The chart lists PS5 controllers (Bluetooth), Xbox controllers (Bluetooth), EasySMX M20, GameSir G8+ Apple MFi-certified telescopic controller, and GameSir X4 Aileron (Android only). Match the exact model and phone operating system before buying or connecting."
+      ],
+      [
+        "Mobile limitations",
+        "The official chart says telescopic controllers for Android are not supported on iOS, Nintendo Switch and Joy-Con controllers are not supported on mobile, and controller vibration is not supported on mobile. Do not infer mobile compatibility from the PC list."
+      ],
+      [
+        "Steam input or prompts are wrong",
+        "The previously reviewed official Steam troubleshooting guidance says to open Library > Aniimo > Properties > Controller, disable Steam Input, restart Aniimo and retest native input. Apply that path to Steam PC only; it is not a mobile Bluetooth fix."
+      ],
+      [
+        "If a listed controller still fails",
+        "Confirm the model and platform, reconnect using the supported connection type, restart the client and retry the same action. Record whether movement, camera, menus or button prompts fail. Send the controller model, OS, connection, build and reproduction steps to official support."
+      ],
+      [
+        "Steam Deck is a separate question",
+        "A PC controller list does not establish Steam Deck certification, text readability or complete handheld compatibility. Use the Steam Deck guide for that separate status."
+      ]
     ],
-    faq: [
-      ["Does Aniimo have controller support?", "Official Steam support provides a native-input troubleshooting path: disable Steam Input, restart the game, then retest. Console, mobile and Steam Deck behavior should still be checked separately."],
-      ["Why are my button prompts wrong on Steam?", "Use the official Steam Input troubleshooting path first: disable Steam Input in Aniimo's Steam Controller properties, restart the game, then retest. Record controller model and game version if the problem remains."],
-      ["Will mobile controller support be tracked?", "Yes. Mobile controller support should be tested separately from touch controls after iOS and Android availability is live."],
+    "faq": [
+      [
+        "Does Aniimo support controllers on mobile?",
+        "Yes. The official configuration chart lists specific mobile controllers including Bluetooth PS5 and Xbox controllers. Model, operating system and the published limitations still apply."
+      ],
+      [
+        "Can I use Joy-Con with Aniimo on mobile?",
+        "The official chart explicitly says Nintendo Switch and Joy-Con controllers are not supported on mobile. The PC controller list is different."
+      ],
+      [
+        "Does Aniimo support controller vibration on mobile?",
+        "The official chart says controller vibration is not supported on mobile."
+      ],
+      [
+        "Why are Steam button prompts incorrect?",
+        "Try the previously reviewed official Steam path: disable Steam Input for Aniimo, restart the game and retest native input. If it persists, record the controller model and client build."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official configuration chart; previously reviewed official Steam input troubleshooting",
+    "links": [
+      [
+        "Official compatibility chart",
+        "https://www.aniimo.com/main",
+        "Open Recommended specs, then read Controller Support."
+      ],
+      [
+        "Steam Deck status",
+        "/topics/aniimo-steam-deck/",
+        "Check handheld compatibility separately."
+      ],
+      [
+        "Report a recurring issue",
+        "/troubleshooting/aniimo-known-issues/",
+        "Collect device and client details."
+      ]
+    ],
+    "slug": "aniimo-controller-support",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
-    slug: "aniimo-system-requirements",
-    title: "Aniimo System Requirements: PC Specs & Storage",
-    description: "Check official Aniimo PC minimum and recommended specs, 40GB storage guidance, and current performance verification for Steam and the official launcher.",
-    intro: "Aniimo is live on PC. Steam lists the requirements below; mobile device requirements should be checked in the App Store or Google Play after mobile launch because supported devices can vary by country and store version.",
-    points: [
-      ["Minimum PC specs", "Steam lists Windows 10, Intel Core i7-4770 or AMD Ryzen 7 2700, 8GB RAM, GTX 970 or RX 5600, DirectX 11 and 40GB storage."],
-      ["Recommended PC specs", "Steam lists Windows 10 or later, Intel Core i7-10700 or AMD Ryzen 5 5600, 16GB RAM, RTX 3060 or RX 6700, DirectX 11 and 40GB storage."],
-      ["Launch troubleshooting", "For a stalled official PC download, official support guidance recommends restarting the PC or reopening the launcher as administrator and selecting Update Game. Do not use modified clients or unofficial fixes."],
+    "title": "Aniimo System Requirements: PC, Android & iPhone Specs",
+    "description": "Check official Aniimo PC, Android and iPhone requirements: RAM, chipsets, 40GB PC and 18GB mobile storage, with performance verification limits.",
+    "intro": "The official configuration chart lists 8GB RAM and a GTX 970 or RX 5600 as the PC minimum, iPhone 11 as the iOS minimum, and Snapdragon 855 or Dimensity 1000 as the Android minimum. Compare your device below before downloading. These are published requirements, not measured frame-rate guarantees.",
+    "comparison": {
+      "caption": "Official Aniimo configuration chart — observed December 1, 2026",
+      "headers": [
+        "Platform",
+        "Minimum",
+        "Recommended",
+        "Listed storage"
+      ],
+      "rows": [
+        [
+          "PC",
+          "64-bit Windows 10; i7-4770 / Ryzen 7 2700; 8GB RAM; GTX 970 / RX 5600",
+          "64-bit Windows 10 or later; i7-10700 / Ryzen 5 5600 or better; 16GB RAM; RTX 3060 / RX 6700 or better",
+          "40GB; SSD recommended"
+        ],
+        [
+          "iOS",
+          "iPhone 11 (A13); iOS 16; 4GB RAM",
+          "iPhone 14 Pro (A16) or newer; iOS 16 or later; 6GB RAM or more",
+          "18GB"
+        ],
+        [
+          "Android",
+          "Snapdragon 855 / Dimensity 1000; Android 10; 6GB RAM; Vulkan 1.1",
+          "Snapdragon 8 Gen 2 / Dimensity 9200 or better; Android 10; 8GB RAM or more; Vulkan 1.1 or later",
+          "18GB"
+        ]
+      ]
+    },
+    "points": [
+      [
+        "Check the whole device, not only RAM",
+        "Compare the processor or chipset, graphics support, operating system and available space together. A phone with enough RAM can still fall below the chipset requirement. The chart lists PC DirectX 11/12; meeting minimum specifications does not promise a particular resolution or frame rate."
+      ],
+      [
+        "Storage and update headroom",
+        "The chart lists 40GB for PC and 18GB for each mobile platform. Free space needed for unpacking or an update can exceed the installed footprint. Follow the current installer message. Historical October iOS temporary-space notices are not a universal current requirement."
+      ],
+      [
+        "If the store says incompatible",
+        "Open the official store on the intended device and account. Store availability and supported-device checks remain separate from these hardware figures. Do not install a modified package to bypass the store decision."
+      ],
+      [
+        "If performance is poor on supported hardware",
+        "Update through the official client, restart and record the scene, settings, device and build where the issue repeats. Check the Known Issues guide for dated platform fixes. No FPS benchmarks or optimal settings have been independently tested for this guide."
+      ]
     ],
-    faq: [
-      ["What are the Aniimo system requirements?", "Steam lists 8GB RAM and 40GB storage as minimum, with 16GB RAM and an RTX 3060 or RX 6700 as recommended. Check the Steam listing for the current official wording."],
-      ["How much storage does Aniimo need?", "Steam lists 40GB available storage. Official pre-download guidance advised keeping 30-35GB free, so leave additional headroom for updates."],
+    "faq": [
+      [
+        "How much RAM does Aniimo need?",
+        "The official chart lists PC 8GB minimum / 16GB recommended, Android 6GB / 8GB or more, and iOS 4GB / 6GB or more. Check the chipset and OS requirements too."
+      ],
+      [
+        "How much storage does Aniimo need?",
+        "The official chart lists 40GB PC and 18GB iOS/Android. Leave room for updates and follow current installer prompts; these figures do not guarantee the maximum temporary space needed."
+      ],
+      [
+        "Can Aniimo run on iPhone 11?",
+        "The official chart lists iPhone 11 (A13), iOS 16 and 4GB RAM as the iOS minimum. Current App Store compatibility and available space still matter."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official configuration chart on the Aniimo website; no performance benchmarks",
+    "links": [
+      [
+        "Official configuration chart",
+        "https://www.aniimo.com/main",
+        "Open Recommended specs on the official homepage."
+      ],
+      [
+        "Official downloads",
+        "/download/",
+        "Choose your device store."
+      ],
+      [
+        "Performance and storage issues",
+        "/troubleshooting/aniimo-known-issues/",
+        "Separate dated fixes from device requirements."
+      ]
+    ],
+    "slug": "aniimo-system-requirements",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
-    slug: "aniimo-ps4",
-    title: "Is Aniimo on PS4?",
-    description: "Is Aniimo on PS4? Check the direct PS4 answer, confirmed PS5 listing status and safe PlayStation download guidance.",
-    intro: "PS4 searches are natural because Aniimo has PlayStation demand. Answer the PS4 status directly, separate confirmed PS5 tracking from older-console availability, and point players to current PlayStation paths.",
-    points: [
-      ["Confirmed PlayStation path", "Aniimo.games tracks PlayStation 5 through the official PlayStation listing."],
-      ["PS4 status", "Do not list PS4 as confirmed unless an official PlayStation or Aniimo source adds a PS4 listing."],
-      ["User action", "Use the PlayStation page, official website and launch tracker for final console availability updates."],
+    "title": "Is Aniimo on PS4? PS5 Support & Platform Alternatives",
+    "description": "Check Aniimo PS4 status: the official FAQ lists PS5 and PS5 Pro, with no confirmed PS4 version. Read console support and account-linking guidance.",
+    "intro": "No PS4 release is confirmed in the official sources reviewed here. The official website links PC, PS5, Xbox and mobile destinations. The official console FAQ names PS5 and PS5 Pro. A PlayStation listing or a PS4 controller in the PC support chart does not establish a PS4 game version.",
+    "points": [
+      [
+        "What you can play on",
+        "Start with the official website’s platform links for PC, PS5, Xbox, iOS or Android. Check the live store on your device and in your region before downloading. The website destinations were observed December 1; account-region availability can differ."
+      ],
+      [
+        "Release date and port rumors",
+        "No PS4 release date is verified in this source set. A community request, trailer comment or third-party download page is not a platform announcement. Watch official news for a named platform and its official store destination."
+      ],
+      [
+        "Controller names are not console versions",
+        "The official configuration chart lists Nintendo Switch Pro and Switch 2 Pro controllers for PC, alongside PS4 controllers. Those entries concern input devices connected to PC. They do not confirm a Nintendo or PS4 build."
+      ],
+      [
+        "Before switching to another platform",
+        "The official support FAQ says different servers have independent progress. Console linking to an existing Aniimo Pass is offered at first login; skipping it creates a new Pass and prevents later linking to the existing one under that FAQ. Read the account guide before starting on another device."
+      ]
     ],
-    faq: [
-      ["Is Aniimo on PS4?", "Aniimo.games does not treat PS4 as confirmed unless an official PlayStation or Aniimo source lists it."],
-      ["Is Aniimo on PS5?", "Yes. Aniimo.games tracks PlayStation 5 through the official PlayStation listing."],
+    "faq": [
+      [
+        "Is Aniimo on PS4?",
+        "No PS4 version is confirmed in the official sources reviewed. Use the official website’s platform destinations rather than third-party port claims."
+      ],
+      [
+        "Is there a PS4 release date?",
+        "No verified PS4 release date is available in the sources reviewed for this guide."
+      ],
+      [
+        "Does controller support confirm a console release?",
+        "No. The official PC list includes PS4 and Nintendo controllers, but that describes PC input compatibility rather than those consoles running the game."
+      ]
     ],
+    "source": "https://www.aniimo.com/main",
+    "checked": "2026-12-01",
+    "sourceType": "Official website platform destinations and September 14 console/account FAQ",
+    "links": [
+      [
+        "Official platform destinations",
+        "https://www.aniimo.com/main",
+        "Check the current platform buttons and news."
+      ],
+      [
+        "Official console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "PS5/PS5 Pro support and first-login linking rules."
+      ],
+      [
+        "Platform hub",
+        "/download/",
+        "Choose a supported device."
+      ],
+      [
+        "Account linking guide",
+        "/aniimo-reroll-guide/",
+        "Check the account and server before a fresh start."
+      ],
+      [
+        "Controller compatibility",
+        "/topics/aniimo-controller-support/",
+        "Separate input-device support from console availability."
+      ]
+    ],
+    "slug": "aniimo-ps4",
+    "updated": "2026-12-01",
+    "playerWorkflow": true
   },
   {
     slug: "aniimo-vs-temtem",
@@ -1236,74 +2029,175 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    "slug": "aniimo-discord",
-    "title": "Aniimo Discord: Official Invite & Announcement Links",
-    "description": "Find the official Aniimo Discord invite through verified game channels, then check maintenance, event and code announcements alongside dated official sources.",
-    "intro": "The r/Aniimo official-resource sidebar links to discord.gg/aniimo. Recheck the destination against Aniimo’s own official channels before joining, then use dated official announcements for maintenance, codes and events.",
+    "title": "Aniimo Discord: Official Invite, News and Help",
+    decision: {title: "Choose the right help path", headers: ["Need", "Open", "Check first"], rows: [["Official Discord invite", "discord.gg/aniimo via the button above", "Same invite in the official website Follow Us section"], ["Maintenance or Season 2 timing", "Official website news and official announcements", "Your server zone; an activity cutoff is not a maintenance-end time"], ["Gameplay discussion", "Community help or the Reddit weekly Q&A", "Exact mode, creature form and client build"], ["Private account investigation", "Official game support", "A public chat reply cannot inspect your account"]], note: "Invite verified on the official website December 3; Discord channel layout and admission were not inspected."},
+    "description": "Open the Aniimo Discord invite linked by the official website. Find announcement, maintenance, code and player-help paths without confusing fan servers.",
+    "intro": "The official Aniimo website links to discord.gg/aniimo. Use the official server button below to open that invite, or verify it from the website’s Follow Us section. This independent guide site does not operate the server or provide Discord account support.",
+    "quickLinks": [
+      [
+        "Open official Aniimo Discord",
+        "https://discord.gg/aniimo"
+      ],
+      [
+        "Verify on official website",
+        "https://www.aniimo.com/main"
+      ]
+    ],
     "points": [
       [
-        "Community path",
-        "The public subreddit sidebar links to discord.gg/aniimo under Official Discord. Recheck the current destination with official Aniimo channels before following an invite."
+        "Find announcements and maintenance",
+        "The December 2 website wrap-up says Season 2 starts December 10 after update maintenance, without an exact completion hour. Follow the website news link while checking official Discord announcements for any newer schedule. After joining, read the server rules; no particular channel name or support-ticket system has been verified here. Match Europe, Americas or APAC and its stated UTC offset. A report that Egg Heist has closed does not establish that every game server is down."
       ],
       [
-        "Announcements",
-        "Use the matching dated official update or issue notice to confirm event times, maintenance and rewards; community reports can identify what to investigate."
+        "Look up codes without mixing code types",
+        "Use the current codes guide and official announcements to check redemption requirements and expiry. RV Park sharing codes, friend invites and account-link codes are not interchangeable with item redeem codes. A repost does not prove a reward is still claimable."
       ],
       [
-        "Codes",
-        "Code strings still need an official source or current-client redemption record. An invite screenshot or repost is not verification."
+        "Ask a question someone can answer",
+        "Include your platform, server, client build and exact symptom. For a creature question, include its official name and the quest or region involved. Search existing discussions first and check the date before following launch-week advice."
+      ],
+      [
+        "If the invite will not open",
+        "Open Discord normally and retry the invite linked from the official website. An expired link, moderation restriction or Discord login problem needs the relevant official channel; this site cannot restore access. Do not use a fan server as evidence that an official invitation changed."
+      ],
+      [
+        "Protect account access",
+        "Never post passwords, verification codes or account recovery information in a public help thread. For a missing character or account-link problem, use official support rather than a person offering to log in for you."
       ]
     ],
     "faq": [
       [
-        "Where should I find the Aniimo Discord invite?",
-        "Use Aniimo’s official channels to confirm the current invite. The reviewed public r/Aniimo sidebar also links discord.gg/aniimo as Official Discord."
+        "What is the official Aniimo Discord link?",
+        "The official Aniimo website links to https://discord.gg/aniimo in its Follow Us section, verified December 3, 2026."
       ],
       [
-        "Can Discord be used for maintenance updates?",
-        "Use verified official announcements as an additional source, and compare their dates, platform and server scope with the official website."
+        "Is this website the official Discord owner?",
+        "No. Aniimo.games is an independent guide site. The invite above leads to the community linked by the official game website."
+      ],
+      [
+        "Where can I find Aniimo Discord codes?",
+        "Check official announcements and the current codes guide. Verify the reward, expiry and eligibility before assuming a shared code works."
       ]
     ],
-    "checked": "2026-12-12",
     "source": "https://www.aniimo.com/main",
-    "sourceType": "Official Season 2 update notice"
+    "checked": "2026-12-03",
+    "sourceType": "Discord invite directly linked by the official Aniimo website",
+    "links": [
+      ["December 2 season wrap-up", "https://www.aniimo.com/newslist/detail/100359", "Activity cutoffs and December 10 start after maintenance."],
+      [
+        "Official website",
+        "https://www.aniimo.com/main",
+        "Verify the invitation through Follow Us."
+      ],
+      [
+        "Current codes",
+        "/codes/",
+        "Separate reward codes from sharing codes."
+      ],
+      [
+        "Server status help",
+        "/troubleshooting/aniimo-server-status/",
+        "Compare regional announcements."
+      ],
+      [
+        "Player discussions",
+        "/topics/aniimo-reddit/",
+        "Find the separate Reddit community."
+      ]
+    ],
+    "slug": "aniimo-discord",
+    "updated": "2026-12-03",
+    "playerWorkflow": true
   },
   {
     "slug": "aniimo-reddit",
-    "title": "Aniimo Reddit: r/Aniimo, Season 2 Discussions & Help",
-    "description": "Open r/Aniimo for Season 2 Quick Twine, Prismana colour and Homeland discussions, then find official answers for maintenance, known issues and events.",
-    "intro": "Open r/Aniimo for public player discussion. Recent samples cover Quick Twine improvements, new Prismana colours and the workload of managing a Homeland. Use official update and issue notices for confirmed rules, rewards and maintenance.",
+    decision: {title: "Where should I ask?", headers: ["Your task", "Best starting point", "Include"], rows: [["Short gameplay question", "Weekly Q&A linked above", "Exact Aniimo/form, quest or menu and what you tried"], ["Find friends or a community", "December recruitment linked above", "Server, platform, language and activity"], ["Cannot log in", "Official notice, then matching player reports", "Server, exact error and time zone"], ["Missing reward or account", "Official support for private investigation", "Public posts should omit private account details"]], note: "Community destinations observed December 3; discussions are not official incident confirmations."},
+    quickLinks: [["Open r/Aniimo", "https://www.reddit.com/r/Aniimo/"], ["Weekly Q&A · Dec 2", "https://www.reddit.com/r/Aniimo/comments/1ybchkl/megathread_raniimo_weekly_qa_december_02_2026/"], ["December recruitment", "https://www.reddit.com/r/Aniimo/comments/1ybchk8/megathread_monthly_community_recruitment_december/"]],
+    "title": "Aniimo Reddit: r/Aniimo, Weekly Q&A and Player Help",
+    "description": "Open r/Aniimo, the December weekly Q&A and community recruitment thread. Find where to ask about locations, login errors and playing with friends.",
+    "intro": "Looking for the Aniimo community on Reddit? Open r/Aniimo below, or search the community for your creature name, platform or exact error. For account linking, maintenance and rewards, compare any reply with the official rule before acting; the community is separate from this independent guide site.",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "https://www.reddit.com/r/Aniimo/",
+    "sourceType": "Community navigation and editorial advice; account rules linked to the official September 14 FAQ",
     "points": [
       [
-        "Quick Twine",
-        "The temporary NPC Twine Party drew positive replies about avoiding repeated Party changes. Use the official update for its clearing rules; a popular post does not prove every interaction works identically."
+        "Find a useful thread",
+        "On December 3, r/Aniimo highlights a Weekly Q&A titled December 02, 2026 and Monthly Community Recruitment for December 2026. Use Q&A for a short gameplay question; check existing replies first and expect possible spoilers. Use recruitment for finding community spaces. The sidebar prohibits user-to-user transactions, so do not treat recruitment as permission to buy or sell Aniimo or accounts. These are observed thread titles, not a promise that they stay pinned. Return to the community home for newer replacements."
       ],
       [
-        "Prismana collection",
-        "Players are sharing Season 2 Sparkling colour galleries and asking about missing Eklue previews. Galleries can help visual comparisons, but do not verify encounter probabilities or permanent habitats."
+        "Restarting and account linking",
+        "Restart discussions can mix missing characters with deliberate fresh starts. The official FAQ says different servers keep independent progress and console linking to an existing Aniimo Pass is a first-login decision. Check those rules in the linked reroll guide before following an unlink or reset suggestion."
       ],
       [
-        "Home upkeep",
-        "The RV management discussion contains both fatigue with repeated tasks and players who enjoy the Home loop. Try a small production plan and facility locking before adding optional chains. This is a discussion sample, not a community-wide sentiment survey."
+        "Login errors and maintenance",
+        "Compare reports from the same server, platform and time. A group of matching reports can help you describe the symptom, but cannot establish a global outage. Use the server-status guide for the official announcement path and include your exact error when asking for help."
+      ],
+      [
+        "Creature locations and builds",
+        "Include the Aniimo name and form, region, weather/time if relevant and a screenshot of the in-game record. A route for one form does not prove another form spawns there. Our database links form-specific Wiki records; community map markers should still be confirmed in the client."
+      ],
+      [
+        "Codes and rewards",
+        "Ask for the original announcement and expiry rather than relying on a reposted code image. Typed codes, event rewards and pre-registration mail have different claim paths. Do not enter account credentials on a page linked by an unknown commenter."
+      ],
+      [
+        "Write a question others can answer",
+        "State what you tried, your platform, server, client build and exact symptom. For multiplayer, name the activity rather than asking whether the whole game is co-op. Remove private account details from screenshots before posting. We have not posted on your behalf."
       ]
     ],
     "faq": [
       [
-        "Where is the Aniimo Reddit community?",
-        "The public community is r/Aniimo on Reddit. Its sidebar links to official resources; community posts remain separate from official announcements."
+        "Where can I find Aniimo on Reddit?",
+        "Use r/Aniimo, linked below, and search within the community for the exact creature, platform or error. This page is an independent navigation guide, not the subreddit."
       ],
       [
-        "What are players discussing after Season 2?",
-        "Reviewed samples discuss temporary NPC Twine, Season 2 Prismana colour galleries and RV/Home upkeep. The Home discussion contains differing experiences and is not a community-wide survey."
+        "Can Reddit tell me whether Aniimo is down?",
+        "Reports are clues. Check whether they match your server and time, then verify current official notices. This site does not provide a real-time outage monitor."
       ],
       [
-        "Can Reddit confirm a code or server outage?",
-        "No. Verify a code, maintenance window or reward rule with an official announcement or reproducible current-client evidence."
+        "Which account-linking advice should I follow?",
+        "Use the official platform-specific FAQ. Its console first-login rule differs from the Steam beta Email Link case; a comment about one platform may not apply to yours."
       ]
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.reddit.com/r/Aniimo/",
-    "sourceType": "Public community samples; official facts linked separately"
+    "links": [
+      [
+        "Open r/Aniimo",
+        "https://www.reddit.com/r/Aniimo/",
+        "Community discussions; not a substitute for official support."
+      ],
+      [
+        "Restart and account rules",
+        "/aniimo-reroll-guide/",
+        "Check before creating another character."
+      ],
+      [
+        "Server status and maintenance help",
+        "/troubleshooting/aniimo-server-status/",
+        "Match the region, notice date and error."
+      ],
+      [
+        "Creature database",
+        "/aniimo/",
+        "Find the reviewed form and habitat."
+      ],
+      [
+        "Codes and claim rules",
+        "/codes/",
+        "Separate codes from campaign rewards."
+      ],
+      [
+        "Multiplayer activity guide",
+        "/compare/aniimo-multiplayer/",
+        "Check the activity you want to play."
+      ],
+      [
+        "Official account FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Original platform-specific linking rules."
+      ]
+    ]
   },
   {
     slug: "aniimo-official-website",
@@ -1336,36 +2230,165 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-torrent",
-    title: "Aniimo Torrent Safety",
-    description: "Explain why Aniimo torrent searches should use official free-to-play storefronts instead of unofficial downloads.",
-    intro: "Torrent searches can appear even for free-to-play games. This page protects users by explaining official platform paths and the risk of unofficial installers.",
-    points: [
-      ["Official platform path", "Aniimo is tracked through official website, Steam, Epic Games Store, Xbox, PlayStation, App Store and Google Play links."],
-      ["Torrent risk", "Torrent files can contain outdated clients, modified files, malware or fake beta builds, and should not be used as a launch source."],
-      ["Free-to-play context", "Because Aniimo is tracked as free-to-play, users should not need torrent downloads to access the game when official platform availability goes live."],
+    "slug": "aniimo-torrent",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Download: Official Free Client & Torrent Alternatives",
+    "description": "Aniimo is free to play through official stores. Find the current client, replace old beta files and diagnose install problems without unofficial archives.",
+    "intro": "Aniimo is free to play through official storefronts, so an unofficial torrent is unnecessary for obtaining the public release. Start with the official site or Steam listing to get the current client and normal update path.",
+    "points": [
+      [
+        "Use the current release",
+        "The official launch FAQ says old beta clients cannot be reused. A compressed archive labelled beta, unlocked or preinstalled may therefore be the wrong build even if its filename looks plausible. Start from the current official listing."
+      ],
+      [
+        "If download size is the problem",
+        "The PC FAQ and Steam requirements list 40 GB of storage, with SSD recommended in the FAQ. That storage requirement is not a verified network download size or a promise that temporary update space is included. Check the launcher’s displayed download and free-space requirements."
+      ],
+      [
+        "If files seem broken",
+        "For the official PC launcher, the FAQ provides Settings then Quick Repair for applicable black-screen, loading and resource-verification problems. Store clients have their own supported repair paths; a torrent is not an account-link or server-maintenance fix."
+      ],
+      [
+        "Keep the account and update path intact",
+        "Use the intended platform account and follow official linking instructions. If a current official install fails, record the client version, platform, error and time zone, then compare known issues or contact official support."
+      ]
     ],
-    faq: [
-      ["Can I download Aniimo by torrent?", "Aniimo.games does not recommend torrent downloads. Use official storefronts and the official website."],
-      ["Why avoid Aniimo torrents?", "Torrents can be unsafe, outdated or unofficial, especially around launch when fake clients often circulate."],
+    "faq": [
+      [
+        "Is Aniimo free to download?",
+        "Official Steam and Xbox descriptions call Aniimo free to play, with optional in-app purchases. Use the official store for your supported platform and region."
+      ],
+      [
+        "Should I replace a failed download with a torrent?",
+        "Use the official client’s supported download or repair path instead. Check storage, version and the exact error; old beta files cannot replace the live client."
+      ]
     ],
+    "links": [
+      [
+        "Official Steam download",
+        "https://store.steampowered.com/app/4126040/Aniimo/"
+      ],
+      [
+        "Official launcher FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Platform download guide",
+        "/download/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Need the full game",
+          "Use an official free-to-play listing",
+          "No paid historical key is required"
+        ],
+        [
+          "Still have beta files",
+          "Install the current release",
+          "Old beta clients cannot be reused"
+        ],
+        [
+          "Official launcher reports file trouble",
+          "Use Settings → Quick Repair where applicable",
+          "Repair does not change accounts or server availability"
+        ]
+      ]
+    }
   },
   {
-    slug: "aniimo-gameplay",
-    title: "Aniimo Gameplay Guide: Catching, Twine, Combat & Exploration",
-    description: "What is Aniimo gameplay like? Review creature catching, Twine, Homeland, combat, Egg Heist and open-world exploration from confirmed sources.",
-    image: "/images/media/aniimo-exploration-footage.webp",
-    intro: "Gameplay searches help users decide whether Aniimo is worth following. This page summarizes confirmed public systems while keeping exact balance, route and progression details for launch verification.",
-    points: [
-      ["Core loop", "Official public material positions Aniimo around creature catching, collecting, open-world exploration and the world of Idyll."],
-      ["Distinctive systems", "Twine, Aniipods, Homeland, RV interactions, real-time challenges and Egg Heist are the safest confirmed gameplay anchors."],
-      ["Current discussion", "Players are discussing whether launch progression favors building a deep single-Aniimo setup or collecting and developing a wider roster. Treat this as community feedback until live systems are tested."],
-      ["What still changes", "Exact combat values, route requirements, progression pacing, rewards and endgame loops need official or live-game confirmation."],
+    "slug": "aniimo-gameplay",
+    "source": "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Gameplay: Catching, Twine, Homeland & Multiplayer",
+    "description": "See what you do in Aniimo: catch creatures, transform with Twine, explore, build a Homeland and choose a multiplayer mode with current season limits.",
+    "intro": "Aniimo combines creature catching, exploration and combat with Twine: you can become collected Aniimo to use their traits. The official Xbox description also presents Homeland building and online activities. Choose the system you want to learn below, then check its current guide rather than assuming every advertised mode is always open.",
+    "points": [
+      [
+        "Catching and exploration",
+        "Find a target in the world, inspect its form and conditions, then use Aniipods, traps and timed catching. Official text says environment, weather, phenomena and time of day can affect unique encounters. Exact routes remain specific to the creature and current evidence."
+      ],
+      [
+        "Twine and combat",
+        "Twine turns collected Aniimo into playable options for traversal, puzzles and battles. Use the exact form’s traits, element and role to plan a task. A trailer showing an ability is not a complete cooldown, damage or evolution requirement table."
+      ],
+      [
+        "Homeland and collection",
+        "Official descriptions include crops, decorations and a personal home space. Use the current Homeland guide for access and season settlement details, especially when a limited exchange or reward has a closing date."
+      ],
+      [
+        "Choose the online activity carefully",
+        "Egg Heist, Spar, Team Mode and ordinary co-op are distinct activities. The December 2 notice closes the fair PvP test for further development and sets an early Egg Heist season cutoff; it does not announce closure of all multiplayer."
+      ]
     ],
-    faq: [
-      ["What is Aniimo gameplay like?", "Aniimo is tracked as a creature-catching open-world RPG with catching, Twine, exploration, Homeland and Egg Heist systems."],
-      ["Does Aniimo.games have gameplay guides?", "Yes. Start with beginner guides, mechanics pages, map pages and launch verification notes."],
+    "faq": [
+      [
+        "What do you do in Aniimo?",
+        "Catch and collect Aniimo, use Twine for exploration and combat, develop a Homeland and join supported online activities. Individual activities have their own access and schedule rules."
+      ],
+      [
+        "Is every multiplayer mode available all the time?",
+        "No. Check the relevant mode guide and dated official notices. The December season transition includes activity cutoffs and closure of the fair PvP test."
+      ]
     ],
+    "links": [
+      [
+        "Official gameplay description",
+        "https://www.xbox.com/games/store/aniimo/9pk8phlcqdf6"
+      ],
+      [
+        "Catching guide",
+        "/how-to-catch-aniimo/"
+      ],
+      [
+        "Twine explained",
+        "/what-is-twine/"
+      ],
+      [
+        "Current multiplayer guide",
+        "/compare/aniimo-multiplayer/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Want a creature",
+          "Start with catching and the exact dex form",
+          "Do not infer a universal encounter route"
+        ],
+        [
+          "Stuck on a puzzle",
+          "Check Twine traits",
+          "Match the collected form"
+        ],
+        [
+          "Want online play",
+          "Choose the exact mode",
+          "Season notices can override old marketing schedules"
+        ]
+      ]
+    },
+    "image": "/images/media/aniimo-exploration-footage.webp"
   },
   {
     slug: "aniimo-combat",
@@ -1432,20 +2455,91 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-mmo",
-    title: "Is Aniimo an MMO or Online RPG?",
-    description: "Track whether Aniimo is an MMO, online RPG, multiplayer, co-op or open-world creature game while keeping final online-system claims verified.",
-    intro: "MMO searches show genre confusion and now appear in early GSC data. This page clarifies Aniimo's confirmed open-world RPG positioning and separates it from unverified MMO-scale claims.",
-    points: [
-      ["Confirmed genre", "Official storefront language describes Aniimo as a free-to-play creature-catching open-world RPG."],
-      ["Online systems", "Real-time challenges and Egg Heist are tracked, while server scale, shared-world rules and MMO-style features need verification."],
-      ["Related pages", "Use multiplayer, co-op, PVP, crossplay and server-status pages for specific online-system questions."],
+    "slug": "aniimo-mmo",
+    "title": "Is Aniimo an MMO? Online Modes, Solo Options and Server Rules",
+    "description": "Aniimo is described as a creature-catching open-world RPG. Compare its published Spar, Egg Heist and Interlink modes, solo options and same-server progress rules.",
+    "intro": "Aniimo has online multiplayer, but online play alone does not establish MMO-scale shared worlds. The official description calls it a free-to-play creature-catching open-world RPG; the published modes below explain what playing with others actually involves.",
+    "checked": "2026-11-29",
+    "updated": "2026-11-29",
+    "playerWorkflow": true,
+    "sourceType": "Official developer letter, October update and platform support FAQ",
+    "source": "https://aniimo.com/newslist/detail/100244",
+    "points": [
+      [
+        "Start with the published description",
+        "The developer letter presents exploration, catching, Twine abilities and Home activities as core experiences. The reviewed sources do not specify a persistent shared-world population cap, a raid size or a universal MMO server structure."
+      ],
+      [
+        "Spar: players duel with Aniimo lineups",
+        "The October 27 notice allows players to send duel invitations for 4V4 real-time PvP in Twine state, initially opening Fair Mode. The four-versus-four lineup should not be read as four human players per side."
+      ],
+      [
+        "Egg Heist is a separate mode",
+        "The fair PvP test described in the October notice has three teams competing for one Legendary Giga-Egg. This match objective does not establish the number of players sharing the open world or a global MMO-scale battle. Read the mode-specific entry rules before queuing."
+      ],
+      [
+        "Interlink offers a solo option",
+        "The same notice makes the left, middle and right paths independent gameplay instances. Each can be matched, played with a team or played solo, with its own highest star rating. That is a mode-specific solo option, not a promise that every activity works offline."
+      ],
+      [
+        "Pick the same server before planning together",
+        "The September 14 support FAQ says progress is shared across platforms within one server, while different servers keep independent data. PS5 server assignment follows the PSN account’s registered region. Shared progress does not by itself prove every cross-platform matchmaking combination."
+      ],
+      [
+        "Choose by the activity you want",
+        "For invited battles, start with Spar. For a team objective, read Egg Heist rules. For a published solo-or-team activity, check Interlink. If your priority is large persistent crowds, guild systems or raids, these sources do not establish those features."
+      ]
     ],
-    faq: [
-      ["Is Aniimo an MMO?", "Aniimo.games tracks Aniimo as a free-to-play creature-catching open-world RPG, not as a confirmed MMO unless official sources say so."],
-      ["Is Aniimo a shared-world game?", "Aniimo.games does not confirm shared-world scale, server population or MMO structure until official or live-game verification exists."],
-      ["Is Aniimo online multiplayer?", "Multiplayer-adjacent systems are tracked, but final online rules need official or live-game verification."],
+    "faq": [
+      [
+        "Is Aniimo an MMO?",
+        "The reviewed official sources describe an open-world creature-catching RPG and several online modes, but do not establish MMO-scale shared-world architecture."
+      ],
+      [
+        "Is Aniimo online multiplayer?",
+        "Yes. Published activities include invited Spar duels, Egg Heist team competition and Interlink matching or team play. Their rules differ."
+      ],
+      [
+        "Can I play Aniimo solo?",
+        "The October notice explicitly permits solo play on each independent Interlink path. This does not establish offline support or solo access to every mode."
+      ],
+      [
+        "Can I move my progress between servers?",
+        "The reviewed support FAQ says different servers keep independent data; shared cross-platform progress applies within the same server."
+      ]
     ],
+    "links": [
+      [
+        "October 27 mode rules",
+        "https://aniimo.com/newslist/detail/100244",
+        "Spar, fair Egg Heist and independent Interlink paths."
+      ],
+      [
+        "Official account and console FAQ",
+        "https://aniimo.com/newslist/detail/100089",
+        "Same-server progress and PSN region rules."
+      ],
+      [
+        "Developer letter",
+        "https://aniimo.com/newslist/detail/100064",
+        "The core exploration and creature experience."
+      ],
+      [
+        "Multiplayer guide",
+        "/compare/aniimo-multiplayer/",
+        "Compare activity formats."
+      ],
+      [
+        "Solo guide",
+        "/topics/aniimo-solo/",
+        "Review mode-specific solo boundaries."
+      ],
+      [
+        "Egg Heist rules",
+        "/mechanics/egg-heist-rules/",
+        "Check eligibility and victory conditions."
+      ]
+    ]
   },
   {
     slug: "aniimo-evolution-list",
@@ -1453,7 +2547,7 @@ export const searchSuggestionTopics = [
     description: "Browse the Aniimo evolution list with forms, Lumin/Gamma/Nova stages, creature families and requirements awaiting official verification.",
     intro: "Evolution-list searches come from players trying to understand forms and progression. Aniimo.games can support this intent through current stages and evolution notes while avoiding unverified requirements.",
     points: [
-      ["Current database path", "Use the Aniimo database and evolution guide for tracked stages, families, official descriptions and detail pages."],
+      ["Current database path", "Use the database for source-linked descriptions and listed variants. The November 27 review withdrew unsupported stage and family assignments; variants are not an evolution chain."],
       ["What remains unverified", "Exact evolution items, levels, quest requirements, route triggers and alternate forms need official or live-game confirmation."],
       ["Page workflow", "When an evolution requirement is verified, update the individual Aniimo detail page, evolution hub, related stage pages and source archive."],
     ],
@@ -1484,7 +2578,7 @@ export const searchSuggestionTopics = [
     intro: "Shiny, rare form and special form searches are common in creature-collecting games and now appear in early query data. Aniimo.games answers this intent carefully by separating confirmed forms, official names and any future rare-variant system.",
     points: [
       ["Current status", "Aniimo.games does not confirm shiny forms unless official sources or live-game evidence verify a rare color or variant system."],
-      ["What is already tracked", "The database tracks public names, stages, elements, roles, evolution lines, aliases and source status."],
+      ["What is already tracked", "The reviewed database tracks exact names, form-specific elements and roles, listed variants, habitat fields and source status. Stages, evolution links and unlock requirements remain unverified."],
       ["After launch", "If rare forms exist, capture name, appearance, route, odds or trigger, screenshot evidence, platform and last verified date."],
     ],
     faq: [
@@ -1576,104 +2670,40 @@ export const mechanicDeepDiveTopics = [
     ],
   },
   {
-    "slug": "egg-heist-rules",
-    "title": "Aniimo Egg Heist Rules: Season 2 Ranks & Crystal Mine Cavern",
-    "description": "Check Season 2 Egg Heist rank resets, Crystal Mine Cavern tides, guards, gear cores and chip compatibility before choosing a mode and extraction route.",
-    "image": "/images/mechanics/mechanic-egg-heist.webp",
-    "intro": "Season 2 introduces Crystal Mine Cavern, a new Ability Tree, gear cores and three chip categories. The old Season 1 PvP test and Chaos entry notes remain historical references; check the current mode screen for today’s entry gates.",
-    "points": [
-      [
-        "Rank transition",
-        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
-      ],
-      [
-        "Crystal Mine Cavern",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
-      ],
-      [
-        "Guards",
-        "Umbral Turbo summons Nimbi below 50% HP. Umbral Malevsera burns its own HP near a Pathfinder and cannot be damaged by your attacks; other guards and traps can defeat it. Keep it on-screen to stop it moving."
-      ],
-      [
-        "Talents and challenges",
-        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
-      ],
-      [
-        "Equipment and chips",
-        "Only newly obtained Season 2 gear gets a random core attribute for a playstyle such as DPS, BREAK or Heal. Existing gear remains usable. Chips now fall into Skill, DPS and Survival categories, with Season 1 chips compatible with both gear seasons."
-      ],
-      [
-        "Shop and eggs",
-        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
-      ]
+    slug: "egg-heist-rules",
+    title: "Aniimo Egg Heist Rules",
+    description: "Check Aniimo Egg Heist team rules, Chaos Mode and the Season 1 Part 2 fair PvP test without mixing their entry gates or rewards.",
+    image: "/images/mechanics/mechanic-egg-heist.webp",
+    intro: "Egg Heist now has the established Chaos Mode and a separate Season 1 Part 2 fair PvP test. This page records published entry requirements and reward wording while keeping unlisted scoring, matchmaking and exact reward tables out of scope.",
+    points: [
+      ["Chaos Mode entry", "Chaos Mode requires Tier IV: Elite Egg Seeker and a Chaos Ticket. The official update recommends teaming up because strict escape conditions apply."],
+      ["Published reward wording", "The update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates plus a chance at Secret Collectibles. It does not provide a complete reward table here."],
+      ["Season 1 Part 2 PvP test", "Three teams compete for one Legendary Giga-Egg. The official notice describes adjusted Aniimo stats and no carried equipment or items; verify the current mode screen for the opening window and eligibility."],
+      ["Rules to verify", "Scoring, extraction conditions, exact drop rates, penalties, matchmaking and event cadence still need official or live-game confirmation."],
+      ["Internal links", "Egg Heist pages should connect to Twine, roles, best Aniimo watchlists, codes and launch verification."],
     ],
-    "faq": [
-      [
-        "What resets in Season 2 Egg Heist?",
-        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
-      ],
-      [
-        "Can I use Season 1 equipment and chips?",
-        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
-      ],
-      [
-        "How does Crystal Mine Cavern work?",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
-      ],
-      [
-        "Are exact Egg Heist drop rates confirmed?",
-        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
-      ]
+    faq: [
+      ["What do I need for Egg Heist Chaos Mode?", "The Version 1.1 update lists Tier IV: Elite Egg Seeker and a Chaos Ticket. Team play is recommended because escape conditions are strict."],
+      ["How does Egg Heist PvP differ?", "The Season 1 Part 2 test uses three teams competing for one Legendary Giga-Egg, with adjusted Aniimo stats and no carried equipment or items. Do not apply Chaos Mode reward or strategy assumptions to it."],
+      ["Are Egg Heist rewards confirmed?", "The official update confirms higher-drop wording for Chaos Mode, but not a complete reward table or exact odds. Aniimo.games keeps those details unverified until sourced."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100386",
-    "sourceType": "Official Season 2 update notice"
   },
   {
-    "slug": "egg-heist-rewards",
-    "title": "Aniimo Egg Heist Rewards: Season 2 Reset, Mail & Collectibles",
-    "description": "Find Season 2 Egg Heist rank-reward resets, Promotion Gift Box exceptions, unclaimed reward mail, new collectibles, shop chips and egg-selling rules.",
-    "image": "/images/mechanics/mechanic-egg-heist.webp",
-    "intro": "Regular rank rewards reset in Season 2, while Promotion Gift Boxes remain first-time claims. Eligible unclaimed Season 1 rank rewards are delivered through game mail. Use these rules before assuming a missing reward was lost.",
-    "points": [
-      [
-        "Rank transition",
-        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
-      ],
-      [
-        "Crystal Mine Cavern",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
-      ],
-      [
-        "Talents and challenges",
-        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
-      ],
-      [
-        "Shop and eggs",
-        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
-      ]
+    slug: "egg-heist-rewards",
+    title: "Aniimo Egg Heist Rewards",
+    description: "Track Aniimo Egg Heist Chaos Mode and Season 1 Part 2 PvP rewards without inventing unconfirmed drops or code rewards.",
+    image: "/images/mechanics/mechanic-egg-heist.webp",
+    intro: "Reward searches can attract users, but they are also easy to mislead. Chaos Mode officially advertises higher drops for certain categories; this page keeps that wording separate from an exact reward table, pre-registration rewards and redeem codes.",
+    points: [
+      ["Published Chaos Mode rewards", "The Version 1.1 update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates and a chance at Secret Collectibles. Exact probabilities and item quantities are not published here."],
+      ["PvP test reward boundary", "The official Season 1 Part 2 announcement confirms the fair PvP test and its Legendary Giga-Egg objective. Keep the winning reward details separate until the current mode notice or a reproducible session confirms them."],
+      ["Check before a run", "Confirm item name, mode requirement, weekly limits and client version before relying on a reward table. The October 13 feedback discusses future collectible paths, not a newly available drop table."],
+      ["Related rewards", "Keep Egg Heist rewards separate from pre-registration milestones, launch event gifts and active redeem codes."],
     ],
-    "faq": [
-      [
-        "What resets in Season 2 Egg Heist?",
-        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
-      ],
-      [
-        "Can I use Season 1 equipment and chips?",
-        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
-      ],
-      [
-        "How does Crystal Mine Cavern work?",
-        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
-      ],
-      [
-        "Are exact Egg Heist drop rates confirmed?",
-        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
-      ]
+    faq: [
+      ["Does Egg Heist give rewards?", "The official Chaos Mode notice lists Prismana Aniimo Eggs and Prismatic Collectibles with higher-drop wording, plus a chance at Secret Collectibles. Exact odds and quantities are not verified here."],
+      ["Where will Egg Heist rewards be updated?", "Update this page, the codes page, rewards page and launch verification page once verified."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100386",
-    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "lost-isles-guide",
@@ -1761,19 +2791,87 @@ export const mediaDetailTopics = [
 
 export const conversionTopics = [
   {
-    slug: "aniimo-launch-countdown",
-    title: "Aniimo Launch Countdown",
-    description: "Track Aniimo launch countdown planning for PC, console, iOS and Android without claiming exact unlock hours before storefront confirmation.",
-    intro: "Countdown searches become stronger as launch approaches. This page gives players a source-safe place to check dates, platform windows and what still needs confirmation.",
-    points: [
-      ["PC and console window", `Aniimo.games tracks PC and console launch for ${releaseInfo.pcConsole}.`],
-      ["Mobile window", `Aniimo.games tracks mobile launch for ${releaseInfo.mobile}.`],
-      ["Unlock-hour watchlist", "Exact hourly unlock timing can vary by platform, region and storefront, so it should remain watchlist until official confirmation."],
+    "slug": "aniimo-launch-countdown",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Release Time: Launch Has Passed & Season 2 Timing",
+    "description": "Aniimo launched September 16, 2026 at 10:00 UTC+8. Check equivalent regional launch times and keep the December 10 Season 2 update separate.",
+    "intro": "Aniimo’s original global launch has passed. The official September 14 notice gives September 16, 2026 at 10:00 UTC+8, equivalent to September 16 at 02:00 UTC and September 15 at 22:00 UTC−4. Use the live official client now rather than waiting on an old release countdown.",
+    "points": [
+      [
+        "Why stores may show a different date",
+        "September 15 in an Americas store can describe the same instant as September 16 in UTC+8. Compare the time zone before interpreting two dates as a delay or a separate launch. The original notice’s preload dates are historical, not a current installation deadline."
+      ],
+      [
+        "Download the live version",
+        "Use the official storefront for your platform and region. The official launch FAQ says previous beta clients cannot be reused; install the latest launcher if an old test shortcut still requests access."
+      ],
+      [
+        "Keep Season 2 separate",
+        "Season 2 opens December 10 after update maintenance according to the December 2 wrap-up. That notice does not supply an exact maintenance completion hour. The original September launch clock must not be reused as the December update countdown."
+      ],
+      [
+        "If the game is unavailable to you",
+        "A missing store page, a maintenance message and an account/server mismatch require different checks. Confirm the platform and country eligibility first, then follow the exact error instead of assuming the original launch has not happened."
+      ]
     ],
-    faq: [
-      ["When is the Aniimo launch countdown?", `Use ${releaseInfo.pcConsole} for PC and console planning, and ${releaseInfo.mobile} for mobile planning.`],
-      ["Does Aniimo.games know the exact unlock time?", "Not yet. Exact unlock hours should come from official posts or storefront updates."],
+    "faq": [
+      [
+        "When did Aniimo launch?",
+        "The official launch notice states September 16, 2026 at 10:00 UTC+8: September 16 at 02:00 UTC or September 15 at 22:00 UTC−4."
+      ],
+      [
+        "Is December 10 the original release date?",
+        "No. December 10 is the announced Season 2 opening after maintenance. The original global launch was in September; an exact December maintenance completion hour is not supplied by the wrap-up."
+      ]
     ],
+    "links": [
+      [
+        "Official September 14 launch notice",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Season 2 timing",
+        "/guides/aniimo-season-2/"
+      ],
+      [
+        "Download the live client",
+        "/download/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "UTC+8 original launch",
+          "September 16, 2026 · 10:00",
+          "Historical launch, already passed"
+        ],
+        [
+          "UTC original launch",
+          "September 16, 2026 · 02:00",
+          "Same instant"
+        ],
+        [
+          "UTC−4 original launch",
+          "September 15, 2026 · 22:00",
+          "Same instant"
+        ],
+        [
+          "Season 2 update",
+          "December 10 after maintenance",
+          "Exact completion hour not announced in the wrap-up"
+        ]
+      ]
+    }
   },
   {
     slug: "aniimo-wishlist-guide",
@@ -1885,78 +2983,54 @@ export const glossaryTopics = [
 
 export const troubleshootingTopics = [
   {
-    "slug": "aniimo-server-status",
-    "title": "Aniimo Server Status: Maintenance Notices & Login Checks",
-    "description": "Track Aniimo server status through dated maintenance notices, APAC/EU/Americas schedules and login checks. This guide does not provide live server telemetry.",
-    "intro": "This guide records dated official maintenance and issue notices; it is not a live server monitor. The December 10 issue notice does not announce a game-wide outage. Check newer official notices and your region before retrying login.",
-    "points": [
-      [
-        "Recorded maintenance",
-        "The Season 2 notice scheduled APAC maintenance December 10, 07:00–15:00 UTC+8, Europe December 9, 23:00–December 10, 07:00 UTC+0, and Americas December 9, 19:00–December 10, 03:00 UTC-4. These are historical windows, not current outage indicators."
-      ],
-      [
-        "Check your client",
-        "Restart after the update, confirm the correct account and server, then record exact error, platform, client build and time if login still fails."
-      ],
-      [
-        "Scene-specific performance",
-        "The December notice scopes wind-effect frame-rate issues to Android and PC in Icewind Coast and Frostbound Reaches. That symptom alone does not establish an outage."
-      ]
+    slug: "aniimo-server-status",
+    decision: {title: "December transition: which clock applies?", headers: ["Server / UTC zone", "Egg Heist closes", "Season 1 ends"], rows: [["Europe · UTC+0", "Dec 9 · 22:30", "Dec 9 · 23:00"], ["Americas · UTC−4", "Dec 9 · 18:30", "Dec 9 · 19:00"], ["APAC · UTC+8", "Dec 10 · 06:30", "Dec 10 · 07:00"]], note: "2026 dates from the December 2 wrap-up. These activity deadlines describe the same two instants in different zones. Season 2 opens December 10 after maintenance; no maintenance start/end interval is published in this source."},
+    quickLinks: [["Check official news", "https://www.aniimo.com/newslist"], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/"]],
+    title: "Aniimo Server Status: Is It Down? December Maintenance",
+    description: "Check Aniimo server status sources and December 10 season transition times. Separate Egg Heist closure from server downtime and troubleshoot login errors.",
+    intro: "Is Aniimo down right now? Live availability has not been independently tested here. The December 2 notice confirms Season 2 begins December 10 after update maintenance, but gives no exact maintenance completion hour. Season-end and Egg Heist closing times below are activity deadlines, not a published server maintenance duration.",
+    checked: "2026-12-03", updated: "2026-12-03", playerWorkflow: true, source: "https://www.aniimo.com/newslist/detail/100359",
+    sourceType: "December 2 season wrap-up reviewed December 3; older maintenance records retain their dates; no live login test",
+    points: [
+      ["1. Check the notice and your server", "Open official news or the in-game notice and check its publication date. The latest reviewed wrap-up announces a December 10 update but no exact maintenance completion hour. The old November 26 window is historical. Reservation reward distribution at 19:00 UTC+8 is a separate campaign clock, not a server reopening promise."],
+      ["Companion Mode not currently available", "If normal login works but this message appears when joining a friend, record the activity, both players’ servers, invitation settings and exact error. Check the mode screen and official notices before repeating the invitation. The reviewed source does not publish a universal fix or unlock requirement for this exact message; reinstalling is not established as a solution."],
+      ["2. Update and restart", "The maintenance notice asks players to restart the game client afterward. Confirm the installed version before repeated sign-in attempts."],
+      ["3. Separate network and account symptoms", "If you can reach the Function Menu, check its new network-status display. Record server, platform, exact error, local time with time zone and client build. Do not change accounts or reinstall as the first response."],
+      ["Missing character after login", "If you can sign in but see a new or empty character, compare the Aniimo Pass and server with your old save. The official FAQ says server progress is independent; reinstalling or creating another character will not merge it. Use the linked account guide before changing your setup."],
+      ["4. Follow the matching symptom", "For black screens, device performance, storage or rewards, use the Known Issues page. Platform-specific fix records help identify the relevant next step."],
     ],
-    "faq": [
-      [
-        "Are Aniimo servers down right now?",
-        "This page has no live server telemetry. Consult the latest official notices; the reviewed December 10 issue notice does not report an Aniimo-wide outage."
-      ],
-      [
-        "Is the December 10 maintenance still running?",
-        "The published December 10 window is historical. Use the latest official incident notice for any current maintenance or extension, rather than treating an old schedule as active."
-      ]
+    links: [["Official Aniimo news", "https://www.aniimo.com/newslist", "Check the newest notice for your server; this is not a live status API."], ["Known issues by platform", "/troubleshooting/aniimo-known-issues/", "Match black screens, crashes and reward problems to dated fix records."], ["Account and server rules", "/aniimo-reroll-guide/", "A missing character can be an account/server mismatch rather than an outage."], ["Official support", "mailto:support_en@aniimo.com", "Send server, platform, client build, error and local time with time zone."]],
+    faq: [
+      ["What time does December 10 maintenance end?", "The December 2 wrap-up says Season 2 begins December 10 after update maintenance, without an exact completion hour. Egg Heist and Season 1 closing times are separate activity deadlines. Check the newest official notice for a full maintenance schedule."],
+      ["Are Aniimo servers down right now?", "Current availability has not been independently tested here. Check official news and in-game notices for your server. A past maintenance schedule or one player's failed login cannot establish the live global state."],
+      ["When was the latest reviewed maintenance window?", "November 26, 2026: Europe 06:00–11:00 UTC+0, Americas 02:00–07:00 UTC−4, APAC 14:00–19:00 UTC+8. The notice says duration may vary. These are historical scheduled times, not a current downtime countdown."],
+      ["What should I do after maintenance?", "Restart and update the client. If login still fails, save the error text, server, platform, client build and time, then compare the latest official notice and relevant known-issue entry."],
+      ["Where is the network-status display?", "The November 26 update adds it to the Function Menu. It can help document a multiplayer connection problem if you can access the menu; it does not measure every server's availability."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100275",
-    "sourceType": "Official Season 2 update notice"
   },
   {
-    "slug": "aniimo-known-issues",
-    "title": "Aniimo Known Issues: Season 2 Quests, Hat Claims & PC Stutter",
-    "description": "Check the December 10 Aniimo known issues: Prawn Punch Hat claims, stuck quest tracker, Android/PC wind-effect frame rate and rare PC stutter with safe next steps.",
-    "intro": "The December 10 notice records a shop accessory claim issue, a rare stuck or missing quest tracker and platform-specific performance problems. Check these scoped symptoms before diagnosing a game-wide outage. Earlier reports remain date-labeled below.",
-    "points": [
-      [
-        "Prawn Punch Hat",
-        "The accessory may not unlock after purchase from the Curio Corner Shop. The official notice says affected Pathfinders will receive it later; do not buy repeatedly to force an unlock."
-      ],
-      [
-        "Quest tracker",
-        "The left-hand quest tracker may rarely get stuck or disappear. Record the quest, platform, client build and screenshot for support; no universal workaround is given in the notice."
-      ],
-      [
-        "High-wind areas",
-        "On Android and PC, ground-level wind effects in Icewind Coast and Frostbound Reaches may render at a low frame rate. This is a scene-specific issue, not evidence of a server outage."
-      ],
-      [
-        "PC stutter",
-        "The notice suggests restarting the client for rare PC stutter. Recheck later official notices before treating an older issue as still unresolved."
-      ]
+    slug: "aniimo-known-issues",
+    title: "Aniimo Known Issues: Black Screens, Crashes & Party Bugs",
+    description: "Check Aniimo bug and fix status by symptom: PS5/Xbox black screens, mobile crashes, missing progress and controller issues, with dated official records.",
+    intro: "Start with your symptom and platform below. Official November fix claims are listed separately from troubleshooting cases whose cause is still unconfirmed. The linked patch sources were reviewed November 28, 2026; fixes have not been retested on every device. This symptom workflow was expanded December 1.",
+    checked: "2026-11-28", updated: "2026-12-01", playerWorkflow: true, source: officialLinks.novemberTwentySixUpdate,
+    sourceType: "Official November 12 / 26 patch notices and dated post-update fix entries",
+    points: [
+      ["Aniimo missing from a battle party", "First distinguish a changed party slot from a creature missing from your collection. Note the creature name, form, team, mode and the action immediately before it disappeared. A missing character after login is a separate account/server case. This guide has not verified a cause or official fix for the reported party-disappearance symptom; avoid releasing creatures or resetting progress as a workaround."],
+      ["Character or progress missing after login", "Compare the Aniimo Pass and selected server with your previous session. The official support FAQ says progress on different servers is independent. Do not create a replacement character or unlink an account while diagnosing a mismatch. Use the account guide below."],
+      ["Update before retesting", "Restart the updated client, reproduce the same action once and note whether the symptom persists. A patch listing a fix is not a guarantee that every similar failure has the same cause."],
+      ["Keep platform paths separate", "PS5 invitation/login fixes, Xbox/PS5 menu performance and Android background downloads are different cases. Record the device and action instead of applying a workaround from another platform."],
+      ["Send a useful support report", "Include the platform/device, OS, client build, server, time with time zone, exact error, reproduction steps and a screenshot. For network problems, include the Function Menu network status when accessible. Keep passwords and private account details out of public reports."],
+      ["Read historical notices by date", "The October 29 issues page contains November 12, 13 and 17 updates. Its opening issue list alone does not establish whether a symptom is unresolved today."],
     ],
-    "faq": [
-      [
-        "What issues are acknowledged after the Season 2 update?",
-        "The reviewed December 10 notice lists Prawn Punch Hat unlock failure, a stuck or disappearing quest tracker, low frame rates from wind effects on Android/PC in two named areas, and rare PC stutter."
-      ],
-      [
-        "Should I buy the Prawn Punch Hat again if it did not unlock?",
-        "Do not repeatedly purchase to force an unlock. The official notice says affected Pathfinders will receive the accessory later; record your account, server and purchase result for support."
-      ],
-      [
-        "What should I try for PC stutter?",
-        "The official notice suggests restarting the game client for rare PC stutter. If the symptom persists, record build, settings, area and device information and check later notices."
-      ]
+    links: [["Account and server checks", "/aniimo-reroll-guide/", "Resolve a missing-character mismatch before starting over."], ["Official account FAQ", "https://aniimo.com/newslist/detail/100089", "Different servers keep independent progress."], ["Device requirements", "/topics/aniimo-system-requirements/", "Compare official PC and mobile minimums."], ["Controller compatibility", "/topics/aniimo-controller-support/", "Check the model and platform before diagnosing input."], ["Official November 26 fixes", "https://www.aniimo.com/newslist/detail/100312", "Read the dated patch record, not a live incident list."]],
+    faq: [
+      ["Which black-screen issues does the November 26 patch list?", "A prolonged RV interface black screen on PS5/Xbox and video freezing after returning to login on PS5. These are specific official fix claims; other black screens need separate diagnosis."],
+      ["Were the Android problems fixed?", "November 26 lists Galaxy S25 Ultra stutter/frame-drop improvements and a fix for unexpected Android restarts during background downloads. That does not establish a fix for every Android device or crash."],
+      ["Does iOS still need more than 40 GB free?", "That figure came from an October temporary-space notice. November 12 improved iOS storage checks and messages. Follow the current official client requirement; a universal present-day space figure has not been verified here."],
+      ["Is every item in the October 29 issue list still active?", "No such conclusion follows from the list. The same page contains later dated fixes, including November 12 and 13 entries. Compare the exact symptom and date with your current client."],
+      ["Should I download a third-party fix?", "Use official storefront updates and official support. Avoid modified installers or unofficial fix files."],
     ],
-    "checked": "2026-12-12",
-    "source": "https://www.aniimo.com/newslist/detail/100275",
-    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "aniimo-download-not-available",
@@ -1974,19 +3048,86 @@ export const troubleshootingTopics = [
     ],
   },
   {
-    slug: "aniimo-store-page-not-visible",
-    title: "Aniimo Store Page Not Visible",
-    description: "Check why an Aniimo Steam, Epic, PlayStation, Xbox, App Store or Google Play listing may not be visible in your region.",
-    intro: "Storefront visibility can vary by country, account region, device support and rollout timing. This page gives users a safe checklist.",
-    points: [
-      ["Use official links", "Start from the platform hub or official website rather than searching through reposted links."],
-      ["Check account region", "Mobile and console store pages can vary by country or storefront account settings."],
-      ["Try another official source", "If one platform page is not visible, use the official website or another confirmed storefront to track updates."],
+    "slug": "aniimo-store-page-not-visible",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Store Page Missing? Region, Account & Device Checks",
+    "description": "Find the official Aniimo store page and diagnose a missing listing separately from download errors, unsupported devices and server maintenance.",
+    "intro": "A missing Aniimo listing does not by itself mean the game is offline. First follow the official website’s platform link, then read the exact store message for your account, country and device. A store-visibility problem is different from an installed client failing to connect.",
+    "points": [
+      [
+        "Open the verified listing",
+        "Use the official website or platform hub rather than a reposted store URL. If the page opens in a browser but the store application cannot find it, compare which account and country each surface is using. Do not assume visibility in another country establishes your own eligibility."
+      ],
+      [
+        "Read the reason shown by the store",
+        "Not available in your region, incompatible device and account restriction are different messages. Capture the wording and check the platform requirements. A supported controller or enough storage alone does not prove the device or operating system is supported."
+      ],
+      [
+        "Separate visibility from installation trouble",
+        "If you can see the listing but cannot install, inspect storage and download errors. If installation succeeds but login fails, use the server-status and known-issues pages. Changing the store search term will not resolve a server activity cutoff."
+      ],
+      [
+        "Escalate with useful details",
+        "For an unresolved listing issue, provide the platform, country/store region, device model, operating system, exact official URL and displayed message to the relevant store or game support. Do not change country settings merely because a page works elsewhere."
+      ]
     ],
-    faq: [
-      ["Does a missing store page mean Aniimo is canceled?", "No. Store visibility can change by region and rollout timing."],
-      ["Where should I check first?", "Start from the official Aniimo website or the platform page linked from Aniimo.games."],
+    "faq": [
+      [
+        "Does a missing store page mean Aniimo was canceled?",
+        "No. A missing listing alone does not establish cancellation or a server outage. Check the official platform link and the store’s exact regional or device message."
+      ],
+      [
+        "What if the page is visible but I cannot log in?",
+        "That is a different problem. Check the client version, account/server and current official notices rather than treating it as a missing listing."
+      ]
     ],
+    "links": [
+      [
+        "Official Aniimo website",
+        "https://www.aniimo.com/"
+      ],
+      [
+        "Platform download hub",
+        "/download/"
+      ],
+      [
+        "System requirements",
+        "/topics/aniimo-system-requirements/"
+      ],
+      [
+        "Server and maintenance checks",
+        "/troubleshooting/aniimo-server-status/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "No search result",
+          "Follow the official website’s platform link",
+          "Search visibility is not service status"
+        ],
+        [
+          "Region or device message",
+          "Check the named restriction",
+          "Availability elsewhere does not prove local access"
+        ],
+        [
+          "Listing visible, login fails",
+          "Check client and server notices",
+          "This is no longer a store-discovery issue"
+        ]
+      ]
+    }
   },
   {
     slug: "aniimo-pre-registration-not-working",
@@ -2004,19 +3145,86 @@ export const troubleshootingTopics = [
     ],
   },
   {
-    slug: "aniimo-region-availability",
-    title: "Aniimo Region Availability",
-    description: "Track Aniimo regional availability questions for mobile stores, console stores and launch timing.",
-    intro: "Region availability is a high-intent launch question, but the site should avoid country-by-country claims until storefronts or official news confirm them.",
-    points: [
-      ["Known platform path", "Aniimo.games tracks official PC, console and mobile storefronts."],
-      ["Country-level watchlist", "Exact country availability should be verified from each store or official announcement."],
-      ["GSC follow-up", "After impressions arrive, prioritize country pages only when query data proves demand."],
+    "slug": "aniimo-region-availability",
+    "source": "https://aniimo.com/newslist/detail/100089",
+    "sourceType": "Official sources linked below; observed December 3, 2026, with editorial interpretation",
+    "playerWorkflow": true,
+    "checked": "2026-12-03",
+    "updated": "2026-12-03",
+    "title": "Aniimo Region Availability: Store Access vs Game Servers",
+    "description": "Check Aniimo availability for your store account and device, distinguish it from server selection and avoid creating progress on the wrong server.",
+    "intro": "Aniimo storefront availability and in-game server selection are separate checks. A listing visible in one country does not prove availability for every store account, and choosing a different game server does not unlock a missing store listing.",
+    "points": [
+      [
+        "Check the store for your account",
+        "Follow the official platform link and read its country, device or account restrictions. This guide does not provide a verified exhaustive list of supported countries. An English-language page is not proof that every English-speaking country is eligible."
+      ],
+      [
+        "Confirm the intended game server",
+        "The official account FAQ states that progress on different servers is independent, even when the same account is used. Check the original server before creating another character or assuming cross-platform progress was lost."
+      ],
+      [
+        "Read console linking rules before starting",
+        "The launch FAQ describes one-time first-login linking for console accounts and says PSN account region determines the assigned server. Read those platform-specific instructions rather than using a generic account-switching recipe."
+      ],
+      [
+        "Use server-local event times",
+        "Once in the correct server, use the matching zone in event notices. The December season guide separates Europe UTC+0, Americas UTC−4 and APAC UTC+8. A deadline shown in a different zone is not necessarily a longer event or different storefront availability."
+      ]
     ],
-    faq: [
-      ["Is Aniimo available in every country?", "Aniimo.games does not claim full country availability without storefront or official confirmation."],
-      ["Should the site build country pages now?", "Not yet. Country pages should wait for Search Console demand and official availability data."],
+    "faq": [
+      [
+        "Is Aniimo available in every country?",
+        "This guide has not verified a complete country list. Check the current official store message for your account, device and country."
+      ],
+      [
+        "Does selecting another server transfer my character?",
+        "No. The official FAQ says different servers keep independent progress. Confirm your original server before creating a replacement character."
+      ]
     ],
+    "links": [
+      [
+        "Official account and server FAQ",
+        "https://aniimo.com/newslist/detail/100089"
+      ],
+      [
+        "Official platform links",
+        "/download/"
+      ],
+      [
+        "Missing store listing checklist",
+        "/troubleshooting/aniimo-store-page-not-visible/"
+      ],
+      [
+        "Regional Season 2 deadlines",
+        "/guides/aniimo-season-2/"
+      ]
+    ],
+    "decision": {
+      "title": "Choose your next step",
+      "headers": [
+        "Situation",
+        "What to do",
+        "Important limit"
+      ],
+      "rows": [
+        [
+          "Cannot open a local store listing",
+          "Check store country and device eligibility",
+          "Game server selection does not unlock a listing"
+        ],
+        [
+          "Character missing after switching",
+          "Select the original account and server",
+          "Different servers keep independent progress"
+        ],
+        [
+          "Comparing event deadlines",
+          "Use the notice’s server time zone",
+          "Store country and server clock are different concepts"
+        ]
+      ]
+    }
   },
 ];
 
@@ -2056,8 +3264,8 @@ export const mediaGalleryItems = [
 
 export const sourceArchiveItems = [
   ["Season 2 Part I update (December 8, 2026)", officialLinks.seasonTwoUpdate, "December 10 update, four new areas, 69 Aniimo, Egg Heist, Home, growth and server-specific event schedules.", "2026-12-12"],
-  ["Season 2 improvements and fixes (December 8, 2026)", officialLinks.seasonTwoKnownIssues, "Aniipod Ultra, Quick Twine, controller, Steam Deck, macOS and platform changes; bug fixes are version-scoped.", "2026-12-12"],
-  ["Season 2 launch-day issues (December 10, 2026)", officialLinks.seasonTwoLaunchIssues, "Prawn Punch Hat, quest tracker, high-wind effects and PC stutter; separate from earlier fixed issues.", "2026-12-12"],
+  ["Season 2 improvements and fixes", officialLinks.seasonTwoKnownIssues, "Aniipod Ultra, Quick Twine, controller, Steam Deck, macOS and platform changes; version-scoped fixes.", "2026-12-12"],
+  ["Season 2 launch-day issues (December 10, 2026)", officialLinks.seasonTwoLaunchIssues, "Prawn Punch Hat, quest tracker, high-wind effects and PC stutter; separate from earlier fixes.", "2026-12-12"],
   ["Official website", officialLinks.website, "Launch rewards, registration flow, platform links and campaign messaging."],
   ["Official main site", officialLinks.main, "Launch announcements, beta timeline and news updates."],
   ["Official PC and console launch notice (September 16, 2026)", officialLinks.liveLaunch, "Live PC and console availability, September 23 mobile timing, PC-mobile shared data and launch queue guidance."],
@@ -2071,3 +3279,45 @@ export const sourceArchiveItems = [
   ["App Store", officialLinks.appStore, "iOS pre-order, mobile release visibility and regional storefront wording."],
   ["Google Play", officialLinks.googlePlay, "Android pre-registration, mobile release visibility and store-description changes."],
 ].map(([title, url, scope, checked]) => ({ title, url, scope, lastChecked: checked || sourceLastChecked }));
+
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, searchSuggestionTopics, troubleshootingTopics, conversionTopics]) topics.forEach(applyNovemberReview);
+
+sourceArchiveItems.unshift(...[
+  ["November 26 patch — reviewed November 28", officialLinks.novemberTwentySixUpdate, "Progression, activities, rewards, RV and platform fix announcements."],
+  ["November 12 patch — reviewed November 28", officialLinks.novemberTwelveUpdate, "Affinity, Dash and Snapshots rules and regional deadlines."],
+  ["Season 2 reservation and preview", "https://www.aniimo.com/en/version-reservation?activity_entry_source=official", "Upcoming December 10 content and reservation/mail rules; not current-client confirmation."],
+  ["Co-Dev Contest rules", "https://www.aniimo.com/newslist/detail/100323", "Entry steps, original-art requirements, eligibility, prizes and license."],
+  ["Co-Dev Contest FAQ", "https://www.aniimo.com/newslist/detail/100322", "Process records, traditional art, resubmission and no-AI rule."],
+].map(([title, url, scope]) => ({ title, url, scope, lastChecked: "2026-11-28" })));
+
+// Fully reviewed player workflows replace earlier editorial placeholders.
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics]) topics.forEach(applyPlayerTopicReview);
+
+for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics]) topics.forEach(applySystemGuideReview);
+
+// Current exploration and combat workflows supersede the old launch placeholders.
+for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics]) topics.forEach(applyExplorationGuideReview);
+
+// Dated player-facing entries replace remaining prelaunch templates.
+for (const topics of [socialIntentTopics, glossaryTopics, conversionTopics, searchSuggestionTopics, troubleshootingTopics, mechanicDeepDiveTopics, mediaDetailTopics, officialPitchTopics, localizedTopics]) topics.forEach(applyEntryReview);
+
+// Publication quality pass: supersedes old launch/search planning copy.
+for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applyPublicationReview);
+localizedTopics.forEach(applyLocalizedPublicationReview);
+localizedTopics.forEach(applyIberianPlayerReview);
+
+// Final resolved search-intent review; applies only to the six selected English guides.
+for (const topics of [searchSuggestionTopics, officialPitchTopics]) topics.forEach(applySearchIntentReview);
+
+for (const topics of [searchSuggestionTopics, officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics]) topics.forEach(applyRankingTaskReview);
+
+// Additional existing task pages; retain original source review timestamps.
+for (const topics of [beginnerTopics, searchSuggestionTopics, officialPitchTopics, troubleshootingTopics]) topics.forEach(applyTaskExpansionReview);
+
+// December 2 discovery, traversal and role choices supersede older summaries.
+for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTopics, officialPitchTopics]) topics.forEach(applyDiscoveryReview);
+
+// Apply current season settlement after earlier review layers.
+for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applyDecemberReview);
+
+for (const topics of [beginnerTopics, officialPitchTopics, mechanicDeepDiveTopics, searchSuggestionTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applySeasonTwoReview);

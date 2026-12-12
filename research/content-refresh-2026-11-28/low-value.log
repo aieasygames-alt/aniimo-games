@@ -1,0 +1,5 @@
+
+> aniimo-wiki@0.1.0 check:low-value
+> node scripts/low-value-content-audit.mjs
+
+Low-value content audit passed: 85 verified Aniimo detail pages and 300 discoverable routes checked.

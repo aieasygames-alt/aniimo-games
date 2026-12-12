@@ -77,3 +77,73 @@ export function seasonTwoNotesForPath(path) {
   if (path === "/topics/aniimo-reddit/") return [seasonTwoCommunity];
   return [];
 }
+
+// Applied after earlier dated reviews so a preview cannot override the release notice.
+const seasonTopicNotes = {
+  'aniimo-season-2': [seasonTwoOverview, seasonTwoMap, seasonTwoEggHeist, seasonTwoHome],
+  'aniimo-egg-heist-guide': [seasonTwoEggHeist],
+  'egg-heist-rules': [seasonTwoEggHeist],
+  'egg-heist-rewards': [seasonTwoEggHeist],
+  'aniimo-homeland-guide': [seasonTwoHome, seasonTwoHomeBuffs],
+  'aniimo-prismatic-energy': [seasonTwoGrowth],
+  'aniipod-guide': [seasonTwoCatching],
+  'aniimo-steam-deck': [seasonTwoPlatforms],
+  'aniimo-controller-support': [seasonTwoPlatforms],
+  'aniimo-twine-guide': [seasonTwoCatching],
+  'aniimo-known-issues': [seasonTwoIssues],
+  'aniimo-reddit': [seasonTwoCommunity],
+  'aniimo-server-status': [seasonTwoIssues],
+  'aniimo-news': [seasonTwoOverview, seasonTwoIssues],
+};
+export function applySeasonTwoReview(topic) {
+  const notes = seasonTopicNotes[topic.slug];
+  if (!notes) return;
+  const previewPhrases = /preview|before the season|before Season|claim these before|keep reservation|prepare for|reserve before|stop planning runs|bonus window|December 1:|November 27:/i;
+  topic.points = [...notes.flatMap(item => item.points), ...(topic.points || []).filter(([title, body]) => !previewPhrases.test(title) && !/not currently playable|no precise hours, timezone|December 3 preview|in the preview|December 18–March 3|no weekly reset hour/i.test(body))];
+  Object.assign(topic, {checked: seasonTwoReviewed, updated: seasonTwoReviewed, playerWorkflow: true, source: notes[0].source,
+    sourceType: topic.slug === 'aniimo-reddit' ? 'Public community sample; official rules linked separately' : 'Official December Season 2 notices; historical mechanics keep their source links'});
+  topic.links = [...notes.map(item => [item.title, item.source]), ...(topic.links || [])].filter((item, index, all) => all.findIndex(([, href]) => href === item[1]) === index);
+  if (topic.slug === 'aniimo-season-2') {
+    topic.title = 'Aniimo Season 2: Events, Egg Heist, Home and Progression';
+    topic.description = 'Plan Season 2 with server-specific event windows, December 18 Starfrost and Tempestra, new Egg Heist rules and lower-maintenance Home facilities.';
+    topic.intro = 'Season 2: Echoes of the Singing Sea, Part I launched December 10. Choose your server in Events, check permanent Field Research and Legendary Reunion, then plan the December 18 Starfrost Wishes and Tempestra openings.';
+    topic.points.push(['Permanent activities', 'Field Research and A Legendary Reunion are permanently available after the update at Student I. Field Research locks the selected area until Monday 04:00. Check the current client for additional area gates.']);
+    topic.links.unshift(['Choose a server and event window', '/events/']);
+    delete topic.decision;
+  }
+  if (topic.slug === 'aniimo-egg-heist-guide') {topic.intro = 'Season 2 Egg Heist introduces Crystal Mine Cavern, receding tides, new gear cores and a new Ability Tree. Season 1 final rank determines your new starting rank; the historical PvP test closure does not announce closure of Spar.'; delete topic.decision;}
+  if (topic.slug === 'egg-heist-rules') {topic.intro = 'Use the Season 2 tide, guard and Talent rules below for your next run. The older fair PvP test rules are historical and do not confirm a new Season 2 PvP opening schedule.';delete topic.decision;}
+  if (topic.slug === 'aniimo-prismatic-energy') {
+    topic.intro = 'Match your server and active Vein Abundance phase before choosing an area. Regional Energy and already spawned uncaught Prismana carry into Season 2; event locations remain separate from permanent habitats.';
+    topic.decision = {title: 'Season 2 Vein Abundance: server-local cycles', headers: ['Window', 'Prismana target', 'Paired areas'], rows: [
+      ['Dec 14 04:00–Dec 21 03:59', 'Scrubbit', 'Rosy Mirelands / Nimbus Fields'],
+      ['Dec 21 04:00–Dec 28 03:59', 'Jartillary', 'Tidehaze Isle / Zephyrus Landbridge'],
+      ['Dec 28 04:00–Jan 4 03:59', 'Stashix', 'Sunset Shoals / Argent Strait'],
+      ['Jan 4 04:00–Jan 11 03:59', 'Stromp', 'Frostbound Reaches / Beast Fang Ridge'],
+      ['Jan 11 04:00–Jan 18 03:59', 'All four', 'Their respective event areas'],
+    ], note: 'Use each server’s own UTC+8, UTC+0 or UTC−4 clock. Open Events for the complete regional schedule. These are event areas, not surveyed capture coordinates.'};
+    topic.points = topic.points.filter(([title]) => !/plan the December|calendar crosses|later January target|Scrubbit:|Keep historical/.test(title));
+    topic.links.unshift(['Choose a server and event window', '/events/']);
+  }
+  if (topic.slug === 'aniipod-guide') {
+    topic.title = 'Aniipod Guide: Ultra Guarantee and Season 2 Catching';
+    topic.intro = 'The December update says Aniipod Ultra guarantees a successful catch with at least 7 Innate Potential in the captured Aniimo’s recommended attributes. Keep exact item and creature-specific restrictions separate from historical reward campaigns.';
+    topic.faq = [['What does Aniipod Ultra guarantee?', 'The December update guarantees a successful catch with at least 7 Innate Potential in the captured Aniimo’s recommended attributes. It does not guarantee Perfect Potential.'], ...(topic.faq || []).filter(([q]) => !/guaranteed catch/i.test(q))];
+  }
+  if (topic.slug === 'aniimo-steam-deck') {
+    topic.title = 'Aniimo Steam Deck: December Compatibility and Controls';
+    topic.description = 'The December update confirms Steam Deck compatibility verification and native Steam macOS support. Check controls, current build and device-specific performance.';
+    topic.intro = 'The December update states that Aniimo passed Steam Deck compatibility verification and that the Steam version runs natively on macOS. No tested frame-rate preset or battery-life result is supplied here.';
+    topic.points = [...notes.flatMap(item => item.points), ['Preserve your character', 'Use the same linked Aniimo account and original server. Different servers keep independent progress; check account linking before changing devices.']];
+    topic.decision.rows[0] = ['Installing under SteamOS', 'Check the current Steam compatibility panel', 'Official December verification is not a tested FPS preset'];
+    topic.faq = [['Is Aniimo Steam Deck verified?', 'The official December update states that Aniimo passed Steam Deck compatibility verification. Check the current Steam panel and client build for device-specific details.'], ...(topic.faq || []).filter(([q]) => !/Verified/i.test(q))];
+  }
+  if (topic.slug === 'aniimo-server-status') {topic.intro = 'Use the dated December 10 issue notice and current official news before troubleshooting login. This site has no live server telemetry; a mode timer is not a published server maintenance duration.';}
+  if (topic.slug === 'aniimo-known-issues') {
+    topic.title = 'Aniimo Known Issues: December 10 Season 2 Reports';
+    topic.description = 'Check the Prawn Punch Hat claim, quest tracker, Android/PC wind effects and rare PC stutter against the dated official Season 2 issue notice.';
+    topic.intro = 'The December 10 official notice lists a shop unlock issue, rare quest-tracker failures and specific Android/PC performance symptoms. Earlier fixes remain dated historical records; check newer official notices before treating a symptom as unresolved.';
+  }
+  if (topic.slug === 'aniimo-reddit') topic.intro = 'Open r/Aniimo for Season 2 Quick Twine, Prismana colour and Homeland upkeep discussions. The recent sample below identifies questions to investigate; use dated official notices for confirmed mechanics and event windows.';
+  if (topic.slug === 'aniimo-news') {topic.title = 'Aniimo News: Season 2 December Update and Known Issues';topic.intro = seasonTwoOverview.points[0][1];topic.description = topic.intro;topic.points = notes.flatMap(n=>n.points);topic.faq = [['Where are current Aniimo updates?', 'Use the December Season 2 notices linked here and check their server-specific timing and scope.'], ['Are game and site updates the same?', 'No. Official notices describe game changes; the site changelog records changes published by Aniimo.games.']]}
+}

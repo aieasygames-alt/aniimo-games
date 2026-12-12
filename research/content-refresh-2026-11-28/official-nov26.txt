@@ -1,0 +1,10 @@
+Browser tab: 19, Title: "Departure with the Wind: Part 2 — November 26 Update Notice | aniimo", URL: "https://www.aniimo.com/newslist/detail/100312".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 8, 10-11, 15
++			258 text ANIIMO
++		259 text 
++		260 text 
++			261 text 
++	262 container CookiebotWidget
++		263 button Open cookie settings widget
+The focused UI element is 1 AXWebArea Departure with the Wind: Part 2 — November 26 Update Notice | aniimo, URL: aniimo.com/newslist/detail/100312

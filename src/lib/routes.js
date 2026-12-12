@@ -1,4 +1,12 @@
-import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, siteLastUpdated, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
+import { beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
+import { consolidatedRoutes, canonicalContentPath } from "./consolidated-routes.js";
+import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
+import { collectionGuide } from "../../data/content/collection-guides.js";
+import { choiceHub } from "../../data/content/choice-guides.js";
+import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
+
+export const localizedDetailIds = ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"];
+export const hasLocalizedDetail = item => localizedDetailIds.includes(item.id);
 
 export const siteUrl = "https://aniimo.games";
 
@@ -14,20 +22,20 @@ export const staticRoutes = [
     path: "/",
     label: "Home",
     title: "Aniimo Wiki: Server Status, Known Issues, Download & Database",
-    description: "Check Aniimo server status, known issues, official downloads, creature locations and the 90-entry Aniimo database.",
+    description: "Check Aniimo server status, known issues, official downloads, creature locations and the 125-entry Aniimo database.",
     nav: false,
   },
-  { path: "/aniimo/", label: "Database", title: "All 90 Aniimo: Names, Locations & Evolutions", description: "Search all 90 public Aniimo entries by name, element, role, region, stage and evolution, with source and location-verification status." },
-  { path: "/map/", label: "Map", title: "Aniimo Map: Season 2 Areas & Region Route Guides", description: "Find the four new Season 2 Whisperwake Isles areas, earlier region route guides, creature location links and source-labeled event, weather and spawn notes." },
+  { path: "/aniimo/", label: "Database", title: "125 Tracked Aniimo: Names, Habitats & Forms", description: "Search 125 tracked site entries with form-specific Wiki sources, habitats, elements, roles and clearly marked unresolved identities. The 120 matched names cover the index observed November 30, 2026; individual variants are not fully audited." },
+  { path: "/map/", label: "Map", title: "Aniimo Map: Creature Locations, Habitats & Region Guides", description: "Find creature habitats by name, open regional and community maps, and check Season 2 Prismana event areas. Habitat records are separate from exact capture pins." },
   { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
-  { path: "/codes/", label: "Codes", title: "Aniimo Codes: Active Redeem Codes & Rewards", description: "Check active Aniimo redeem codes, launch rewards, pre-registration bonuses and code verification status. Avoid expired or fake codes." },
+  { path: "/codes/", label: "Codes", title: "Aniimo Codes: Verification & Redemption Help", description: "Check the verified-code publication status, campaign restrictions and redemption errors. Keep rewards separate from unsupported code claims." },
   { path: "/rewards/", label: "Rewards", title: "Aniimo Rewards & Claim Status", description: "Check confirmed Aniimo campaign rewards, milestone items, Susuta egg rewards and current claim-status guidance." },
   { path: "/download/", label: "Download", title: "Aniimo Download: Official PC, Console & Mobile Stores", description: "Find official Aniimo game download links for Steam, Epic, PS5, Xbox, iOS and Android, plus release dates and safe install guidance. Avoid APK mirrors." },
   { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Track Aniimo global release dates for PC, console and mobile with official timeline notes and launch status." },
-  { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: Catching, Twine & Progression", description: "Learn Aniimo basics including catching, Twine, environment encounters, Homeland, RV systems and beginner progression." },
+  { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: First Steps, Teams and Level Gates", description: "Start Aniimo with the right account and server, learn catching and Twine, choose DPS or BREAK partners, and solve level-60 progression and reward-claim questions." },
   { path: "/updates/", label: "Updates", title: "Aniimo Updates & Source Log", description: "Follow Aniimo.games update history, official source checks, content freshness notes and launch tracking changes." },
-  { path: "/events/", label: "Events", title: "Aniimo Season 2 Events: Starfrost, Tempestra & Server Times", description: "Check Season 2 Starfrost Wishes, Tempestra, Vein Abundance and permanent Legendary activities with APAC, Europe and Americas schedules and entry requirements." },
-  { path: "/weekly-plan/", label: "Weekly Plan", title: "Aniimo Weekly Plan: Current Events & Repeatable Activities", description: "Plan a useful Aniimo week using current event status, known repeatable activities, eligibility checks and official source links." },
+  { path: "/events/", label: "Events", title: "Aniimo Events: Season 2 Regional Times & Requirements", description: "Choose APAC, Europe or Americas for Season 2 Starfrost, Tempestra and Vein Abundance schedules, permanent activities and entry requirements." },
+  { path: "/weekly-plan/", label: "Weekly Plan", title: "Aniimo Weekly Plan: Season 2 Events & Repeatable Goals", description: "Plan Field Research, Legendary Reunion and Egg Heist, then check server-specific Starfrost, Tempestra and seasonal Prismana windows." },
   { path: "/launch-day/", label: "Launch Day", title: "Aniimo Launch Day Server Status, Codes & Fixes", description: "Use the Aniimo launch day command center for server status, official downloads, active codes, unlock timing and common launch fixes." },
   { path: "/launch-tracker/", label: "Launch Tracker", title: "Aniimo Launch Tracker", description: "Track Aniimo launch readiness across platform dates, official rewards, code status, source checks and post-launch verification tasks." },
   { path: "/launch-verification/", label: "Launch Verification", title: "Aniimo Launch Verification Checklist", description: "Prepare Aniimo post-launch verification templates for spawn routes, redeem codes, platform unlock times and Search Console observations." },
@@ -42,9 +50,9 @@ export const staticRoutes = [
   { path: "/media/", label: "Media", title: "Aniimo Images, Screenshots & Media Gallery", description: "Browse Aniimo.games media assets, official-style banners, region art and image source notes." },
   { path: "/troubleshooting/", label: "Troubleshooting", title: "Aniimo Download & Store Availability Troubleshooting", description: "Fix Aniimo download, storefront visibility, login, region and reward-claim questions using official paths." },
   { path: "/source-archive/", label: "Source Archive", title: "Aniimo Source Archive", description: "Track official Aniimo sources, storefront links, checked dates and which pages each source supports." },
-  { path: "/best-aniimo/", label: "Best Aniimo", title: "Best Aniimo Watchlist | Aniimo Wiki", description: "Review source-labeled Aniimo picks by role, element, region coverage and current evidence status; this is not a final tier list." },
-  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare Aniimo by element, role, stage, region, evolution, abilities and source status." },
-  { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a six-slot Aniimo team while checking element coverage, role coverage, regions, stages and public data status." },
+  { path: "/best-aniimo/", label: "Best Aniimo", title: choiceHub.title, description: choiceHub.description },
+  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." },
+  { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." },
   { path: "/collection-tracker/", label: "Collection Tracker", title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." },
   { path: "/platforms/steam/", label: "Steam", title: "Aniimo Steam Download Guide", description: "Open the official Aniimo Steam page, check PC requirements and use safe download guidance." },
   { path: "/platforms/mobile/", label: "Mobile", title: "Aniimo Mobile Download: iOS, Android & Availability", description: "Check Aniimo mobile availability by country, official App Store and Google Play links, device guidance and safe install paths." },
@@ -69,10 +77,10 @@ export const navRoutes = primaryNavPaths
   .filter(Boolean);
 
 // An individual detail page is indexable only once its core game data is sourced.
-// Official Wiki name-only entries remain available in the database, but do not make
-// useful standalone search landing pages until their taxonomy and region are known.
+// A reviewed source may omit a habitat. That honest absence does not make a
+// substantive, form-specific record thin; unmatched legacy identities stay noindex.
 export function isIndexableAniimo(item) {
-  return item.status === "Confirmed" && item.element !== "Unknown" && item.role !== "Watchlist" && item.stage !== "Official Index" && item.region !== "Official Wiki";
+  return item.status === "Confirmed" && item.review?.matched === true && item.skills.length > 0 && item.elements.length > 0 && item.element !== "Unknown";
 }
 
 // These operational pages remain available to editors, but are not player-facing
@@ -93,7 +101,7 @@ export const archivedNoindexRoutes = [
   "/topics/aniimo-tgs/",
 ];
 
-export const noindexRoutes = [...maintenanceNoindexRoutes, ...archivedNoindexRoutes];
+export const noindexRoutes = [...maintenanceNoindexRoutes, ...archivedNoindexRoutes, ...aniimo.filter((item) => !isIndexableAniimo(item)).map((item) => `/aniimo/${item.id}/`)];
 
 export function isMaintenanceNoindexRoute(path) {
   return maintenanceNoindexRoutes.includes(normalizePath(path));
@@ -106,6 +114,13 @@ export function isNoindexRoute(path) {
 export function normalizePath(path) {
   if (!path || path === "/") return "/";
   return path.endsWith("/") ? path : `${path}/`;
+}
+
+// Keep route lookup separate from the query that carries a saved tool selection.
+export function navigationTarget(href) {
+  const url = new URL(href, siteUrl);
+  const path = canonicalContentPath(normalizePath(url.pathname));
+  return { path, href: `${path}${url.search}${url.hash}` };
 }
 
 export function aniimoPath(item) {
@@ -141,12 +156,12 @@ export function beginnerTopicPath(topic) {
 }
 
 export function downloadTopicPath(topic) {
-  return normalizePath(`/download/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/download/${topic.slug}`));
 }
 
 export function codeRewardTopicPath(topic) {
   const rewardSlugs = ["junior-wayfarer", "susuta-egg", "milestones"];
-  return normalizePath(`/${rewardSlugs.includes(topic.slug) ? "rewards" : "codes"}/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/${rewardSlugs.includes(topic.slug) ? "rewards" : "codes"}/${topic.slug}`));
 }
 
 export function newsTopicPath(topic) {
@@ -154,7 +169,7 @@ export function newsTopicPath(topic) {
 }
 
 export function locationTopicPath(region) {
-  return normalizePath(`/locations/${region.id}`);
+  return canonicalContentPath(normalizePath(`/locations/${region.id}`));
 }
 
 export function choiceTopicPath(topic) {
@@ -190,7 +205,7 @@ export function mediaDetailTopicPath(topic) {
 }
 
 export function conversionTopicPath(topic) {
-  return normalizePath(`/launch/${topic.slug}`);
+  return canonicalContentPath(normalizePath(`/launch/${topic.slug}`));
 }
 
 export function refreshPlanningTopicPath(topic) {
@@ -219,6 +234,10 @@ export function findRegionBySlug(slug) {
 
 export function resolveRoute(path) {
   const normalized = normalizePath(path);
+  if (consolidatedRoutes[normalized]) {
+    const target = resolveRoute(consolidatedRoutes[normalized]);
+    return { type: "consolidated-redirect", path: normalized, redirectTo: target.path, title: target.title, description: target.description };
+  }
   // The launch tracker is a real player-facing status hub. Keep it noindex
   // while preserving a 200 response so old crawled links do not become 404s.
   if (isMaintenanceNoindexRoute(normalized) && normalized !== "/launch-tracker/") {
@@ -250,19 +269,19 @@ export function resolveRoute(path) {
       freshnessPage: target,
     };
   }
-  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare Aniimo by element, role, stage, region, evolution, abilities and source status." };
-  if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a six-slot Aniimo team while checking element coverage, role coverage, regions, stages and public data status." };
+  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." };
+  if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." };
   if (normalized === "/collection-tracker/") return { type: "collection-tracker", path: normalized, title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." };
-  if (normalized === "/weekly-plan/") return { type: "weekly-plan", path: normalized, title: "Aniimo Weekly Plan: Current Events & Repeatable Activities", description: "Plan a useful Aniimo week using current event status, known repeatable activities, eligibility checks and official source links." };
+  if (normalized === "/weekly-plan/") return { type: "weekly-plan", path: normalized, title: "Aniimo Weekly Plan: Season 2 Events & Repeatable Goals", description: "Plan Field Research, Legendary Reunion and Egg Heist, then check server-specific Starfrost, Tempestra and seasonal Prismana windows." };
   const aniimoMatch = normalized.match(/^\/aniimo\/([^/]+)\//);
   if (aniimoMatch) {
     const detail = findAniimoBySlug(aniimoMatch[1]);
-    if (detail && isIndexableAniimo(detail)) {
+    if (detail) {
       return {
         type: "aniimo",
         path: aniimoPath(detail),
-        title: `${detail.name}: Location, Evolution & Abilities | Aniimo`,
-        description: `Find ${detail.name} location, element, region, forms, evolution notes, ability, official description, and source status in the Aniimo Wiki.`,
+        title: detail.playerGuide?.seoTitle || `${detail.name}: Location, Forms & Skills | Aniimo`,
+        description: detail.playerGuide?.seoDescription || `Check ${detail.name} by reviewed form: elements, role, habitats, trait, skills and official-source scope. Evolution and capture requirements are labeled separately.`,
         detail,
       };
     }
@@ -276,8 +295,8 @@ export function resolveRoute(path) {
       return {
         type: "region",
         path: regionPath(regionDetail),
-        title: highIntentRegions.has(regionDetail.id) ? `${regionDetail.name} Aniimo Map, Locations & Route Guide` : `${regionDetail.name} Aniimo Locations & Route Guide`,
-        description: highIntentRegions.has(regionDetail.id)
+        title: regionDetail.id === "nimbus-fields" ? "Nimbus Fields Map: 12 Listed Aniimo & Habitat Guide" : highIntentRegions.has(regionDetail.id) ? `${regionDetail.name} Aniimo Map, Locations & Route Guide` : `${regionDetail.name} Aniimo Locations & Route Guide`,
+        description: regionDetail.id === "nimbus-fields" ? "Find Nimbus Fields habitat records for Emberpup, Chirpi, Budclaw and more. Choose a creature, open its source and filter the community map before traveling." : highIntentRegions.has(regionDetail.id)
           ? `Plan a ${regionDetail.name} Aniimo route: choose a creature or resource, open the region map layer, use travel points, and verify live encounter conditions.`
           : `${regionDetail.name} route guide with official region art, representative Aniimo, mechanics and verification notes.`,
         regionDetail,
@@ -287,24 +306,26 @@ export function resolveRoute(path) {
 
   const elementMatch = normalized.match(/^\/elements\/([^/]+)\//);
   if (elementMatch) {
-    const label = titleCase(elementMatch[1]);
+    const guide = collectionGuide(aniimo, "element", elementMatch[1]);
+    const label = guide.label;
     return {
       type: "element",
       path: elementPath(elementMatch[1]),
-      title: `${label} Aniimo Element Guide | Aniimo Wiki`,
-      description: `Browse ${label} Aniimo by official Wiki number, role, stage, region and related detail pages.`,
+      title: guide.seoTitle || `${label} Aniimo Element Guide | Aniimo Wiki`,
+      description: guide.seoDescription || `Compare reviewed ${label} Aniimo forms, including secondary elements, roles, skill conditions, habitats and official sources.`,
       element: elementMatch[1],
     };
   }
 
   const roleMatch = normalized.match(/^\/roles\/([^/]+)\//);
   if (roleMatch) {
-    const label = roleMatch[1].toUpperCase() === "DPS" ? "DPS" : titleCase(roleMatch[1]);
+    const guide = collectionGuide(aniimo, "role", roleMatch[1]);
+    const label = guide.label;
     return {
       type: "role",
       path: rolePath(roleMatch[1]),
-      title: `${label} Aniimo Role Guide | Aniimo Wiki`,
-      description: `Browse ${label} Aniimo by official Wiki number, element, stage, region and related detail pages.`,
+      title: guide.seoTitle || `${label} Aniimo Role Guide | Aniimo Wiki`,
+      description: guide.seoDescription || `Compare reviewed ${label} Aniimo forms by elements, skill conditions, habitats and official sources.`,
       role: roleMatch[1],
     };
   }
@@ -340,10 +361,10 @@ export function resolveRoute(path) {
   const beginnerTopic = beginnerTopics.find((item) => beginnerTopicPath(item) === normalized);
   if (beginnerTopic) return { type: "beginner-topic", path: beginnerTopicPath(beginnerTopic), title: beginnerTopic.title, description: beginnerTopic.description, beginnerTopic };
 
-  const downloadTopic = downloadTopics.find((item) => downloadTopicPath(item) === normalized);
+  const downloadTopic = downloadTopics.find((item) => normalizePath(`/download/${item.slug}`) === normalized);
   if (downloadTopic) return { type: "download-topic", path: downloadTopicPath(downloadTopic), title: downloadTopic.title, description: downloadTopic.description, downloadTopic };
 
-  const codeRewardTopic = codeRewardTopics.find((item) => codeRewardTopicPath(item) === normalized);
+  const codeRewardTopic = undefined; // All former code/reward subtopics are consolidated above.
   if (codeRewardTopic) return { type: "code-reward-topic", path: codeRewardTopicPath(codeRewardTopic), title: codeRewardTopic.title, description: codeRewardTopic.description, codeRewardTopic };
 
   const newsTopic = newsTopics.find((item) => newsTopicPath(item) === normalized);
@@ -357,7 +378,7 @@ export function resolveRoute(path) {
         type: "location-topic",
         path: locationTopicPath(locationRegion),
         title: `${locationRegion.name} Aniimo Location Guide`,
-        description: `Track ${locationRegion.name} Aniimo locations, route checks, public region notes and post-launch spawn verification tasks.`,
+        description: `Choose a source-listed ${locationRegion.name} Aniimo and exact form, compare its habitat and plan a visit using the linked community map.`,
         locationRegion,
       };
     }
@@ -391,7 +412,7 @@ export function resolveRoute(path) {
   const mediaDetailTopic = mediaDetailTopics.find((item) => mediaDetailTopicPath(item) === normalized);
   if (mediaDetailTopic) return { type: "media-detail-topic", path: mediaDetailTopicPath(mediaDetailTopic), title: mediaDetailTopic.title, description: mediaDetailTopic.description, mediaDetailTopic };
 
-  const conversionTopic = conversionTopics.find((item) => conversionTopicPath(item) === normalized);
+  const conversionTopic = conversionTopics.find((item) => normalizePath(`/launch/${item.slug}`) === normalized);
   if (conversionTopic) return { type: "conversion-topic", path: conversionTopicPath(conversionTopic), title: conversionTopic.title, description: conversionTopic.description, conversionTopic };
 
   const refreshPlanningTopic = refreshPlanningTopics.find((item) => refreshPlanningTopicPath(item) === normalized);
@@ -404,7 +425,11 @@ export function resolveRoute(path) {
   if (localizedTopic) return { type: "localized-topic", path: localizedTopicPath(localizedTopic), title: localizedTopic.title, description: localizedTopic.description, localizedTopic };
 
   const staticRoute = staticRoutes.find((item) => item.path === normalized);
-  if (staticRoute) return { type: "static", ...staticRoute };
+  if (staticRoute) {
+    const mobileType = normalized.match(/^\/platforms\/(mobile|ios|android)\/$/)?.[1];
+    const platformGuide = mobileType && downloadTopics.find(topic => topic.slug === mobileType);
+    return { type: "static", ...staticRoute, ...(platformGuide ? {platformGuide, title: platformGuide.title, description: platformGuide.description} : {}) };
+  }
 
   return {
     type: "not-found",
@@ -421,8 +446,8 @@ export function sitemapRoutes() {
 export function fullSitemapRoutes() {
   const indexableAniimo = aniimo.filter(isIndexableAniimo);
   return uniqueRoutes([
-    ...staticRoutes.filter((item) => !noindexRoutes.includes(item.path)).map((item) => item.path),
-    ...[...new Set(indexableAniimo.map((item) => item.element))].map(elementPath),
+    ...staticRoutes.filter((item) => !noindexRoutes.includes(item.path) && !consolidatedRoutes[item.path]).map((item) => item.path),
+    ...[...new Set(indexableAniimo.flatMap((item) => item.elements))].map(elementPath),
     ...[...new Set(indexableAniimo.map((item) => item.role))].map(rolePath),
     ...[...new Set(indexableAniimo.map((item) => item.stage))].map(stagePath),
     ...[...new Set(indexableAniimo.map((item) => item.status))].map(statusPath),
@@ -442,9 +467,9 @@ export function fullSitemapRoutes() {
     ...freshnessPages.map(freshnessPagePath),
     ...localizedTopics.map(localizedTopicPath),
     ...indexableAniimo.map(aniimoPath),
-    ...indexableAniimo.filter((item) => ["emberpup", "inferlupa", "glacy", "celestis", "eklue", "skippy", "susuta"].includes(item.id)).map((item) => localizedAniimoPath(item)),
+    ...indexableAniimo.filter((item) => hasLocalizedDetail(item)).map((item) => localizedAniimoPath(item)),
     ...regions.map(regionPath),
-  ]);
+  ]).filter(path => !consolidatedRoutes[path]);
 }
 
 export function primarySitemapRoutes() {
@@ -511,6 +536,9 @@ export function primarySitemapRoutes() {
 export function prerenderRoutes() {
   return uniqueRoutes([
     ...fullSitemapRoutes(),
+    ...Object.keys(consolidatedRoutes),
+    // Preserve unresolved legacy entries as explanatory noindex pages.
+    ...aniimo.filter((item) => !isIndexableAniimo(item)).map(aniimoPath),
     // Keep this noindex support hub crawlable as a real 200 page.
     "/launch-tracker/",
     ...archivedNoindexRoutes,
@@ -519,11 +547,17 @@ export function prerenderRoutes() {
 }
 
 export function pageFaqsForRoute(routeInfo) {
+  if (["element", "role", "stage", "status"].includes(routeInfo.type)) return collectionGuide(aniimo, routeInfo.type, routeInfo[routeInfo.type]).faq;
+  if (routeInfo.path === "/map/") return mapSearchFaq;
+  if (routeInfo.path === "/beginner-guide/") return beginnerFaq;
+  if (routeInfo.path === "/best-aniimo/") return choiceHub.faq;
   const topic = topicForRoute(routeInfo);
   if (topic?.faq) return topic.faq;
+  if (routeInfo.newsTopic) return [];
 
   if (routeInfo.detail) {
     const detail = routeInfo.detail;
+    if (detail.faq) return detail.faq;
     return [
       [`Where can I find ${detail.name}?`, `${detail.name} is tracked under ${detail.region}. Spawn and route details stay separated from official index facts until verified.`],
       [`How does ${detail.name} evolve?`, detail.evolution],
@@ -533,7 +567,7 @@ export function pageFaqsForRoute(routeInfo) {
   if (routeInfo.path === "/aniimo/") return faqs.database;
   if (routeInfo.path === "/codes/") return faqs.codes;
   if (routeInfo.path === "/download/") return faqs.download;
-  return faqs.home;
+  return routeInfo.path === "/" ? faqs.home : [];
 }
 
 export function structuredDataForRoute(routeInfo, pageFaqs) {
@@ -545,7 +579,6 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       name: "Aniimo.games",
       url: siteUrl,
       description: "Independent Aniimo wiki and guide site using official public sources and clearly labeled launch verification notes.",
-      logo: canonicalAssetUrl("/images/brand/aniimo-logo.webp"),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "editorial support",
@@ -609,7 +642,7 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       name: routeInfo.title,
       description: routeInfo.description,
       url,
-      dateModified: siteLastUpdated,
+      dateModified: contentModifiedForRoute(routeInfo),
       datePublished: "2026-08-27",
       author: {
         ...editorialEntity,
@@ -668,9 +701,9 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: routeInfo.title,
-      description: routeInfo.detail ? routeInfo.detail.description : routeInfo.regionDetail.theme,
-      image: canonicalAssetUrl(entity.image),
-      dateModified: siteLastUpdated,
+      description: routeInfo.description,
+      image: canonicalAssetUrl(entity.image || gameInfo.ogImage),
+      dateModified: contentModifiedForRoute(routeInfo),
       datePublished: "2026-08-27",
       author: {
         ...editorialEntity,
@@ -705,8 +738,8 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
       headline: routeInfo.title,
       description: routeInfo.description,
       image: canonicalAssetUrl(topic.image || gameInfo.ogImage),
-      dateModified: siteLastUpdated,
-      datePublished: "2026-08-27",
+      dateModified: contentModifiedForRoute(routeInfo),
+      datePublished: topic.published || topic.date || "2026-08-27",
       author: {
         ...editorialEntity,
       },
@@ -722,7 +755,8 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
 }
 
 function topicForRoute(routeInfo) {
-  return routeInfo.beginnerTopic
+  return routeInfo.platformGuide
+    || routeInfo.beginnerTopic
     || routeInfo.downloadTopic
     || routeInfo.codeRewardTopic
     || routeInfo.newsTopic
