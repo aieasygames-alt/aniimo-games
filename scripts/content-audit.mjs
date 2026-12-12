@@ -87,8 +87,8 @@ for (const item of sourceArchiveItems) {
   requireText("sourceArchiveItems", item, "url", 12);
   requireText("sourceArchiveItems", item, "scope", 30);
   requireText("sourceArchiveItems", item, "lastChecked", 10);
-  if (item.lastChecked !== sourceLastChecked) {
-    issues.push(`sourceArchiveItems ${item.title} lastChecked does not match sourceLastChecked.`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.lastChecked) || !Number.isFinite(Date.parse(item.lastChecked)) || item.lastChecked > new Date().toISOString().slice(0, 10)) {
+    issues.push(`sourceArchiveItems ${item.title} needs a valid, non-future review date.`);
   }
 }
 

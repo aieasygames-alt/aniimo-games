@@ -50,8 +50,8 @@ for (const lastmod of [...sitemapLastmods, ...supplementalLastmods]) {
 }
 
 for (const source of sourceArchiveItems) {
-  if (source.lastChecked !== sourceLastChecked) {
-    issues.push(`Source archive freshness mismatch for ${source.title}: ${source.lastChecked}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(source.lastChecked) || !Number.isFinite(Date.parse(source.lastChecked)) || source.lastChecked > currentDate) {
+    issues.push(`Invalid source archive review date for ${source.title}: ${source.lastChecked}`);
   }
 }
 

@@ -1,0 +1,28 @@
+# Season 2 implementation verification
+
+Date: 2026-12-12 (Asia/Shanghai)
+
+## Implemented
+
+- Current update data and linked hubs now use Season 2 Part I (December 10).
+- Starfrost Wishes, Tempestra, Vein Abundance phases, Home season, Handbook, login rewards, Field Research and Legendary Reunion are source-linked. Events and Weekly Plan let players select APAC, Europe or Americas. Unverified mode hours stay “Check in client”. Earlier open-ended schedules are archived without fabricating an exact ending.
+- Existing Egg Heist, Home, Twine, Aniipod Ultra, Steam Deck, controller, community and troubleshooting pages have refreshed direct answers, metadata and FAQs. The existing 90-record database is still labeled as the site's tracked subset; the announcement's 69 additions were not blindly inserted as incomplete searchable records.
+- New areas are described at official-announcement level in the map hub. Exact routes and coordinates require direct evidence; earlier region pages stay intact.
+- December 10 issue records are shown first; older reports retain their original review dates in an archive. The status guide explicitly says it has no live telemetry.
+- Updated search observations retain separate GSC and Bing periods. The broad Wiki/storefront review date remains November 20; newly reviewed sources have their own December 12 dates.
+- IndexNow requires an explicit changed-URL file and supports dry runs. The recurring maintenance workflow validates readiness instead of resubmitting the entire sitemap each day. No indexing requests were sent during development.
+
+## Validation
+
+- `npm test`: 11 passing tests, including server-local starts, shared Starfrost closing instant, Vein phase transitions, permanent activities and unverified mode hours.
+- `npm run check:release`: build and all included release gates pass; 271 prerendered routes.
+- `npm run check:webmaster` and `npm run check:low-value`: pass.
+- `npm run submit:indexnow -- --urls-file plans/season-two-changed-urls-2026-12-12.txt --dry-run`: 28 canonical, indexable URLs validated, no network submission.
+- Local browser: event server changes from APAC to Europe update the displayed schedule; Weekly Plan changes from APAC to Americas; Home guide no longer repeats the new feature blocks. Current issue content renders with dated sources.
+- Local commands used the host's Node 25.9.0. Repository/CI remain pinned to Node 22; a Node 22 run was not claimed.
+
+## Follow-up boundaries
+
+- Not deployed or pushed by this development turn. The URL list must only be submitted after those pages are deployed.
+- GSC aggregate counts are known (138 404s, 71 crawled-not-indexed, 7 discovered-not-indexed), but the detailed URL export was not available in the workspace. These counts do not justify automatic redirects, content deletion or changing valid noindex/canonical exclusions. Review exact URLs against current and retired routes before a targeted fix.
+- Exact capture routes, a complete new-creature import and numerical best-build/production-profit claims remain evidence-gated. No invented coordinates, drop rates or device frame rates were added.

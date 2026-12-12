@@ -371,21 +371,55 @@ export const localizedTopics = [
     ],
   },
   {
-    locale: "de",
-    slug: "aniimo-controller-support",
-    title: "Aniimo Controller Support: PC, Konsole und Mobile",
-    description: "Pruefe auf Deutsch den Aniimo Controller Support fuer PC, Xbox, PS5, Steam Deck und Mobile sowie den aktuellen Verifizierungsstatus.",
-    intro: "Controller Support ist eine der haeufigsten Aniimo Fragen nach dem Launch. Diese Seite trennt offizielle Plattformwege von Eingabeoptionen, die erst durch Support-Hinweise oder reproduzierbare Tests bestaetigt werden muessen.",
-    points: [
-      ["PC", "Steam und Epic Games Store sind offizielle PC-Wege. Controller-Mapping, Vibration und Remapping brauchen eine offizielle Angabe oder einen reproduzierbaren Test."],
-      ["Konsole", "Xbox und PlayStation 5 werden als offizielle Plattformwege verfolgt. Die genaue Steuerung muss im Live-Client oder durch Plattformdokumentation bestaetigt werden."],
-      ["Mobile und Steam Deck", "Touch-Steuerung, Bluetooth-Controller und Steam-Deck-Kompatibilitaet werden getrennt geprueft."],
+    "locale": "de",
+    "slug": "aniimo-controller-support",
+    "title": "Aniimo Controller Support: Season 2 PC, Deck & DualSense",
+    "description": "Set up Aniimo Steam PC input and check Season 2 controller navigation, Steam Deck compatibility, DualSense motion flight and separate mobile support limits.",
+    "intro": "Steam PC input troubleshooting starts with the official disable Steam Input, restart and retest path. The December update adds controller navigation improvements, Steam Deck compatibility verification and DualSense motion-control flight.",
+    "points": [
+      [
+        "Steam PC setup",
+        "Open Steam Library > Aniimo > Properties > Controller, disable Steam Input, restart and retest native input. This Steam FAQ path does not automatically apply to console or mobile."
+      ],
+      [
+        "Steam macOS and Steam Deck",
+        "The official update says the Steam version runs natively on macOS and has passed Steam Deck compatibility verification. Check the current Steam listing for device requirements and per-device settings; this does not guarantee a frame rate."
+      ],
+      [
+        "Controller improvements",
+        "The update improves precise item quantities, Home interaction priorities and navigation, button layout responsiveness, radial shortcuts and Party management. Steam Input troubleshooting remains specific to Steam PC."
+      ],
+      [
+        "DualSense",
+        "Motion-Control Flight has Steering Wheel and Flight modes, sensitivity and inversion settings, and a neutral-position reset. Existing stick and button controls remain available."
+      ],
+      [
+        "Mobile",
+        "Downloads, verification and extraction are faster, the mobile package is smaller and rendering/shader loading is optimized. Device compatibility and Bluetooth controller behavior still need platform-specific checks."
+      ]
     ],
-    faq: [
-      ["Hat Aniimo Controller Support?", "Aniimo.games trennt offizielle Plattformwege von Controller-Funktionen, die noch eine offizielle oder reproduzierbare Bestaetigung brauchen."],
-      ["Kann ich Aniimo auf Steam Deck spielen?", "Steam-Deck-Kompatibilitaet, Textgroesse und Controller-Layout sollten separat getestet werden."],
+    "faq": [
+      [
+        "What changed for controllers in Season 2?",
+        "Precise item quantities, Home interaction priorities, radial shortcuts, Party management and responsiveness across layouts improved in the December update."
+      ],
+      [
+        "Why are Steam button prompts wrong?",
+        "Use the official Steam Input troubleshooting path: disable Steam Input in Aniimo Controller properties, restart and retest. Record the controller model, connection and client version if it persists."
+      ],
+      [
+        "Can DualSense control flight by motion?",
+        "Yes. The update lists Steering Wheel and Flight modes, sensitivity and inversion controls, and a neutral-position reset. Existing sticks and buttons remain available."
+      ],
+      [
+        "Is mobile Bluetooth support the same as Steam Deck verification?",
+        "No. Steam Deck compatibility is confirmed by the update; mobile Bluetooth behavior and per-device mappings require separate checks."
+      ]
     ],
-  },
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100398",
+    "sourceType": "Official Season 2 update notice"
+  }
 ];
 
 export const beginnerTopics = [
@@ -421,20 +455,35 @@ export const beginnerTopics = [
     ],
   },
   {
-    slug: "aniipod-guide",
-    title: "Aniipod Guide",
-    description: "What are Aniipods? Check their confirmed role in catching, official reward mentions and item details that still need live verification.",
-    image: "/images/mechanics/mechanic-aniipod.webp",
-    intro: "Aniipods are tied to catching and launch rewards. This guide keeps confirmed reward mentions separate from unknown catch-rate or item-tier details.",
-    points: [
-      ["Catching item", "Aniipods are described as catching tools for Aniimo encounters."],
-      ["Reward connection", "Aniipod Ultra appears in official milestone rewards and launch event item mentions."],
-      ["Live details still needed", "Add item tiers, acquisition paths, catch-rate behavior and usage restrictions only after official or reproducible verification."],
+    "slug": "aniipod-guide",
+    "title": "Aniimo Aniipod Guide: Ultra Guarantees & Season 2 Potential",
+    "description": "Understand the Season 2 Aniipod Ultra guaranteed catch, recommended attributes of at least 7 Innate Potential and the boundary around Perfect Potential odds.",
+    "image": "/images/mechanics/mechanic-aniipod.webp",
+    "intro": "Aniipod Ultra guarantees a successful catch with at least 7 points of Innate Potential in the captured Aniimo’s recommended attributes. This December update changes the older Elite Potential guarantee; it does not guarantee every Ultra catch is Perfect.",
+    "points": [
+      [
+        "Updated guarantee",
+        "The December 10 update guarantees a successful catch with at least 7 points of Innate Potential in the captured Aniimo's recommended attributes. The earlier description guaranteed at least Elite Potential."
+      ],
+      [
+        "Perfect Potential",
+        "The notice also increases the affected Aniimo's chance of Perfect Potential through catching or hatching. It does not give a percentage or guarantee a Perfect catch from every Aniipod Ultra."
+      ],
+      ["Use an Ultra", "Check that the current item is Aniipod Ultra, then compare the captured Aniimo's recommended attributes with its result. Keep its guarantee separate from the unreported Perfect Potential probability."]
     ],
-    faq: [
-      ["Are Aniipod Ultra rewards confirmed?", "Yes. Aniipod Ultra appears in confirmed official reward tracking on this site."],
-      ["Are Aniipod catch rates known?", "Not fully on Aniimo.games. Catch rates and item tiers remain watchlist data until official or reproducible verification."],
+    "faq": [
+      [
+        "What does Aniipod Ultra guarantee now?",
+        "A successful catch with at least 7 points of Innate Potential in the captured Aniimo’s recommended attributes, according to the December update."
+      ],
+      [
+        "Does Aniipod Ultra guarantee Perfect Potential?",
+        "No. The notice says Perfect Potential chances through catching or hatching increase, but gives no exact probability and does not promise Perfect Potential from every Ultra."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100398",
+    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "aniimo-beginner-tips",
@@ -614,60 +663,144 @@ export const officialPitchTopics = [
     ],
   },
   {
-    slug: "aniimo-twine-guide",
-    title: "Aniimo Twine Guide",
-    description: "Learn how Aniimo Twine is officially described and what combat, traversal and puzzle details still need launch verification.",
-    image: "/images/mechanics/mechanic-twine.webp",
-    intro: "Twine is one of Aniimo's distinctive mechanics. Players want to know what it means, how it works and whether it changes exploration or combat.",
-    points: [
-      ["What Twine means", "Twine is the system that lets a player become a collected Aniimo and use that Aniimo's abilities."],
-      ["Why it matters", "Twine can connect creature collection to puzzle routes, traversal locks, combat roles and team planning."],
-      ["What to verify later", "After launch, each Aniimo detail page should list tested Twine use cases, route requirements, cooldowns and combat utility."],
+    "slug": "aniimo-twine-guide",
+    "title": "Aniimo Twine Guide",
+    "description": "Learn Aniimo Twine and Season 2 Quick Twine temporary Party rules for exploration, combat and safe returns to your usual lineup.",
+    "image": "/images/mechanics/mechanic-twine.webp",
+    "intro": "Twine lets you become collected Aniimo and use their abilities. In Season 2, Quick Twine puts assisting Aniimo into a separate temporary Party, helping keep exploratory interactions separate from your usual lineup.",
+    "points": [
+      [
+        "Twine basics",
+        "Use a collected Aniimo’s abilities for combat, traversal, exploration or puzzles. Check the specific ability and current-client restrictions before choosing a route."
+      ],
+      [
+        "Quick Twine",
+        "Quick Twine puts assisting Aniimo in a separate temporary Party. It clears when teleporting to another scene, changing Parties or stopping Twine. Check the field Party before entering a mode."
+      ],
+      ["Keep ability evidence specific", "Ability route requirements, cooldowns and encounter results remain character- and version-specific; the Quick Twine Party behavior does not establish a combat ranking."]
     ],
-    faq: [
-      ["Is Twine like a transformation system?", "Yes, it is safest to describe Twine as a transformation-style system because official text says players become collected Aniimo."],
-      ["Do all Aniimo have Twine abilities?", "That should be verified after launch. Current pages should avoid exact skill claims unless official details exist."],
+    "faq": [
+      [
+        "When is the Quick Twine Party cleared?",
+        "The temporary Party clears when you teleport to another scene, switch Parties or stop Twining. Check your field lineup before entering a mode."
+      ],
+      [
+        "Does Quick Twine establish the best combat team?",
+        "No. The temporary Party feature describes interaction behavior; role coverage, skills and tested encounter performance still determine team choices."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100398",
+    "sourceType": "Official Season 2 update notice"
   },
   {
-    slug: "aniimo-egg-heist-guide",
-    title: "Aniimo Egg Heist Guide: Team Mode, Requirements & Status",
-    description: "Check Aniimo Egg Heist team mode and the Season 1 Part 2 fair PvP test, including entry requirements, rewards and rules still awaiting verification.",
-    image: "/images/mechanics/mechanic-egg-heist.webp",
-    intro: "Egg Heist now has both its established team mode and a Season 1 Part 2 fair PvP test. This guide separates the two so players can check entry rules, objectives and current-client details without mixing their rewards or strategies.",
-    points: [
-      ["Mode identity", "Egg Heist is described as a PVEVP mode, so pages should explain that it combines exploration, enemy pressure and player-versus-player risk."],
-      ["Chaos Mode entry", "The September update lists Chaos Mode with a Tier IV Elite Egg Seeker requirement and a Chaos Ticket. It recommends team play and says strict escape conditions apply."],
-      ["Published reward wording", "Chaos Mode lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates. Exact percentages, full tables and drop guarantees are not published here."],
-      ["Season 1 Part 2 PvP test", "Three teams compete for one Legendary Giga-Egg in a fair mode with adjusted Aniimo stats and no carried equipment or items. The official notice describes this as a test; verify the daily opening window and eligibility in the current client."],
-      ["Lost Isles watchlist", "The Lost Isles setting should be tracked separately from the six public region pages until route details are confirmed."],
+    "slug": "aniimo-egg-heist-guide",
+    "title": "Aniimo Egg Heist Season 2 Guide: Ranks, Gear & Tides",
+    "description": "Plan Season 2 Egg Heist with rank-reset rules, mailed rewards, Crystal Mine Cavern tides, new gear cores, compatible chips and current entry checks.",
+    "image": "/images/mechanics/mechanic-egg-heist.webp",
+    "intro": "Season 2 changes ranks, equipment, chips and Sanctum exploration. Start with the reset and reward rules, then check your current mode entry requirements and plan around Crystal Mine Cavern’s receding tide.",
+    "points": [
+      [
+        "Rank transition",
+        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
+      ],
+      [
+        "Crystal Mine Cavern",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
+      ],
+      [
+        "Guards",
+        "Umbral Turbo summons Nimbi below 50% HP. Umbral Malevsera burns its own HP near a Pathfinder and cannot be damaged by your attacks; other guards and traps can defeat it. Keep it on-screen to stop it moving."
+      ],
+      [
+        "Talents and challenges",
+        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
+      ],
+      [
+        "Equipment and chips",
+        "Only newly obtained Season 2 gear gets a random core attribute for a playstyle such as DPS, BREAK or Heal. Existing gear remains usable. Chips now fall into Skill, DPS and Survival categories, with Season 1 chips compatible with both gear seasons."
+      ],
+      [
+        "Shop and eggs",
+        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
+      ]
     ],
-    faq: [
-      ["Is Egg Heist confirmed?", "Yes. Egg Heist is an official gameplay mode mentioned in public Aniimo material."],
-      ["Are Egg Heist rewards known?", "The current official wording lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates in Chaos Mode. Exact values and reward tables still need official or in-game verification."],
+    "faq": [
+      [
+        "What resets in Season 2 Egg Heist?",
+        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
+      ],
+      [
+        "Can I use Season 1 equipment and chips?",
+        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
+      ],
+      [
+        "How does Crystal Mine Cavern work?",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
+      ],
+      [
+        "Are exact Egg Heist drop rates confirmed?",
+        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100386",
+    "sourceType": "Official Season 2 update notice"
   },
   {
-    slug: "aniimo-homeland-guide",
-    title: "Aniimo Homeland Layout Guide: RV, Production & Home Coins",
-    description: "Plan an Aniimo Homeland layout by RV level, production goal, Home Coins, crops, facilities and worker coverage without claiming one universal best build.",
-    image: "/images/mechanics/mechanic-homeland.webp",
-    intro: "Looking for an Aniimo Homeland layout? Start with one goal—RV progression, production or Home Coins—then place the facilities and plots you can actually use in a short daily route. This guide gives a practical setup checklist while keeping Park Buff recipes, exact production values and stacking rules in the client-verification queue.",
-    points: [
-      ["Personal RV", "Official text presents the RV as part of the player's personal home base."],
-      ["Optimize in the right order", "Set a goal first: reach the next RV level, produce a needed material, or improve daily Home Coins. Then check unlocked plots, facilities, recipes, storage and worker coverage before rearranging decoration."],
-      ["Build a functional layout", "Keep crops, processing buildings, storage and frequently used interactions close enough for a repeatable daily route. A layout that looks efficient is not automatically the best layout for every RV level or account."],
-      ["Choose Aniimo for the task", "Assign companions by the active Homeland job and displayed efficiency, then compare the home gain with the value of keeping that Aniimo available for combat or exploration."],
-      ["Keep a verification boundary", "Record the RV level, facility level, recipe, worker, platform, client version and before/after result when testing a setup. Do not turn one account's Home Coin result into a universal benchmark."],
+    "slug": "aniimo-homeland-guide",
+    "title": "Aniimo Homeland Guide: Season 2 RV & Low-Upkeep Planning",
+    "description": "Build a useful Season 2 Homeland with facility Aniimo locking, RV levels 23–25, updated Formulas, Park buff Details, Home Load and Starfrost Ode requirements.",
+    "image": "/images/mechanics/mechanic-homeland.webp",
+    "intro": "Choose one production goal, supply the facility, lock the Aniimo you need to that job and check storage before adding more chains. Season 2 adds RV levels 23–25, doubles Home Load and updates orders, Formulas and building controls.",
+    "points": [
+      [
+        "Choose a useful output",
+        "Start with one item you need for progression or an order. Check its current Formula, ingredient supply and facility before assigning workers. Avoid adding production chains you cannot keep supplied; this is an editorial planning method, not a tested maximum-profit recipe."
+      ],
+      [
+        "Keep a worker at its facility",
+        "Season 2 lets you lock an Aniimo to a specific facility so it keeps working there. Set up the jobs you need first, check storage and input supplies, then use spare capacity for optional goals."
+      ],
+      [
+        "New progression",
+        "RV levels 23–25 add Formulas and orders. Processed-goods requirements and rewards change for some daily orders. Agave Syrup now uses Natural Mineral Spring instead of Plain Fresh Water; check existing production plans against the new Formula."
+      ],
+      [
+        "Build and share",
+        "Home Load doubles. Separate Building Materials, Furniture and All modes make selection easier, and doors/windows create wall openings. New Home Plot Layouts can be shared using a Plot Code; verify the layout's requirements before spending."
+      ],
+      [
+        "Starfrost Ode",
+        "The Home season requires RV Lv. 10 and Act Seven: Festivals of Astra. It includes Frostpine and Baby Ginger, themed furniture, a vehicle and three phases. Use Events for the server-specific end time; Starfrost Wishes has a separate December 18 start."
+      ],
+      [
+        "Park Details",
+        "The updated Park buff display lets you select Details to see buffs already received. Inspect this before crafting again; a decoration or shared layout does not by itself establish a bonus."
+      ],
+      [
+        "Low upkeep checklist",
+        "Check active facilities, input stocks, storage, feeding and the next RV objective during a visit. Record actual feeding intervals, recipes and production rates in your current client before relying on an optimizer's predicted output."
+      ]
     ],
-    faq: [
-      ["Does Aniimo have housing?", "Aniimo has a Homeland/RV system in official public material."],
-      ["How do I optimize my Aniimo Homeland?", "Choose one goal, inventory your unlocked plots and facilities, staff the active jobs, then compare the expected production or Home Coin result with storage, travel time and the Aniimo you remove from your field team."],
-      ["What is the best Homeland layout?", "There is no universal best layout without the same RV level, facilities, recipes, workers and goal. Use a compact functional loop first, then test changes one at a time."],
-      ["How do I earn more Home Coins?", "Prioritize a production chain you can actually staff and supply, keep storage from blocking output, and compare the result against the cost and time needed for your next RV objective. Exact rates need current-client testing."],
-      ["How do I activate Park Buffs?", "Check the buff panel in your current client for unlock conditions, ingredients and active-effect indicators. Exact recipes and stacking rules are not verified here; crafting alone should not be assumed to activate an effect."],
+    "faq": [
+      [
+        "How can I reduce Homeland upkeep?",
+        "Choose a small production goal, check inputs and storage, and use Season 2 facility locking to keep an Aniimo at its job. Feeding intervals and production rates need current-client checks before relying on optimizer estimates."
+      ],
+      [
+        "What is new for RV levels?",
+        "The December 10 update opens RV levels 23–25 with Formulas and orders. It also changes some daily-order quantities and rewards; verify your next upgrade requirements in-client."
+      ],
+      [
+        "Where can I see Park buffs?",
+        "The updated Park buff display lets you select Details to see buffs already received. Check this before crafting again; a layout or furniture object alone does not prove a bonus."
+      ]
     ],
-  },
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100386",
+    "sourceType": "Official Season 2 update notice"
+  }
 ];
 
 export const socialIntentTopics = [
@@ -955,19 +1088,41 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-steam-deck",
-    title: "Aniimo Steam Deck Status",
-    description: "Track Aniimo Steam Deck compatibility, PC launch timing, controller checks and performance verification after launch.",
-    intro: "Steam Deck searches often follow Steam availability searches. This page keeps compatibility claims in watchlist status until Steam or live testing confirms them.",
-    points: [
-      ["Steam launch path", `Aniimo's PC launch is tracked for ${releaseInfo.pcConsole}, with Steam as an official storefront path.`],
-      ["Compatibility status", "Steam Deck verification, controller layout, text readability, frame-rate behavior and battery settings need launch testing."],
-      ["Safe download path", "Use the official Steam listing or Aniimo website instead of modified installers or unofficial compatibility files."],
+    "slug": "aniimo-steam-deck",
+    "title": "Aniimo Steam Deck: December Compatibility & Setup",
+    "description": "The December update confirms Aniimo Steam Deck compatibility verification. Check current settings, controller mappings, client version and device performance.",
+    "intro": "The official December update says Aniimo has passed Steam Deck compatibility verification and improves performance on the device. Check the current Steam compatibility details and your client build before choosing settings.",
+    "points": [
+      [
+        "Steam macOS and Steam Deck",
+        "The official update says the Steam version runs natively on macOS and has passed Steam Deck compatibility verification. Check the current Steam listing for device requirements and per-device settings; this does not guarantee a frame rate."
+      ],
+      [
+        "Controller improvements",
+        "The update improves precise item quantities, Home interaction priorities and navigation, button layout responsiveness, radial shortcuts and Party management. Steam Input troubleshooting remains specific to Steam PC."
+      ],
+      [
+        "DualSense",
+        "Motion-Control Flight has Steering Wheel and Flight modes, sensitivity and inversion settings, and a neutral-position reset. Existing stick and button controls remain available."
+      ],
+      [
+        "Mobile",
+        "Downloads, verification and extraction are faster, the mobile package is smaller and rendering/shader loading is optimized. Device compatibility and Bluetooth controller behavior still need platform-specific checks."
+      ]
     ],
-    faq: [
-      ["Is Aniimo Steam Deck verified?", "Aniimo.games does not mark Steam Deck verification confirmed until Steam or live testing supports it."],
-      ["Can I play Aniimo on Steam Deck?", "Steam Deck playability should be checked after PC launch through Steam compatibility and live testing."],
+    "faq": [
+      [
+        "Is Aniimo Steam Deck verified?",
+        "The December 10 official update states that Aniimo passed Steam Deck compatibility verification. Check the current Steam page for device-specific details."
+      ],
+      [
+        "What performance should I expect?",
+        "The notice reports improvements but does not guarantee a frame rate, battery life or settings preset. Record the client build and your settings when comparing results."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100398",
+    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "aniimo-game-pass",
@@ -1081,42 +1236,74 @@ export const searchSuggestionTopics = [
     ],
   },
   {
-    slug: "aniimo-discord",
-    title: "Aniimo Discord: Official Server, Invite, Codes & Status",
-    description: "Looking for the Aniimo Discord server? Find the official invite path, verify code announcements and follow launch updates without trusting fake links.",
-    intro: "Looking for the Aniimo Discord server? Start with the verified official-community path below, then use official announcements for maintenance, codes and launch updates. Do not trust invite screenshots or reposted links as proof of an official server.",
-    points: [
-      ["Official invite check", "Use the official Aniimo website, official social profiles or verified storefront links before trusting any Discord invite shared by a third-party page."],
-      ["Launch-day value", "A verified Discord can be useful for server status notices, maintenance timing, code announcements, beta access updates and region-specific player reports."],
-      ["What to avoid", "Do not copy invite screenshots, reposted code claims or fan-server chatter into the official invite field."],
-      ["Evidence boundary", "Do not list private invites, scraped community messages, reposted screenshots or unverified code claims as confirmed Aniimo facts."],
+    "slug": "aniimo-discord",
+    "title": "Aniimo Discord: Official Invite & Announcement Links",
+    "description": "Find the official Aniimo Discord invite through verified game channels, then check maintenance, event and code announcements alongside dated official sources.",
+    "intro": "The r/Aniimo official-resource sidebar links to discord.gg/aniimo. Recheck the destination against Aniimo’s own official channels before joining, then use dated official announcements for maintenance, codes and events.",
+    "points": [
+      [
+        "Community path",
+        "The public subreddit sidebar links to discord.gg/aniimo under Official Discord. Recheck the current destination with official Aniimo channels before following an invite."
+      ],
+      [
+        "Announcements",
+        "Use the matching dated official update or issue notice to confirm event times, maintenance and rewards; community reports can identify what to investigate."
+      ],
+      [
+        "Codes",
+        "Code strings still need an official source or current-client redemption record. An invite screenshot or repost is not verification."
+      ]
     ],
-    faq: [
-      ["Does Aniimo have an official Discord server?", "Aniimo.games only treats a Discord server as official when the invite is linked or verified by official Aniimo channels."],
-      ["Where should I check Aniimo Discord codes?", "Only verified official Discord announcements, official website posts or in-game notices should be used to confirm redeem codes."],
-      ["Can Discord help with Aniimo server status?", "Yes, if the server is official or verified. Community outage reports are useful signals, but server-status pages should still label them separately from official notices."],
-      ["How do I avoid fake Discord invites?", "Only trust invites that are linked from official Aniimo channels or verified storefront pages."],
+    "faq": [
+      [
+        "Where should I find the Aniimo Discord invite?",
+        "Use Aniimo’s official channels to confirm the current invite. The reviewed public r/Aniimo sidebar also links discord.gg/aniimo as Official Discord."
+      ],
+      [
+        "Can Discord be used for maintenance updates?",
+        "Use verified official announcements as an additional source, and compare their dates, platform and server scope with the official website."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/main",
+    "sourceType": "Official Season 2 update notice"
   },
   {
-    slug: "aniimo-reddit",
-    title: "Aniimo Reddit: Community Signals & Official Answers",
-    description: "Find Aniimo Reddit discussion topics, then follow official answer paths for servers, downloads, codes, bugs and named creatures without treating posts as proof.",
-    intro: "Looking for Aniimo Reddit discussions? Use this page to identify recurring player questions, then jump to the official or live-verified answer path for servers, downloads, codes, bugs and named creatures. Reddit is a demand signal, not an official source.",
-    points: [
-      ["Useful signal", "Reddit can surface repeated questions about platforms, launch timing, Discord, codes, bugs, AI concerns and multiplayer expectations."],
-      ["Verification boundary", "Community posts should become research leads, not confirmed guide claims, until official or in-game evidence supports them."],
-      ["Refresh workflow", "If a Reddit topic gets repeated traction, update the matching guide page, add source-safe notes, then link back to the official website, Discord, codes or server-status hub."],
-      ["Useful topics", "Launch timing, AI-use rumors, server problems, carried items, shiny forms and character-name questions are the most useful themes to monitor."],
-      ["Fast path", "For a confirmed answer, open the release date, download, codes, server-status or creature database page instead of relying on an unsourced post."],
+    "slug": "aniimo-reddit",
+    "title": "Aniimo Reddit: r/Aniimo, Season 2 Discussions & Help",
+    "description": "Open r/Aniimo for Season 2 Quick Twine, Prismana colour and Homeland discussions, then find official answers for maintenance, known issues and events.",
+    "intro": "Open r/Aniimo for public player discussion. Recent samples cover Quick Twine improvements, new Prismana colours and the workload of managing a Homeland. Use official update and issue notices for confirmed rules, rewards and maintenance.",
+    "points": [
+      [
+        "Quick Twine",
+        "The temporary NPC Twine Party drew positive replies about avoiding repeated Party changes. Use the official update for its clearing rules; a popular post does not prove every interaction works identically."
+      ],
+      [
+        "Prismana collection",
+        "Players are sharing Season 2 Sparkling colour galleries and asking about missing Eklue previews. Galleries can help visual comparisons, but do not verify encounter probabilities or permanent habitats."
+      ],
+      [
+        "Home upkeep",
+        "The RV management discussion contains both fatigue with repeated tasks and players who enjoy the Home loop. Try a small production plan and facility locking before adding optional chains. This is a discussion sample, not a community-wide sentiment survey."
+      ]
     ],
-    faq: [
-      ["Where can I find Aniimo Reddit discussions?", "Search Reddit for player discussion, but use the linked Aniimo.games guides and official Aniimo or Pawprint Studio sources for confirmed answers about launch, codes, servers and platforms."],
-      ["Is Reddit an official Aniimo source?", "No. Reddit discussion can provide search-intent signals, but official sources or live verification should confirm facts."],
-      ["Should Aniimo.games cover Reddit rumors?", "Only as clearly labeled research leads, not as final guide information."],
-      ["What Aniimo Reddit topics are worth tracking?", "Launch timing, Discord invites, code screenshots, AI-use concerns, server issues, mobile availability and character-name questions are useful topics to monitor."],
-      ["Where can I find a verified Aniimo answer?", "Use the linked Aniimo.games guide or an official Aniimo/Pawprint Studio source; Reddit is a lead, not proof."],
+    "faq": [
+      [
+        "Where is the Aniimo Reddit community?",
+        "The public community is r/Aniimo on Reddit. Its sidebar links to official resources; community posts remain separate from official announcements."
+      ],
+      [
+        "What are players discussing after Season 2?",
+        "Reviewed samples discuss temporary NPC Twine, Season 2 Prismana colour galleries and RV/Home upkeep. The Home discussion contains differing experiences and is not a community-wide survey."
+      ],
+      [
+        "Can Reddit confirm a code or server outage?",
+        "No. Verify a code, maintenance window or reward rule with an official announcement or reproducible current-client evidence."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.reddit.com/r/Aniimo/",
+    "sourceType": "Public community samples; official facts linked separately"
   },
   {
     slug: "aniimo-official-website",
@@ -1389,40 +1576,104 @@ export const mechanicDeepDiveTopics = [
     ],
   },
   {
-    slug: "egg-heist-rules",
-    title: "Aniimo Egg Heist Rules",
-    description: "Check Aniimo Egg Heist team rules, Chaos Mode and the Season 1 Part 2 fair PvP test without mixing their entry gates or rewards.",
-    image: "/images/mechanics/mechanic-egg-heist.webp",
-    intro: "Egg Heist now has the established Chaos Mode and a separate Season 1 Part 2 fair PvP test. This page records published entry requirements and reward wording while keeping unlisted scoring, matchmaking and exact reward tables out of scope.",
-    points: [
-      ["Chaos Mode entry", "Chaos Mode requires Tier IV: Elite Egg Seeker and a Chaos Ticket. The official update recommends teaming up because strict escape conditions apply."],
-      ["Published reward wording", "The update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates plus a chance at Secret Collectibles. It does not provide a complete reward table here."],
-      ["Season 1 Part 2 PvP test", "Three teams compete for one Legendary Giga-Egg. The official notice describes adjusted Aniimo stats and no carried equipment or items; verify the current mode screen for the opening window and eligibility."],
-      ["Rules to verify", "Scoring, extraction conditions, exact drop rates, penalties, matchmaking and event cadence still need official or live-game confirmation."],
-      ["Internal links", "Egg Heist pages should connect to Twine, roles, best Aniimo watchlists, codes and launch verification."],
+    "slug": "egg-heist-rules",
+    "title": "Aniimo Egg Heist Rules: Season 2 Ranks & Crystal Mine Cavern",
+    "description": "Check Season 2 Egg Heist rank resets, Crystal Mine Cavern tides, guards, gear cores and chip compatibility before choosing a mode and extraction route.",
+    "image": "/images/mechanics/mechanic-egg-heist.webp",
+    "intro": "Season 2 introduces Crystal Mine Cavern, a new Ability Tree, gear cores and three chip categories. The old Season 1 PvP test and Chaos entry notes remain historical references; check the current mode screen for today’s entry gates.",
+    "points": [
+      [
+        "Rank transition",
+        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
+      ],
+      [
+        "Crystal Mine Cavern",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
+      ],
+      [
+        "Guards",
+        "Umbral Turbo summons Nimbi below 50% HP. Umbral Malevsera burns its own HP near a Pathfinder and cannot be damaged by your attacks; other guards and traps can defeat it. Keep it on-screen to stop it moving."
+      ],
+      [
+        "Talents and challenges",
+        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
+      ],
+      [
+        "Equipment and chips",
+        "Only newly obtained Season 2 gear gets a random core attribute for a playstyle such as DPS, BREAK or Heal. Existing gear remains usable. Chips now fall into Skill, DPS and Survival categories, with Season 1 chips compatible with both gear seasons."
+      ],
+      [
+        "Shop and eggs",
+        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
+      ]
     ],
-    faq: [
-      ["What do I need for Egg Heist Chaos Mode?", "The Version 1.1 update lists Tier IV: Elite Egg Seeker and a Chaos Ticket. Team play is recommended because escape conditions are strict."],
-      ["How does Egg Heist PvP differ?", "The Season 1 Part 2 test uses three teams competing for one Legendary Giga-Egg, with adjusted Aniimo stats and no carried equipment or items. Do not apply Chaos Mode reward or strategy assumptions to it."],
-      ["Are Egg Heist rewards confirmed?", "The official update confirms higher-drop wording for Chaos Mode, but not a complete reward table or exact odds. Aniimo.games keeps those details unverified until sourced."],
+    "faq": [
+      [
+        "What resets in Season 2 Egg Heist?",
+        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
+      ],
+      [
+        "Can I use Season 1 equipment and chips?",
+        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
+      ],
+      [
+        "How does Crystal Mine Cavern work?",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
+      ],
+      [
+        "Are exact Egg Heist drop rates confirmed?",
+        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100386",
+    "sourceType": "Official Season 2 update notice"
   },
   {
-    slug: "egg-heist-rewards",
-    title: "Aniimo Egg Heist Rewards",
-    description: "Track Aniimo Egg Heist Chaos Mode and Season 1 Part 2 PvP rewards without inventing unconfirmed drops or code rewards.",
-    image: "/images/mechanics/mechanic-egg-heist.webp",
-    intro: "Reward searches can attract users, but they are also easy to mislead. Chaos Mode officially advertises higher drops for certain categories; this page keeps that wording separate from an exact reward table, pre-registration rewards and redeem codes.",
-    points: [
-      ["Published Chaos Mode rewards", "The Version 1.1 update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates and a chance at Secret Collectibles. Exact probabilities and item quantities are not published here."],
-      ["PvP test reward boundary", "The official Season 1 Part 2 announcement confirms the fair PvP test and its Legendary Giga-Egg objective. Keep the winning reward details separate until the current mode notice or a reproducible session confirms them."],
-      ["Check before a run", "Confirm item name, mode requirement, weekly limits and client version before relying on a reward table. The October 13 feedback discusses future collectible paths, not a newly available drop table."],
-      ["Related rewards", "Keep Egg Heist rewards separate from pre-registration milestones, launch event gifts and active redeem codes."],
+    "slug": "egg-heist-rewards",
+    "title": "Aniimo Egg Heist Rewards: Season 2 Reset, Mail & Collectibles",
+    "description": "Find Season 2 Egg Heist rank-reward resets, Promotion Gift Box exceptions, unclaimed reward mail, new collectibles, shop chips and egg-selling rules.",
+    "image": "/images/mechanics/mechanic-egg-heist.webp",
+    "intro": "Regular rank rewards reset in Season 2, while Promotion Gift Boxes remain first-time claims. Eligible unclaimed Season 1 rank rewards are delivered through game mail. Use these rules before assuming a missing reward was lost.",
+    "points": [
+      [
+        "Rank transition",
+        "Your final Season 1 rank determines your Season 2 starting rank. Regular rank rewards reset; Promotion Gift Boxes can only be claimed the first time you reach their rank. Eligible unclaimed Season 1 rank rewards are sent by in-game mail."
+      ],
+      [
+        "Crystal Mine Cavern",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards speeds up the receding tide. Terrain and passageways change as the water drops: reassess the extraction path before collecting newly exposed treasures."
+      ],
+      [
+        "Talents and challenges",
+        "The new Ability Tree needs Season 2 upgrade materials. Season Challenges reset with new Elemental Challenges and Elite Showdowns. Co-op Challenges are described as a future update, not as already available."
+      ],
+      [
+        "Shop and eggs",
+        "The shop switches to Low-Level Damage Chips and Basic Capacity Expansion Chips. You can sell Ruins Aniimo Eggs from the inventory for the same Prismana Shell Shards as hatching them. Exact drop odds, optimal builds and income per run still need testing."
+      ]
     ],
-    faq: [
-      ["Does Egg Heist give rewards?", "The official Chaos Mode notice lists Prismana Aniimo Eggs and Prismatic Collectibles with higher-drop wording, plus a chance at Secret Collectibles. Exact odds and quantities are not verified here."],
-      ["Where will Egg Heist rewards be updated?", "Update this page, the codes page, rewards page and launch verification page once verified."],
+    "faq": [
+      [
+        "What resets in Season 2 Egg Heist?",
+        "Season 1 final rank determines Season 2 starting rank. Regular rank rewards reset; the Promotion Gift Box is only claimable the first time its rank is reached. Eligible unclaimed Season 1 rank rewards arrive by in-game mail."
+      ],
+      [
+        "Can I use Season 1 equipment and chips?",
+        "Yes. Existing Season 1 gear remains usable without core attributes. Season 1 chips work with both gear seasons; only newly obtained Season 2 gear gets the new random core attribute."
+      ],
+      [
+        "How does Crystal Mine Cavern work?",
+        "The Sanctum starts flooded. Offering Tidal Pearls at altars or defeating specific guards makes the tide recede faster, exposing different terrain, passageways and treasure. Reassess the extraction route as water levels change."
+      ],
+      [
+        "Are exact Egg Heist drop rates confirmed?",
+        "The update describes reward and system changes, but does not establish an exact drop table, best build or guaranteed income per run. Check current mode rules and source-labeled evidence before spending resources."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100386",
+    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "lost-isles-guide",
@@ -1634,41 +1885,78 @@ export const glossaryTopics = [
 
 export const troubleshootingTopics = [
   {
-    slug: "aniimo-server-status",
-    title: "Aniimo Server Status: Maintenance, Login & Outage Updates",
-    description: "Check Aniimo server status, maintenance and login outage updates. See the current verification state, official update paths and platform-specific next steps.",
-    intro: "This live support page distinguishes confirmed Aniimo-wide outages from maintenance, storefront availability and local account problems. Its status is dated and source-labeled so historical launch notices are not confused with a current incident.",
-    points: [
-      ["Current check", "No active Aniimo-wide outage is currently marked confirmed by Aniimo.games. Check official news and your platform store before treating a local login issue as a server outage."],
-      ["Regional questions", "Community discussions ask whether EU and other regional servers will be available. The closed beta is not proof of final launch server routing."],
-      ["Search intent", "Users may want maintenance, outage, downtime or login availability checks, so the page should answer each term clearly."],
-      ["What to check first", "Check the launch day command center, platform storefronts, official website news and official social channels."],
-      ["Verified incident format", "Confirmed updates list affected platforms, regions, start time, resolved time, official source and last checked timestamp."],
+    "slug": "aniimo-server-status",
+    "title": "Aniimo Server Status: Maintenance Notices & Login Checks",
+    "description": "Track Aniimo server status through dated maintenance notices, APAC/EU/Americas schedules and login checks. This guide does not provide live server telemetry.",
+    "intro": "This guide records dated official maintenance and issue notices; it is not a live server monitor. The December 10 issue notice does not announce a game-wide outage. Check newer official notices and your region before retrying login.",
+    "points": [
+      [
+        "Recorded maintenance",
+        "The Season 2 notice scheduled APAC maintenance December 10, 07:00–15:00 UTC+8, Europe December 9, 23:00–December 10, 07:00 UTC+0, and Americas December 9, 19:00–December 10, 03:00 UTC-4. These are historical windows, not current outage indicators."
+      ],
+      [
+        "Check your client",
+        "Restart after the update, confirm the correct account and server, then record exact error, platform, client build and time if login still fails."
+      ],
+      [
+        "Scene-specific performance",
+        "The December notice scopes wind-effect frame-rate issues to Android and PC in Icewind Coast and Frostbound Reaches. That symptom alone does not establish an outage."
+      ]
     ],
-    faq: [
-      ["What is Aniimo server status right now?", "No Aniimo-wide outage is currently marked confirmed here. Check official news, your platform store and the launch day hub for the latest verification path."],
-      ["Are Aniimo servers down?", "No Aniimo-wide outage is currently marked confirmed here. Check official news, your platform store and the launch day hub for the latest verification path."],
-      ["How do I know if Aniimo is under maintenance?", "Check official website posts, storefront notices and the launch day command center before trusting community reports."],
-      ["Where should I check Aniimo server status?", "Start with official Aniimo news, storefront notices and the Aniimo.games launch day command center."],
+    "faq": [
+      [
+        "Are Aniimo servers down right now?",
+        "This page has no live server telemetry. Consult the latest official notices; the reviewed December 10 issue notice does not report an Aniimo-wide outage."
+      ],
+      [
+        "Is the December 10 maintenance still running?",
+        "The published December 10 window is historical. Use the latest official incident notice for any current maintenance or extension, rather than treating an old schedule as active."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100275",
+    "sourceType": "Official Season 2 update notice"
   },
   {
-    slug: "aniimo-known-issues",
-    title: "Aniimo Known Issues & Bugs: Login, Loading & Store",
-    description: "Track Aniimo known issues and bugs covering login, loading, store visibility, updates, rewards and platform-specific next steps.",
-    intro: "This index keeps official launch guidance separate from unverified player reports. Each row records the affected scope, a safe next step, source, and last checked date.",
-    points: [
-      ["Official launch guidance", "Login queues and slower loading can occur at launch. Keep a stable connection, close unnecessary background programs and verify that the device meets official requirements."],
-      ["Controller prompts or input", "On Steam, use the official path: disable Steam Input in Aniimo's Controller properties, restart the game and retest. Record controller model, connection type and client version if the problem continues."],
-      ["Reward mail or code claim", "Check the code source and exact case, eligibility, expiry, platform and region. Then check the in-game mail flow and restart the current client before reporting a repeatable failure."],
-      ["Issue threshold", "List a specific defect only after official acknowledgement, repeatable storefront behavior or multiple consistent reports with platform and time."],
-      ["Fields to capture", "Record affected platform, error text, first seen time, workaround, fix status, source and last checked timestamp."],
-      ["Related pages", "Route download problems to the download-not-available guide, region problems to region availability, and code problems to the codes page."],
+    "slug": "aniimo-known-issues",
+    "title": "Aniimo Known Issues: Season 2 Quests, Hat Claims & PC Stutter",
+    "description": "Check the December 10 Aniimo known issues: Prawn Punch Hat claims, stuck quest tracker, Android/PC wind-effect frame rate and rare PC stutter with safe next steps.",
+    "intro": "The December 10 notice records a shop accessory claim issue, a rare stuck or missing quest tracker and platform-specific performance problems. Check these scoped symptoms before diagnosing a game-wide outage. Earlier reports remain date-labeled below.",
+    "points": [
+      [
+        "Prawn Punch Hat",
+        "The accessory may not unlock after purchase from the Curio Corner Shop. The official notice says affected Pathfinders will receive it later; do not buy repeatedly to force an unlock."
+      ],
+      [
+        "Quest tracker",
+        "The left-hand quest tracker may rarely get stuck or disappear. Record the quest, platform, client build and screenshot for support; no universal workaround is given in the notice."
+      ],
+      [
+        "High-wind areas",
+        "On Android and PC, ground-level wind effects in Icewind Coast and Frostbound Reaches may render at a low frame rate. This is a scene-specific issue, not evidence of a server outage."
+      ],
+      [
+        "PC stutter",
+        "The notice suggests restarting the client for rare PC stutter. Recheck later official notices before treating an older issue as still unresolved."
+      ]
     ],
-    faq: [
-      ["Does Aniimo have known launch issues?", "Official launch guidance warns about possible login queues and slower loading while player volume is high. No broader Aniimo-wide incident is currently marked confirmed here."],
-      ["Should I trust random Aniimo fix downloads?", "No. Avoid unofficial fix files, APK mirrors or modified installers. Use official sources and storefront updates."],
+    "faq": [
+      [
+        "What issues are acknowledged after the Season 2 update?",
+        "The reviewed December 10 notice lists Prawn Punch Hat unlock failure, a stuck or disappearing quest tracker, low frame rates from wind effects on Android/PC in two named areas, and rare PC stutter."
+      ],
+      [
+        "Should I buy the Prawn Punch Hat again if it did not unlock?",
+        "Do not repeatedly purchase to force an unlock. The official notice says affected Pathfinders will receive the accessory later; record your account, server and purchase result for support."
+      ],
+      [
+        "What should I try for PC stutter?",
+        "The official notice suggests restarting the game client for rare PC stutter. If the symptom persists, record build, settings, area and device information and check later notices."
+      ]
     ],
+    "checked": "2026-12-12",
+    "source": "https://www.aniimo.com/newslist/detail/100275",
+    "sourceType": "Official Season 2 update notice"
   },
   {
     slug: "aniimo-download-not-available",
@@ -1767,6 +2055,9 @@ export const mediaGalleryItems = [
 ].map(([title, image, description]) => ({ title, image, description }));
 
 export const sourceArchiveItems = [
+  ["Season 2 Part I update (December 8, 2026)", officialLinks.seasonTwoUpdate, "December 10 update, four new areas, 69 Aniimo, Egg Heist, Home, growth and server-specific event schedules.", "2026-12-12"],
+  ["Season 2 improvements and fixes (December 8, 2026)", officialLinks.seasonTwoKnownIssues, "Aniipod Ultra, Quick Twine, controller, Steam Deck, macOS and platform changes; bug fixes are version-scoped.", "2026-12-12"],
+  ["Season 2 launch-day issues (December 10, 2026)", officialLinks.seasonTwoLaunchIssues, "Prawn Punch Hat, quest tracker, high-wind effects and PC stutter; separate from earlier fixed issues.", "2026-12-12"],
   ["Official website", officialLinks.website, "Launch rewards, registration flow, platform links and campaign messaging."],
   ["Official main site", officialLinks.main, "Launch announcements, beta timeline and news updates."],
   ["Official PC and console launch notice (September 16, 2026)", officialLinks.liveLaunch, "Live PC and console availability, September 23 mobile timing, PC-mobile shared data and launch queue guidance."],
@@ -1779,4 +2070,4 @@ export const sourceArchiveItems = [
   ["Xbox Store", officialLinks.xbox, "Xbox listing state, console availability and regional storefront wording."],
   ["App Store", officialLinks.appStore, "iOS pre-order, mobile release visibility and regional storefront wording."],
   ["Google Play", officialLinks.googlePlay, "Android pre-registration, mobile release visibility and store-description changes."],
-].map(([title, url, scope]) => ({ title, url, scope, lastChecked: sourceLastChecked }));
+].map(([title, url, scope, checked]) => ({ title, url, scope, lastChecked: checked || sourceLastChecked }));

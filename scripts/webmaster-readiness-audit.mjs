@@ -31,6 +31,10 @@ if (!/const urls = \[\.\.\.new Set/.test(indexNow)) {
   issues.push("IndexNow URL collection is not deduplicated.");
 }
 
+if (!indexNow.includes('"--urls-file"') || !indexNow.includes('"--dry-run"') || indexNow.includes('method: "POST"')) {
+  issues.push("IndexNow must require an explicit changed URL list, support dry runs and avoid all-sitemap batch submission.");
+}
+
 if (issues.length) {
   console.error(`Webmaster readiness audit failed with ${issues.length} issue(s):`);
   issues.forEach((issue) => console.error(`- ${issue}`));

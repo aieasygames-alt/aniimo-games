@@ -1,18 +1,21 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { fieldNotesForPath, updateOutlook } from "../../data/content/october-field-notes.js";
+import { fieldNotesForPath } from "../../data/content/october-field-notes.js";
+import { seasonTwoNotesForPath, seasonTwoOverview, seasonTwoReviewed } from "../../data/content/season-two.js";
 import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, Compass, Download, Gift, Map, Search, Sparkles, Plus, X, Copy, Download as DownloadIcon } from "lucide-react";
-import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificationTemplate, codes, conversionTopics, currentPatch, downloadTopics, editorialGuides, eventSchedule, eventStatus, faqs, freshnessPages, freshnessWatchlist, gameInfo, glossaryTopics, gscLatestObservations, gscObservationTemplate, launchDayCommandCenter, launchEvidenceQueues, launchPriorityPages, launchRewards, launchStatusEntries, launchTracker, liveIssueRegistry, liveSupportStatus, liveUpdate, localizedTopics, mapGuide, mechanicDeepDiveTopics, mechanics, mediaDetailTopics, mediaGalleryItems, newsTopics, officialLinks, officialPitchTopics, platformStatusByName, platformUnlockQueue, platforms, postLaunchEvidence, refreshPlanningTopics, regions, releaseInfo, searchIntentStatus, searchPriorityAniimoIds, searchSuggestionTopics, seoGuides, siteLastUpdated, socialDiscussionResearch, socialIntentTopics, sourceArchiveItems, sourceLastChecked, spawnVerificationQueue, statuses, tierListSnapshots, troubleshootingTopics, updates, updateWorkflowMatrix, verificationTemplates } from "../../data/content.js";
+import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, codeVerificationTemplate, codes, conversionTopics, currentPatch, downloadTopics, editorialGuides, eventSchedule, eventServers, eventStatus, faqs, freshnessPages, freshnessWatchlist, gameInfo, glossaryTopics, gscLatestObservations, gscObservationTemplate, launchDayCommandCenter, launchEvidenceQueues, launchPriorityPages, launchRewards, launchStatusEntries, launchTracker, liveIssueRegistry, liveSupportStatus, liveUpdate, localizedTopics, mapGuide, mechanicDeepDiveTopics, mechanics, mediaDetailTopics, mediaGalleryItems, newsTopics, officialLinks, officialPitchTopics, platformStatusByName, platformUnlockQueue, platforms, postLaunchEvidence, refreshPlanningTopics, regions, releaseInfo, searchIntentStatus, searchPriorityAniimoIds, searchSuggestionTopics, seoGuides, siteLastUpdated, socialDiscussionResearch, socialIntentTopics, sourceArchiveItems, sourceLastChecked, spawnVerificationQueue, statuses, tierListSnapshots, troubleshootingTopics, updates, updateWorkflowMatrix, verificationTemplates } from "../../data/content.js";
 import { aniimoPath, beginnerTopicPath, choiceTopicPath, codeRewardTopicPath, conversionTopicPath, downloadTopicPath, elementPath, freshnessPagePath, glossaryTopicPath, isIndexableAniimo, localizedTopicPath, locationTopicPath, mechanicDeepDiveTopicPath, mediaDetailTopicPath, newsTopicPath, officialPitchTopicPath, refreshPlanningTopicPath, regionPath, rolePath, searchSuggestionTopicPath, socialIntentTopicPath, stagePath, staticRoutes, statusPath, troubleshootingTopicPath } from "../lib/routes.js";
 import { AnswerStatus, CreatureImage, EditorialBlock, EvidenceCard, FaqBlock, FreshnessNotice, GuideItem, InfoPanel, LaunchStatusPanel, QuickCard, RegionImage, RelatedAniimo, RelatedRegions, SectionTitle, Select, SeoGuideBlock, SourcePanel, StatusBadge, TaxonomyLinks } from "../components/ui.jsx";
 
 const highIntentAniimoIds = new Set(["coraliz", "bubbeep", "piopiota", "geoclaw", "cheekie", "besauce", "fragrancier", "infergon", "blazen", "tubster", "fentuft", "thornblade", "pawney", "fenmane", "geodeback"]);
 
 function FieldNotes({ path, outlook = false }) {
-  return (outlook ? [updateOutlook] : fieldNotesForPath(path)).map((note) => <section className="field-note" key={note.title} aria-label={note.title}>
-    <p className="eyebrow">{note.checked ? `Official source reviewed ${note.checked}` : "Practical checklist · unverified values excluded"}</p>
+  const current = seasonTwoNotesForPath(path);
+  const notes = outlook ? [seasonTwoOverview] : current.length ? current : fieldNotesForPath(path);
+  return notes.map((note) => <section className="field-note" key={note.title} aria-label={note.title}>
+    <p className="eyebrow">{note.checked ? `${note.sourceLabel || "Official source reviewed"} ${note.checked}` : "Practical checklist · unverified values excluded"}</p>
     <h2>{note.title}</h2>
     <dl>{note.points.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
-    <a className="text-link" href={note.source} target="_blank" rel="noreferrer">{note.checked ? "Read the official announcement" : "Official game information"} <ChevronRight size={16} /></a>
+    <a className="text-link" href={note.source} target="_blank" rel="noreferrer">{note.linkLabel || (note.checked ? "Read the official announcement" : "Official game information")} <ChevronRight size={16} /></a>
   </section>);
 }
 
@@ -402,6 +405,7 @@ export function MapPage({ compact, navigate }) {
   return (
         <section id="map" className="section">
           <SectionTitle icon={<Compass />} kicker="World" title="Map & Region Guides" />
+          {!compact && <FieldNotes path="/map/" />}
           {!compact && <SeoGuideBlock items={seoGuides.map} />}
           {!compact && (
             <InfoPanel title="Map Size Status" rows={[
@@ -658,6 +662,7 @@ export function DownloadPage({ navigate }) {
                 </article>
               ))}
             </div>
+            <FieldNotes path="/download/" />
             <details className="download-details">
               <summary>More platform, reward and troubleshooting details</summary>
               <InfoPanel title="Page Status" rows={[["Last reviewed", sourceLastChecked], ["Platform status", "PC, consoles and mobile are live; mobile storefront visibility can vary by country and device."], ["Safe install path", "Use the official website and platform stores only."]]} />
@@ -691,7 +696,7 @@ export function DownloadPage({ navigate }) {
               ["Download Not Available", "/troubleshooting/aniimo-download-not-available/", "Troubleshoot missing install buttons or delayed store rollout."],
             ]} navigate={navigate} />
             <LinkGroup title="Platform Intent" items={[
-              ["Steam Deck", "/topics/aniimo-steam-deck/", "Track compatibility questions after PC launch."],
+              ["Steam Deck", "/topics/aniimo-steam-deck/", "Read the December Steam Deck compatibility update."],
               ["Game Pass", "/topics/aniimo-game-pass/", "Separate Xbox availability from Game Pass catalog claims."],
               ["PS4", "/topics/aniimo-ps4/", "Answer PS4 searches while PlayStation tracking stays PS5-focused."],
               ["Nintendo Switch", "/compare/is-aniimo-on-switch/", "Check the explicit Switch and Switch 2 availability status."],
@@ -747,8 +752,10 @@ export function BeginnerPage({ navigate }) {
   return (
         <section id="guides" className="section guide-band">
           <SectionTitle icon={<BookOpen />} kicker="Guide" title="Beginner Guide" />
+      <FieldNotes path="/beginner-guide/" />
+      <FieldNotes path="/beginner-guide/" />
       <InfoPanel title="Your First Session" rows={[
-        ["1. Update safely first", "After the October 29 Season 1 Part 2 update, restart the client after maintenance and check the official known-issues notice before troubleshooting."],
+        ["1. Update safely first", "Season 2 Part I launched December 10. Restart after maintenance and check the current official known-issues notice before troubleshooting."],
         ["2. Start on an official platform", "PC, consoles and mobile are live. Check the App Store or Google Play availability in your country and on your device before using any workaround."],
         ["3. Choose account and server carefully", "PC and mobile share data with the same Aniimo account; different servers keep independent data."],
         ["4. Check the new content path", "Check Whisperwake Isles unlock requirements, then review Companion Handbook, Home Season and PvP eligibility in the current client."],
@@ -823,7 +830,7 @@ function RewardGrid() {
 }
 
 function PlayerActionStatus({ navigate, focus = "code" }) {
-  const irisalisEvent = liveUpdate.events.find((event) => event.name.includes("Windchaser's Departure"));
+  const irisalisEvent = liveUpdate.events.find((event) => event.name === "Legendary Journey: A Legendary Reunion");
   const codeAction = {
     title: "I have a redeem code",
     status: "Watchlist",
@@ -844,7 +851,7 @@ function PlayerActionStatus({ navigate, focus = "code" }) {
       <SectionTitle icon={<CheckCircle2 />} kicker="Do this now" title="Choose the path that matches your situation" />
       <div className="detail-panels">
         {actions.map((item) => <article className="info-panel" key={item.title}><div className="info-panel-heading"><h2>{item.title}</h2><StatusBadge status={item.status} /></div><p>{item.answer}</p><a className="text-link" href={item.href} onClick={(event) => navigate(event, item.href)}>{item.action} <ChevronRight size={16} /></a></article>)}
-        {irisalisEvent && <article className="info-panel"><div className="info-panel-heading"><h2>I want to progress Irisalis</h2><StatusBadge status={eventStatus(irisalisEvent)} /></div><p>{irisalisEvent.requirements} {irisalisEvent.detail}</p><a className="text-link" href="/events/" onClick={(event) => navigate(event, "/events/")}>Check event status <ChevronRight size={16} /></a></article>}
+        {irisalisEvent && <article className="info-panel"><div className="info-panel-heading"><h2>I want to revisit Legendary Journeys</h2><StatusBadge status={eventStatus(irisalisEvent)} /></div><p>{irisalisEvent.requirements} {irisalisEvent.detail}</p><a className="text-link" href="/events/" onClick={(event) => navigate(event, "/events/")}>Check event status <ChevronRight size={16} /></a></article>}
       </div>
     </section>
   );
@@ -854,7 +861,7 @@ export function UpdatesPage() {
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Current Game" title="Aniimo Updates, Events & Player Guides" />
-      <p className="section-copy">Check the Season 1 Part 2 update, current activities, mobile update help and the next useful game guide. The site changelog and source-monitoring detail remain below for readers who need them.</p>
+      <p className="section-copy">Check the current Season 2 update, current activities, platform guidance and the next useful game guide. The site changelog and source-monitoring detail remain below for readers who need them.</p>
       <section className="current-update-callout" aria-label="Current Aniimo update">
         <div>
           <span className="eyebrow">Current update</span>
@@ -961,20 +968,23 @@ export function UpdatesPage() {
 }
 
 export function EventsPage({ navigate }) {
+  const [server, setServer] = useState("Apac");
+  const status = (event) => eventStatus(event, new Date(), server);
+  const schedule = (event) => eventSchedule(event, server);
   const eventOrder = { Active: 0, "Check in client": 1, Upcoming: 2, "Closed this week": 3, Ended: 4 };
-  const orderedEvents = [...liveUpdate.events].sort((left, right) => eventOrder[eventStatus(left)] - eventOrder[eventStatus(right)] || new Date(left.startsAt || left.startDate) - new Date(right.startsAt || right.startDate));
-  const activeEvents = orderedEvents.filter((event) => eventStatus(event) === "Active");
-  const upcomingEvents = orderedEvents.filter((event) => eventStatus(event) === "Upcoming");
+  const orderedEvents = liveUpdate.events.filter((event) => !event.archived).sort((left, right) => eventOrder[status(left)] - eventOrder[status(right)] || new Date(left.startsAt || left.startDate) - new Date(right.startsAt || right.startDate));
+  const activeEvents = orderedEvents.filter((event) => status(event) === "Active");
+  const upcomingEvents = orderedEvents.filter((event) => status(event) === "Upcoming");
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Official sources" title="Aniimo events: current windows and what to check" />
-      <p className="section-copy">Season 1 Part 2 adds Whisperwake Isles, real-time 1v1 Spar and an Egg Heist PvP test. Older timed notices use UTC+8 and date-only activities still require a client check. A listed event is not proof that it is open on every server.</p>
+      <p className="section-copy">Season 2 Part I opens four Whisperwake Isles areas and new Home, Legendary and collection activities. Choose your server for its published event windows. Scheduled availability still requires your character to meet the entry conditions.</p>
       <FieldNotes path="/events/" />
-      <FieldNotes outlook />
-      <AnswerStatus status="Confirmed" checked={sourceLastChecked} sourceType="Official Aniimo October update notice" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
-      <FreshnessNotice subject="October event schedule" checked={sourceLastChecked} sourceType="official update and known-issue notices" message="Regional Harvest Gathering times are published separately; date-only activities require a client check." />
+      <label className="filter-label">Event server<select value={server} onChange={(event) => setServer(event.target.value)}>{eventServers.map((name) => <option key={name} value={name}>{name === "Apac" ? "APAC (UTC+8)" : name === "Europe" ? "Europe (UTC+0)" : "Americas (UTC-4)"}</option>)}</select></label>
+      <AnswerStatus status="Confirmed" checked={seasonTwoReviewed} sourceType="Official December 8 Season 2 update notice" next="Recheck the official notice after maintenance or before publishing changed event times, eligibility or rewards." />
+      <FreshnessNotice subject="Season 2 event schedule" checked={seasonTwoReviewed} sourceType="official update and known-issue notices" message="The published windows use each server's stated time zone. Permanent activities and mode-opening checks are listed separately from limited-time events." />
       <div className="detail-panels">
-        <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Published", liveUpdate.date], ["Time standard", "PvP and season windows use the published regional schedule where available; date-only activities require a client check."], ["Mobile", "iOS and Android are live; some iOS updates may require more than 40 GB free during installation"]]} />
+        <InfoPanel title="Recorded Current Update" rows={[["Update", liveUpdate.title], ["Published", liveUpdate.date], ["Time standard", "Choose APAC, Europe or Americas above; records without regional windows retain their recorded schedule."], ["Mobile", "The December update reduces the mobile package and improves downloads. Check the current store and device requirements before updating."]]} />
         <InfoPanel title="Last Recorded Resource Update" rows={[["Patch", `${currentPatch.title} (${currentPatch.date})`], ["Player action", currentPatch.summary], ["Eligibility", currentPatch.eligibility]]} />
       </div>
       <IrisalisJourneyPanel navigate={navigate} />
@@ -987,20 +997,21 @@ export function EventsPage({ navigate }) {
         <article>
           <span className="eyebrow">Up next</span>
           <strong>{upcomingEvents.length || "-"}</strong>
-          <p>{upcomingEvents.length ? upcomingEvents.map((event) => `${event.name}: ${eventSchedule(event)}`).join(" · ") : "No upcoming event window is currently listed."}</p>
+          <p>{upcomingEvents.length ? upcomingEvents.map((event) => `${event.name}: ${schedule(event)}`).join(" · ") : "No upcoming event window is currently listed."}</p>
         </article>
       </div>
       <div className="table-shell freshness-table">
         <table>
           <thead><tr><th>Event</th><th>Status</th><th>Schedule</th><th>Requirements</th><th>Official details</th></tr></thead>
-          <tbody>{orderedEvents.filter((event) => eventStatus(event) !== "Ended").map((event) => <tr key={event.name}><td>{event.name}</td><td><StatusBadge status={eventStatus(event)} /></td><td>{eventSchedule(event)}</td><td>{event.requirements}</td><td>{event.detail} <a href={event.source} target="_blank" rel="noreferrer">Source</a>{event.checked && <small> Reviewed {event.checked}</small>}</td></tr>)}</tbody>
+          <tbody>{orderedEvents.filter((event) => status(event) !== "Ended").map((event) => <tr key={event.name}><td>{event.name}</td><td><StatusBadge status={status(event)} /></td><td>{schedule(event)}</td><td>{event.requirements}</td><td>{event.detail} <a href={event.source} target="_blank" rel="noreferrer">Source</a>{event.checked && <small> Reviewed {event.checked}</small>}</td></tr>)}</tbody>
         </table>
       </div>
-      <details className="event-archive"><summary>Past event windows ({orderedEvents.filter((event) => eventStatus(event) === "Ended").length})</summary>{orderedEvents.filter((event) => eventStatus(event) === "Ended").map((event) => <article key={event.name}><h3>{event.name}</h3><p>{eventSchedule(event)}</p><p>{event.detail}</p><a href={event.source} target="_blank" rel="noreferrer">Historical official notice</a></article>)}</details>
+      <details className="event-archive"><summary>Past event windows ({orderedEvents.filter((event) => status(event) === "Ended").length})</summary>{orderedEvents.filter((event) => status(event) === "Ended").map((event) => <article key={event.name}><h3>{event.name}</h3><p>{schedule(event)}</p><p>{event.detail}</p><a href={event.source} target="_blank" rel="noreferrer">Historical official notice</a></article>)}</details>
+      <details className="event-archive"><summary>Earlier season schedules requiring a current-client check ({liveUpdate.events.filter((event) => event.archived).length})</summary>{liveUpdate.events.filter((event) => event.archived).map((event) => <article key={event.name}><h3>{event.name}</h3><p>{eventSchedule(event)}</p><p>{event.detail}</p><p>The original notice gave no end time; this historical schedule is not a current availability claim.</p><a href={event.source} target="_blank" rel="noreferrer">Historical source</a></article>)}</details>
       <SeoGuideBlock items={[
         { title: "Use official timing", body: "Each activity lists its own time precision. Dates without a source time zone need a client check, not an exact countdown. Recurring activities can be closed between weekly windows." },
         { title: "Keep event facts narrow", body: "This page records official dates, entry requirements and publicly stated details. Drop rates, optimal routes, team builds and economy advice need current-client evidence before publication." },
-        { title: "What to do if an event is unavailable", body: "Restart after the Season 1 Part 2 update, then check your character requirement, server, local storefront version and the official notice before relying on community screenshots or workaround guides." },
+        { title: "What to do if an event is unavailable", body: "Restart after the December 10 update, then check your character requirement, server, local storefront version and the official notice before relying on community screenshots or workaround guides." },
       ]} />
       <div className="hero-actions section-actions">
         <a className="primary-action" href={liveUpdate.source} target="_blank" rel="noreferrer"><Search size={18} /> Check official update</a>
@@ -1013,32 +1024,34 @@ export function EventsPage({ navigate }) {
 }
 
 export function WeeklyPlanPage({ navigate }) {
-  const repeatableNames = new Set(["Legendary Journey: Windchaser's Departure", "Holo-Battle Interlink", "Egg Heist Team Mode: Chaos Mode", "Egg Heist PvP Test", "Real-time 1v1 Spar", "Aniimo Go!"]);
-  const activeEvents = liveUpdate.events.filter((event) => eventStatus(event) === "Active");
+  const [server, setServer] = useState("Apac");
+  const repeatableNames = new Set(["Field Research: Investigate the Anomaly", "Legendary Journey: A Legendary Reunion", "Operation: Egg Heist — Season 2"]);
+  const activeEvents = liveUpdate.events.filter((event) => !event.archived && eventStatus(event, new Date(), server) === "Active");
   const repeatableEvents = liveUpdate.events.filter((event) => repeatableNames.has(event.name));
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Current week" title="Plan your next useful Aniimo session" />
       <p className="section-copy">This page turns the current official event schedule into a short planning checklist. It does not invent daily tasks, reward quantities or reset rules that still require current-client verification.</p>
       <FieldNotes path="/weekly-plan/" />
-      <AnswerStatus status="Confirmed" checked={sourceLastChecked} sourceType="Official October event notice" next="Check the current client before relying on a requirement, reset timing or availability state." />
-      <FreshnessNotice subject="Weekly plan" checked={sourceLastChecked} sourceType="official event notices" message="This is a planning layer over published events, not a claim that unlisted daily caps, resets or rewards are current." />
-      <section className="event-summary-grid" aria-label="Weekly activity counts"><article><span className="eyebrow">Active windows</span><strong>{activeEvents.length}</strong><p>Current time-window activities listed by the official update.</p></article><article><span className="eyebrow">Repeatable focus</span><strong>{repeatableEvents.length}</strong><p>Season progression, Holo-Battle, Egg Heist and the new PvP activities are tracked separately from one-off windows.</p></article></section>
-      <section className="section compact-section" aria-label="Repeatable activity plan"><SectionTitle icon={<Compass />} kicker="Start here" title="Choose one repeatable goal before opening a map" /><div className="detail-panels">{repeatableEvents.map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><dl><div><dt>Requirement</dt><dd>{event.requirements}</dd></div><div><dt>Schedule</dt><dd>{eventSchedule(event)}</dd></div></dl><a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official details <ChevronRight size={16} /></a></article>)}</div></section>
-      <section className="section compact-section" aria-label="Current limited time events"><SectionTitle icon={<Sparkles />} kicker="Time-limited" title="Check these windows before they end" /><div className="detail-panels">{activeEvents.filter((event) => !repeatableNames.has(event.name)).map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event)} /></div><p>{event.detail}</p><p className="small"><strong>Requirement:</strong> {event.requirements}</p><p className="small"><strong>Window:</strong> {eventSchedule(event)}</p></article>)}</div></section>
-      <InfoPanel title="Before You Finish a Session" rows={[["Update check", "Restart the client after the October 29 season update, then retry a repeatable issue before reporting it."], ["New-region check", "Confirm the Whisperwake Isles story or account requirement in the current client before planning a route."], ["PvP check", "Egg Heist PvP and 1v1 Spar have separate rules; verify opening windows, lineup and eligibility in the mode screen."], ["Progress proof", "Record platform, server, client version and a screenshot when an eligibility or reward state differs from the official notice."], ["Map objective", "For exploration, pick one creature or resource objective and use the matching region guide instead of opening every marker layer."], ["No claimed reset", "Daily and weekly reset hours, caps and reward quantities stay out of this plan unless confirmed in the live client or an official update."]]} />
+      <label className="filter-label">Event server<select value={server} onChange={(event) => setServer(event.target.value)}>{eventServers.map((name) => <option key={name} value={name}>{name === "Apac" ? "APAC (UTC+8)" : name === "Europe" ? "Europe (UTC+0)" : "Americas (UTC-4)"}</option>)}</select></label>
+      <AnswerStatus status="Confirmed" checked={seasonTwoReviewed} sourceType="Official Season 2 event notice" next="Check the current client before relying on a requirement, reset timing or availability state." />
+      <FreshnessNotice subject="Weekly plan" checked={seasonTwoReviewed} sourceType="official event notices" message="Choose the server for its published schedule. Rewards, phase availability and entry gates still require the current client." />
+      <section className="event-summary-grid" aria-label="Weekly activity counts"><article><span className="eyebrow">Active windows</span><strong>{activeEvents.length}</strong><p>Current time-window activities listed by the official update.</p></article><article><span className="eyebrow">Repeatable focus</span><strong>{repeatableEvents.length}</strong><p>Legendary Reunion, Field Research and Egg Heist are tracked separately from one-off windows.</p></article></section>
+      <section className="section compact-section" aria-label="Repeatable activity plan"><SectionTitle icon={<Compass />} kicker="Start here" title="Choose one repeatable goal before opening a map" /><div className="detail-panels">{repeatableEvents.map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event, new Date(), server)} /></div><p>{event.detail}</p><dl><div><dt>Requirement</dt><dd>{event.requirements}</dd></div><div><dt>Schedule</dt><dd>{eventSchedule(event, server)}</dd></div></dl><a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official details <ChevronRight size={16} /></a></article>)}</div></section>
+      <section className="section compact-section" aria-label="Current limited time events"><SectionTitle icon={<Sparkles />} kicker="Time-limited" title="Check these windows before they end" /><div className="detail-panels">{activeEvents.filter((event) => !repeatableNames.has(event.name)).map((event) => <article className="info-panel" key={event.name}><div className="info-panel-heading"><h2>{event.name}</h2><StatusBadge status={eventStatus(event, new Date(), server)} /></div><p>{event.detail}</p><p className="small"><strong>Requirement:</strong> {event.requirements}</p><p className="small"><strong>Window:</strong> {eventSchedule(event, server)}</p></article>)}</div></section>
+      <InfoPanel title="Before You Finish a Session" rows={[["Update check", "Restart the client after the December 10 season update, then retry a repeatable issue before reporting it."], ["New-region check", "Confirm the Whisperwake Isles story or account requirement in the current client before planning a route."], ["PvP check", "Egg Heist PvP and 1v1 Spar have separate rules; verify opening windows, lineup and eligibility in the mode screen."], ["Progress proof", "Record platform, server, client version and a screenshot when an eligibility or reward state differs from the official notice."], ["Map objective", "For exploration, pick one creature or resource objective and use the matching region guide instead of opening every marker layer."], ["No claimed reset", "Daily and weekly reset hours, caps and reward quantities stay out of this plan unless confirmed in the live client or an official update."]]} />
       <div className="hero-actions section-actions"><a className="primary-action" href="/events/" onClick={(event) => navigate(event, "/events/")}><CalendarDays size={18} /> Full event schedule</a><a className="secondary-action" href="/map/" onClick={(event) => navigate(event, "/map/")}><Map size={18} /> Pick a region route</a><a className="secondary-action" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-known-issues/")}><CheckCircle2 size={18} /> Resolve an issue</a></div>
     </section>
   );
 }
 
 function IrisalisJourneyPanel({ navigate }) {
-  const event = liveUpdate.events.find((item) => item.name.includes("Windchaser's Departure"));
+  const event = liveUpdate.events.find((item) => item.name === "Legendary Journey: A Legendary Reunion");
   if (!event) return null;
   return (
-    <section className="location-answer" aria-label="Irisalis event progress">
+    <section className="location-answer" aria-label="Returning Legendary Journeys">
       <div>
-        <span className="eyebrow">Irisalis event path</span>
+        <span className="eyebrow">Legendary Reunion</span>
         <h2>Check the current Legendary Journey before planning a route.</h2>
         <p>{event.detail}</p>
       </div>
@@ -1049,7 +1062,7 @@ function IrisalisJourneyPanel({ navigate }) {
         <a className="text-link" href={event.source} target="_blank" rel="noreferrer">Official event details <ChevronRight size={16} /></a>
       </div>
       <div className="hero-actions section-actions">
-        <a className="primary-action" href={event.source} target="_blank" rel="noreferrer"><Sparkles size={18} /> Open official Irisalis event</a>
+        <a className="primary-action" href={event.source} target="_blank" rel="noreferrer"><Sparkles size={18} /> Open official reunion details</a>
         <a className="secondary-action" href="/codes/" onClick={(eventClick) => navigate(eventClick, "/codes/")}><Gift size={18} /> Check rewards and codes</a>
       </div>
     </section>
@@ -1060,11 +1073,12 @@ export function FreshnessPage({ topic }) {
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Freshness" title={topic.title} />
+      <FieldNotes path={`/updates/${topic.slug}/`} />
           <p className="section-copy">{topic.intro}</p>
-      {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <AnswerStatus status="Watchlist" checked={sourceLastChecked} sourceType="Official Aniimo channels and community research" next="Open an official channel for announcements; treat invites, screenshots and player claims as leads until verified." />}
+      {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <AnswerStatus status="Watchlist" checked={seasonTwoReviewed} sourceType="Official Aniimo channels and public community samples" next="Open an official channel for announcements; treat invites, screenshots and player claims as leads until verified." />}
       {(topic.slug === "aniimo-logo") && <InfoPanel title="Logo Search Answer" rows={[["Asset", "Use the Aniimo logo preview and source notes on this page."], ["Format", "The production asset is served as WebP for faster loading."], ["Source rule", "Use official or site-prepared brand assets rather than reposted files."]]}/>}
       {(topic.slug === "aniimo-discord" || topic.slug === "aniimo-reddit") && <InfoPanel title="Community Search Answer" rows={[["Official status", "Use only links verified by Aniimo or Pawprint Studio."], ["What this page provides", "A source-safe path for launch, codes, server and player-report questions."], ["What is not confirmed", "Third-party invites, screenshots and rumors are not official facts."]]}/>}
-      {topic.slug === "aniimo-controller-support" && <InfoPanel title="Controller Support Status" rows={[["Steam PC", "Disable Steam Input in Aniimo's Steam Controller properties, restart, then retest native controller input."], ["Latest update", "The November 12 update added mobile control-area adjustment, camera and storage improvements, plus console and Egg Heist fixes; verify the current client before treating a dated fix as unresolved."], ["Console", "Xbox and PS5 controls should be treated separately from the Steam Input path."], ["Mobile and Steam Deck", "Bluetooth/mobile and handheld compatibility still need separate verification."]]}/>}
+      {topic.slug === "aniimo-controller-support" && <InfoPanel title="Controller Support Status" rows={[["Steam PC", "Disable Steam Input in Aniimo's Steam Controller properties, restart, then retest native controller input."], ["Latest update", "The December 10 update improves controller quantity adjustment, Home navigation, radial shortcuts, Party management and responsiveness. Check the current client for remaining symptoms."], ["Console", "Xbox and PS5 controls should be treated separately from the Steam Input path."], ["Mobile and Steam Deck", "The December update says Steam Deck passed compatibility verification. Mobile Bluetooth support, per-device mappings and performance still need separate checks."]]}/>}
       {topic.slug === "aniimo-controller-support" && <ControllerTroubleshootingFlow navigate={navigate} />}
       {topic.slug === "aniimo-server-status" && <InfoPanel title="Current Server Check" rows={[["Aniimo-wide outage", "No active outage is marked confirmed here."], ["Check first", "Official Aniimo news, platform store notices and the launch-day hub."], ["If only you are affected", "Check account, platform, region and known issues before retrying."], ["Evidence standard", "Official notice or repeatable live evidence with platform and time."]]}/>}
       {topic.slug === "aniimo-ai" && <InfoPanel title="AI Search Answer" rows={[["Current answer", "No official source reviewed here confirms that Aniimo is made with generative AI."], ["Evidence rule", "Trailer style, upscaling or visual polish is not proof of AI use."], ["Next check", "Update this answer only when the developer, publisher or platform publishes a direct disclosure."]]}/>}
@@ -1104,7 +1118,7 @@ function ControllerTroubleshootingFlow({ navigate }) {
       <div className="detail-panels">
         <article className="info-panel"><div className="info-panel-heading"><h2>Steam PC: prompts or input do not work</h2><StatusBadge status="Confirmed" /></div><ol className="inline-list"><li>Open Steam Library, select Aniimo, then Manage and Properties.</li><li>Open Controller and set Steam Input to Disable Steam Input.</li><li>Restart Aniimo and retest native controller input.</li></ol><p className="small">This is the official Steam troubleshooting path. Do not assume it applies to console, mobile or Steam Deck.</p></article>
         <article className="info-panel"><div className="info-panel-heading"><h2>Reward progress button does not respond</h2><StatusBadge status="Confirmed" /></div><ol className="inline-list"><li>Restart the client to load the latest resource update.</li><li>Retry the progress-bar reward claim with the current client.</li><li>If it repeats, record platform, controller model, connection type, client version and time.</li></ol><p className="small">The official update history includes controller reward-claiming and Home controller improvements; check the current client before reporting a repeatable issue.</p></article>
-        <article className="info-panel"><div className="info-panel-heading"><h2>Console, mobile or Steam Deck</h2><StatusBadge status="Watchlist" /></div><p>Keep these paths separate from Steam PC. Console controls, Bluetooth controller support on mobile, and Steam Deck mappings need platform-specific verification.</p><a className="text-link" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-known-issues/")}>Open known issues <ChevronRight size={16} /></a></article>
+        <article className="info-panel"><div className="info-panel-heading"><h2>Console, mobile or Steam Deck</h2><StatusBadge status="Watchlist" /></div><p>Keep these paths separate from Steam PC. The December update confirms Steam Deck compatibility verification and adds DualSense motion-control flight. Mobile Bluetooth behavior and per-device mappings still need separate checks.</p><a className="text-link" href="/troubleshooting/aniimo-known-issues/" onClick={(event) => navigate(event, "/troubleshooting/aniimo-known-issues/")}>Open known issues <ChevronRight size={16} /></a></article>
       </div>
       <div className="hero-actions section-actions"><a className="secondary-action" href="/codes/" onClick={(event) => navigate(event, "/codes/")}><Gift size={16} /> Reward and code help</a><a className="secondary-action" href="/events/" onClick={(event) => navigate(event, "/events/")}><CalendarDays size={16} /> Current event status</a></div>
     </section>
@@ -1139,6 +1153,7 @@ export function LaunchDayPage({ navigate }) {
   return (
     <section className="section updates-band">
       <SectionTitle icon={<CalendarDays />} kicker="Launch Day" title="Aniimo Launch Day Command Center" />
+      <FieldNotes path="/launch-day/" />
       <p className="section-copy">{launchDayCommandCenter.summary}</p>
       <LaunchStatusPanel entries={launchStatusEntries} />
       <div className="detail-panels">
@@ -1149,7 +1164,7 @@ export function LaunchDayPage({ navigate }) {
       </div>
       <div className="site-index-grid">
         <LinkGroup title="Launch Day Actions" items={launchDayCommandCenter.quickActions} navigate={navigate} />
-        <LinkGroup title="Current Update" items={[["Season 1 Part 2 Events", "/events/", "Check Whisperwake Isles, PvP activities, eligibility and official source links."], ["Latest Client Update", "/events/", "Restart after the October 29 season update before reporting a repeatable issue."]]} navigate={navigate} />
+        <LinkGroup title="Current Update" items={[["Season 2 Events", "/events/", "Check Whisperwake Isles, PvP activities, eligibility and official source links."], ["Latest Client Update", "/events/", "Restart after the December 10 update before reporting a repeatable issue."]]} navigate={navigate} />
         <LinkGroup title="Quick Help for Launch Day" items={[
           ["Active Aniimo Codes", "/codes/active/", "Check active code status and verification notes."],
           ["Server Status", "/troubleshooting/aniimo-server-status/", "Track maintenance, outage and launch availability checks."],
@@ -1175,7 +1190,7 @@ export function LaunchDayPage({ navigate }) {
           ["Co-Op", "/compare/aniimo-coop/", "Separate team-mode language from unverified open-world co-op claims."],
           ["PVP", "/compare/aniimo-pvp/", "Explain Egg Heist PVEVP while final competitive rules remain watchlist."],
           ["Beta Key Safety", "/topics/aniimo-beta-key/", "Warn against key buying and keep beta access tied to official sources."],
-          ["Steam Deck", "/topics/aniimo-steam-deck/", "Prepare compatibility and controller verification after PC launch."],
+          ["Steam Deck", "/topics/aniimo-steam-deck/", "Read the current compatibility and controller guidance."],
           ["Game Pass", "/topics/aniimo-game-pass/", "Separate Xbox availability, free-to-play status and Game Pass catalog claims."],
           ["PS4", "/topics/aniimo-ps4/", "Answer PS4 searches while confirmed PlayStation tracking stays PS5-focused."],
           ["Official Website", "/topics/aniimo-official-website/", "Send users to verified site, Wiki and storefront links."],
@@ -1552,6 +1567,7 @@ export function TeamBuilderPage({ navigate }) {
   const elements = [...new Set(team.map((item) => item.element))]; const roles = [...new Set(team.map((item) => item.role))];
   const copy = () => { navigator.clipboard?.writeText(`${window.location.origin}/team-builder/?ids=${team.map((item) => item.id).join(",")}`); setCopied(true); setTimeout(() => setCopied(false), 1800); };
   return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Build a six-slot team from the public database. Coverage is descriptive, not a final combat ranking, until live balance data is verified.">
+    <FieldNotes path="/team-builder/" />
     <div className="team-slots">{Array.from({ length: 6 }, (_, index) => { const item = team[index]; return <div className="team-slot" key={item?.id || index}>{item ? <><CreatureImage item={item} /><strong>{item.name}</strong><button type="button" aria-label={`Remove ${item.name}`} onClick={() => toggle(item)}><X size={14} /></button></> : <span>Slot {index + 1}</span>}</div>; })}</div>
     <AniimoPicker selected={team} onToggle={toggle} limit={6} />
     <div className="coverage-grid"><InfoPanel title="Element coverage" rows={elements.length ? elements.map((value) => [value, `${team.filter((item) => item.element === value).length} selected`]) : [["Elements", "Choose Aniimo to see coverage"]]} /><InfoPanel title="Role coverage" rows={roles.length ? roles.map((value) => [value, `${team.filter((item) => item.role === value).length} selected`]) : [["Roles", "Choose Aniimo to see coverage"]]} /></div>
@@ -1758,11 +1774,12 @@ export function TroubleshootingPage({ navigate }) {
   return (
     <section className="section sources-band">
       <SectionTitle icon={<Download />} kicker="Help" title="Aniimo Download & Store Availability Troubleshooting" />
+      <FieldNotes path="/troubleshooting/" />
       <p className="section-copy">
         Use these pages when a download, store page, login, reward claim or region
         availability path is unavailable on a specific platform or country.
       </p>
-      <AnswerStatus status="Watchlist" checked={sourceLastChecked} sourceType="Official Aniimo news and storefront status" next="Choose the problem type below, then record platform, country, account, server and time before retrying." />
+      <AnswerStatus status="Watchlist" checked={seasonTwoReviewed} sourceType="Dated official December issue notice and storefront guidance" next="Choose the problem type below, then record platform, country, account, server and time before retrying." />
       <section className="action-priority action-priority-help" aria-label="Troubleshooting starting points">
         <div>
           <span className="eyebrow">Cannot play?</span>
@@ -1831,20 +1848,21 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       <SectionTitle icon={icon} kicker={kicker} title={topic.title} />
       {topic.image && <img className="page-banner" src={topic.image} alt={topic.title} width="1600" height="900" loading="lazy" decoding="async" />}
       <p className="section-copy">{topic.intro}</p>
-      <EvidenceCard conclusion={topic.title} status="Watchlist" source={topic.source} checked={sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />
+      {topic.slug === "aniimo-reddit" && <a className="primary-action" href="https://www.reddit.com/r/Aniimo/" target="_blank" rel="noreferrer">Open r/Aniimo <ChevronRight size={16} /></a>}
+      <EvidenceCard conclusion={topic.title} status="Watchlist" source={topic.source} checked={topic.checked || sourceLastChecked} next="Use the related actions below, then check the linked source before acting." />
       <div className="source-level" aria-label="Source level"><strong>Source level</strong><span>{topic.sourceType || "Editorial review"}</span><span>Facts and community leads are kept separate.</span></div>
       {statusEntry && <LaunchStatusPanel title="Answer Status" entries={[statusEntry]} />}
       {intentStatus && <InfoPanel title="What We Are Checking Next" rows={[["Next check", intentStatus.action], ["Page", topic.title]]} />}
       {topic.slug === "aniimo-server-status" && <LiveSupportStatus />}
       {topic.slug === "is-aniimo-on-switch" && <InfoPanel title="Nintendo Switch Status" rows={[["Current answer", "Aniimo.games does not treat Nintendo Switch or Switch 2 as confirmed without an official store listing or platform announcement."], ["Confirmed paths", "Current tracking covers PC, PlayStation 5, Xbox, iOS and Android storefronts."], ["Next check", `Review official Aniimo news and the source archive. Last site review: ${sourceLastChecked}.`], ["Avoid confusion", "A search result, community post or compatibility question is not evidence of a confirmed Switch release."]]}/>}
       {topic.slug === "aniimo-ps4" && <InfoPanel title="PlayStation Availability Status" rows={[["Current answer", "Aniimo.games tracks PlayStation 5 through the official listing; PS4 is not treated as confirmed."], ["What to verify", "Check the official PlayStation listing and Aniimo news for any separate PS4 announcement."], ["Next step", "If you already have access problems, use Server Status and Known Issues instead of assuming the console is unsupported."], ["Last site review", sourceLastChecked]]}/>}
-      <FieldNotes path={`/${topic.slug}/`} />
-      {topic.slug === "aniimo-known-issues" && <FieldNotes path="/troubleshooting/aniimo-known-issues/" />}
-      <FieldNotes path={`/mechanics/${topic.slug}/`} />
-      <FieldNotes path={`/guides/${topic.slug}/`} />
+      {!topic.checked && <FieldNotes path={`/${topic.slug}/`} />}
+      {topic.slug === "aniimo-known-issues" && !topic.checked && <FieldNotes path="/troubleshooting/aniimo-known-issues/" />}
+      {!topic.checked && <FieldNotes path={`/topics/${topic.slug}/`} />}
+      {!topic.checked && <FieldNotes path={`/mechanics/${topic.slug}/`} />}
+      {!topic.checked && <FieldNotes path={`/guides/${topic.slug}/`} />}
       {topic.slug === "aniimo-known-issues" && <LiveIssueTable />}
-      {topic.slug === "aniimo-known-issues" && <FeedbackPanel topic="Aniimo Known Issues" />}
-      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Season 1 Part 2 iOS Update Issue" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Temporary requirement", "The official notice says more than 40 GB free may be required during the update process; expected installed size is approximately 20 GB."], ["Compensation", "Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 are planned for delivery through in-game mail."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
+      {topic.slug === "aniimo-known-issues" && <InfoPanel title="Historical October iOS storage notice" rows={[["Official symptom", "Some iOS players may see insufficient-storage errors even with more than 30 GB free."], ["Temporary requirement", "The official notice says more than 40 GB free may be required during the update process; expected installed size is approximately 20 GB."], ["Compensation", "Sparkling Cube ×1, Vein Essence ×5 and Glimmer ×300 are planned for delivery through in-game mail."], ["Safe next step", "Free the required temporary space, use the official store/client, then check the in-game notice. Do not use unofficial installers."], ["Source", <a href={officialLinks.octoberIosStorageNotice} target="_blank" rel="noreferrer">Official X notice</a>]]} />}
       {topic.slug === "aniimo-discord" && <InfoPanel title="Official Community Path" rows={[
         ["Verification", "Use a Discord destination only when it is linked by Aniimo, Pawprint Studio, or another verified official Aniimo channel."],
         ["Last reviewed", sourceLastChecked],
@@ -1853,9 +1871,9 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       ]} />}
       {topic.slug === "aniimo-egg-heist-guide" && <InfoPanel title="Egg Heist: Current Answer" rows={[
         ["Mode", "Official public material describes Egg Heist as a PVEVP mode in the Lost Isles."],
-        ["Team guidance", "Official wording describes three-player teams; the September update lists Chaos Mode, requires Tier IV Elite Egg Seeker plus a Chaos Ticket, and recommends team play."],
+        ["Season 2 mode check", "Check the current mode screen for entry requirements. Crystal Mine Cavern adds receding tides, and new Talents need Season 2 materials; older Chaos and PvP test requirements are historical references."],
         ["Current event status", eggHeistEventStatus()],
-        ["Reward boundary", "The update lists higher Prismana Aniimo Egg and Prismatic Collectible drop rates, but not exact probabilities or full reward tables."],
+        ["Rank rewards", "Regular rewards reset; eligible unclaimed Season 1 rewards arrive by mail. Promotion Gift Boxes are first-time claims. Exact drop rates and income per run are not established here."],
         ["Still to verify", "Matchmaking, scoring, party limits, route strategy, and final competitive rules require current official or reproducible in-game evidence."],
       ]} />}
       {topic.slug === "aniimo-pre-registro" && <InfoPanel title="Mobile Availability and Reward Status" rows={[
@@ -1869,6 +1887,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {(["aniimo-beginner-tips", "aniimo-first-hour-guide", "aniimo-beginner-mistakes"].includes(topic.slug)) && <InfoPanel title="First Week: Evidence-First Priorities" rows={postLaunchEvidence.firstWeek} />}
       {(["aniimo-download-not-available", "aniimo-region-availability", "aniimo-known-issues"].includes(topic.slug)) && <InfoPanel title="Mobile Issue Triage" rows={postLaunchEvidence.mobileTroubleshooting} />}
       <EditorialBlock title="Key Points" items={topic.points} />
+      {topic.slug === "aniimo-homeland-guide" && <a className="text-link" href={officialLinks.seasonTwoKnownIssues} target="_blank" rel="noreferrer">Official Park buff display changes <ChevronRight size={16} /></a>}
       {evidenceQueue && <EvidenceQueue queue={evidenceQueue} />}
       {children}
       <EditorialBlock title="Next Checks" items={relatedLinks.map(([label, href, text]) => [
@@ -1886,7 +1905,7 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
 }
 
 function eggHeistEventStatus() {
-  const event = liveUpdate.events.find((item) => item.name.includes("Egg Heist"));
+  const event = liveUpdate.events.find((item) => item.name === "Operation: Egg Heist — Season 2");
   return event ? eventStatus(event) : "Check official update";
 }
 
@@ -1919,18 +1938,18 @@ function LiveSupportStatus() {
 }
 
 function LiveIssueTable() {
-  return (
-    <section className="related-section">
-      <h2>Current Issue Index</h2>
-      <p className="section-copy">Use the table as a triage index, not proof that every player report is a confirmed defect. Check the platform, client version, region, exact error and last-checked date before changing account settings or reinstalling.</p>
-      <div className="table-shell freshness-table">
-        <table>
-          <thead><tr><th>Category</th><th>Issue</th><th>Affected scope</th><th>Status</th><th>Safe next step</th><th>Checked</th></tr></thead>
-          <tbody>{liveIssueRegistry.map((item) => <tr key={item.issue}><td>{item.category || "General"}</td><td>{item.issue}</td><td>{item.platforms}</td><td><StatusBadge status={item.status} /></td><td>{item.workaround} <a className="text-link" href={item.source} target="_blank" rel="noreferrer">Source</a></td><td>{item.checked}</td></tr>)}</tbody>
-        </table>
-      </div>
-    </section>
-  );
+  const current = liveIssueRegistry.filter((item) => item.checked === seasonTwoReviewed);
+  const historical = liveIssueRegistry.filter((item) => item.checked !== seasonTwoReviewed);
+  const table = (items) => <div className="table-shell freshness-table"><table>
+    <thead><tr><th>Category</th><th>Issue</th><th>Affected scope</th><th>Status</th><th>Safe next step</th><th>Checked</th></tr></thead>
+    <tbody>{items.map((item) => <tr key={item.issue}><td>{item.category || "General"}</td><td>{item.issue}</td><td>{item.platforms}</td><td><StatusBadge status={item.status} /></td><td>{item.workaround} <a className="text-link" href={item.source} target="_blank" rel="noreferrer">Source</a></td><td>{item.checked}</td></tr>)}</tbody>
+  </table></div>;
+  return <section className="related-section">
+    <h2>December 10 update and known issues</h2>
+    <p className="section-copy">These records were reviewed on {seasonTwoReviewed}. Check your platform, client build, server and later notices before treating a symptom as still unresolved. Watchlist means the resolution needs another check, not that every player is affected.</p>
+    {table(current)}
+    <details className="event-archive"><summary>Earlier reports and troubleshooting ({historical.length})</summary><p>These records retain their earlier review dates. A rolling source page may have changed; an earlier entry is not evidence of a current defect.</p>{table(historical)}</details>
+  </section>;
 }
 
 function FeedbackPanel({ topic }) {
@@ -2175,6 +2194,7 @@ export function BeginnerTopicPage({ topic, navigate }) {
     <section className="section guide-band">
       <SectionTitle icon={<BookOpen />} kicker="Beginner" title={topic.title} />
       <p className="section-copy">{topic.intro}</p>
+      {topic.checked && <p className="small">Source reviewed {topic.checked}: <a href={topic.source} target="_blank" rel="noreferrer">official update notice</a>.</p>}
       <EditorialBlock title="Guide Notes" items={topic.points} />
       <RelatedAniimo title="Useful Aniimo To Compare" items={aniimo.filter((item) => item.element !== "Unknown").slice(0, 6)} navigate={navigate} />
       <FaqBlock items={topic.faq} />
@@ -2471,6 +2491,7 @@ export function PlatformPage({ type }) {
       <a className="text-link" href="/download/">Back to all download options <ChevronRight size={16} /></a>
       <div>
         <SectionTitle icon={<Download />} kicker="Platforms" title={platformConfig.title} />
+        <FieldNotes path={type === "steam" ? "/platforms/steam/" : type === "mobile" ? "/platforms/mobile/" : type === "ps5" ? "/platforms/ps5/" : "/platforms/xbox/"} />
         {platformConfig.image && <img className="page-banner" src={platformConfig.image} alt={`${platformConfig.names.join(" and ")} Aniimo store listing`} width="1600" height="900" loading="lazy" decoding="async" />}
         <p className="section-copy">{platformConfig.intro}</p>
         <SeoGuideBlock compact items={platformConfig.notes} />

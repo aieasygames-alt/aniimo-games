@@ -10,8 +10,8 @@ for (const id of requiredStatuses) {
 }
 
 for (const entry of launchStatusEntries) {
-  if (entry.lastChecked !== sourceLastChecked) {
-    issues.push(`Stale launch status ${entry.id}: ${entry.lastChecked} (expected ${sourceLastChecked}).`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.lastChecked) || !Number.isFinite(Date.parse(entry.lastChecked)) || entry.lastChecked < sourceLastChecked || entry.lastChecked > new Date().toISOString().slice(0, 10)) {
+    issues.push(`Invalid or stale launch status ${entry.id}: ${entry.lastChecked} (baseline ${sourceLastChecked}).`);
   }
   if (!/^https:\/\//.test(entry.source)) issues.push(`Launch status ${entry.id} has an invalid source URL.`);
 }

@@ -40,5 +40,5 @@ jobs:
           path: monitoring-report.md
           if-no-files-found: warn
 
-      - name: Submit current sitemap URLs to IndexNow
-        run: npm run submit:indexnow
+      - name: Validate sitemap and changed-URL submission readiness
+        run: npm run check:webmaster

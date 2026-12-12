@@ -1,5 +1,6 @@
 import { gscObservationDate, sourceLastChecked } from "./site-meta.js";
 import { officialLinks, releaseInfo } from "./sources.js";
+import { seasonTwoReviewed } from "./season-two.js";
 
 export const verificationStatus = {
   Ready: "Template is ready for verified launch data.",
@@ -11,11 +12,11 @@ export const launchStatusEntries = [
   {
     id: "server",
     label: "Server status",
-    value: "No Aniimo-wide outage currently marked confirmed",
+    value: "Check dated official notices; this page has no live server telemetry",
     status: "Verified",
-    source: officialLinks.liveLaunch,
-    lastChecked: sourceLastChecked,
-    note: "Official launch guidance notes possible login queues and slower loading. Mark an incident only when an official notice or reproducible evidence identifies it.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    lastChecked: seasonTwoReviewed,
+    note: "The reviewed December 10 notice reports scoped issues, not an Aniimo-wide outage. Check newer official notices before retrying login; this is not a live monitor.",
   },
   {
     id: "pc-console",
@@ -47,11 +48,11 @@ export const launchStatusEntries = [
   {
     id: "known-issues",
     label: "Known post-update issues",
-    value: "October 29 platform, mobile, reward and gameplay issues are tracked",
+    value: "December 10 issues include a shop claim, quest tracker and platform-specific frame-rate reports",
     status: "Watchlist",
-    source: officialLinks.octoberPostLaunchIssues,
-    lastChecked: sourceLastChecked,
-    note: "The October 29 notice separates post-season issues from dated fixes. Check the current client and later notices before treating an item as still active.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    lastChecked: seasonTwoReviewed,
+    note: "The December 10 notice lists the Prawn Punch Hat claim issue, rare stuck or missing quest tracker, and low frame rates from high-wind area effects on Android and PC. Check later notices before treating an item as still active.",
   },
   {
     id: "discord",
@@ -65,34 +66,70 @@ export const launchStatusEntries = [
 ];
 
 export const liveSupportStatus = {
-  state: "No confirmed Aniimo-wide outage",
+  state: "No outage announced in the reviewed December 10 issue notice",
   status: "Verified",
-  lastChecked: sourceLastChecked,
-  source: officialLinks.main,
-  sourceType: "Official Aniimo news and storefront checks",
-  summary: "Aniimo.games has not identified a current Aniimo-wide outage from the latest official-source review. A local sign-in or install issue can still be platform, account, region, device, or client-version specific.",
-  platformScope: "PC, console, iOS, and Android availability remains source-checked by platform and storefront.",
-  nextAction: "Check official Aniimo news, the matching storefront, and the known-issues index before retrying or changing account settings.",
+  lastChecked: seasonTwoReviewed,
+  source: officialLinks.seasonTwoLaunchIssues,
+  sourceType: "Dated official issue notice; not a live service monitor",
+  summary: "Aniimo.games does not receive live server telemetry. Check official notices for scheduled maintenance or a confirmed incident, then compare the current client and platform. The December 10 issue notice includes several scoped issues but does not report an Aniimo-wide outage.",
+  platformScope: "The December 10 official issue notice lists Android/PC wind-effect frame-rate problems in two high-wind areas and rare PC stutter. Other platforms can still have account, region or client-specific problems.",
+  nextAction: "Check the official incident and issue notices, current client build and matching platform store. Treat community reports as signals until an official notice or reproducible evidence confirms a wider incident.",
   incidentHistory: [
     {
-      date: "2026-09-23",
-      state: "Scheduled maintenance",
-      scope: "Official historical September update notice",
-      detail: "The official update listed maintenance from 00:00 to 10:00 UTC+8. This historical notice is not evidence of a current outage.",
-      source: officialLinks.septemberUpdate,
+      date: "2026-12-10",
+      state: "Season 2 scheduled maintenance",
+      scope: "APAC scheduled window; historical after December 10",
+      detail: "The Season 2 notice listed APAC maintenance from 07:00 to 15:00 UTC+8 and advised restarting the client after maintenance. This historical notice is not evidence of a current outage.",
+      source: officialLinks.seasonTwoUpdate,
     },
   ],
 };
 
 export const liveIssueRegistry = [
   {
-    issue: "November 12 update: new features and fixes",
+    issue: "December 10 Season 2 update and feature changes",
     category: "Version",
     platforms: "All platforms; check the current client after maintenance",
     status: "Verified",
-    workaround: "Restart after maintenance. Check Aniimo Affinity, Aniimo Dash, Prismana Snapshots and the in-match Egg Heist report button in the current client.",
-    source: officialLinks.novemberTwelveUpdate,
-    checked: sourceLastChecked,
+    workaround: "Restart the client after maintenance. Review the new Egg Heist season, lower-tide Sanctum routes, RV levels 23–25, new gear cores, three chip categories and Season 2 story prerequisites.",
+    source: officialLinks.seasonTwoUpdate,
+    checked: seasonTwoReviewed,
+  },
+  {
+    issue: "Prawn Punch Hat may not unlock after Curio Corner Shop purchase",
+    category: "Reward claim",
+    platforms: "Check the current platform; official notice does not narrow the affected platform",
+    status: "Watchlist",
+    workaround: "Do not purchase repeatedly. The official notice says the accessory will be sent later to affected Pathfinders. Record account, server and purchase result if it remains missing.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    checked: seasonTwoReviewed,
+  },
+  {
+    issue: "Quest tracker may get stuck or disappear",
+    category: "Quest UI",
+    platforms: "All platforms; official notice describes a rare main-screen issue",
+    status: "Watchlist",
+    workaround: "Record quest name, platform, client build and a screenshot. Check the next official notice for status; the current notice gives no universal workaround.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    checked: seasonTwoReviewed,
+  },
+  {
+    issue: "Ground-level wind effects may lower frame rate in high-wind areas",
+    category: "Performance",
+    platforms: "Android and PC in Icewind Coast and Frostbound Reaches",
+    status: "Watchlist",
+    workaround: "The official notice scopes this to wind effects in the named areas. Record the device, graphics settings, area and client build before reporting it; this symptom alone does not confirm a server outage.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    checked: seasonTwoReviewed,
+  },
+  {
+    issue: "Rare PC stutter",
+    category: "Performance",
+    platforms: "PC",
+    status: "Watchlist",
+    workaround: "The official notice suggests restarting the client. Check a later notice before treating this as still unresolved.",
+    source: officialLinks.seasonTwoLaunchIssues,
+    checked: seasonTwoReviewed,
   },
   {
     issue: "November patch and post-update fixes",
@@ -308,7 +345,7 @@ export const spawnVerificationQueue = [
   ["Blitzwood", "Bolty, Blazen, Sparki, Eko, Eklue", "Verify electric phenomena, weather timing and charged route behavior."],
   ["Nimbus Fields", "Glacy, Fentuft, Cubbo, Grizbo", "Verify open-field traversal, cold routes and sky-adjacent travel notes."],
   ["Forest of Falling Stars", "Celestis, Stellarys, Susuta, Popota", "Verify story route timing, rare encounter cues and special discoveries."],
-  ["Whisperwake Isles", "51 new Aniimo and new Prismana forms", "Verify the four new area names, unlock path, route screenshots, encounter conditions and current-client availability before publishing individual location pages."],
+  ["Whisperwake Isles", "Season 2 adds 69 Aniimo; four new areas are officially named", "Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches are announced. Verify exact routes, encounter conditions and current-client availability before publishing individual location pages."],
 ].map(([region, aniimo, task]) => ({
   region,
   aniimo,
@@ -350,24 +387,24 @@ export const gscObservationTemplate = {
 
 export const gscLatestObservations = {
   date: gscObservationDate,
-  range: "2026-10-17 to 2026-11-15; 30 daily rows from the attached 2026-11-18 export",
-  summary: "The attached Webmaster export shows 290 clicks and 9,539 impressions across device and country rows, with a 3.04% device-weighted CTR. Server status and known issues remain the main demand hubs; Homeland, Reddit, codes, download, mobile loading and controller queries provide the next refresh opportunities.",
+  range: "GSC: 2026-11-13 to 2026-12-10 (28 days); Bing: selected 30-day report 2026-11-12 to 2026-12-11, daily rows available through December 10",
+  summary: "Read directly from Search Console and Bing Webmaster on December 12. Google recorded 16 clicks and 1,658 impressions, while Bing's selected 30-day report recorded 96 clicks and about 4.6K impressions. Different periods and dimensions must not be combined. Server status, known issues and Egg Heist rewards remain useful Bing entry pages; Google homepage visibility and excluded URLs need separate review.",
   metrics: [
-    ["Clicks", "290"],
-    ["Impressions", "9,539"],
-    ["Device-weighted CTR", "3.04%"],
-    ["Top recent day", "2026-11-11: 20 clicks / 357 impressions"],
-    ["Desktop vs mobile", "Desktop 261/8,882 (2.94%); mobile 29/657 (4.41%)"],
-    ["Largest country rows", "US 4,256 impressions; WW 2,766; FR 668"],
+    ["GSC clicks / impressions", "16 / 1,658"],
+    ["GSC CTR / average position", "1.0% (UI rounding) / 54.3"],
+    ["Bing 30-day report clicks / impressions", "96 / about 4.6K"],
+    ["Bing 30-day report CTR", "2.1%"],
+    ["Bing selected 7 days, December 5–11", "34 clicks / about 1.2K impressions / 2.72% CTR; daily rows through December 10"],
+    ["GSC index report updated December 7", "241 indexed; 583 not indexed"],
   ],
   actions: [
-    ["Server and issues", "Server status and known-issues pages remain the two largest page hubs. Keep maintenance timing, current client checks, error routing and next actions above the fold."],
-    ["Homeland", "The Homeland guide generated 446 impressions and 11 clicks at 2.47% CTR. Improve the first-screen layout answer, goal-based planning and links to the optimizer guidance."],
-    ["Reddit", "The Reddit topic generated 202 impressions and 1 click, while the query `aniimo reddit` generated 161 impressions and 1 click. Make the official-answer path more prominent without treating Reddit as proof."],
-    ["Codes and download", "Codes generated 123 impressions and no clicks; download generated 98 impressions and no clicks. Put official-store status, reward/code separation and a clear first action at the top."],
-    ["Mobile audience", "Mobile generated 657 impressions and 29 clicks at 4.41% CTR versus desktop 2.94%. Prioritize mobile loading, storage, login, update and controller troubleshooting."],
-    ["Map and Egg Heist", "Map generated 207 impressions and 4 clicks; Egg Heist guide generated 157 impressions and 3 clicks. Add direct answers and verification boundaries before expanding into thin subpages."],
-    ["Data limitation", "The file is dated November 18, but the supplied daily export ends on November 15. Treat it as a historical snapshot and do not infer November 16–18 trend performance."],
+    ["Google homepage", "1,077 impressions, 3 clicks and average position 66.2. Review canonical, fetched HTML, internal discovery and query intent; do not assume changing the title alone resolves visibility."],
+    ["Google detail pages", "Bubbeep had 57 impressions at position 3.3; Coraliz had 41 at 1.7. Keep useful creature location answers and strengthen relevant internal links."],
+    ["Bing support", "The server-status page had 789 impressions and 36 clicks; known issues had 361 and 12. Maintain dated official incident boundaries and current next steps."],
+    ["Bing low CTR", "Reddit guidance had 385 impressions and one click; the map had 100 and two. Put the community destination or map coverage answer before editorial process text."],
+    ["Bing Egg Heist", "Rewards had 87 impressions and 8 clicks (9.20% CTR). Explain Season 2 rank rewards, unclaimed mail and Promotion Gift Box exceptions."],
+    ["Excluded URLs", "138 404s, 71 crawled-not-indexed and 7 discovered-not-indexed need URL-level review. Correct canonical alternatives, noindex and redirect records may be intentional; do not treat all exclusions as defects."],
+    ["Bing recommendations", "The UI reports 26 pages with short descriptions and an IndexNow batch-mode recommendation. Review individual URLs and submit material changes rather than the entire sitemap repeatedly."],
   ],
   queryWatchlist: [
     ["aniimo server status", "Keep server status, maintenance timing and issue routing above the fold."],

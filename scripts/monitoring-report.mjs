@@ -30,7 +30,7 @@ ${results.map((result) => `| ${result.name} | ${result.level} | ${result.passed 
 
 - Blocking failures: ${blockingFailures.length || "None"}
 - Warning failures: ${warnings.length || "None"}
-- IndexNow runs in the scheduled GitHub Actions maintenance workflow after the production checks. Re-run it manually after a deployment that changes indexable URLs if the workflow was skipped.
+- IndexNow is intentionally separate from recurring audits. After deployment, submit only materially changed canonical URLs using npm run submit:indexnow -- --urls-file <changed-url-list.txt>; validate first with --dry-run.
 `;
 
 writeFileSync("monitoring-report.md", report);

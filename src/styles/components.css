@@ -439,3 +439,7 @@ dd {
   color: #52615b;
   font-size: 14px;
 }
+
+/* Shared server control on the event and weekly planning pages. */
+.filter-label { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; font-weight: 600; }
+.filter-label select { max-width: 100%; min-height: 44px; padding: .65rem .85rem; border: 1px solid #ccd5c8; border-radius: .5rem; background: #fff; color: inherit; font: inherit; }

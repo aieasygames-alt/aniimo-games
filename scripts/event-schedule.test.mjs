@@ -37,3 +37,39 @@ test("linked event pages share the same reviewed source", () => {
   assert.equal(fieldNotesForPath("/guides/aniimo-homeland-guide/").length, 1);
   assert.equal(fieldNotesForPath("/guides/aniimo-egg-heist-guide/").length, 2);
 });
+
+test("Starfrost starts on each server's own clock and shares the published closing instant", () => {
+  const event = liveUpdate.events.find((item) => item.name === "Starfrost Wishes");
+  const instant = new Date("2026-12-18T03:00:00Z");
+  assert.equal(eventStatus(event, instant, "Apac"), "Active");
+  assert.equal(eventStatus(event, instant, "Europe"), "Upcoming");
+  assert.equal(eventStatus(event, instant, "Americas"), "Upcoming");
+  assert.equal(eventStatus(event, new Date("2026-12-18T10:00:00Z"), "Europe"), "Active");
+  assert.equal(eventStatus(event, new Date("2026-12-18T14:00:00Z"), "Americas"), "Active");
+  for (const server of ["Apac", "Europe", "Americas"]) {
+    assert.equal(eventStatus(event, new Date("2027-01-20T23:58:59Z"), server), "Active");
+    assert.equal(eventStatus(event, new Date("2027-01-21T00:00:00Z"), server), "Ended");
+  }
+  assert.match(eventSchedule(event, "Europe"), /20 Jan 2027, 23:59 UTC\+0 \(Europe\)/);
+  assert.match(eventSchedule(event, "Americas"), /20 Jan 2027, 19:59 UTC-4 \(Americas\)/);
+});
+
+test("Vein Abundance phases follow server-local 04:00 and do not overlap", () => {
+  const scrubbit = liveUpdate.events.find((item) => item.name === "Vein Abundance: Scrubbit");
+  const jartillary = liveUpdate.events.find((item) => item.name === "Vein Abundance: Jartillary");
+  assert.equal(eventStatus(scrubbit, new Date("2026-12-14T00:00:00Z"), "Apac"), "Active");
+  assert.equal(eventStatus(scrubbit, new Date("2026-12-14T00:00:00Z"), "Europe"), "Upcoming");
+  assert.equal(eventStatus(scrubbit, new Date("2026-12-21T08:00:00Z"), "Americas"), "Ended");
+  assert.equal(eventStatus(jartillary, new Date("2026-12-21T08:00:00Z"), "Americas"), "Active");
+});
+
+test("permanent activities and unverified mode hours stay distinct from historical schedules", () => {
+  const now = new Date("2026-12-12T12:00:00Z");
+  const reunion = liveUpdate.events.find((item) => item.name === "Legendary Journey: A Legendary Reunion");
+  const mode = liveUpdate.events.find((item) => item.name === "Operation: Egg Heist — Season 2");
+  assert.equal(eventStatus(reunion, now), "Active");
+  assert.match(eventSchedule(reunion), /Permanently available/);
+  assert.equal(eventStatus(mode, now), "Check in client");
+  assert.equal(eventStatus(weekly, now), "Check in client");
+  assert.equal(eventStatus(inferlupa, now), "Ended");
+});
