@@ -125,6 +125,19 @@ export function applySeasonTwoReview(topic) {
     topic.points = topic.points.filter(([title]) => !/plan the December|calendar crosses|later January target|Scrubbit:|Keep historical/.test(title));
     topic.links.unshift(['Choose a server and event window', '/events/']);
   }
+  if (topic.slug === 'aniimo-homeland-guide') {
+    topic.title = 'Aniimo Homeland Guide: Season 2 RV and Facility Planning';
+    topic.description = 'Plan Season 2 Home production with facility worker locks, RV levels 23–25, revised Formulas, Park buff Details and Starfrost Ode requirements.';
+    topic.intro = 'Choose one production goal, supply its facility and lock the Aniimo you need to that job. Season 2 adds RV levels 23–25, doubles Home Load and updates daily orders, Formulas and building controls.';
+    topic.decision = {title: 'Choose a current Home task', headers: ['Goal', 'Check', 'Next step'], rows: [
+      ['Enter Starfrost Ode', 'RV Lv. 10 and Act Seven: Festivals of Astra', 'Open Events for your server’s closing time and inspect the current phase'],
+      ['Keep production running', 'Formula, input stock, storage and assigned Aniimo', 'Lock the worker to the facility; check supply before adding another chain'],
+      ['Continue RV progression', 'Levels 23–25 and current order requirements', 'Read the new Formulas and upgrade requirements in the client'],
+      ['Make Agave Syrup', 'Natural Mineral Spring', 'Update plans that used Plain Fresh Water'],
+      ['Inspect received Park buffs', 'Park buff Details', 'Check active effects before crafting again'],
+    ], note: 'December Season 2 notices reviewed December 12. Earlier season settlement and expired exchanges below are historical records.'};
+    topic.points = topic.points.filter(([title]) => !/short Resource Exchange|Magical Wonder Night closes/.test(title));
+  }
   if (topic.slug === 'aniipod-guide') {
     topic.title = 'Aniipod Guide: Ultra Guarantee and Season 2 Catching';
     topic.intro = 'The December update says Aniipod Ultra guarantees a successful catch with at least 7 Innate Potential in the captured Aniimo’s recommended attributes. Keep exact item and creature-specific restrictions separate from historical reward campaigns.';

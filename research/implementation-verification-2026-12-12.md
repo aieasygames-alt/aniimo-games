@@ -24,6 +24,7 @@ Date: 2026-12-12 (Asia/Shanghai)
 ## Follow-up boundaries
 
 - Deployment preparation recovered and merged remote main `e401137` (43 newer commits), preserving its roster expansion, page revisions, consolidated routes and full React prerendering. The original local implementation remains recoverable at `5c57cde`.
-- Deployment and post-release verification follow this validation; IndexNow must only run after production is current.
+- Production release `f73647b` was pushed normally to main and Cloudflare Pages reported success (`c6519854-a351-4c1f-ba28-fb92553d4d51`). The live audit passed: 86 required URLs, 24 sampled URLs and the expected 135 primary sitemap routes. Browser verification confirmed the Americas Tempestra clock and new dated issue content.
+- Post-release inspection found an old Home decision table still foregrounded expired Season 1 tasks; the follow-up replaces it with current Starfrost, facility-lock, RV 23–25, Agave Syrup and Park Details actions. All 95 tests and release gates pass again under Node 22.
 - GSC aggregate counts are known (138 404s, 71 crawled-not-indexed, 7 discovered-not-indexed), but the detailed URL export was not available in the workspace. These counts do not justify automatic redirects, content deletion or changing valid noindex/canonical exclusions. Review exact URLs against current and retired routes before a targeted fix.
 - Exact capture routes, a complete new-creature import and numerical best-build/production-profit claims remain evidence-gated. No invented coordinates, drop rates or device frame rates were added.
