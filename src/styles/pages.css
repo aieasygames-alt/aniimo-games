@@ -259,6 +259,11 @@
 .tracker-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 18px; padding: 16px; border: 1px solid rgba(23,32,29,.12); border-radius: 8px; background: #eef7ef; }
 .tracker-summary strong { font-size: 26px; color: #1f6d55; }
 .tracker-summary span { color: #50605a; }
+.dex-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: center; margin: 20px 0; padding: 16px; border: 1px solid rgba(23,32,29,.12); border-radius: 10px; background: linear-gradient(110deg, #eef7ef, #fff); }
+.dex-summary > div { display: grid; gap: 4px; }
+.dex-summary strong { color: #1f6d55; font-size: 24px; }
+.dex-summary span { color: #50605a; font-size: 13px; }
+.tracker-summary .small { flex-basis: 100%; margin: 0; }
 .progress-track { flex: 1 1 180px; height: 8px; overflow: hidden; border-radius: 99px; background: rgba(31,109,85,.16); }
 .progress-track span { display: block; height: 100%; border-radius: inherit; background: #1f6d55; transition: width .2s ease; }
 .tracker-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 18px; }
@@ -267,6 +272,7 @@
 .tracker-row .creature-image { width: 48px; height: 48px; margin: 0; }
 .tracker-row div { display: grid; gap: 3px; }
 .tracker-row select { width: 100%; }
+@media (max-width: 720px) { .dex-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dex-summary > a { grid-column: 1 / -1; } }
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
 .card-actions .text-link { font-size: 13px; }
 .mini-action { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 0; background: transparent; color: #1f6d55; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }

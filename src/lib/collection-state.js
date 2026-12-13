@@ -25,3 +25,16 @@ export function updateCollectionState(state, id, status) {
   else if (statuses.has(status)) next[id] = status;
   return next;
 }
+
+// Personal collection progress is measured only against entries matched to
+// reviewed official Wiki records. Legacy notes remain trackable but cannot
+// inflate the denominator.
+export function collectionProgress(state, items) {
+  const reviewed = items.filter(item => item.review?.matched === true);
+  const reviewedIds = new Set(reviewed.map(item => item.id));
+  const values = Object.entries(state || {});
+  const completed = values.filter(([id, value]) => reviewedIds.has(id) && ['captured', 'verified'].includes(value)).length;
+  const wanted = values.filter(([, value]) => value === 'wanted').length;
+  const unresolvedTracked = values.filter(([id]) => !reviewedIds.has(id)).length;
+  return { reviewed: reviewed.length, completed, wanted, unresolvedTracked, percent: reviewed.length ? Math.round(completed / reviewed.length * 100) : 0 };
+}

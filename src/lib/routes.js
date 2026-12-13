@@ -25,7 +25,7 @@ export const staticRoutes = [
     description: "Check Aniimo server status, known issues, official downloads, creature locations and the 125-entry Aniimo database.",
     nav: false,
   },
-  { path: "/aniimo/", label: "Database", title: "125 Tracked Aniimo: Names, Habitats & Forms", description: "Search 125 tracked site entries with form-specific Wiki sources, habitats, elements, roles and clearly marked unresolved identities. The 120 matched names cover the index observed November 30, 2026; individual variants are not fully audited." },
+  { path: "/aniimo/", label: "Aniimo Dex", title: "Aniimo Dex: All Aniimo Names, Forms and Types", description: "Browse 125 tracked Aniimo entries by name, element, role, habitat, form and stage. Review source coverage and track your personal collection separately." },
   { path: "/map/", label: "Map", title: "Aniimo Map: Creature Locations, Habitats & Region Guides", description: "Find creature habitats by name, open regional and community maps, and check Season 2 Prismana event areas. Habitat records are separate from exact capture pins." },
   { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
   { path: "/codes/", label: "Codes", title: "Aniimo Codes: Verification & Redemption Help", description: "Check the verified-code publication status, campaign restrictions and redemption errors. Keep rewards separate from unsupported code claims." },
@@ -53,7 +53,7 @@ export const staticRoutes = [
   { path: "/best-aniimo/", label: "Best Aniimo", title: choiceHub.title, description: choiceHub.description },
   { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." },
   { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." },
-  { path: "/collection-tracker/", label: "Collection Tracker", title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." },
+  { path: "/collection-tracker/", label: "Collection Tracker", title: "Aniimo Collection Tracker: Your Local Aniimo Dex", description: "Search and track wanted, captured and personally verified Aniimo. Progress counts only source-matched site entries and stays local to your browser." },
   { path: "/platforms/steam/", label: "Steam", title: "Aniimo Steam Download Guide", description: "Open the official Aniimo Steam page, check PC requirements and use safe download guidance." },
   { path: "/platforms/mobile/", label: "Mobile", title: "Aniimo Mobile Download: iOS, Android & Availability", description: "Check Aniimo mobile availability by country, official App Store and Google Play links, device guidance and safe install paths." },
   { path: "/platforms/ps5/", label: "PS5", title: "Aniimo on PS5: Official Store & Server Guide", description: "Open the official Aniimo PlayStation 5 listing, confirm PSN-region details and use safe download guidance." },
@@ -271,7 +271,7 @@ export function resolveRoute(path) {
   }
   if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." };
   if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." };
-  if (normalized === "/collection-tracker/") return { type: "collection-tracker", path: normalized, title: "Aniimo Collection Tracker | Aniimo Wiki", description: "Track viewed, wanted, captured and verified Aniimo entries locally in your browser." };
+  if (normalized === "/collection-tracker/") return { type: "collection-tracker", path: normalized, title: "Aniimo Collection Tracker: Your Local Aniimo Dex", description: "Search and track wanted, captured and personally verified Aniimo. Progress counts only source-matched site entries and stays local to your browser." };
   if (normalized === "/weekly-plan/") return { type: "weekly-plan", path: normalized, title: "Aniimo Weekly Plan: Season 2 Events & Repeatable Goals", description: "Plan Field Research, Legendary Reunion and Egg Heist, then check server-specific Starfrost, Tempestra and seasonal Prismana windows." };
   const aniimoMatch = normalized.match(/^\/aniimo\/([^/]+)\//);
   if (aniimoMatch) {
@@ -659,12 +659,12 @@ export function structuredDataForRoute(routeInfo, pageFaqs) {
     base.push({
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Aniimo Database",
+      name: "Aniimo Dex",
       description: routeInfo.description,
       url,
       mainEntity: {
         "@type": "ItemList",
-        name: "Aniimo database",
+        name: "Aniimo Dex",
         itemListElement: aniimo.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,

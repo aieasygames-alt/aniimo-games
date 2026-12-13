@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { aniimo } from '../data/content.js';
 import { matchesAniimoSearch, databaseFiltersFromSearch } from '../src/lib/database-search.js';
-import { cleanCollectionState, parseCollectionBackup, updateCollectionState } from '../src/lib/collection-state.js';
+import { cleanCollectionState, collectionProgress, parseCollectionBackup, updateCollectionState } from '../src/lib/collection-state.js';
 const ids = aniimo.map(item => item.id);
 
 test('advertised search finds local numbers, roles, forms, skills and combined words', () => {
@@ -29,4 +29,12 @@ test('legacy untracked values and unknown entries do not inflate collection tota
 test('backups reject malformed or unrelated data while accepting legacy none values', () => {
   assert.deepEqual(parseCollectionBackup('{"somniwing":"captured","eko":"none"}', ids), {somniwing:'captured'});
   for (const text of ['null', '[]', '{', '{"ghost":"wanted"}', '{"somniwing":"invalid"}', ' '.repeat(131073)]) assert.throws(() => parseCollectionBackup(text, ids));
+});
+
+test('collection completion uses only source-matched identities and captured status', () => {
+  const items = [{id:'reviewed', review:{matched:true}}, {id:'legacy', review:{matched:false}}, {id:'unreviewed'}];
+  assert.deepEqual(collectionProgress({reviewed:'captured', legacy:'captured', unreviewed:'wanted'}, items), {
+    reviewed:1, completed:1, wanted:1, unresolvedTracked:2, percent:100,
+  });
+  assert.deepEqual(collectionProgress({}, []), {reviewed:0, completed:0, wanted:0, unresolvedTracked:0, percent:0});
 });
