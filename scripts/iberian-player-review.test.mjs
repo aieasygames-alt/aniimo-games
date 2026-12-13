@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { localizedTopics } from '../data/content.js';
 import { iberianReviewRecords } from '../data/content/iberian-player-review.js';
-import { resolveRoute, localizedTopicPath, pageFaqsForRoute, fullSitemapRoutes } from '../src/lib/routes.js';
+import { resolveRoute, localizedTopicPath, pageFaqsForRoute, prerenderRoutes } from '../src/lib/routes.js';
 
 test('Portuguese and Spanish player guides resolve to useful source-linked workflows and matching FAQs', () => {
   let count = 0;
@@ -11,7 +11,7 @@ test('Portuguese and Spanish player guides resolve to useful source-linked workf
     count++;
     const path = localizedTopicPath(topic);
     assert.equal(resolveRoute(path).localizedTopic, topic);
-    assert.ok(fullSitemapRoutes().includes(path));
+    assert.ok(prerenderRoutes().includes(path));
     assert.equal(topic.points.length, ['aniimo-launch-tracker', 'aniimo-fecha-de-lanzamiento'].includes(topic.slug) ? 8 : 5);
     assert.equal(new Set(topic.points.map(([title]) => title)).size, topic.points.length);
     assert.deepEqual(pageFaqsForRoute(resolveRoute(path)), topic.faq);

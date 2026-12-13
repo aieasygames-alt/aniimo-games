@@ -26,6 +26,10 @@
   X-Robots-Tag: noindex, follow
 /news/pre-registration-rewards/
   X-Robots-Tag: noindex, follow
+/news/november-26-update/
+  X-Robots-Tag: noindex, follow
+/news/season-2-announcement/
+  X-Robots-Tag: noindex, follow
 /topics/aniimo-review/
   X-Robots-Tag: noindex, follow
 /topics/aniimo-demo/
@@ -34,8 +38,175 @@
   X-Robots-Tag: noindex, follow
 /topics/aniimo-tgs/
   X-Robots-Tag: noindex, follow
-
-/news/november-26-update/
+/stages/unverified/
   X-Robots-Tag: noindex, follow
-/news/season-2-announcement/
+/status/confirmed/
+  X-Robots-Tag: noindex, follow
+/glossary/pathfinder/
+  X-Robots-Tag: noindex, follow
+/glossary/idyll/
+  X-Robots-Tag: noindex, follow
+/glossary/twine/
+  X-Robots-Tag: noindex, follow
+/glossary/aniipod/
+  X-Robots-Tag: noindex, follow
+/glossary/homeland/
+  X-Robots-Tag: noindex, follow
+/glossary/rv/
+  X-Robots-Tag: noindex, follow
+/glossary/prismana/
+  X-Robots-Tag: noindex, follow
+/glossary/egg-heist/
+  X-Robots-Tag: noindex, follow
+/topics/aniimo-beta/
+  X-Robots-Tag: noindex, follow
+/launch/aniimo-launch-countdown/
+  X-Robots-Tag: noindex, follow
+/compare/aniimo-developer/
+  X-Robots-Tag: noindex, follow
+/compare/aniimo-price/
+  X-Robots-Tag: noindex, follow
+/media/aniimo-trailer-breakdown/
+  X-Robots-Tag: noindex, follow
+/media/aniimo-wallpaper/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-mapa/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-recompensas/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-mobile/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-launch-tracker/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-pre-registro/
+  X-Robots-Tag: noindex, follow
+/fr/aniimo-date-de-sortie/
+  X-Robots-Tag: noindex, follow
+/fr/aniimo-jeu/
+  X-Robots-Tag: noindex, follow
+/de/wann-kommt-aniimo/
+  X-Robots-Tag: noindex, follow
+/de/aniimo-spiel/
+  X-Robots-Tag: noindex, follow
+/es/aniimo-descargar/
+  X-Robots-Tag: noindex, follow
+/es/aniimo-codigos/
+  X-Robots-Tag: noindex, follow
+/es/aniimo-sitio-oficial/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-download/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-codigos/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-site-oficial/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo-controle/
+  X-Robots-Tag: noindex, follow
+/fr/aniimo-codes/
+  X-Robots-Tag: noindex, follow
+/fr/aniimo-site-officiel/
+  X-Robots-Tag: noindex, follow
+/de/aniimo-codes/
+  X-Robots-Tag: noindex, follow
+/de/aniimo-offizielle-website/
+  X-Robots-Tag: noindex, follow
+/de/aniimo-controller-support/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/emberpup/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/inferlupa/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/celestis/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/skippy/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/glacy/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/eklue/
+  X-Robots-Tag: noindex, follow
+/pt-br/aniimo/susuta/
+  X-Robots-Tag: noindex, follow
+/aniimo/pranky/
+  X-Robots-Tag: noindex, follow
+/aniimo/sparki/
+  X-Robots-Tag: noindex, follow
+/aniimo/flamerion/
+  X-Robots-Tag: noindex, follow
+/aniimo/flutternym/
+  X-Robots-Tag: noindex, follow
+/aniimo/popota/
+  X-Robots-Tag: noindex, follow
+/aniimo/panpanta/
+  X-Robots-Tag: noindex, follow
+/aniimo/shelly/
+  X-Robots-Tag: noindex, follow
+/aniimo/sheldon/
+  X-Robots-Tag: noindex, follow
+/aniimo/sherro/
+  X-Robots-Tag: noindex, follow
+/aniimo/baleetle/
+  X-Robots-Tag: noindex, follow
+/aniimo/waleetle/
+  X-Robots-Tag: noindex, follow
+/aniimo/cubbo/
+  X-Robots-Tag: noindex, follow
+/aniimo/pebbling/
+  X-Robots-Tag: noindex, follow
+/aniimo/buffby/
+  X-Robots-Tag: noindex, follow
+/aniimo/coinwisp/
+  X-Robots-Tag: noindex, follow
+/aniimo/crocobask/
+  X-Robots-Tag: noindex, follow
+/aniimo/dewlop/
+  X-Robots-Tag: noindex, follow
+/aniimo/dewple/
+  X-Robots-Tag: noindex, follow
+/aniimo/dreaple/
+  X-Robots-Tag: noindex, follow
+/aniimo/ekrim/
+  X-Robots-Tag: noindex, follow
+/aniimo/hexxin/
+  X-Robots-Tag: noindex, follow
+/aniimo/hoptail/
+  X-Robots-Tag: noindex, follow
+/aniimo/hypnowl/
+  X-Robots-Tag: noindex, follow
+/aniimo/hypnyto/
+  X-Robots-Tag: noindex, follow
+/aniimo/jabster/
+  X-Robots-Tag: noindex, follow
+/aniimo/jeburst/
+  X-Robots-Tag: noindex, follow
+/aniimo/jeglid/
+  X-Robots-Tag: noindex, follow
+/aniimo/lilipole/
+  X-Robots-Tag: noindex, follow
+/aniimo/mesmerowl/
+  X-Robots-Tag: noindex, follow
+/aniimo/pouchwisp/
+  X-Robots-Tag: noindex, follow
+/aniimo/prawnch/
+  X-Robots-Tag: noindex, follow
+/aniimo/puffby/
+  X-Robots-Tag: noindex, follow
+/aniimo/royalby/
+  X-Robots-Tag: noindex, follow
+/aniimo/salabask/
+  X-Robots-Tag: noindex, follow
+/aniimo/saws/
+  X-Robots-Tag: noindex, follow
+/aniimo/squarrel/
+  X-Robots-Tag: noindex, follow
+/aniimo/sugarfish/
+  X-Robots-Tag: noindex, follow
+/aniimo/sugarslime/
+  X-Robots-Tag: noindex, follow
+/aniimo/sugartini/
+  X-Robots-Tag: noindex, follow
+/aniimo/turbo/
+  X-Robots-Tag: noindex, follow
+/aniimo/whirlbite/
   X-Robots-Tag: noindex, follow

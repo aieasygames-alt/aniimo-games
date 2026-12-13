@@ -100,7 +100,7 @@ for (const route of expectedDiscoverableRoutes) {
   if (!canonical) issues.push(`Missing canonical in ${htmlPath}`);
   if (canonical && canonical !== route) issues.push(`Canonical mismatch in ${htmlPath}: ${canonical} should be ${route}`);
   if (canonical && !sitemapSet.has(canonical)) issues.push(`Canonical is not in sitemap: ${canonical}`);
-  if (description && description.length < 80) issues.push(`Meta description is too short in ${htmlPath}`);
+  if (description && description.length < 120) issues.push(`Meta description is too short in ${htmlPath}: ${description.length} characters`);
   if (title && title.length > 65) issues.push(`Title is too long in ${htmlPath}: ${title.length} characters`);
 
   const routeInfo = resolveRoute(route.replace(siteUrl, ""));
@@ -155,7 +155,7 @@ const indexChecks = [
   ["Open Graph image", /property="og:image"/],
   ["Twitter card", /name="twitter:card"/],
   ["server-rendered H1", /<h1>[^<]+<\/h1>/],
-  ["server-rendered Aniimo content", /120-source-matched Aniimo database/],
+  ["server-rendered Aniimo content", /125-creature Aniimo Dex/],
   ["Organization JSON-LD", /"@type":"Organization"/],
   ["WebPage JSON-LD", /"@type":"WebPage"/],
   ["machine-readable modified date", new RegExp(`"dateModified":"${contentModifiedForRoute(resolveRoute("/"))}"`)],

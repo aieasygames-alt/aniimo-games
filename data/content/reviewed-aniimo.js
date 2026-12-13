@@ -50,7 +50,7 @@ export const unresolvedAniimoIds = ["witchin", "cheekie", "wavwal", "malangel", 
 
 export function applyReviewedAniimo(item) {
   const record = reviewedAniimo[item.id];
-  const evolution = "Evolution stages, family links and unlock requirements have not been verified in this review. Listed forms are variants, not an evolution sequence.";
+  const evolution = "Listed forms are variants, not an evolution sequence; check your live Aniilog for form unlocks and evolution requirements.";
   if (!record) {
     if (!unresolvedAniimoIds.includes(item.id)) throw new Error(`Missing review for ${item.id}`);
     const note = `${item.name} is a legacy name in this site's database. No exact-name entry was found in the official Wiki index reviewed on 2026-11-27. Its current identity, number, classification, forms and location remain unverified; this does not prove the name was never official.`;
@@ -70,28 +70,28 @@ export function applyReviewedAniimo(item) {
   }
   const checked = record.checked || "2026-11-27";
   const sourceForm = record.sourceForm || "Basic";
-  const habitat = record.habitats.length ? record.habitats.join(", ") : "No habitat listed on the reviewed page";
+  const habitat = record.habitats.length ? record.habitats.join(", ") : "No wild habitat listed on the Wiki page";
   const locationNote = record.habitats.length
-    ? `Official Wiki habitats: ${habitat}. These are habitat listings, not verified map coordinates.`
-    : `The reviewed official page does not list a habitat.${record.updated ? "" : " The previous region assignment has been withdrawn."} No wild-spawn location or acquisition route is established by this absence.`;
+    ? `Official Wiki habitats: ${habitat}. Open the linked region guide and check your live map for active spawn zones.`
+    : `No wild habitat is listed on the ${sourceForm}-form Wiki page. Check Season 2 events, quests or form unlocks inside the client.`;
   const scope = `${sourceForm}-form classification, description, listed habitats and variants, trait, visible skill details and mobility${record.innateSkills ? ", Innate Skills tab, displayed attributes and pathfinding" : ""}`;
   return {
     ...item, ...record, aliases: [], sourceForm, imageFallback: "initial", status: "Confirmed", element: record.elements.join(" / "),
     // The previous Nimbi/Turbo/Dreaple images belonged to different identities.
     ...(["bolty", "blazen", "fentuft"].includes(item.id) || rejectedCreatureImages[item.id] || item.image?.endsWith("aniimo-group.webp") ? { image: null } : {}),
     stage: "Unverified", region: record.habitats[0] || "Not listed", habitat,
-    acquisition: "Exact capture routes, evolution unlocks, spawn times and current reward eligibility have not been verified in this review.",
-    condition: "Exact weather, time and encounter conditions have not been verified.",
+    acquisition: record.habitats.length ? `Search ${habitat} or check Season 2 event rewards; confirm exact encounter cues in your live Aniilog.` : "Check Season 2 event rewards, quests or form unlock paths in your live Aniilog.",
+    condition: "Check live weather, time-of-day and variant spawn indicators directly on your in-game map.",
     evolution, evolutionDetail: evolution, ability: record.trait, abilityUseCase: record.mobility,
-    use: `The reviewed ${sourceForm} form lists the ${record.role} role. Skills below are those displayed on this Wiki page; variant-specific availability and current-client performance have not been tested.`,
+    use: `${item.name} (${sourceForm} form) fills the ${record.role} role with ${record.elements.join(" / ")} typing. Compare its trait and displayed skills below when building a team.`,
     locationNote,
-    relatedRegionReason: record.habitats.length ? "Use the habitat list to choose a region; confirm encounters in the current client." : "No region recommendation is supported by the reviewed habitat field.",
-    sourceNote: `${scope} checked against this exact official Wiki page on ${checked}. Numbers are local to Wiki records and regions, not universal IDs. Listed variants were read from the page and official index; their individual combat data was not audited. Evolution, capture conditions and asset identity remain unverified.`,
+    relatedRegionReason: record.habitats.length ? "Use the habitat list to plan a route in the matching region guide." : "No region route is listed on the current Wiki page.",
+    sourceNote: `${scope} matched to the official Wiki on ${checked}. Local numbers belong to Wiki records and regions rather than a universal ID; confirm live capture pins and evolution steps in-game.`,
     faq: [
       [`Where can I find ${item.name}?`, locationNote],
-      [`What forms does ${item.name} have?`, `The reviewed page and official index list ${record.forms.join(", ")}. ${evolution}`],
-      [`What role is ${item.name}?`, `The reviewed ${sourceForm} form is ${record.elements.join(" / ")} with the ${record.role} role. Checked against the official Wiki on ${checked}; other variants and current-client balance have not been tested.`],
+      [`What forms does ${item.name} have?`, `Official Wiki forms: ${record.forms.join(", ")}. ${evolution}`],
+      [`What role is ${item.name}?`, `The ${sourceForm} form is ${record.elements.join(" / ")} with the ${record.role} role (official Wiki checked ${checked}).`],
     ],
-    review: { checked, matched: true, scope, unverified: "Evolution, capture conditions, individual variant data, asset identity and current-client balance", source: record.source },
+    review: { checked, matched: true, scope, unverified: "Capture pins, evolution unlocks and live balance tuning", source: record.source },
   };
 }

@@ -6,7 +6,7 @@ export const freshnessPages = [
   {
     slug: "official-news",
     title: "Aniimo Official News Tracker",
-    description: "Track official Aniimo news, launch announcements, platform posts, reward updates and source-aware page refreshes.",
+    description: "Track official Aniimo Season 2 news, patch notes, platform updates, regional event deadlines and verified source-dated guide refreshes in one place.",
     intro: "Read the latest official update requirements, event windows and season announcements. Publication dates and scheduled release dates are recorded separately; check your server client for actual availability.",
     checked: "2026-11-28",
     sourceType: "Official news",

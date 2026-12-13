@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { aniimo } from '../data/content/aniimo.js';
 import { rosterExpansion } from '../data/content/roster-expansion.js';
-import { resolveRoute, fullSitemapRoutes } from '../src/lib/routes.js';
+import { resolveRoute, fullSitemapRoutes, prerenderRoutes, isCuratedSearchAniimo } from '../src/lib/routes.js';
 import { contentModifiedForRoute as modified } from '../data/content/page-revisions.js';
 import { collectionEntries } from '../data/content/collection-guides.js';
 const evidence = name => JSON.parse(readFileSync(new URL(`../research/roster35-2026-11-30/${name}.json`, import.meta.url)));
@@ -30,7 +30,8 @@ test('35 additions cover every observed official name without merging regional I
     assert.ok(item.innateSkills.some(([name])=>['ATK','Attack'].includes(name)),id);
     assert.equal(item.review.checked,'2026-11-30');
     assert.equal(modified(resolveRoute(`/aniimo/${id}/`)),id === 'scrubbit' ? '2026-12-04' : ['irisalis','sparkelf','nimbi'].includes(id) ? '2026-12-03' : '2026-11-30');
-    assert.ok(fullSitemapRoutes().includes(`/aniimo/${id}/`));
+    assert.ok(prerenderRoutes().includes(`/aniimo/${id}/`));
+    assert.equal(fullSitemapRoutes().includes(`/aniimo/${id}/`), isCuratedSearchAniimo(item));
     assert.equal(resolveRoute(`/aniimo/${id}/`).detail.id,id);
     assert.ok(readFileSync('public/_redirects','utf8').includes(`/pt-br/aniimo/${id}/ /aniimo/${id}/ 301`));
     for (const [label,value] of Object.entries(item.attributes)) {

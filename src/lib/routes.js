@@ -2,6 +2,7 @@ import { beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
 import { consolidatedRoutes, canonicalContentPath } from "./consolidated-routes.js";
 import { contentModifiedForRoute } from "../../data/content/page-revisions.js";
 import { collectionGuide } from "../../data/content/collection-guides.js";
+import { detailPlayerGuides } from "../../data/content/detail-player-guides.js";
 import { choiceHub } from "../../data/content/choice-guides.js";
 import { aniimo, beginnerTopics, choiceTopics, codeRewardTopics, conversionTopics, downloadTopics, faqs, freshnessPages, gameInfo, glossaryTopics, localizedTopics, mechanicDeepDiveTopics, mediaDetailTopics, newsTopics, officialPitchTopics, platforms, refreshPlanningTopics, regions, releaseInfo, searchSuggestionTopics, socialIntentTopics, troubleshootingTopics } from "../../data/content.js";
 
@@ -21,52 +22,52 @@ export const staticRoutes = [
   {
     path: "/",
     label: "Home",
-    title: "Aniimo Wiki: Server Status, Known Issues, Download & Database",
-    description: "Check Aniimo server status, known issues, official downloads, creature locations and the 125-entry Aniimo database.",
+    title: "Aniimo Guide & Database: Season 2 Codes, Tier List & Map",
+    description: "Your Aniimo Season 2 companion: active redeem codes, 125-creature Aniimo Dex, interactive team builder, Whisperwake Isles map guides and build comparisons.",
     nav: false,
   },
   { path: "/aniimo/", label: "Aniimo Dex", title: "Aniimo Dex: All Aniimo Names, Forms and Types", description: "Browse 125 tracked Aniimo entries by name, element, role, habitat, form and stage. Review source coverage and track your personal collection separately." },
   { path: "/map/", label: "Map", title: "Aniimo Map: Creature Locations, Habitats & Region Guides", description: "Find creature habitats by name, open regional and community maps, and check Season 2 Prismana event areas. Habitat records are separate from exact capture pins." },
-  { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Track Aniimo Lumin, Gamma and Nova stages, evolution lines, form paths and launch update notes." },
-  { path: "/codes/", label: "Codes", title: "Aniimo Codes: Verification & Redemption Help", description: "Check the verified-code publication status, campaign restrictions and redemption errors. Keep rewards separate from unsupported code claims." },
-  { path: "/rewards/", label: "Rewards", title: "Aniimo Rewards & Claim Status", description: "Check confirmed Aniimo campaign rewards, milestone items, Susuta egg rewards and current claim-status guidance." },
+  { path: "/evolution/", label: "Evolution", title: "Aniimo Evolution & Forms Guide", description: "Understand Aniimo Lumin, Gamma and Nova progression, form variants, Ascension mechanics, Prismana variants and Season 2 update changes in one place." },
+  { path: "/codes/", label: "Codes", title: "Aniimo Codes (Dec 2026): Season 2 List & Redeem Guide", description: "Check December 2026 Aniimo Season 2 redeem codes (aniimoseason2, ANIIMOGIFT, Aniimo2026), in-game redemption steps and Homeland blueprint code rules." },
+  { path: "/rewards/", label: "Rewards", title: "Aniimo Rewards & Claim Status", description: "Check Aniimo Season 2 reservation mail deadlines, console purchase delivery rules, historical milestone items and step-by-step missing reward checks." },
   { path: "/download/", label: "Download", title: "Aniimo Download: Official PC, Console & Mobile Stores", description: "Find official Aniimo game download links for Steam, Epic, PS5, Xbox, iOS and Android, plus release dates and safe install guidance. Avoid APK mirrors." },
-  { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Track Aniimo global release dates for PC, console and mobile with official timeline notes and launch status." },
+  { path: "/release-date/", label: "Release Date", title: "Aniimo Release Date: PC, Console & Mobile", description: "Review Aniimo global launch dates for PC, PS5, Xbox, iOS and Android, Season 2 release milestones and official storefront availability across platforms." },
   { path: "/beginner-guide/", label: "Guides", title: "Aniimo Beginner Guide: First Steps, Teams and Level Gates", description: "Start Aniimo with the right account and server, learn catching and Twine, choose DPS or BREAK partners, and solve level-60 progression and reward-claim questions." },
-  { path: "/updates/", label: "Updates", title: "Aniimo Updates & Source Log", description: "Follow Aniimo.games update history, official source checks, content freshness notes and launch tracking changes." },
+  { path: "/updates/", label: "Updates", title: "Aniimo Updates & Source Log", description: "Follow Aniimo Season 2 patch notes, December 10 Echoes of the Singing Sea changes, official source reviews and material Aniimo.games guide revisions." },
   { path: "/events/", label: "Events", title: "Aniimo Events: Season 2 Regional Times & Requirements", description: "Choose APAC, Europe or Americas for Season 2 Starfrost, Tempestra and Vein Abundance schedules, permanent activities and entry requirements." },
   { path: "/weekly-plan/", label: "Weekly Plan", title: "Aniimo Weekly Plan: Season 2 Events & Repeatable Goals", description: "Plan Field Research, Legendary Reunion and Egg Heist, then check server-specific Starfrost, Tempestra and seasonal Prismana windows." },
   { path: "/launch-day/", label: "Launch Day", title: "Aniimo Launch Day Server Status, Codes & Fixes", description: "Use the Aniimo launch day command center for server status, official downloads, active codes, unlock timing and common launch fixes." },
   { path: "/launch-tracker/", label: "Launch Tracker", title: "Aniimo Launch Tracker", description: "Track Aniimo launch readiness across platform dates, official rewards, code status, source checks and post-launch verification tasks." },
   { path: "/launch-verification/", label: "Launch Verification", title: "Aniimo Launch Verification Checklist", description: "Prepare Aniimo post-launch verification templates for spawn routes, redeem codes, platform unlock times and Search Console observations." },
-  { path: "/sources/", label: "Sources", title: "Aniimo Official Sources", description: "Review official Aniimo sources used for launch dates, platform links, Wiki names, regions, rewards and mechanics." },
+  { path: "/sources/", label: "Sources", title: "Aniimo Official Sources", description: "Review every official Aniimo news post, Wiki record, platform storefront listing and developer FAQ cited across Aniimo.games guides and database pages." },
   { path: "/site-index/", label: "Site Index", title: "Aniimo.games Site Index", description: "Browse every major Aniimo.games guide hub including database pages, platform pages, region guides, elements, roles and official source pages." },
-  { path: "/guides/", label: "Guide Hub", title: "Aniimo Guides Hub: Beginner & Mechanics", description: "Browse Aniimo beginner guides, official feature guides, mechanics, glossary terms and launch planning pages." },
-  { path: "/compare/", label: "Compare", title: "Aniimo Comparisons: Platforms, AI & Multiplayer", description: "Compare Aniimo with common creature-collecting and open-world expectations while keeping official facts clear." },
-  { path: "/mechanics/", label: "Mechanics", title: "Aniimo Mechanics Guides: Twine & Homeland", description: "Learn Aniimo mechanics including Twine, Aniipods, Egg Heist, Lost Isles, Homeland and launch verification notes." },
-  { path: "/launch/", label: "Launch Hub", title: "Aniimo Launch Hub: Platforms, Rewards & Support", description: "Check live PC and console platforms, mobile availability, safe downloads, rewards, codes and current support guidance." },
+  { path: "/guides/", label: "Guide Hub", title: "Aniimo Guides Hub: Beginner & Mechanics", description: "Browse Aniimo Season 2 guides, beginner tips, catching and Twine mechanics, Egg Heist strategies, Homeland RV planning and troubleshooting walkthroughs." },
+  { path: "/compare/", label: "Compare", title: "Aniimo Comparisons: Platforms, AI & Multiplayer", description: "Compare Aniimo against Pokémon, Palworld, Genshin Impact and Temtem, and check crossplay, multiplayer, monetization and AI disclosures with primary sources." },
+  { path: "/mechanics/", label: "Mechanics", title: "Aniimo Mechanics Guides: Twine & Homeland", description: "Learn core Aniimo gameplay systems including Twine transformations, Aniipod catching rules, Egg Heist PvP/Team Mode, Prismatic Energy and Homeland RV builds." },
+  { path: "/launch/", label: "Launch Hub", title: "Aniimo Launch Hub: Platforms, Rewards & Support", description: "Check live PC, console and mobile platform guides, safe official store links, Season 2 rewards, active gift codes, server status and troubleshooting help." },
   { path: "/growth/", label: "Growth Plan", title: "Aniimo.games Growth Plan", description: "Review Aniimo.games search refresh plans, GSC query watchlists and future content update workflow." },
-  { path: "/glossary/", label: "Glossary", title: "Aniimo Glossary", description: "Learn Aniimo terms such as Pathfinder, Idyll, Twine, Aniipod, Homeland, Prismana and Egg Heist." },
-  { path: "/media/", label: "Media", title: "Aniimo Images, Screenshots & Media Gallery", description: "Browse Aniimo.games media assets, official-style banners, region art and image source notes." },
-  { path: "/troubleshooting/", label: "Troubleshooting", title: "Aniimo Download & Store Availability Troubleshooting", description: "Fix Aniimo download, storefront visibility, login, region and reward-claim questions using official paths." },
-  { path: "/source-archive/", label: "Source Archive", title: "Aniimo Source Archive", description: "Track official Aniimo sources, storefront links, checked dates and which pages each source supports." },
+  { path: "/glossary/", label: "Glossary", title: "Aniimo Glossary", description: "Quick definitions for key Aniimo game terms including Pathfinder, Idyll, Twine, Aniipod, Homeland RV, Prismana variants, Holo-Battle and Egg Heist." },
+  { path: "/media/", label: "Media", title: "Aniimo Images, Screenshots & Media Gallery", description: "Browse Aniimo.games media guides including official Media Center trailers, region artwork galleries, logo usage rules and screenshot source references." },
+  { path: "/troubleshooting/", label: "Troubleshooting", title: "Aniimo Download & Store Availability Troubleshooting", description: "Solve Aniimo download stalls, store visibility errors, login or server checks, controller issues and missing Season 2 rewards using official support paths." },
+  { path: "/source-archive/", label: "Source Archive", title: "Aniimo Source Archive", description: "Inspect the archive of official Aniimo announcements, storefront URLs, Wiki links, observation dates and the exact guides supported by each source." },
   { path: "/best-aniimo/", label: "Best Aniimo", title: choiceHub.title, description: choiceHub.description },
-  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." },
+  { path: "/compare/aniimo/", label: "Aniimo Compare", title: "Compare Aniimo | Aniimo Wiki", description: "Compare up to four reviewed Aniimo forms side-by-side by element, role, habitats, mobility, traits, displayed combat skills and official Wiki sources." },
   { path: "/team-builder/", label: "Team Builder", title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." },
   { path: "/collection-tracker/", label: "Collection Tracker", title: "Aniimo Collection Tracker: Your Local Aniimo Dex", description: "Search and track wanted, captured and personally verified Aniimo. Progress counts only source-matched site entries and stays local to your browser." },
-  { path: "/platforms/steam/", label: "Steam", title: "Aniimo Steam Download Guide", description: "Open the official Aniimo Steam page, check PC requirements and use safe download guidance." },
+  { path: "/platforms/steam/", label: "Steam", title: "Aniimo Steam Download Guide", description: "Download Aniimo safely on Steam, review PC system requirements, check Season 2 native macOS and Steam Deck updates, and confirm cross-save account rules." },
   { path: "/platforms/mobile/", label: "Mobile", title: "Aniimo Mobile Download: iOS, Android & Availability", description: "Check Aniimo mobile availability by country, official App Store and Google Play links, device guidance and safe install paths." },
-  { path: "/platforms/ps5/", label: "PS5", title: "Aniimo on PS5: Official Store & Server Guide", description: "Open the official Aniimo PlayStation 5 listing, confirm PSN-region details and use safe download guidance." },
-  { path: "/platforms/xbox/", label: "Xbox", title: "Aniimo on Xbox: Official Store & Access Guide", description: "Open the official Aniimo Xbox listing, check current access and use safe download guidance." },
-  { path: "/platforms/epic-games/", label: "Epic Games", title: "Aniimo Epic Games Store Download Guide", description: "Open the official Aniimo Epic Games Store page, check current client access and use safe installer guidance." },
-  { path: "/platforms/ios/", label: "iOS", title: "Aniimo iOS Download & App Store Guide", description: "Track Aniimo iOS launch timing, App Store availability, pre-order status and official mobile download guidance." },
-  { path: "/platforms/android/", label: "Android", title: "Aniimo Android Download & Google Play Guide", description: "Check Aniimo Android availability on Google Play by country and use safe APK guidance." },
-  { path: "/rewards/pre-registration/", label: "Pre-Registration", title: "Aniimo Pre-Registration Rewards Guide", description: "Track official Aniimo pre-registration rewards, milestone items, Susuta egg notes and claim status." },
-  { path: "/about/", label: "About", title: "About Aniimo.games", description: "Learn what Aniimo.games covers, how the independent guide site uses official public Aniimo sources and how content is maintained." },
-  { path: "/editorial-policy/", label: "Editorial Policy", title: "Aniimo.games Editorial Policy", description: "Review Aniimo.games source policy, verification labels, update workflow and correction standards." },
-  { path: "/contact/", label: "Contact", title: "Contact Aniimo.games", description: "Contact Aniimo.games about corrections, missing Aniimo data, source updates, image issues and site feedback." },
-  { path: "/privacy-policy/", label: "Privacy Policy", title: "Aniimo.games Privacy Policy", description: "Learn how Aniimo.games uses cookies, Google advertising services and visitor information." },
-  { path: "/terms/", label: "Terms of Use", title: "Aniimo.games Terms of Use", description: "Read the terms for using Aniimo.games guides, source links, media and external services." },
+  { path: "/platforms/ps5/", label: "PS5", title: "Aniimo on PS5: Official Store & Server Guide", description: "Download Aniimo on PlayStation 5 via the official store, check PSN-region server assignment, DualSense controls and first-login cross-save linking rules." },
+  { path: "/platforms/xbox/", label: "Xbox", title: "Aniimo on Xbox: Official Store & Access Guide", description: "Download Aniimo on Xbox Series X|S, check Xbox Cloud Gaming access, review controller compatibility and confirm same-server cross-platform account linking." },
+  { path: "/platforms/epic-games/", label: "Epic Games", title: "Aniimo Epic Games Store Download Guide", description: "Install Aniimo from the official Epic Games Store, verify PC hardware specs, check cross-platform server rules and avoid unofficial third-party installers." },
+  { path: "/platforms/ios/", label: "iOS", title: "Aniimo iOS Download & App Store Guide", description: "Check Aniimo iOS App Store availability by region, supported iPhone and iPad requirements, storage guidance and same-server mobile cross-save account rules." },
+  { path: "/platforms/android/", label: "Android", title: "Aniimo Android Download & Google Play Guide", description: "Install Aniimo on Android via Google Play, review minimum device specs, fix background download restarts and confirm cross-platform account sharing rules." },
+  { path: "/rewards/pre-registration/", label: "Pre-Registration", title: "Aniimo Pre-Registration Rewards Guide", description: "Track Season 2 mailbox reward distribution deadlines alongside historical global-launch pre-registration milestones, Susuta egg notes and claim eligibility." },
+  { path: "/about/", label: "About", title: "About Aniimo.games", description: "Learn what Aniimo.games covers, how this independent guide site verifies official public Aniimo sources and how guides and tools are maintained." },
+  { path: "/editorial-policy/", label: "Editorial Policy", title: "Aniimo.games Editorial Policy", description: "Review Aniimo.games editorial standards, official primary-source hierarchy, verification labels, revision-date tracking and reader correction guidelines." },
+  { path: "/contact/", label: "Contact", title: "Contact Aniimo.games", description: "Contact the Aniimo.games editorial team to report guide corrections, missing Season 2 data, broken links, privacy inquiries or copyright concerns." },
+  { path: "/privacy-policy/", label: "Privacy Policy", title: "Aniimo.games Privacy Policy", description: "Read how Aniimo.games handles limited technical logs, Cloudflare delivery, cookies, Google AdSense advertising disclosures and visitor privacy choices." },
+  { path: "/terms/", label: "Terms of Use", title: "Aniimo.games Terms of Use", description: "Read the terms of use for Aniimo.games independent guides, database tools, external official store links, intellectual property attribution and disclaimers." },
 ];
 
 const primaryNavPaths = ["/aniimo/", "/map/", "/guides/", "/mechanics/", "/launch/", "/codes/", "/site-index/"];
@@ -79,8 +80,17 @@ export const navRoutes = primaryNavPaths
 // An individual detail page is indexable only once its core game data is sourced.
 // A reviewed source may omit a habitat. That honest absence does not make a
 // substantive, form-specific record thin; unmatched legacy identities stay noindex.
+const prioritySearchCreatureIds = new Set(["helion", "lunara", "irisalis", "jaguaraun", "nimbi", "eko", "skippy"]);
+const coreLocalizedSlugs = new Set(["aniimo-fecha-de-lanzamiento", "aniimo-data-de-lancamento", "aniimo-telecharger", "aniimo-herunterladen"]);
+
 export function isIndexableAniimo(item) {
   return item.status === "Confirmed" && item.review?.matched === true && item.skills.length > 0 && item.elements.length > 0 && item.element !== "Unknown";
+}
+
+// Search-curated creatures: keep pages with verified portraits, deep player guides,
+// or high-signal species in search sitemaps; bare Wiki-only rows stay 200 inside the Dex.
+export function isCuratedSearchAniimo(item) {
+  return isIndexableAniimo(item) && (Boolean(item.image) || Boolean(detailPlayerGuides[item.id]) || prioritySearchCreatureIds.has(item.id));
 }
 
 // These operational pages remain available to editors, but are not player-facing
@@ -99,6 +109,18 @@ export const archivedNoindexRoutes = [
   "/topics/aniimo-demo/",
   "/topics/aniimo-pax-east/",
   "/topics/aniimo-tgs/",
+  "/stages/unverified/",
+  "/status/confirmed/",
+  ...glossaryTopics.map((topic) => normalizePath(`/glossary/${topic.slug}`)),
+  "/topics/aniimo-beta/",
+  "/launch/aniimo-launch-countdown/",
+  "/compare/aniimo-developer/",
+  "/compare/aniimo-price/",
+  "/media/aniimo-trailer-breakdown/",
+  "/media/aniimo-wallpaper/",
+  ...localizedTopics.filter((topic) => !coreLocalizedSlugs.has(topic.slug)).map((topic) => normalizePath(`/${topic.locale === "pt" ? "pt-br" : topic.locale}/${topic.slug}`)),
+  ...aniimo.filter((item) => localizedFeaturedIds.slice(0, 7).includes(item.id)).map((item) => normalizePath(`/pt-br/aniimo/${item.id}`)),
+  ...aniimo.filter((item) => isIndexableAniimo(item) && !isCuratedSearchAniimo(item)).map((item) => normalizePath(`/aniimo/${item.id}`)),
 ];
 
 export const noindexRoutes = [...maintenanceNoindexRoutes, ...archivedNoindexRoutes, ...aniimo.filter((item) => !isIndexableAniimo(item)).map((item) => `/aniimo/${item.id}/`)];
@@ -269,7 +291,7 @@ export function resolveRoute(path) {
       freshnessPage: target,
     };
   }
-  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare reviewed Aniimo forms by elements, role, habitats, mobility, traits, displayed skills and official source." };
+  if (normalized === "/compare/aniimo/") return { type: "aniimo-compare", path: normalized, title: "Compare Aniimo | Aniimo Wiki", description: "Compare up to four reviewed Aniimo forms side-by-side by element, role, habitats, mobility, traits, displayed combat skills and official Wiki sources." };
   if (normalized === "/team-builder/") return { type: "team-builder", path: normalized, title: "Aniimo Team Builder | Aniimo Wiki", description: "Build and share a shortlist of up to six reviewed forms, check element and role coverage, and compare their skill conditions." };
   if (normalized === "/collection-tracker/") return { type: "collection-tracker", path: normalized, title: "Aniimo Collection Tracker: Your Local Aniimo Dex", description: "Search and track wanted, captured and personally verified Aniimo. Progress counts only source-matched site entries and stays local to your browser." };
   if (normalized === "/weekly-plan/") return { type: "weekly-plan", path: normalized, title: "Aniimo Weekly Plan: Season 2 Events & Repeatable Goals", description: "Plan Field Research, Legendary Reunion and Egg Heist, then check server-specific Starfrost, Tempestra and seasonal Prismana windows." };
@@ -298,7 +320,7 @@ export function resolveRoute(path) {
         title: regionDetail.id === "nimbus-fields" ? "Nimbus Fields Map: 12 Listed Aniimo & Habitat Guide" : highIntentRegions.has(regionDetail.id) ? `${regionDetail.name} Aniimo Map, Locations & Route Guide` : `${regionDetail.name} Aniimo Locations & Route Guide`,
         description: regionDetail.id === "nimbus-fields" ? "Find Nimbus Fields habitat records for Emberpup, Chirpi, Budclaw and more. Choose a creature, open its source and filter the community map before traveling." : highIntentRegions.has(regionDetail.id)
           ? `Plan a ${regionDetail.name} Aniimo route: choose a creature or resource, open the region map layer, use travel points, and verify live encounter conditions.`
-          : `${regionDetail.name} route guide with official region art, representative Aniimo, mechanics and verification notes.`,
+          : `${regionDetail.name} route guide with reviewed Aniimo habitat lists, exploration mechanics, travel checklists and direct community map links.`,
         regionDetail,
       };
     }
@@ -397,7 +419,7 @@ export function resolveRoute(path) {
   if (searchSuggestionTopic) return { type: "search-suggestion-topic", path: searchSuggestionTopicPath(searchSuggestionTopic), title: searchSuggestionTopic.title, description: searchSuggestionTopic.description, searchSuggestionTopic };
 
   if (normalized === "/guides/" || normalized === "/guide/") {
-    return { type: "static", path: "/guides/", label: "Guide Hub", title: "Aniimo Guides Hub", description: "Browse Aniimo beginner guides, official feature guides, mechanics, glossary terms and launch planning pages." };
+    return { type: "static", path: "/guides/", label: "Guide Hub", title: "Aniimo Guides Hub: Season 2 & Mechanics", description: "Browse Aniimo Season 2 guides, beginner tips, catching and Twine mechanics, Egg Heist strategies, Homeland RV planning and troubleshooting walkthroughs." };
   }
 
   const glossaryTopic = glossaryTopics.find((item) => glossaryTopicPath(item) === normalized);
@@ -469,7 +491,7 @@ export function fullSitemapRoutes() {
     ...indexableAniimo.map(aniimoPath),
     ...indexableAniimo.filter((item) => hasLocalizedDetail(item)).map((item) => localizedAniimoPath(item)),
     ...regions.map(regionPath),
-  ]).filter(path => !consolidatedRoutes[path]);
+  ]).filter((path) => !consolidatedRoutes[path] && !noindexRoutes.includes(path));
 }
 
 export function primarySitemapRoutes() {

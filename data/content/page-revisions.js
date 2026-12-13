@@ -20,7 +20,7 @@ export const pageRevisions = {
   "/fr/aniimo-date-de-sortie/": "2026-12-03",
   "/de/wann-kommt-aniimo/": "2026-12-03",
 
-  "/": "2026-12-03",
+  "/": "2026-12-13",
   "/events/": "2026-12-04",
   // December 3: remaining live-access, catching and platform guidance.
   "/how-to-catch-aniimo/": "2026-12-03",

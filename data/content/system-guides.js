@@ -4,7 +4,7 @@ const official = 'https://aniimo.com/newslist/detail/100244';
 const wiki = 'https://wiki.aniimo.com/';
 const reviews = [
   ['aniimo-aniilog', 'Aniimo Aniilog Guide: Research Records and Reward Claims',
-    'Use the Aniilog Index to claim research rewards and keep collection records separate from Home and battle-mode indexes.',
+    'Use the Aniilog Index to claim research milestones and Prismana Mark rewards while keeping collection records separate from Home and battle indexes.',
     'Aniilog is an official in-game term. The October 27 update explicitly adds one-tap research-reward claiming directly in its Index.', [
       ['Claim research rewards', 'Open your Aniilog / Index and check available research rewards. The October 27 notice adds a one-tap claim function; use it before assuming every reward arrives by mail. The notice does not specify a universal reward amount or completion threshold.'],
       ['Read the correct record', 'When comparing a creature, match its name and form. Our reviewed Wiki entries distinguish Basic, Rainfall and Prismana records; a different form can have different elements. Coraliz Basic is Rock / Water, while Rainfall is Rock.'],
@@ -75,7 +75,7 @@ const reviews = [
 ];
 reviews.push(
   ['what-is-twine', 'What Is Twine in Aniimo? Traversal and Combat Examples',
-    'Understand Twine with sourced swimming, flight, tunnel and support examples, plus form and mode restrictions.',
+    'Learn how Twine works in Aniimo with swimming, flight, tunnel and Quick Twine examples, combat switching rules and form or mode restrictions.',
     'Twine lets players become collected Aniimo and use their abilities for traversal, puzzles and combat. Choose the exact creature and form for the task, then read its ability conditions.', [
       ['Choose traversal for the obstacle', 'Bubbeep Basic and Coraliz Basic / Rainfall list Swim Lv. 1; Somniwing Prismana lists Fly Lv. 2. These pathfinding entries describe capabilities, not a fastest-travel ranking or proof that every form shares them.'],
       ['Separate mobility from combat', 'Bubbeep lists Bubble Drift mobility as well as healing and shielding combat skills. The October 27 update merges the mobility and combat skill bars into one interface, but their purposes and costs still differ.'],

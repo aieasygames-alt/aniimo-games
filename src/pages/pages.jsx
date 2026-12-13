@@ -70,7 +70,7 @@ function FieldNotes({ path, outlook = false }) {
 }
 
 function CurrentGuides({ navigate }) {
-  return <section className="section compact-section" aria-label="Season 2 guide updates"><p className="eyebrow">Reviewed December 12, 2026</p><LinkGroup title="Season 2: choose your next activity" items={[["Season 2 guide", "/guides/aniimo-season-2/"], ["Regional events", "/events/"], ["Egg Heist", "/guides/aniimo-egg-heist-guide/"], ["Home and Starfrost", "/guides/aniimo-homeland-guide/"], ["Known issues", "/troubleshooting/aniimo-known-issues/"]]} navigate={navigate} /></section>;
+  return <section className="section compact-section" aria-label="Season 2 guide updates"><p className="eyebrow">Season 2 live · Updated December 13, 2026</p><LinkGroup title="Season 2: codes, activities & builds" items={[["Redeem codes (Dec 2026)", "/codes/"], ["Season 2 guide", "/guides/aniimo-season-2/"], ["Regional events", "/events/"], ["Egg Heist", "/guides/aniimo-egg-heist-guide/"], ["Home and Starfrost", "/guides/aniimo-homeland-guide/"], ["Known issues", "/troubleshooting/aniimo-known-issues/"]]} navigate={navigate} /></section>;
 }
 
 function priorityAniimoPages() {
@@ -123,21 +123,25 @@ export function HomePage(props) {
     <>
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">Independent Aniimo game guide</p>
-            <h1>Aniimo status, updates &amp; 125-entry guide.</h1>
-            <p>Check December season deadlines, server notices, official downloads and our 120-source-matched Aniimo database.</p>
+            <p className="eyebrow">Independent Aniimo Season 2 companion</p>
+            <h1>Aniimo Season 2 Guide, Codes &amp; Creature Database</h1>
+            <p>Explore Echoes of the Singing Sea with December 2026 redeem codes, a 125-creature Aniimo Dex, Whisperwake Isles map guides, team builder and role comparisons.</p>
             <div className="hero-actions">
-              <a className="primary-action" href="/troubleshooting/aniimo-server-status/" onClick={(event) => props.navigate(event, "/troubleshooting/aniimo-server-status/")}>
-                <CheckCircle2 size={18} />
-                Server status
+              <a className="primary-action" href="/codes/" onClick={(event) => props.navigate(event, "/codes/")}>
+                <Gift size={18} />
+                Active redeem codes
               </a>
               <a className="secondary-action" href="/aniimo/" onClick={(event) => props.navigate(event, "/aniimo/")}>
                 <Search size={18} />
-                Browse Aniimo
+                Browse Aniimo Dex
+              </a>
+              <a className="secondary-action" href="/best-aniimo/" onClick={(event) => props.navigate(event, "/best-aniimo/")}>
+                <Sparkles size={18} />
+                Builds &amp; tier guide
               </a>
               <a className="secondary-action" href="/map/" onClick={(event) => props.navigate(event, "/map/")}>
                 <Map size={18} />
-                Open map guides
+                Map &amp; regions
               </a>
             </div>
           </div>
@@ -486,17 +490,26 @@ export function CodesPage({ navigate }) {
   return <section id="codes" className="section sources-band">
     <SectionTitle as="h1" icon={<Gift />} kicker="Rewards" title="Aniimo Codes: December 2026 List & Redemption Guide" />
     <p className="section-copy">Season 2 launched December 10, 2026 and several gift codes are circulating in December guides. Strings below are labeled by verification status: media-reported codes have not been independently redeemed by this site in a live client and remain case-sensitive. Last editorial review: December 13, 2026.</p>
-    <InfoPanel title="Reported December 2026 codes (verify in client)" rows={[
-      ["aniimoseason2", "Reported reward: 200 Glimmer, 2 Vein Essence, 4 Tumbler (Season 2 · media-reported Dec 2026; case-sensitive)."],
-      ["ANIIMOGIFT", "Reported reward: 10 Glimmer, 20,000 Credits, 10 Growth Flowers, 5 Aniipod Pro (media-reported; all caps)."],
-      ["Aniimo2026", "Reported reward: 20 Glimmer (media-reported; case-sensitive)."],
+    <InfoPanel title="Reported December 2026 gift codes (verify in client)" rows={[
+      ["aniimoseason2", "200 Glimmer, 2 Vein Essence, 4 Tumbler (Season 2 · media-reported Dec 2026; case-sensitive)."],
+      ["ANIIMOGIFT", "10 Glimmer, 20,000 Credits, 10 Growth Flowers, 5 Aniipod Pro (media-reported; all caps)."],
+      ["Aniimo2026", "20 Glimmer (media-reported; case-sensitive)."],
+      ["aniimofreetoplay", "50 Glimmer, 5 Growth Flowers, 5 Aniipod Pro (media-reported; case-sensitive)."],
+      ["aniimowelcome", "50 Glimmer, 5 Growth Flowers, 5 Aniipod Pro (media-reported; case-sensitive)."],
       ["Verification note", "Check expiry, server and one-time account limits inside your client; Season 2 reservation mail and store packs remain separate from typed gift codes."],
     ]} />
-    <section id="how-to-redeem"><h2>How to redeem Aniimo codes in-game</h2>
+    <section id="how-to-redeem"><h2>How to redeem Aniimo gift codes in-game</h2>
       <ol><li>Finish the early tutorial quest <strong>Chasing the Clouds</strong> to unlock the Settings menu and Mailbox.</li>
       <li>Open <strong>Settings</strong> (gear icon) from the main menu, then switch to the <strong>Account</strong> tab and choose <strong>Gift Code Redemption</strong>.</li>
       <li>Enter or paste the exact string (codes are strictly case-sensitive; do not use unofficial third-party redemption sites).</li>
       <li>Open your in-game <strong>Mailbox</strong> on the same character and server to claim delivered items before mail expiry.</li></ol>
+    </section>
+    <section id="homeland-codes"><h2>Gift codes vs. Homeland Blueprint &amp; Combo codes</h2>
+      <InfoPanel title="Do not enter Homeland build codes in Gift Code Redemption" rows={[
+        ["Promotional Gift Codes", "Entered in Settings → Account → Gift Code Redemption for Glimmer, Credits, Growth Flowers and Aniipods."],
+        ["Homeland Blueprint Codes", "Used inside Home Design to import complete player-built homestead layouts—entering them in Gift Code Redemption returns an invalid-code error."],
+        ["Combo / Set Codes", "Used via the Home Design Import Set tool to place pre-arranged furniture clusters around your RV."],
+      ]} />
     </section>
     <section id="not-working"><h2>If redemption fails</h2>
       <InfoPanel title="Match the error to the next step" rows={[

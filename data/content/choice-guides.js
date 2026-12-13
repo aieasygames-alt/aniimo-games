@@ -29,7 +29,7 @@ export const reviewedChoiceTopics = [
    ...workflow.slice(1),
   ], [...sources, ['First-hour guide', '/aniimo-first-hour-guide/'], ['Recovery comparison', '/guides/aniimo-healing-vs-regen/']]),
  makeChoice('best-fire-aniimo', 'Best Fire Aniimo: Roles and Skill Comparisons',
-  'Compare reviewed Fire and dual-element Fire Aniimo by DPS or BREAK role, EP use, skill conditions and exact form.',
+  'Compare reviewed Fire and dual-element Fire Aniimo by DPS or BREAK role, EP cost, skill conditions, habitat access and exact combat form.',
   'Fire is an element, not a single party job. The list includes reviewed forms with Fire in either element slot, including Fire / Dark Inferlupa; it does not rank them by damage.', [
    ['Compare within the job you need', 'A Fire DPS and a Fire BREAK candidate solve different problems. Read the role and the displayed skill text together. A high Power label is not measured damage per second: costs, charge time, target count and conditional effects can change the result.'],
    ['Inspect the trigger', 'For each Fire candidate, open its official form source and check whether its skill needs a successful dodge, a debuff, a charge or an energy state. The card excerpts preserve the source wording so a conditional bonus is not presented as permanent.'],
@@ -37,7 +37,7 @@ export const reviewedChoiceTopics = [
    ...workflow.slice(1),
   ], [['Element guide', '/aniimo-elements/'], ['BREAK and control', '/guides/aniimo-break-and-control/']]),
  makeChoice('best-support-aniimo', 'Best Support Aniimo: Utility and Team-Fit Guide',
-  'Compare Support-tagged Aniimo by their actual utility and distinguish buffs, control, HP healing and energy recovery.',
+  'Compare Support-tagged Aniimo by practical team utility, distinguishing buffs, crowd control, HP healing, shields and energy recovery across forms.',
   'This candidate list uses the official Support role label. Heal and REGEN have their own roles, so use the recovery guide as well when the real problem is survivability or running out of energy.', [
    ['Name the missing utility', 'Read whether the skill gathers enemies, changes a damage condition, provides protection or restores HP. Support-tagged candidates do not all deliver the same effect, and an effect may be restricted to a particular element, target count or trigger.'],
    ['Do not extend self effects to the whole party', 'Check the recipient written in each skill. A self shield or a buff gained by the caster is not automatically a team shield or team buff. The skill excerpts below retain that distinction.'],
@@ -53,7 +53,7 @@ export const reviewedChoiceTopics = [
    ...workflow.slice(1),
   ], [['October 27 official notice', 'https://aniimo.com/newslist/detail/100244'], ['Recovery planning', '/guides/aniimo-healing-vs-regen/'], ['Held Items', '/topics/aniimo-carried-items/'], ['BREAK and control', '/guides/aniimo-break-and-control/']]),
  makeChoice('best-healer-aniimo', 'Best Healer Aniimo: HP Recovery and Shield Guide',
-  'Compare Heal-tagged Aniimo, Bubbeep healing and shielding conditions, and the difference between HP recovery and REGEN.',
+  'Compare Heal-tagged Aniimo, Bubbeep healing and shielding triggers, team eligibility limits and the combat difference between HP recovery and REGEN.',
   'The candidate list uses the Heal role, not every creature with a healing skill. Some Support-tagged forms also restore HP, so a role filter is a starting point rather than a complete list of all healing effects.', [
    ['Bubbeep: preserve the Grass condition', 'Ripples of Floating Duckweed heals allies in a movable area for 12% of the caster’s max HP. In Energy Full, healing on Grass-type Aniimo increases to 24%. Do not assume a 24% heal for every recipient or base it on the recipient’s max HP. The Wiki time wording is incomplete, so no precise healing-per-second figure is calculated here.'],
    ['Shielding is a separate decision', 'Baa Bubble Wave shields allies along its path for 7% of the caster’s max HP for 10 seconds, increased to 14% in Energy Full. Bubble Energy reaches Energy Full at 10 and enhances the next skill. Positioning and which skill consumes that state matter; these are published conditions, not a tested rotation.'],

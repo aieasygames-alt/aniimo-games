@@ -4,7 +4,7 @@ const support = officialLinks.pcConsoleSupport;
 const reviewed = {
   'aniimo-platforms': {
     title: 'Aniimo Platforms: Which Store and Account Should You Use?',
-    description: 'Choose the official Aniimo PC, console or mobile store and check account linking before moving an existing character.',
+    description: 'Choose the official Aniimo PC, console or mobile storefront and check same-server account linking rules before moving your character across platforms.',
     intro: 'Aniimo has official PC, PlayStation 5, Xbox, iOS and Android paths. Choose your device, then check the account and server containing your character before the first login on another platform.',
     points: [
       ['PC stores', 'Use Steam or Epic Games Store through the official download hub. Check the current store requirements and update client; a search result containing the game name is not sufficient to authenticate an installer.'],

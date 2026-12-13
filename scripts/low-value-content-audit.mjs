@@ -1,16 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { aniimo } from "../data/content.js";
-import { archivedNoindexRoutes, fullSitemapRoutes, isIndexableAniimo, maintenanceNoindexRoutes, resolveRoute } from "../src/lib/routes.js";
+import { archivedNoindexRoutes, fullSitemapRoutes, isCuratedSearchAniimo, isIndexableAniimo, maintenanceNoindexRoutes, resolveRoute } from "../src/lib/routes.js";
 
 const issues = [];
-const indexableIds = new Set(aniimo.filter(isIndexableAniimo).map((item) => item.id));
+const indexableIds = new Set(aniimo.filter(isCuratedSearchAniimo).map((item) => item.id));
 const headers = readFileSync("public/_headers", "utf8");
 
 for (const item of aniimo) {
   const detailPath = `/aniimo/${item.id}/`;
   const isDiscoverable = fullSitemapRoutes().includes(detailPath);
-  if (isIndexableAniimo(item) !== isDiscoverable) {
-    issues.push(`${detailPath} indexability does not match its verified data status.`);
+  if (isCuratedSearchAniimo(item) !== isDiscoverable) {
+    issues.push(`${detailPath} indexability does not match its curated search status.`);
   }
   if (isDiscoverable && [item.element, item.role, item.stage, item.region].some((value) => ["Unknown", "Watchlist", "Official Index", "Official Wiki"].includes(value))) {
     issues.push(`${detailPath} has unresolved core fields but is still discoverable.`);
