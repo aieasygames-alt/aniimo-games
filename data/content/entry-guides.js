@@ -1559,8 +1559,8 @@ Object.assign(entryReviews, {
     "sourceType": "Official PC/console support FAQ (September 14) and current official download entry; reviewed November 29"
   },
   "aniimo-trailers": {
-    "title": "Aniimo Trailers: Official Videos & Season 1 Showcase",
-    "description": "Watch six Aniimo videos linked by the official Media Center, including the Season 1 Part 2 showcase, catching feature and launch announcements.",
+    "title": "Aniimo Trailers: Official Videos & Season 2 Media Hub",
+    "description": "Watch official Aniimo videos linked by the Media Center, including gameplay showcases, catching features, launch trailers and Season 2 links.",
     "intro": "Choose a video below from the official Media Center’s Videos directory. The titles and destinations were checked on November 29, 2026. This is a selected directory, not a claim that every official video is listed or that promotional footage represents performance on your device.",
     "points": [
       [

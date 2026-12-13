@@ -354,6 +354,13 @@ export const gscLatestObservations = {
     ["aniimo network request failed", "Connect the exact error to the server, login, platform and timestamp report flow."],
     ["aniimo loading after update", "Add a mobile/PC split for update-resource, loading-screen and storage symptoms."],
     ["aniimo controller support", "Keep the device matrix and current post-update controller path prominent."],
+    ["aniimo season 2", "Keep Season 2 (Echoes of the Singing Sea) launch summary, 69 new Aniimo and mailbox claim deadlines above the fold."],
+    ["aniimoseason2 code", "List reported December 2026 codes with explicit verification status and the Chasing the Clouds in-game redemption path."],
+    ["aniimo tempestra", "Track Season 2 Legendary Tempestra, Legendary Aniipod crafting and Echoes of the Singing Sea journey rules."],
+    ["aniimo frostwingel", "Cover Frostwingel Battle Pass availability and its Ice/Light Malangel evolution line once official Wiki entries publish."],
+    ["aniimo sunset shoals", "Surface the four new Season 2 Whisperwake Isles zones (Sunset Shoals, Tidehaze Isle, Frostwind Coast, Chilling Gale Realm) on the map hub."],
+    ["aniimo christmas home season", "Highlight Season 2 Christmas Home Season cooperative tree decorating, multiplayer social hubs and outdoor cooking."],
+    ["legendary aniipod", "Document the December 10 Aniipod Ultra 7-point Innate Potential rework and Season 2 Legendary Aniipod rules."],
   ],
 };
 

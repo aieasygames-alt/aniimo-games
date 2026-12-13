@@ -6,8 +6,10 @@ import {
   codeRewardTopicPath,
   conversionTopicPath,
   downloadTopicPath,
+  elementPath,
   fullSitemapRoutes,
   isIndexableAniimo,
+  rolePath,
   glossaryTopicPath,
   locationTopicPath,
   localizedTopicPath,
@@ -139,6 +141,8 @@ function extractLinks(source) {
 function generatedHubLinks() {
   return [
     ...aniimo.filter(isIndexableAniimo).map(aniimoPath),
+    ...[...new Set(aniimo.filter(isIndexableAniimo).flatMap((item) => item.elements))].map(elementPath),
+    ...[...new Set(aniimo.filter(isIndexableAniimo).map((item) => item.role))].map(rolePath),
     ...regions.map(regionPath),
     ...regions.map(locationTopicPath),
     ...beginnerTopics.map(beginnerTopicPath),

@@ -484,18 +484,19 @@ export function EvolutionPage() {
 
 export function CodesPage({ navigate }) {
   return <section id="codes" className="section sources-band">
-    <SectionTitle as="h1" icon={<Gift />} kicker="Rewards" title="Aniimo Codes: Verification and Redemption Help" />
-    <p className="section-copy">No redeem string is currently verified for publication in our reviewed records. This is a statement about this guide's evidence, not a claim that no codes exist. Last editorial review: November 30, 2026.</p>
-    <InfoPanel title="Published code list" rows={[
-      ["Verified active strings", "None available to publish from the sources reviewed."],
-      ["Verified expired strings", "No historical string with a supported expiry is archived here. We do not fill an expired list with invented examples."],
-      ["Campaign rewards", "Season reservations, pre-registration milestones and purchase items are separate from redeem codes. Follow the campaign's own eligibility and delivery rules."],
+    <SectionTitle as="h1" icon={<Gift />} kicker="Rewards" title="Aniimo Codes: December 2026 List & Redemption Guide" />
+    <p className="section-copy">Season 2 launched December 10, 2026 and several gift codes are circulating in December guides. Strings below are labeled by verification status: media-reported codes have not been independently redeemed by this site in a live client and remain case-sensitive. Last editorial review: December 13, 2026.</p>
+    <InfoPanel title="Reported December 2026 codes (verify in client)" rows={[
+      ["aniimoseason2", "Reported reward: 200 Glimmer, 2 Vein Essence, 4 Tumbler (Season 2 · media-reported Dec 2026; case-sensitive)."],
+      ["ANIIMOGIFT", "Reported reward: 10 Glimmer, 20,000 Credits, 10 Growth Flowers, 5 Aniipod Pro (media-reported; all caps)."],
+      ["Aniimo2026", "Reported reward: 20 Glimmer (media-reported; case-sensitive)."],
+      ["Verification note", "Check expiry, server and one-time account limits inside your client; Season 2 reservation mail and store packs remain separate from typed gift codes."],
     ]} />
-    <section id="how-to-redeem"><h2>Have a code? Check its origin first</h2>
-      <ol><li>Open the original announcement from Aniimo's official website or an account linked by that website. A repost without the original terms is insufficient.</li>
-      <li>Check the exact string, expiry and timezone, eligible server, platform and account restrictions. A key for an old beta is not a reward code for the live game.</li>
-      <li>Follow the redemption instructions published for that campaign and the option visible in your current client. We have not independently verified a universal menu path and do not ask you to use a third-party redemption form.</li>
-      <li>If the instructions specify in-game mail, check the same character and server used to redeem. Preserve the result message before retrying.</li></ol>
+    <section id="how-to-redeem"><h2>How to redeem Aniimo codes in-game</h2>
+      <ol><li>Finish the early tutorial quest <strong>Chasing the Clouds</strong> to unlock the Settings menu and Mailbox.</li>
+      <li>Open <strong>Settings</strong> (gear icon) from the main menu, then switch to the <strong>Account</strong> tab and choose <strong>Gift Code Redemption</strong>.</li>
+      <li>Enter or paste the exact string (codes are strictly case-sensitive; do not use unofficial third-party redemption sites).</li>
+      <li>Open your in-game <strong>Mailbox</strong> on the same character and server to claim delivered items before mail expiry.</li></ol>
     </section>
     <section id="not-working"><h2>If redemption fails</h2>
       <InfoPanel title="Match the error to the next step" rows={[

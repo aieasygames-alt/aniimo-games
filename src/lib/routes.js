@@ -503,9 +503,20 @@ export function primarySitemapRoutes() {
     "/mechanics/",
     "/evolution/",
     "/best-aniimo/",
+    "/updates/",
+    "/beginner-guide/",
+    "/team-builder/",
     "/media/",
     "/troubleshooting/",
-    ...localizedTopics.map(localizedTopicPath),
+    ...choiceTopics.map(choiceTopicPath),
+    ...[...new Set(aniimo.filter(isIndexableAniimo).flatMap((item) => item.elements))].map(elementPath),
+    ...[...new Set(aniimo.filter(isIndexableAniimo).map((item) => item.role))].map(rolePath),
+    ...localizedTopics
+      .filter((topic) =>
+        ["aniimo-data-de-lancamento", "aniimo-telecharger", "aniimo-herunterladen"].includes(topic.slug) ||
+        ["pt", "fr", "de", "es"].some((loc) => topic.locale === loc && localizedTopics.find((first) => first.locale === loc)?.slug === topic.slug)
+      )
+      .map(localizedTopicPath),
     "/platforms/steam/",
     "/platforms/mobile/",
     "/platforms/ps5/",

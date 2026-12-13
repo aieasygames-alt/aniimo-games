@@ -68,6 +68,11 @@ function resolveWatchlistPath(query) {
   if (value.includes("steam account")) return "/platforms/steam/";
   if (value.includes("wiki") || value.includes("list")) return "/topics/aniimo-wiki-dex/";
   if (value.includes("map")) return "/map/";
+  if (value.includes("season 2") || value.includes("tempestra") || value.includes("frostwingel")) return "/guides/aniimo-season-2/";
+  if (value.includes("aniimoseason2")) return "/codes/";
+  if (value.includes("sunset shoals")) return "/map/";
+  if (value.includes("christmas home")) return "/events/";
+  if (value.includes("aniipod")) return "/aniipod-guide/";
   if (value.includes("codes")) return "/codes/";
   if (value.includes("download")) return "/download/";
   return null;
