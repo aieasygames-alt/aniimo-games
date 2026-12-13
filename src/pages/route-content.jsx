@@ -115,7 +115,7 @@ export function RouteContent({ routeInfo, path, detail, regionDetail, sharedProp
         ) : routeInfo.path === "/map/" ? (
           <MapPage navigate={navigate} />
         ) : routeInfo.path === "/evolution/" ? (
-          <EvolutionPage />
+          <EvolutionPage navigate={navigate} />
         ) : routeInfo.path === "/codes/" ? (
           <CodesPage navigate={navigate} />
         ) : routeInfo.path === "/rewards/" ? (

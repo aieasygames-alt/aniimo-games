@@ -4,6 +4,7 @@ import { rolloverDeadlines, rolloverSource } from '../../data/content/season-dea
 import { mapCreatureMatches } from "../lib/map-habitat-search.js";
 import { beginnerChecklist, beginnerFaq, mapSearchFaq } from "../../data/content/search-hubs.js";
 import { CopyButton } from "../components/copy-button.jsx";
+import { ElementMatchupExplorer, RvProgressionRoadmap, SeasonTwoEvolutionDiagram, SeasonTwoTierVisual, TeamSynergyPanel } from "../components/visual-guides.jsx";
 import { useCollectionTracker } from "../hooks/use-collection-tracker.js";
 import { collectionBreakdown, collectionProgress, parseCollectionBackup } from "../lib/collection-state.js";
 import { eventServerStates } from "../../data/content/freshness.js";
@@ -450,16 +451,16 @@ export function MapPage({ compact, navigate }) {
   );
 }
 
-export function EvolutionPage() {
+export function EvolutionPage({ navigate }) {
   return (
-        <section id="evolution" className="section split-section">
-          <div>
-            <SectionTitle icon={<Sparkles />} kicker="Forms" title="Evolution & Forms" />
-            <p className="section-copy">
-              These are named variants displayed by the reviewed Wiki pages and official index.
-              Variants are not an evolution sequence. Stages, family links and unlock requirements remain unverified.
-            </p>
-          </div>
+        <section id="evolution" className="section sources-band">
+          <SectionTitle as="h1" icon={<Sparkles />} kicker="Forms & Season 2" title="Evolution & Forms" />
+          <p className="section-copy">
+            Compare the Season 2 Whisperwake split-evolution spotlight below with the reviewed site forms table.
+            In the forms table, named variants displayed by reviewed Wiki pages are not an evolution sequence unless confirmed by current-season notices.
+          </p>
+          <SeasonTwoEvolutionDiagram navigate={navigate} />
+          <h2>Reviewed Aniimo Form Variants Index</h2>
           <div className="table-shell">
             <table>
               <thead>
@@ -1556,12 +1557,14 @@ export function TeamBuilderPage({ navigate }) {
   const toggle = (item) => setTeam((current) => current.some((entry) => entry.id === item.id) ? current.filter((entry) => entry.id !== item.id) : current.length < 6 ? [...current, item] : current);
   const comparisonPath = compareSelectionPath(team);
   const elements = [...new Set(team.flatMap((item) => item.elements))]; const roles = [...new Set(team.map((item) => item.role))];
-  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Choose up to six reviewed forms as a party shortlist, then copy the link to save or share it. These are planning slots, not a claim about the active party limit of every mode. Element and role counts describe the shortlist; they do not simulate damage or guarantee synergy.">
+  return <ToolShell kicker="Aniimo Tool" title="Aniimo Team Builder" intro="Choose up to six reviewed forms as a party shortlist, inspect 9-element offensive coverage and shared weaknesses, then copy the link to save or share it. These are planning slots, not a claim about the active party limit of every mode.">
     <FieldNotes path="/team-builder/" />
     <div className="team-slots">{Array.from({ length: 6 }, (_, index) => { const item = team[index]; return <div className="team-slot" key={item?.id || index}>{item ? <><CreatureImage item={item} /><strong>{item.name}</strong><button type="button" aria-label={`Remove ${item.name}`} onClick={() => toggle(item)}><X size={14} /></button></> : <span>Slot {index + 1}</span>}</div>; })}</div>
+    <TeamSynergyPanel team={team} onAdd={toggle} onLoadPreset={setTeam} navigate={navigate} />
     <AniimoPicker selected={team} onToggle={toggle} limit={6} />
     <div className="coverage-grid"><InfoPanel title="Element coverage" rows={elements.length ? elements.map((value) => [value, `${team.filter((item) => item.elements.includes(value)).length} selected`]) : [["Elements", "Choose Aniimo to see coverage"]]} /><InfoPanel title="Role coverage" rows={roles.length ? roles.map((value) => [value, `${team.filter((item) => item.role === value).length} selected`]) : [["Roles", "Choose Aniimo to see coverage"]]} /></div>
     <div className="tool-actions"><CopyButton label="Copy team link" getText={() => `${window.location.origin}/team-builder/?ids=${team.map((item) => item.id).join(",")}`} /><a className="text-link" href={comparisonPath} onClick={(e) => navigate(e, comparisonPath)}>{team.length > 4 ? "Compare first 4 selected forms" : "Compare selected forms"} <ChevronRight size={16} /></a></div>
+    <ElementMatchupExplorer navigate={navigate} />
     <InfoPanel title="Check what the party is missing" rows={[["HP or shields", "Look for a healing or shield skill and its target restrictions. Heal and Support are labels, not interchangeable effects."], ["Energy", "REGEN examples include Coraliz’s mark recovery and Somniwing Prismana’s EP recovery path; do not count these as automatic HP healing."], ["BREAK and control", "Read stack requirements, immunity and control removal rules before planning the sequence."], ["Compare limit", "The comparison tool accepts four forms. For a larger shortlist, it opens the first four shown above."]]} />
     <LinkGroup title="Plan the next change" items={[["Healing versus REGEN", "/guides/aniimo-healing-vs-regen/", "Choose the resource your party actually needs."], ["BREAK and control", "/guides/aniimo-break-and-control/", "Check stacks, sleep and stamina conditions."]]} navigate={navigate} />
   </ToolShell>;
@@ -1890,6 +1893,9 @@ export function TopicGuidePage({ topic, kicker, icon, children, navigate }) {
       {topic.image && <img className="page-banner" src={topic.image} alt={topic.title} width="1600" height="900" loading="lazy" decoding="async" />}
       <p className="section-copy">{topic.intro}</p>
       {topic.quickLinks && <nav className="hero-actions section-actions" aria-label="Quick destinations">{topic.quickLinks.map(([label, href]) => <a className="secondary-action" key={href} href={href} onClick={href.startsWith("/") ? (event) => navigate?.(event, href) : undefined}>{label}</a>)}</nav>}
+      {topic.slug === "aniimo-elements" && <ElementMatchupExplorer navigate={navigate} />}
+      {topic.slug === "aniimo-season-2" && <SeasonTwoEvolutionDiagram navigate={navigate} />}
+      {topic.slug === "aniimo-homeland-guide" && <RvProgressionRoadmap />}
       {topic.slug === "aniimo-server-status" && <LiveSupportStatus />}
       {topic.slug === "aniimo-known-issues" && <>
         <InfoPanel title="Start with your symptom" rows={[
@@ -2358,6 +2364,7 @@ export function ChoiceTopicPage({ topic, navigate }) {
       <SectionTitle icon={<Sparkles />} kicker="Choose by job and form" title={topic.title} as="h1" />
       <p className="section-copy">{topic.intro}</p>
       <p className="small">Official-source comparison reviewed {choiceReviewDate}. Candidate order is not a strength ranking.</p>
+      {topic.slug === "aniimo-tier-list" && <SeasonTwoTierVisual navigate={navigate} />}
       <div className="detail-panels">{topic.points.map(([title, text]) => <InfoPanel key={title} title={title} rows={[["How to use it", text]]} />)}</div>
       <div className="tool-actions"><a className="secondary-action" href={comparisonPath} onClick={event => navigate(event, comparisonPath)}>Compare first {Math.min(4, picks.length)} candidates <ChevronRight size={16} /></a><a className="text-link" href="/team-builder/" onClick={event => navigate(event, "/team-builder/")}>Build a party shortlist <ChevronRight size={16} /></a></div>
       <h2>{picks.length} reviewed candidates{["best-starter-aniimo", "aniimo-tier-list"].includes(topic.slug) ? " to illustrate different jobs" : " in this category"}</h2>
