@@ -1,0 +1,238 @@
+﻿source_category,url,http_status,final_url,redirected,canonical,classification,action
+redirect,https://www.aniimo.games/aniimo/leafy/,200,https://aniimo.games/aniimo/leafy/,YES,https://aniimo.games/aniimo/leafy/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/tubster/,200,https://aniimo.games/aniimo/tubster/,YES,https://aniimo.games/aniimo/tubster/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/eko/,200,https://aniimo.games/aniimo/eko/,YES,https://aniimo.games/aniimo/eko/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/codes/active/,200,https://aniimo.games/codes/,YES,https://aniimo.games/codes/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/bouldus/,200,https://aniimo.games/aniimo/bouldus/,YES,https://aniimo.games/aniimo/bouldus/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/celestis/,200,https://aniimo.games/aniimo/celestis/,YES,https://aniimo.games/aniimo/celestis/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/elements/water/,200,https://aniimo.games/elements/water/,YES,https://aniimo.games/elements/water/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/elements/wind/,200,https://aniimo.games/elements/wind/,YES,https://aniimo.games/elements/wind/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/stellarys/,200,https://aniimo.games/aniimo/stellarys/,YES,https://aniimo.games/aniimo/stellarys/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/somniwing/,200,https://aniimo.games/aniimo/somniwing/,YES,https://aniimo.games/aniimo/somniwing/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/download/pc/,200,https://aniimo.games/download/,YES,https://aniimo.games/download/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/glameep/,200,https://aniimo.games/aniimo/glameep/,YES,https://aniimo.games/aniimo/glameep/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-solo/,200,https://aniimo.games/topics/aniimo-solo/,YES,https://aniimo.games/topics/aniimo-solo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/reefish/,200,https://aniimo.games/aniimo/reefish/,YES,https://aniimo.games/aniimo/reefish/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/bolty/,200,https://aniimo.games/aniimo/bolty/,YES,https://aniimo.games/aniimo/bolty/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/rewards/junior-wayfarer/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/rewards/pre-registration/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/rewards/susuta-egg/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/download/xbox/,200,https://aniimo.games/platforms/xbox/,YES,https://aniimo.games/platforms/xbox/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/rewards/junior-wayfarer/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/eklue/,200,https://aniimo.games/aniimo/eklue/,YES,https://aniimo.games/aniimo/eklue/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/tubster/,200,https://aniimo.games/aniimo/tubster/,YES,https://aniimo.games/aniimo/tubster/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-discord/,200,https://aniimo.games/topics/aniimo-discord/,YES,https://aniimo.games/topics/aniimo-discord/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/guides/,200,https://aniimo.games/guides/,YES,https://aniimo.games/guides/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-wiki-dex/,200,https://aniimo.games/topics/aniimo-wiki-dex/,YES,https://aniimo.games/topics/aniimo-wiki-dex/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/popota/,200,https://aniimo.games/aniimo/popota/,YES,https://aniimo.games/aniimo/popota/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/download/xbox/,200,https://aniimo.games/platforms/xbox/,YES,https://aniimo.games/platforms/xbox/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/baleetle/,200,https://aniimo.games/aniimo/baleetle/,YES,https://aniimo.games/aniimo/baleetle/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/aniimo/flamerion/,200,https://aniimo.games/aniimo/flamerion/,no,https://aniimo.games/aniimo/flamerion/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/fentuft/,200,https://aniimo.games/aniimo/fentuft/,YES,https://aniimo.games/aniimo/fentuft/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/download/mobile/,200,https://aniimo.games/platforms/mobile/,YES,https://aniimo.games/platforms/mobile/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/download/mobile/,200,https://aniimo.games/platforms/mobile/,YES,https://aniimo.games/platforms/mobile/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/sea-of-flowers/,200,https://aniimo.games/regions/sea-of-flowers/,YES,https://aniimo.games/regions/sea-of-flowers/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/regions/sea-of-flowers/,200,https://aniimo.games/regions/sea-of-flowers/,no,https://aniimo.games/regions/sea-of-flowers/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-game-pass/,200,https://aniimo.games/topics/aniimo-game-pass/,YES,https://aniimo.games/topics/aniimo-game-pass/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/geoclaw/,200,https://aniimo.games/aniimo/geoclaw/,YES,https://aniimo.games/aniimo/geoclaw/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/launch/aniimo-wishlist-guide/,200,https://aniimo.games/download/,YES,https://aniimo.games/download/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/troubleshooting/,200,https://aniimo.games/troubleshooting/,YES,https://aniimo.games/troubleshooting/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/cozite/,200,https://aniimo.games/aniimo/cozite/,YES,https://aniimo.games/aniimo/cozite/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/echoback-landing/,200,https://aniimo.games/regions/echoback-landing/,YES,https://aniimo.games/regions/echoback-landing/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/mistwoods/,200,https://aniimo.games/regions/mistwoods/,YES,https://aniimo.games/regions/mistwoods/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/forest-of-falling-stars/,200,https://aniimo.games/regions/forest-of-falling-stars/,YES,https://aniimo.games/regions/forest-of-falling-stars/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/compare/aniimo-developer/,200,https://aniimo.games/compare/aniimo-developer/,YES,https://aniimo.games/compare/aniimo-developer/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/aniimo/?q=%7Bsearch_term_string%7D,200,https://aniimo.games/aniimo/?q=%7Bsearch_term_string%7D,no,https://aniimo.games/aniimo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/tromber/,200,https://aniimo.games/aniimo/tromber/,YES,https://aniimo.games/aniimo/tromber/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/updates/platform-changes/,200,https://aniimo.games/updates/platform-changes/,YES,https://aniimo.games/updates/platform-changes/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/budclaw/,200,https://aniimo.games/aniimo/budclaw/,YES,https://aniimo.games/aniimo/budclaw/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/sheldon/,200,https://aniimo.games/aniimo/sheldon/,YES,https://aniimo.games/aniimo/sheldon/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/download/pc/,200,https://aniimo.games/download/,YES,https://aniimo.games/download/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/rewards/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/fr/aniimo-codes/,200,https://aniimo.games/fr/aniimo-codes/,YES,https://aniimo.games/fr/aniimo-codes/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/sparki/,200,https://aniimo.games/aniimo/sparki/,YES,https://aniimo.games/aniimo/sparki/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/de/aniimo-herunterladen/,200,https://aniimo.games/de/aniimo-herunterladen/,YES,https://aniimo.games/de/aniimo-herunterladen/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/download/,200,https://aniimo.games/download/,YES,https://aniimo.games/download/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/fr/aniimo-date-de-sortie/,200,https://aniimo.games/fr/aniimo-date-de-sortie/,YES,https://aniimo.games/fr/aniimo-date-de-sortie/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/platforms/mobile/,200,https://aniimo.games/platforms/mobile/,YES,https://aniimo.games/platforms/mobile/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/irisal/,200,https://aniimo.games/aniimo/irisal/,YES,https://aniimo.games/aniimo/irisal/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/pt-br/aniimo/cornet/,200,https://aniimo.games/aniimo/cornet/,YES,https://aniimo.games/aniimo/cornet/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/download/android/,200,https://aniimo.games/platforms/android/,YES,https://aniimo.games/platforms/android/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/es/aniimo-codigos/,200,https://aniimo.games/es/aniimo-codigos/,YES,https://aniimo.games/es/aniimo-codigos/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/,200,https://aniimo.games/aniimo/,YES,https://aniimo.games/aniimo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-beta-key/,200,https://aniimo.games/topics/aniimo-beta-key/,YES,https://aniimo.games/topics/aniimo-beta-key/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/cornet/,200,https://aniimo.games/aniimo/cornet/,YES,https://aniimo.games/aniimo/cornet/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-gameplay/,200,https://aniimo.games/topics/aniimo-gameplay/,YES,https://aniimo.games/topics/aniimo-gameplay/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/de/wann-kommt-aniimo/,200,https://aniimo.games/de/wann-kommt-aniimo/,YES,https://aniimo.games/de/wann-kommt-aniimo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/updates/site-changelog/,200,https://aniimo.games/updates/site-changelog/,YES,https://aniimo.games/updates/site-changelog/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/regions/nimbus-fields/,200,https://aniimo.games/regions/nimbus-fields/,YES,https://aniimo.games/regions/nimbus-fields/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/glossary/egg-heist/,200,https://aniimo.games/glossary/egg-heist/,YES,https://aniimo.games/glossary/egg-heist/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/locations/nimbus-fields/,200,https://aniimo.games/regions/nimbus-fields/,YES,https://aniimo.games/regions/nimbus-fields/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/witchin/,200,https://aniimo.games/aniimo/witchin/,YES,https://aniimo.games/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/geoclaw/,200,https://aniimo.games/aniimo/geoclaw/,YES,https://aniimo.games/aniimo/geoclaw/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/compare/is-aniimo-on-switch/,200,https://aniimo.games/compare/is-aniimo-on-switch/,YES,https://aniimo.games/compare/is-aniimo-on-switch/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/mistwoods/,200,https://aniimo.games/regions/mistwoods/,YES,https://aniimo.games/regions/mistwoods/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/compare/aniimo-vs-palworld/,200,https://aniimo.games/compare/aniimo-vs-palworld/,YES,https://aniimo.games/compare/aniimo-vs-palworld/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniipod-guide/,200,https://aniimo.games/aniipod-guide/,YES,https://aniimo.games/aniipod-guide/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-news/,200,https://aniimo.games/topics/aniimo-news/,YES,https://aniimo.games/topics/aniimo-news/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/glossary/idyll/,200,https://aniimo.games/glossary/idyll/,YES,https://aniimo.games/glossary/idyll/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/chirpi/,200,https://aniimo.games/aniimo/chirpi/,YES,https://aniimo.games/aniimo/chirpi/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://aniimo.games/locations/echoback-landing/,200,https://aniimo.games/regions/echoback-landing/,YES,https://aniimo.games/regions/echoback-landing/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/panpanta/,200,https://aniimo.games/aniimo/panpanta/,YES,https://aniimo.games/aniimo/panpanta/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/media/aniimo-logo/,200,https://aniimo.games/media/aniimo-logo/,YES,https://aniimo.games/media/aniimo-logo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/rewards/milestones/,200,https://aniimo.games/rewards/,YES,https://aniimo.games/rewards/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo-tier-list/,200,https://aniimo.games/aniimo-tier-list/,YES,https://aniimo.games/aniimo-tier-list/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/best-dps-aniimo/,200,https://aniimo.games/best-dps-aniimo/,YES,https://aniimo.games/best-dps-aniimo/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/platforms/android/,200,https://aniimo.games/platforms/android/,YES,https://aniimo.games/platforms/android/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-apk/,200,https://aniimo.games/topics/aniimo-apk/,YES,https://aniimo.games/topics/aniimo-apk/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/tuckin/,200,https://aniimo.games/aniimo/tuckin/,YES,https://aniimo.games/aniimo/tuckin/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/topics/aniimo-steam-deck/,200,https://aniimo.games/topics/aniimo-steam-deck/,YES,https://aniimo.games/topics/aniimo-steam-deck/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/elements/dark/,200,https://aniimo.games/elements/dark/,YES,https://aniimo.games/elements/dark/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,http://aniimo.games/,200,https://aniimo.games/,YES,https://aniimo.games/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,http://www.aniimo.games/,200,https://aniimo.games/,YES,https://aniimo.games/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/,200,https://aniimo.games/,YES,https://aniimo.games/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/roles/break/,200,https://aniimo.games/roles/break/,YES,https://aniimo.games/roles/break/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/site-index/,200,https://aniimo.games/site-index/,YES,https://aniimo.games/site-index/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo-roles/,200,https://aniimo.games/aniimo-roles/,YES,https://aniimo.games/aniimo-roles/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+redirect,https://www.aniimo.games/aniimo/bubbeep/,200,https://aniimo.games/aniimo/bubbeep/,YES,https://aniimo.games/aniimo/bubbeep/,预期301归一-已生效,现全部返回200并归一到 https://aniimo.games/ 非www，canonical 正确；无需改动
+404,https://aniimo.games/elements/holy/,404,https://aniimo.games/elements/holy/,no,,预期404-无等价内容(元素/阶段占位),elements/holy、stages/gamma-stage、stages/lumin-stage 无对应正文，保持真实404
+404,https://www.aniimo.games/elements/holy/,404,https://aniimo.games/elements/holy/,YES,,预期404-无等价内容(元素/阶段占位),elements/holy、stages/gamma-stage、stages/lumin-stage 无对应正文，保持真实404
+404,https://aniimo.games/stages/gamma-stage/,404,https://aniimo.games/stages/gamma-stage/,no,,预期404-无等价内容(元素/阶段占位),elements/holy、stages/gamma-stage、stages/lumin-stage 无对应正文，保持真实404
+404,https://aniimo.games/launch-verification/,404,https://aniimo.games/launch-verification/,no,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://aniimo.games/stages/lumin-stage/,404,https://aniimo.games/stages/lumin-stage/,no,,预期404-无等价内容(元素/阶段占位),elements/holy、stages/gamma-stage、stages/lumin-stage 无对应正文，保持真实404
+404,https://aniimo.games/growth/gsc-refresh-plan/,404,https://aniimo.games/growth/gsc-refresh-plan/,no,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://www.aniimo.games/growth/gsc-refresh-plan/,404,https://aniimo.games/growth/gsc-refresh-plan/,YES,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://aniimo.games/elements/electric/,200,https://aniimo.games/elements/lightning/,YES,https://aniimo.games/elements/lightning/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/growth/query-refresh-watchlist/,404,https://aniimo.games/growth/query-refresh-watchlist/,no,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://www.aniimo.games/growth/query-refresh-watchlist/,404,https://aniimo.games/growth/query-refresh-watchlist/,YES,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://www.aniimo.games/launch-verification/,404,https://aniimo.games/launch-verification/,YES,,预期404-内部运营页(noindex),maintenanceNoindexRoutes 编辑用页，非玩家搜索目的地且不在 sitemap；保持404
+404,https://aniimo.games/pt-br/aniimo/fragrancier/,200,https://aniimo.games/aniimo/fragrancier/,YES,https://aniimo.games/aniimo/fragrancier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/elements/unknown/,404,https://aniimo.games/elements/unknown/,no,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://aniimo.games/aniimo/bailite/,200,https://aniimo.games/aniimo/bailite/,no,https://aniimo.games/aniimo/bailite/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/fenmane/,200,https://aniimo.games/aniimo/fenmane/,no,https://aniimo.games/aniimo/fenmane/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/dazmand/,200,https://aniimo.games/aniimo/dazmand/,YES,https://aniimo.games/aniimo/dazmand/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/squashel/,200,https://aniimo.games/aniimo/squashel/,no,https://aniimo.games/aniimo/squashel/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/fenrier/,200,https://aniimo.games/aniimo/fenrier/,no,https://aniimo.games/aniimo/fenrier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/bulbly/,200,https://aniimo.games/aniimo/bulbly/,no,https://aniimo.games/aniimo/bulbly/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/stages/official-index/,404,https://aniimo.games/stages/official-index/,no,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://aniimo.games/aniimo/gachapus/,200,https://aniimo.games/aniimo/gachapus/,no,https://aniimo.games/aniimo/gachapus/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/pawney/,200,https://aniimo.games/aniimo/pawney/,no,https://aniimo.games/aniimo/pawney/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/bonesky/,200,https://aniimo.games/aniimo/bonesky/,no,https://aniimo.games/aniimo/bonesky/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/jawling/,200,https://aniimo.games/aniimo/jawling/,no,https://aniimo.games/aniimo/jawling/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/pomawk/,200,https://aniimo.games/aniimo/pomawk/,no,https://aniimo.games/aniimo/pomawk/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/dewy/,200,https://aniimo.games/aniimo/dewy/,no,https://aniimo.games/aniimo/dewy/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/fragrancier/,200,https://aniimo.games/aniimo/fragrancier/,no,https://aniimo.games/aniimo/fragrancier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/glynsera/,200,https://aniimo.games/aniimo/glynsera/,no,https://aniimo.games/aniimo/glynsera/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/fulmintis/,200,https://aniimo.games/aniimo/fulmintis/,no,https://aniimo.games/aniimo/fulmintis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/roles/watchlist/,404,https://aniimo.games/roles/watchlist/,no,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://aniimo.games/aniimo/melloblum/,200,https://aniimo.games/aniimo/melloblum/,no,https://aniimo.games/aniimo/melloblum/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/minespine/,200,https://aniimo.games/aniimo/minespine/,no,https://aniimo.games/aniimo/minespine/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/popapus/,200,https://aniimo.games/aniimo/popapus/,no,https://aniimo.games/aniimo/popapus/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/fahloo/,200,https://aniimo.games/aniimo/fahloo/,no,https://aniimo.games/aniimo/fahloo/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/erlath/,200,https://aniimo.games/aniimo/erlath/,no,https://aniimo.games/aniimo/erlath/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/dazmand/,200,https://aniimo.games/aniimo/dazmand/,no,https://aniimo.games/aniimo/dazmand/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/pomegg/,200,https://aniimo.games/aniimo/pomegg/,no,https://aniimo.games/aniimo/pomegg/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/malangel/,200,https://aniimo.games/aniimo/malangel/,no,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/ignitis/,200,https://aniimo.games/aniimo/ignitis/,YES,https://aniimo.games/aniimo/ignitis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/thornblade/,200,https://aniimo.games/aniimo/thornblade/,YES,https://aniimo.games/aniimo/thornblade/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/infergon/,200,https://aniimo.games/aniimo/infergon/,YES,https://aniimo.games/aniimo/infergon/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/rookey/,200,https://aniimo.games/aniimo/rookey/,YES,https://aniimo.games/aniimo/rookey/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/besauce/,200,https://aniimo.games/aniimo/besauce/,YES,https://aniimo.games/aniimo/besauce/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/wisptis/,200,https://aniimo.games/aniimo/wisptis/,YES,https://aniimo.games/aniimo/wisptis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/budsquire/,200,https://aniimo.games/aniimo/budsquire/,YES,https://aniimo.games/aniimo/budsquire/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/luminelle/,200,https://aniimo.games/aniimo/luminelle/,YES,https://aniimo.games/aniimo/luminelle/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt/aniimo-download/,200,https://aniimo.games/pt-br/aniimo-download/,YES,https://aniimo.games/pt-br/aniimo-download/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/geodeback/,200,https://aniimo.games/aniimo/geodeback/,no,https://aniimo.games/aniimo/geodeback/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/helmwhelp/,200,https://aniimo.games/aniimo/helmwhelp/,no,https://aniimo.games/aniimo/helmwhelp/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/malevsera/,200,https://aniimo.games/aniimo/malevsera/,no,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/launch-tracker/,200,https://aniimo.games/launch-tracker/,no,https://aniimo.games/launch-tracker/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/aniimo/helgon/,200,https://aniimo.games/aniimo/helgon/,no,https://aniimo.games/aniimo/helgon/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/helmut/,200,https://aniimo.games/aniimo/helmut/,YES,https://aniimo.games/aniimo/helmut/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/geodeback/,200,https://aniimo.games/aniimo/geodeback/,YES,https://aniimo.games/aniimo/geodeback/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/elements/unknown/,404,https://aniimo.games/elements/unknown/,YES,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://www.aniimo.games/pt/aniimo-codigos/,200,https://aniimo.games/pt-br/aniimo-codigos/,YES,https://aniimo.games/pt-br/aniimo-codigos/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/pt/aniimo-download/,200,https://aniimo.games/pt-br/aniimo-download/,YES,https://aniimo.games/pt-br/aniimo-download/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/fenmane/,200,https://aniimo.games/aniimo/fenmane/,YES,https://aniimo.games/aniimo/fenmane/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/melloblum/,200,https://aniimo.games/aniimo/melloblum/,YES,https://aniimo.games/aniimo/melloblum/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/fahloo/,200,https://aniimo.games/aniimo/fahloo/,YES,https://aniimo.games/aniimo/fahloo/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/veilfloat/,200,https://aniimo.games/aniimo/veilfloat/,YES,https://aniimo.games/aniimo/veilfloat/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/rookey/,200,https://aniimo.games/aniimo/rookey/,YES,https://aniimo.games/aniimo/rookey/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/bulbly/,200,https://aniimo.games/aniimo/bulbly/,YES,https://aniimo.games/aniimo/bulbly/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/pt/aniimo-codigos/,200,https://aniimo.games/pt-br/aniimo-codigos/,YES,https://aniimo.games/pt-br/aniimo-codigos/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/infergon/,200,https://aniimo.games/aniimo/infergon/,YES,https://aniimo.games/aniimo/infergon/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/veilfloat/,200,https://aniimo.games/aniimo/veilfloat/,YES,https://aniimo.games/aniimo/veilfloat/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/malevsera/,200,https://aniimo.games/aniimo/malevsera/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/bonesky/,200,https://aniimo.games/aniimo/bonesky/,YES,https://aniimo.games/aniimo/bonesky/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/pomegg/,200,https://aniimo.games/aniimo/pomegg/,YES,https://aniimo.games/aniimo/pomegg/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt/aniimo-data-de-lancamento/,200,https://aniimo.games/pt-br/aniimo-data-de-lancamento/,YES,https://aniimo.games/pt-br/aniimo-data-de-lancamento/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/gachapus/,200,https://aniimo.games/aniimo/gachapus/,YES,https://aniimo.games/aniimo/gachapus/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/erlath/,200,https://aniimo.games/aniimo/erlath/,YES,https://aniimo.games/aniimo/erlath/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/fenrier/,200,https://aniimo.games/aniimo/fenrier/,YES,https://aniimo.games/aniimo/fenrier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/helgon/,200,https://aniimo.games/aniimo/helgon/,YES,https://aniimo.games/aniimo/helgon/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/wisptis/,200,https://aniimo.games/aniimo/wisptis/,YES,https://aniimo.games/aniimo/wisptis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/jawling/,200,https://aniimo.games/aniimo/jawling/,YES,https://aniimo.games/aniimo/jawling/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/dewy/,200,https://aniimo.games/aniimo/dewy/,YES,https://aniimo.games/aniimo/dewy/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/glynsera/,200,https://aniimo.games/aniimo/glynsera/,YES,https://aniimo.games/aniimo/glynsera/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/roles/watchlist/,404,https://aniimo.games/roles/watchlist/,YES,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://www.aniimo.games/stages/official-index/,404,https://aniimo.games/stages/official-index/,YES,,预期404-无等价内容(占位),无等价正文的聚合/占位路径，保持真实404，不做虚假重定向或薄页
+404,https://www.aniimo.games/aniimo/besauce/,200,https://aniimo.games/aniimo/besauce/,YES,https://aniimo.games/aniimo/besauce/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/luminelle/,200,https://aniimo.games/aniimo/luminelle/,YES,https://aniimo.games/aniimo/luminelle/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/pawney/,200,https://aniimo.games/aniimo/pawney/,YES,https://aniimo.games/aniimo/pawney/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/minespine/,200,https://aniimo.games/aniimo/minespine/,YES,https://aniimo.games/aniimo/minespine/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/fragrancier/,200,https://aniimo.games/aniimo/fragrancier/,YES,https://aniimo.games/aniimo/fragrancier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/malangel/,200,https://aniimo.games/aniimo/malangel/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/cozite/,200,https://aniimo.games/aniimo/cozite/,YES,https://aniimo.games/aniimo/cozite/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/helmwhelp/,200,https://aniimo.games/aniimo/helmwhelp/,YES,https://aniimo.games/aniimo/helmwhelp/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/popapus/,200,https://aniimo.games/aniimo/popapus/,YES,https://aniimo.games/aniimo/popapus/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt/aniimo-pre-registro/,200,https://aniimo.games/pt-br/aniimo-pre-registro/,YES,https://aniimo.games/pt-br/aniimo-pre-registro/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/launch-tracker/,200,https://aniimo.games/launch-tracker/,YES,https://aniimo.games/launch-tracker/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/pomawk/,200,https://aniimo.games/aniimo/pomawk/,YES,https://aniimo.games/aniimo/pomawk/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/budsquire/,200,https://aniimo.games/aniimo/budsquire/,YES,https://aniimo.games/aniimo/budsquire/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/aniimo/fulmintis/,200,https://aniimo.games/aniimo/fulmintis/,YES,https://aniimo.games/aniimo/fulmintis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt/aniimo-site-oficial/,200,https://aniimo.games/pt-br/aniimo-site-oficial/,YES,https://aniimo.games/pt-br/aniimo-site-oficial/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/witchin/,200,https://aniimo.games/aniimo/witchin/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/pomawk/,200,https://aniimo.games/aniimo/pomawk/,YES,https://aniimo.games/aniimo/pomawk/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/fulmintis/,200,https://aniimo.games/aniimo/fulmintis/,YES,https://aniimo.games/aniimo/fulmintis/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/helmwhelp/,200,https://aniimo.games/aniimo/helmwhelp/,YES,https://aniimo.games/aniimo/helmwhelp/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/budsquire/,200,https://aniimo.games/aniimo/budsquire/,YES,https://aniimo.games/aniimo/budsquire/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/pomegg/,200,https://aniimo.games/aniimo/pomegg/,YES,https://aniimo.games/aniimo/pomegg/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/jawling/,200,https://aniimo.games/aniimo/jawling/,YES,https://aniimo.games/aniimo/jawling/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/flameruff/,200,https://aniimo.games/aniimo/flameruff/,YES,https://aniimo.games/aniimo/flameruff/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/pt/aniimo-data-de-lancamento/,200,https://aniimo.games/pt-br/aniimo-data-de-lancamento/,YES,https://aniimo.games/pt-br/aniimo-data-de-lancamento/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/pawney/,200,https://aniimo.games/aniimo/pawney/,YES,https://aniimo.games/aniimo/pawney/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/bubbeep/,200,https://aniimo.games/aniimo/bubbeep/,YES,https://aniimo.games/aniimo/bubbeep/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/fenrier/,200,https://aniimo.games/aniimo/fenrier/,YES,https://aniimo.games/aniimo/fenrier/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/erlath/,200,https://aniimo.games/aniimo/erlath/,YES,https://aniimo.games/aniimo/erlath/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/gracewing/,200,https://aniimo.games/aniimo/gracewing/,YES,https://aniimo.games/aniimo/gracewing/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/cubbo/,200,https://aniimo.games/aniimo/cubbo/,YES,https://aniimo.games/aniimo/cubbo/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/grizbo/,200,https://aniimo.games/aniimo/grizbo/,YES,https://aniimo.games/aniimo/grizbo/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/scorchhowl/,200,https://aniimo.games/aniimo/scorchhowl/,YES,https://aniimo.games/aniimo/scorchhowl/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/malangel/,200,https://aniimo.games/aniimo/malangel/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/infergon/,200,https://aniimo.games/aniimo/infergon/,YES,https://aniimo.games/aniimo/infergon/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/dazmand/,200,https://aniimo.games/aniimo/dazmand/,YES,https://aniimo.games/aniimo/dazmand/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/shrubclaw/,200,https://aniimo.games/aniimo/shrubclaw/,YES,https://aniimo.games/aniimo/shrubclaw/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/blazen/,200,https://aniimo.games/aniimo/blazen/,YES,https://aniimo.games/aniimo/blazen/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/dewy/,200,https://aniimo.games/aniimo/dewy/,YES,https://aniimo.games/aniimo/dewy/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/magmarex/,200,https://aniimo.games/aniimo/magmarex/,YES,https://aniimo.games/aniimo/magmarex/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/lavazar/,200,https://aniimo.games/aniimo/lavazar/,YES,https://aniimo.games/aniimo/lavazar/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/fenmane/,200,https://aniimo.games/aniimo/fenmane/,YES,https://aniimo.games/aniimo/fenmane/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/bonesky/,200,https://aniimo.games/aniimo/bonesky/,YES,https://aniimo.games/aniimo/bonesky/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/pt/aniimo-pre-registro/,200,https://aniimo.games/pt-br/aniimo-pre-registro/,YES,https://aniimo.games/pt-br/aniimo-pre-registro/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/cheekie/,200,https://aniimo.games/aniimo/cheekie/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/geodeback/,200,https://aniimo.games/aniimo/geodeback/,YES,https://aniimo.games/aniimo/geodeback/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/bailite/,200,https://aniimo.games/aniimo/bailite/,YES,https://aniimo.games/aniimo/bailite/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/waleetle/,200,https://aniimo.games/aniimo/waleetle/,YES,https://aniimo.games/aniimo/waleetle/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/popota/,200,https://aniimo.games/aniimo/popota/,YES,https://aniimo.games/aniimo/popota/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://www.aniimo.games/pt/aniimo-site-oficial/,200,https://aniimo.games/pt-br/aniimo-site-oficial/,YES,https://aniimo.games/pt-br/aniimo-site-oficial/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/luminelle/,200,https://aniimo.games/aniimo/luminelle/,YES,https://aniimo.games/aniimo/luminelle/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/minespine/,200,https://aniimo.games/aniimo/minespine/,YES,https://aniimo.games/aniimo/minespine/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/chirpi/,200,https://aniimo.games/aniimo/chirpi/,YES,https://aniimo.games/aniimo/chirpi/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/pebbling/,200,https://aniimo.games/aniimo/pebbling/,YES,https://aniimo.games/aniimo/pebbling/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/wavwal/,200,https://aniimo.games/aniimo/wavwal/,YES,https://aniimo.games/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/leafy/,200,https://aniimo.games/aniimo/leafy/,YES,https://aniimo.games/aniimo/leafy/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/panpanta/,200,https://aniimo.games/aniimo/panpanta/,YES,https://aniimo.games/aniimo/panpanta/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/piopiota/,200,https://aniimo.games/aniimo/piopiota/,YES,https://aniimo.games/aniimo/piopiota/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/hummin/,200,https://aniimo.games/aniimo/hummin/,YES,https://aniimo.games/aniimo/hummin/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/iris/,200,https://aniimo.games/aniimo/iris/,YES,https://aniimo.games/aniimo/iris/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/tuckin/,200,https://aniimo.games/aniimo/tuckin/,YES,https://aniimo.games/aniimo/tuckin/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
+404,https://aniimo.games/pt-br/aniimo/glynsera/,200,https://aniimo.games/aniimo/glynsera/,YES,https://aniimo.games/aniimo/glynsera/,历史404已修复,现返回200且归一到非www、canonical正确；无需改动
