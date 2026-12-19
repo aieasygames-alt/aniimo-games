@@ -1,6 +1,7 @@
 import { applySeasonTwoReview } from "./season-two.js";
 import { applyDecemberEighteenReview } from "./december-eighteen-review.js";
 import { eggHeistAmaTopic } from "./ama-responses.js";
+import { tempestraTopic, starfrostWishesTopic } from "./event-guides.js";
 import { applyDecemberReview } from './december-rollover.js';
 import { applyDiscoveryReview } from './discovery-review.js';
 import { applyTaskExpansionReview } from "./task-expansion-review.js";
@@ -2726,6 +2727,9 @@ export const mechanicDeepDiveTopics = [
   },
   // Official December 18 AMA responses: feedback -> response -> status, plans undated.
   eggHeistAmaTopic,
+  // Season 2 Part I event pages: Tempestra and Starfrost Wishes (December 18).
+  tempestraTopic,
+  starfrostWishesTopic,
 ];
 
 export const mediaDetailTopics = [

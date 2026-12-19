@@ -1022,6 +1022,8 @@ export function EventsPage({ navigate }) {
       <div className="hero-actions section-actions">
         <a className="primary-action" href={liveUpdate.source} target="_blank" rel="noreferrer"><Search size={18} /> Check official update</a>
         <a className="secondary-action" href={currentPatch.source} target="_blank" rel="noreferrer"><Download size={18} /> Check latest update</a>
+        <a className="secondary-action" href="/mechanics/tempestra-legendary-journey/" onClick={(event) => navigate(event, "/mechanics/tempestra-legendary-journey/")}><Sparkles size={18} /> Tempestra journey guide</a>
+        <a className="secondary-action" href="/mechanics/starfrost-wishes-event/" onClick={(event) => navigate(event, "/mechanics/starfrost-wishes-event/")}><Gift size={18} /> Starfrost Wishes guide</a>
         <a className="secondary-action" href="/weekly-plan/" onClick={(event) => navigate(event, "/weekly-plan/")}><CalendarDays size={18} /> Open weekly plan</a>
         <a className="secondary-action" href="/launch-day/" onClick={(event) => navigate(event, "/launch-day/")}><CheckCircle2 size={18} /> Open launch support</a>
       </div>
