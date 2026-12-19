@@ -1,4 +1,6 @@
 import { applySeasonTwoReview } from "./season-two.js";
+import { applyDecemberEighteenReview } from "./december-eighteen-review.js";
+import { eggHeistAmaTopic } from "./ama-responses.js";
 import { applyDecemberReview } from './december-rollover.js';
 import { applyDiscoveryReview } from './discovery-review.js';
 import { applyTaskExpansionReview } from "./task-expansion-review.js";
@@ -2722,6 +2724,8 @@ export const mechanicDeepDiveTopics = [
       ["Will Lost Isles appear on the map page?", "It can be linked from the map page as a watchlist area, but exact routes need launch verification."],
     ],
   },
+  // Official December 18 AMA responses: feedback -> response -> status, plans undated.
+  eggHeistAmaTopic,
 ];
 
 export const mediaDetailTopics = [
@@ -3321,3 +3325,6 @@ for (const topics of [beginnerTopics, searchSuggestionTopics, mechanicDeepDiveTo
 for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applyDecemberReview);
 
 for (const topics of [beginnerTopics, officialPitchTopics, mechanicDeepDiveTopics, searchSuggestionTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applySeasonTwoReview);
+
+// December 18 issue notice is the newest dated support record; apply last.
+for (const topics of [troubleshootingTopics, mechanicDeepDiveTopics, officialPitchTopics]) topics.forEach(applyDecemberEighteenReview);

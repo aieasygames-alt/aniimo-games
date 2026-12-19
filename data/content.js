@@ -9,3 +9,5 @@ export * from "./content/site-meta.js";
 export * from "./content/october-field-notes.js";
 export * from "./content/season-two.js";
 export * from "./content/november-refresh.js";
+export * from "./content/ama-responses.js";
+export * from "./content/december-eighteen-review.js";

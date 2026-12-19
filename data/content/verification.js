@@ -2,6 +2,7 @@ import { regions as reviewedRegions } from "./regions.js";
 import { gscObservationDate, sourceLastChecked } from "./site-meta.js";
 import { officialLinks, releaseInfo } from "./sources.js";
 import { seasonTwoReviewed } from "./season-two.js";
+import { decemberEighteenOpenIssues } from "./december-eighteen-review.js";
 
 export const verificationStatus = {
   Ready: "Template is ready for verified launch data.",
@@ -89,7 +90,10 @@ export const liveSupportStatus = {
 };
 
 // Evidence labels describe the source claim, not a reproduction test or global live state.
+// The December 18 entries are the newest dated open issues; older entries stay
+// as historical records and are separated by their checked date in the UI.
 export const liveIssueRegistry = [
+  ...decemberEighteenOpenIssues,
   {
     issue: "December 10 Season 2 update and feature changes",
     category: "Version",
