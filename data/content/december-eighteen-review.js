@@ -96,13 +96,15 @@ const decemberEighteenLinks = [
   ["Egg Heist AMA: official responses · December 18", amaSource],
 ];
 
-// Egg Heist pages gain a direct path to the official AMA responses.
+// Egg Heist pages gain direct paths to the official AMA and the new-map guide.
 const eggHeistAmaLink = ["Read the official Egg Heist AMA response", amaSource];
-const eggHeistAmaSlugs = ["aniimo-egg-heist-guide", "egg-heist-rules", "egg-heist-rewards"];
+const eggHeistMapLink = ["Egg Heist S2 new maps: tide and planned changes", "/mechanics/egg-heist-s2-map-mechanics/"];
+const eggHeistAmaSlugs = ["aniimo-egg-heist-guide", "egg-heist-rules", "egg-heist-rewards", "egg-heist-ama-review"];
 
 export function applyDecemberEighteenReview(topic) {
   if (eggHeistAmaSlugs.includes(topic.slug)) {
-    topic.links = [...(topic.links || []), eggHeistAmaLink].filter((item, index, all) => all.findIndex(([, href]) => href === item[1]) === index);
+    const additions = topic.slug === "egg-heist-ama-review" ? [eggHeistMapLink] : [eggHeistAmaLink, eggHeistMapLink];
+    topic.links = [...(topic.links || []), ...additions].filter((item, index, all) => all.findIndex(([, href]) => href === item[1]) === index);
     return;
   }
   const changes = decemberEighteenReviews[topic.slug];

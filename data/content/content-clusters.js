@@ -2,6 +2,7 @@ import { applySeasonTwoReview } from "./season-two.js";
 import { applyDecemberEighteenReview } from "./december-eighteen-review.js";
 import { eggHeistAmaTopic } from "./ama-responses.js";
 import { tempestraTopic, starfrostWishesTopic } from "./event-guides.js";
+import { eggHeistMapTopic } from "./egg-heist-map-guide.js";
 import { applyDecemberReview } from './december-rollover.js';
 import { applyDiscoveryReview } from './discovery-review.js';
 import { applyTaskExpansionReview } from "./task-expansion-review.js";
@@ -2730,6 +2731,8 @@ export const mechanicDeepDiveTopics = [
   // Season 2 Part I event pages: Tempestra and Starfrost Wishes (December 18).
   tempestraTopic,
   starfrostWishesTopic,
+  // Season 2 Egg Heist new maps: live tide mechanics vs. undated AMA plans.
+  eggHeistMapTopic,
 ];
 
 export const mediaDetailTopics = [
