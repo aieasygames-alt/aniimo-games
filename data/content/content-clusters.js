@@ -1,5 +1,6 @@
 import { applySeasonTwoReview } from "./season-two.js";
 import { applyDecemberEighteenReview } from "./december-eighteen-review.js";
+import { applySearchCtrReview } from "./search-ctr-review.js";
 import { eggHeistAmaTopic } from "./ama-responses.js";
 import { tempestraTopic, starfrostWishesTopic } from "./event-guides.js";
 import { eggHeistMapTopic } from "./egg-heist-map-guide.js";
@@ -3333,5 +3334,9 @@ for (const topics of [officialPitchTopics, mechanicDeepDiveTopics, troubleshooti
 
 for (const topics of [beginnerTopics, officialPitchTopics, mechanicDeepDiveTopics, searchSuggestionTopics, troubleshootingTopics, socialIntentTopics]) topics.forEach(applySeasonTwoReview);
 
-// December 18 issue notice is the newest dated support record; apply last.
+// December 18 issue notice is the newest dated support record.
 for (const topics of [troubleshootingTopics, mechanicDeepDiveTopics, officialPitchTopics]) topics.forEach(applyDecemberEighteenReview);
+
+// December 19 search analysis: answer-first SERP/first-screen copy for the three
+// high-impression, zero-click pages. Applied last so it wins over earlier layers.
+for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applySearchCtrReview);

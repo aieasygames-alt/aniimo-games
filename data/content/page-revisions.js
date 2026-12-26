@@ -174,3 +174,5 @@ Object.assign(pageRevisions, {"/": "2026-12-12", "/events/": "2026-12-12", "/wee
 
 Object.assign(pageRevisions, {"/guides/aniimo-season-2/":"2026-12-12", "/guides/aniimo-prismatic-energy/":"2026-12-12", "/topics/aniimo-news/":"2026-12-12"});
 Object.assign(pageRevisions, {"/aniimo/":"2026-12-13", "/collection-tracker/":"2026-12-13"});
+// December 21 answer-first SERP/first-screen copy pass (December 19 search analysis).
+Object.assign(pageRevisions, {"/topics/aniimo-reddit/":"2026-12-21", "/topics/aniimo-system-requirements/":"2026-12-21", "/troubleshooting/aniimo-server-status/":"2026-12-21"});
