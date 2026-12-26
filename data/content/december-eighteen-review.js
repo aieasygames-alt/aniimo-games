@@ -1,12 +1,14 @@
 // Official Known Issues & Fixes page refreshed December 18, 2026 (source 100275).
 // Applied after the December 12 Season 2 review so the newest dated notice wins.
+// The same five issues remained listed on the December 23 refresh, so this
+// registry date tracks the latest confirmation of those five entries.
 import { officialLinks } from "./sources.js";
 
-export const issueReviewDate = "2026-12-18";
+export const issueReviewDate = "2026-12-23";
 export const fixesSource = officialLinks.seasonTwoLaunchIssues;
 const amaSource = "https://www.aniimo.com/newslist/detail/100407";
 
-// The five issues the official page still lists as open on December 18.
+// The five issues the official page still lists as open on December 18 and December 23.
 // Kept verbatim in meaning; status is the official wording, not our test result.
 export const decemberEighteenOpenIssues = [
   {
@@ -23,7 +25,7 @@ export const decemberEighteenOpenIssues = [
     category: "Quest UI",
     platforms: "All platforms; rare main-screen issue",
     status: "Watchlist",
-    workaround: "Record quest name, platform, client build and a screenshot. The December 18 notice gives no universal workaround; check a later notice before treating a recurrence as the same cause.",
+    workaround: "Record quest name, platform, client build and a screenshot. The December 18 notice gives no universal workaround; the December 24 update says it attempted to fix the quest tracker, which is not a confirmed universal resolution. Check a later notice before treating a recurrence as the same cause.",
     source: fixesSource,
     checked: issueReviewDate,
   },
@@ -67,7 +69,7 @@ const datedFixPoints = [
 ];
 
 const openIssuesPoint = [
-  ["Five issues still open on December 18", "The official page lists: Prawn Punch Hat unlock, a stuck or disappearing quest tracker, an Egg Heist Season Recap rank mismatch, Companion Mode sliding feet, and Android devices stuck on the loading screen (Dimensity 7025-Ultra). The table below carries each item's scope and safe next step. A listed issue is not proof that every player is affected."],
+  ["Five issues still open on December 23", "The official Known Issues & Fixes page (100275), refreshed December 23, still lists: Prawn Punch Hat unlock, a stuck or disappearing quest tracker, an Egg Heist Season Recap rank mismatch, Companion Mode sliding feet, and Android devices stuck on the loading screen (Dimensity 7025-Ultra). The table below carries each item's scope and safe next step. A listed issue is not proof that every player is affected."],
 ];
 
 const decemberEighteenReviews = {

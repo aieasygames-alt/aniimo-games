@@ -12,5 +12,6 @@ export * from "./content/november-refresh.js";
 export * from "./content/ama-responses.js";
 export * from "./content/december-eighteen-review.js";
 export * from "./content/search-ctr-review.js";
+export * from "./content/december-twenty-six-review.js";
 export * from "./content/event-guides.js";
 export * from "./content/egg-heist-map-guide.js";

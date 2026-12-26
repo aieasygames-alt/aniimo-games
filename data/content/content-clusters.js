@@ -1,5 +1,6 @@
 import { applySeasonTwoReview } from "./season-two.js";
 import { applyDecemberEighteenReview } from "./december-eighteen-review.js";
+import { applyDecemberTwentySixReview } from "./december-twenty-six-review.js";
 import { applySearchCtrReview } from "./search-ctr-review.js";
 import { eggHeistAmaTopic } from "./ama-responses.js";
 import { tempestraTopic, starfrostWishesTopic } from "./event-guides.js";
@@ -3340,3 +3341,7 @@ for (const topics of [troubleshootingTopics, mechanicDeepDiveTopics, officialPit
 // December 19 search analysis: answer-first SERP/first-screen copy for the three
 // high-impression, zero-click pages. Applied last so it wins over earlier layers.
 for (const topics of [searchSuggestionTopics, troubleshootingTopics]) topics.forEach(applySearchCtrReview);
+
+// December 21-25 official updates: confirmed December 24 event openings and
+// December 23-25 issue status. Applied last so newer dated facts win.
+for (const topics of [mechanicDeepDiveTopics, troubleshootingTopics]) topics.forEach(applyDecemberTwentySixReview);

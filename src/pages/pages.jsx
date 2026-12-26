@@ -2013,15 +2013,15 @@ function LiveSupportStatus() {
 }
 
 function LiveIssueTable() {
-  const current = liveIssueRegistry.filter((item) => item.checked === issueReviewDate);
-  const historical = liveIssueRegistry.filter((item) => item.checked !== issueReviewDate);
+  const current = liveIssueRegistry.filter((item) => item.checked >= issueReviewDate);
+  const historical = liveIssueRegistry.filter((item) => item.checked < issueReviewDate);
   const table = (items) => <div className="table-shell freshness-table"><table>
     <thead><tr><th>Category</th><th>Issue</th><th>Affected scope</th><th>Status</th><th>Safe next step</th><th>Checked</th></tr></thead>
     <tbody>{items.map((item) => <tr key={item.issue}><td>{item.category || "General"}</td><td>{item.issue}</td><td>{item.platforms}</td><td><StatusBadge status={item.status} /></td><td>{item.workaround} <a className="text-link" href={item.source} target="_blank" rel="noreferrer">Source</a></td><td>{item.checked}</td></tr>)}</tbody>
   </table></div>;
   return <section className="related-section">
-    <h2>December 18 known issues and dated fixes</h2>
-    <p className="section-copy">These five issues were still listed on the official page reviewed {issueReviewDate}. Check your platform, client build, server and later notices before treating a symptom as still unresolved. Watchlist means the resolution needs another check, not that every player is affected.</p>
+    <h2>December 23–25 known issues and dated fixes</h2>
+    <p className="section-copy">These {current.length} issues were still listed or confirmed in official notices reviewed {issueReviewDate}–2026-12-25. Check your platform, client build, server and later notices before treating a symptom as still unresolved. Watchlist means the resolution needs another check, not that every player is affected.</p>
     {table(current)}
     <details className="event-archive"><summary>Earlier reports and troubleshooting ({historical.length})</summary><p>These records retain their earlier review dates. A rolling source page may have changed; an earlier entry is not evidence of a current defect.</p>{table(historical)}</details>
   </section>;
