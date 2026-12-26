@@ -11,6 +11,9 @@
 //   sections, and two December 25 optimizations.
 // - Studio Steam reply (December 25): Mac Steam controller support confirmed
 //   known and under investigation, with no repair date.
+// - 100410 also delivers part of the December 18 Egg Heist AMA plan on
+//   December 24 (reduced crystal-wall obstruction, greatly increased golden
+//   chests), kept separate from plans that still have no release date.
 //
 // No third-party stage-by-stage timings, quiz score tiers, drop rates or repair
 // dates are written as official facts.
@@ -119,7 +122,80 @@ const supportAddedLinks = [
   ["Official Known Issues & Fixes · December 23 (100275)", officialLinks.seasonTwoLaunchIssues],
 ];
 
+// Egg Heist S2 new maps: December 24 delivery vs. still-undated AMA plans.
+// Official Chinese names are quoted in parentheses where no English term is
+// published in the notice, so no translated name is presented as official.
+const eggHeistDecemberTwentyFourTopic = {
+  title: "Egg Heist S2 Maps: Dec 24 Changes vs. AMA Plans",
+  description: "Track which Egg Heist AMA map changes landed in the December 24 Starfrost update and which remain undated plans, alongside Crystal Mine Cavern tide and guard rules.",
+  intro: "Season 2 added the Crystal Mine Cavern Sanctum with a receding-tide mechanic, new guards, an Ability Tree and simplified chips. The December 18 official AMA (100407) then responded to backtracking and loot-pace complaints with plans that had no dates. The December 21 notice (100410) confirms that two of those map changes landed in the December 24 Starfrost update: crystal-wall obstruction was reduced (not confirmed fully removed) and golden chests in Crystal Mine Cavern were greatly increased. Other AMA promises — team-wide high-value loot sharing, rescue features, smaller Sanctums and a Luck breakdown — remain undated plans. This page keeps live, delivered and still-planned rows apart.",
+  checked: decemberTwentySixReviewDate,
+  updated: decemberTwentySixReviewDate,
+  sourceType: "Official December 8 Season 2 notice (100386, live mechanics), December 18 AMA summary (100407, undated plans), and December 21 notice for the December 24 update (100410, delivered changes)",
+  quickLinks: [
+    ["Official December 24 update notice (100410)", decemberTwentyFourNotice],
+    ["Official Season 2 notice (100386)", "https://www.aniimo.com/newslist/detail/100386"],
+    ["Official Egg Heist AMA (100407)", "https://www.aniimo.com/newslist/detail/100407"],
+  ],
+  links: [
+    ["Official December 24 update notice · December 21 (100410)", decemberTwentyFourNotice],
+    ["Official Season 2 update notice · December 8 (100386)", "https://www.aniimo.com/newslist/detail/100386"],
+    ["Official Egg Heist AMA summary · December 18 (100407)", "https://www.aniimo.com/newslist/detail/100407"],
+    ["Full AMA thread on r/Aniimo", "https://www.reddit.com/r/Aniimo/comments/1yl60un/aniimo_ama_egg_heist/"],
+    ["Egg Heist rules and modes", "/mechanics/egg-heist-rules/"],
+    ["Egg Heist rewards and rank reset", "/mechanics/egg-heist-rewards/"],
+    ["AMA responses to feedback", "/mechanics/egg-heist-ama-review/"],
+    ["Season 2 overview", "/guides/aniimo-season-2/"],
+  ],
+};
+
+const eggHeistDecemberTwentyFourDecision = {
+  title: "Live mechanics, December 24 deliveries and remaining AMA plans",
+  headers: ["Topic", "What is stated", "Status"],
+  rows: [
+    ["Crystal Mine Cavern receding tide", "The Sanctum starts flooded. Find altars where Tidal Pearls are offered, or defeat specific guards, to make the water recede faster. Terrain and passageways change as the tide goes out; adapt exploration and extraction routes to reach treasures that were underwater.", "Live · Dec 10 update"],
+    ["Umbral Turbo guard", "When the Umbral Turbo boss drops below 50% HP it summons Nimbi that slow Pathfinders.", "Live · Dec 10 update"],
+    ["Umbral Malevsera guard", "Within 5 meters of a Pathfinder it burns its own HP to deal damage. Your attacks cannot damage it; other Umbral guards and traps can defeat it. Keep it on-screen to stop it moving.", "Live · Dec 10 update"],
+    ["Ability Tree and chips", "A new Ability Tree needs Season 2 upgrade materials. Chips are simplified to Skill, DPS and Survival; Season 1 chips work with both old and new gear.", "Live · Dec 10 update"],
+    ["Fewer stone doors", "The number of stone doors in Sanctum corridors has been greatly reduced.", "Live · Dec 10 update"],
+    ["Crystal-wall obstruction reduced (AMA: remove blocking walls)", "Notice 100410 says the December 24 update reduced the obstruction caused by crystal walls to movement in Crystal Mine Cavern. This answers part of the AMA's backtracking concern; it is stated as reduced obstruction, not confirmation that every blocking wall was removed.", "Delivered in part · Dec 24 update"],
+    ["Golden chests greatly increased (AMA: add more chests)", "Notice 100410 says the number of golden-quality chests in the Crystal Mine Cavern Sanctum was greatly increased during the Starfrost event. Exact chest counts and respawn rules are not published.", "Delivered · Dec 24 update"],
+    ["Snowfield Rockball Boss (雪地岩球郎頭目) and timed challenge", "New in the Egg Heist vault (地宮) with the December 24 Starfrost event. Defeating it in the timed challenge awards Gilded Conch (鍍金海螺), Mystery Egg Box (謎之蛋盒) and the limited collectible 'Treasured · Bubble Dream · Joy' (珍藏·浮泡繪夢·歡). Drops and rates are not published.", "New event content · Dec 24 (not an AMA plan)"],
+    ["Lucky Coin Pouch (幸運錢兜兜)", "New in the vault: submit a golden-quality relic to receive its blessing, under which opening chests in the vault gives more rewards. Exact bonus amounts are not published.", "New event content · Dec 24 (not an AMA plan)"],
+    ["Cooperative Challenge", "Team up on Nightmare or higher difficulty and reach the specified cumulative number of successful extractions to earn Chaos Ticket (混沌船票), Mystery Egg Box (謎之蛋盒), Emergency Gear Supply (緊急裝備補給), Minghai Resonance · Collectible Lucky Box (鳴海拾音·藏品幸運盒) and Stellarite (輝石). The required extraction count and the event's end date are not published.", "New event content · Dec 24 (not an AMA plan)"],
+    ["Smaller Sanctums in the second half", "More Sanctums are planned for the second half of the season, kept smaller so there is less ground to cover.", "Still planned · no date (100407)"],
+    ["Team-wide sharing of high-value loot", "The AMA plans to make high-value limited loot (Conch / alpha materials and some future rare chests) shareable across the team. Not confirmed in the December 24 notice.", "Still planned · no date (100407)"],
+    ["Weekly Rescue, Teammate Rescue and Quick Appeals", "Three loss-recovery features were in development in the AMA. None is confirmed as shipped in the December 24 notice.", "Still planned · no date (100407)"],
+    ["Overlay map, exit hotkey and newcomer markers", "An overlay map and extending Beginner's Egg Boat guidance to higher difficulties are under consideration; an exit-route hotkey is planned; a newcomer icon is being looked into. Not confirmed in the December 24 notice.", "Still planned / under consideration · no date (100407)"],
+  ],
+  note: "Live rows come from the December 8 Season 2 notice (100386). 'Delivered' rows are confirmed by the December 21 notice (100410) for the December 24 update and are not the same as the separate Starfrost event additions. 'Still planned' and 'under consideration' rows remain official statements from the December 18 AMA (100407) with no announced release date. Reduced obstruction is not full wall removal.",
+};
+
+const eggHeistDecemberTwentyFourPoints = [
+  ["What the December 24 update actually delivered", "Notice 100410 confirms reduced crystal-wall obstruction in Crystal Mine Cavern and greatly increased golden-quality chests there during the Starfrost event. Those two changes address part of the AMA's map-pace feedback. 'Reduced obstruction' is not a confirmation that all blocking crystal walls were removed, and no chest counts are published."],
+  ["New Starfrost Egg Heist content is separate from AMA plans", "The December 24 event also added the Snowfield Rockball Boss (雪地岩球郎頭目) timed challenge, the Lucky Coin Pouch (幸運錢兜兜) blessing for golden relics, and a Nightmare-or-higher Cooperative Challenge with an unpublished extraction target. These are new event content in 100410, not deliveries of specific AMA promises; their exact reward rates and the event end date are not published."],
+  ["Why the maps felt slow", "In the AMA the developers acknowledged that backtracking as the tide recedes leaves little time to explore and extract, with long winding corridors and respawns. Crystal-wall obstruction was reduced and golden chests greatly increased on December 24, while smaller later Sanctums and other AMA changes remain undated plans. Treat the current layouts as the live rules."],
+  ["What is still planned with no date", "Team-wide sharing of high-value loot, Weekly Rescue / Teammate Rescue / Quick Appeals, smaller Sanctums in the second half of the season, the Egg Heist Talents Luck breakdown, the overlay map and exit-route hotkey, and newcomer markers are not confirmed as shipped in the December 24 notice. Do not plan a route or spend resources around them."],
+  ["What is not published", "No exact tide duration, no numerical drop or respawn rates, no chest counts, no cooperative-challenge extraction target, no end date for the Starfrost Egg Heist event, and no release dates for the remaining planned map changes. Optimiser numbers and community route timings need current-client testing; this page does not supply them."],
+];
+
+const eggHeistDecemberTwentyFourFaq = [
+  ["Were the crystal walls removed in the December 24 update?", "Notice 100410 says the December 24 update reduced the obstruction crystal walls cause to movement in Crystal Mine Cavern. It does not say every blocking wall was removed. Golden-quality chests in Crystal Mine Cavern were also greatly increased during the Starfrost event."],
+  ["Which Egg Heist AMA changes are still not live?", "Team-wide sharing of high-value loot, Weekly Rescue / Teammate Rescue / Quick Appeals, smaller Sanctums in the second half of the season, the Talents-screen Luck breakdown, the overlay map and exit-route hotkey, and newcomer markers remain planned or under consideration with no announced release date in the December 24 notice."],
+  ["How do I lower the water in Crystal Mine Cavern?", "Offer Tidal Pearls at altars or defeat specific guards to make the tide recede faster, then adapt your route as terrain and passages change. The notice gives no exact timings or reduction amounts."],
+  ["Can I damage Umbral Malevsera directly?", "No. Your attacks cannot damage it. Other Umbral Aniimo guards and traps can defeat it, and keeping it on-screen stops it moving. It burns its own HP to hurt Pathfinders within 5 meters."],
+  ["Will the new maps get smaller?", "The developers plan to add more Sanctums in the second half of the season and keep them smaller. That is a December 18 AMA plan without a date; no Sanctum names or sizes are published."],
+  ["Do my Season 1 chips still work?", "Yes. Chips are now grouped as Skill, DPS and Survival, and Season 1 chips work with both Season 1 gear and new Season 2 gear. Only newly obtained Season 2 gear has a random core attribute."],
+];
+
 export function applyDecemberTwentySixReview(topic) {
+  if (topic.slug === "egg-heist-s2-map-mechanics") {
+    Object.assign(topic, eggHeistDecemberTwentyFourTopic);
+    topic.decision = eggHeistDecemberTwentyFourDecision;
+    topic.points = [...eggHeistDecemberTwentyFourPoints, ...(topic.points || []).filter(([title]) => !/Plan a route around the tide|Handling the two named guards|Keep Season 1 gear and chips usable|Why the maps felt slow|What is not published/.test(title))];
+    topic.faq = [...eggHeistDecemberTwentyFourFaq];
+    return;
+  }
   const starfrost = decemberTwentyFourFacts[topic.slug];
   if (starfrost) {
     Object.assign(topic, starfrost);
